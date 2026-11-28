@@ -37,5 +37,7 @@
   "tiktok":{"edition":"almanya"},
   "instagram":{"edition":"almanya"},
   "facebook":{"edition":"almanya"},
-  "youtube":{"edition":"almanya"}
+  "youtube":{"edition":"almanya"},
+  "promo":{"edition":"almanya"},
+  "dtz":{"edition":"almanya","track":"b1-examen","start":"phrases"}
 }
