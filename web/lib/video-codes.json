@@ -39,5 +39,7 @@
   "facebook":{"edition":"almanya"},
   "youtube":{"edition":"almanya"},
   "promo":{"edition":"almanya"},
-  "dtz":{"edition":"almanya","track":"b1-examen","start":"phrases"}
+  "dtz":{"edition":"almanya","track":"b1-examen","start":"phrases"},
+  "promo2":{"edition":"almanya"},
+  "dtz2":{"edition":"almanya","track":"b1-examen","start":"phrases"}
 }
