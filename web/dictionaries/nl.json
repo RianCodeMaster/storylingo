@@ -417,5 +417,17 @@
     ],
     "editionsTitle": "Alle talen",
     "other": "Een andere taal leren"
+  },
+  "exam": {
+    "choose": "Kies…",
+    "required": "Vul de gemarkeerde vragen nog in.",
+    "private": "Je gegevens blijven alleen op dit apparaat.",
+    "makeText": "Maak mijn tekst",
+    "yourText": "Jouw voorstelling",
+    "minute": "{n} zinnen: zo ongeveer één minuut, precies wat het examen vraagt.",
+    "practise": "Zin voor zin oefenen",
+    "hearAll": "Hele tekst beluisteren",
+    "edit": "Gegevens aanpassen",
+    "done": "Goed gedaan! Oefen hem morgen nog eens: na een paar dagen zeg je hem zonder te kijken."
   }
 }

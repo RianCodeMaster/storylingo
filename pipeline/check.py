@@ -19,6 +19,7 @@ from pathlib import Path
 import content
 import db
 import editions
+import exams
 import languages
 import phrases
 import words
@@ -227,6 +228,7 @@ def check(base: str | None = None) -> bool:
     areas["content files"] = [p for doc in stories for p in story_rules(doc)]
     areas["levels"] = [p for doc in stories for p in level_problems(doc)]
     areas["editions"] = edition_gaps(stories) if not base else []
+    areas["exams"] = exams.problems() if not base else []
     areas["app setup"] = [p for b in bases for p in app_gaps(b)]
     areas["app texts"] = [f"[{b}] {p}" for b in bases for p in dictionary_gaps(b)]
     areas["translations"] = [p for doc in stories for b in sorted(offered[doc.slug]) if b in bases

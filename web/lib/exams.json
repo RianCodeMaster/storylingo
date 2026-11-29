@@ -1,0 +1,870 @@
+{
+  "dtz": {
+    "id": "dtz",
+    "target": "de",
+    "level": "B1",
+    "and": " und ",
+    "parts": [
+      {
+        "key": "sprechen-1",
+        "kind": "self-intro",
+        "keywords": [
+          "Name",
+          "Geburtsort",
+          "Wohnort",
+          "Arbeit / Beruf",
+          "Familie",
+          "Sprachen"
+        ],
+        "fields": [
+          {
+            "key": "name",
+            "kind": "text",
+            "options": [],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "country",
+            "kind": "choice",
+            "options": [
+              {
+                "key": "syria",
+                "say": "aus Syrien"
+              },
+              {
+                "key": "iraq",
+                "say": "aus dem Irak"
+              },
+              {
+                "key": "lebanon",
+                "say": "aus dem Libanon"
+              },
+              {
+                "key": "palestine",
+                "say": "aus Palästina"
+              },
+              {
+                "key": "jordan",
+                "say": "aus Jordanien"
+              },
+              {
+                "key": "egypt",
+                "say": "aus Ägypten"
+              },
+              {
+                "key": "sudan",
+                "say": "aus dem Sudan"
+              },
+              {
+                "key": "libya",
+                "say": "aus Libyen"
+              },
+              {
+                "key": "tunisia",
+                "say": "aus Tunesien"
+              },
+              {
+                "key": "algeria",
+                "say": "aus Algerien"
+              },
+              {
+                "key": "morocco",
+                "say": "aus Marokko"
+              },
+              {
+                "key": "yemen",
+                "say": "aus dem Jemen"
+              },
+              {
+                "key": "saudi",
+                "say": "aus Saudi-Arabien"
+              },
+              {
+                "key": "somalia",
+                "say": "aus Somalia"
+              },
+              {
+                "key": "eritrea",
+                "say": "aus Eritrea"
+              },
+              {
+                "key": "afghanistan",
+                "say": "aus Afghanistan"
+              },
+              {
+                "key": "iran",
+                "say": "aus dem Iran"
+              },
+              {
+                "key": "turkey",
+                "say": "aus der Türkei"
+              }
+            ],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "birthplace",
+            "kind": "text",
+            "options": [],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "city",
+            "kind": "text",
+            "options": [],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "since",
+            "kind": "year",
+            "options": [],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "status",
+            "kind": "choice",
+            "options": [
+              {
+                "key": "single",
+                "say": "ledig"
+              },
+              {
+                "key": "married",
+                "say": "verheiratet"
+              },
+              {
+                "key": "divorced",
+                "say": "geschieden"
+              },
+              {
+                "key": "widowed",
+                "say": "verwitwet"
+              }
+            ],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "children",
+            "kind": "choice",
+            "options": [
+              {
+                "key": "0",
+                "say": "keine Kinder"
+              },
+              {
+                "key": "1",
+                "say": "ein Kind"
+              },
+              {
+                "key": "2",
+                "say": "zwei Kinder"
+              },
+              {
+                "key": "3",
+                "say": "drei Kinder"
+              },
+              {
+                "key": "4",
+                "say": "vier Kinder"
+              },
+              {
+                "key": "5",
+                "say": "fünf Kinder"
+              },
+              {
+                "key": "6",
+                "say": "sechs Kinder"
+              }
+            ],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "work",
+            "kind": "choice",
+            "options": [
+              {
+                "key": "job",
+                "say": ""
+              },
+              {
+                "key": "search",
+                "say": ""
+              },
+              {
+                "key": "course",
+                "say": ""
+              },
+              {
+                "key": "home",
+                "say": ""
+              },
+              {
+                "key": "training",
+                "say": ""
+              }
+            ],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "job",
+            "kind": "text",
+            "options": [],
+            "optional": false,
+            "when": {
+              "work": "job"
+            }
+          },
+          {
+            "key": "home_job",
+            "kind": "text",
+            "options": [],
+            "optional": true,
+            "when": {}
+          },
+          {
+            "key": "languages",
+            "kind": "multi",
+            "options": [
+              {
+                "key": "arabic",
+                "say": "Arabisch"
+              },
+              {
+                "key": "kurdish",
+                "say": "Kurdisch"
+              },
+              {
+                "key": "english",
+                "say": "Englisch"
+              },
+              {
+                "key": "french",
+                "say": "Französisch"
+              },
+              {
+                "key": "turkish",
+                "say": "Türkisch"
+              },
+              {
+                "key": "persian",
+                "say": "Persisch"
+              },
+              {
+                "key": "somali",
+                "say": "Somali"
+              },
+              {
+                "key": "tigrinya",
+                "say": "Tigrinya"
+              }
+            ],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "german_since",
+            "kind": "year",
+            "options": [],
+            "optional": false,
+            "when": {}
+          },
+          {
+            "key": "hobby",
+            "kind": "choice",
+            "options": [
+              {
+                "key": "cooking",
+                "say": "koche ich gern"
+              },
+              {
+                "key": "football",
+                "say": "spiele ich gern Fußball"
+              },
+              {
+                "key": "reading",
+                "say": "lese ich gern"
+              },
+              {
+                "key": "walking",
+                "say": "gehe ich gern spazieren"
+              },
+              {
+                "key": "family",
+                "say": "bin ich gern mit meiner Familie zusammen"
+              },
+              {
+                "key": "music",
+                "say": "höre ich gern Musik"
+              },
+              {
+                "key": "sport",
+                "say": "mache ich gern Sport"
+              }
+            ],
+            "optional": true,
+            "when": {}
+          },
+          {
+            "key": "goal",
+            "kind": "choice",
+            "options": [
+              {
+                "key": "work",
+                "say": "weil ich hier gut arbeiten möchte"
+              },
+              {
+                "key": "training",
+                "say": "weil ich eine Ausbildung machen möchte"
+              },
+              {
+                "key": "study",
+                "say": "weil ich hier studieren möchte"
+              },
+              {
+                "key": "children",
+                "say": "weil ich meinen Kindern in der Schule helfen möchte"
+              },
+              {
+                "key": "life",
+                "say": "weil ich mit den Menschen hier sprechen möchte"
+              }
+            ],
+            "optional": true,
+            "when": {}
+          }
+        ],
+        "lines": [
+          {
+            "key": "name",
+            "text": "Guten Tag, ich heiße {name}.",
+            "when": {}
+          },
+          {
+            "key": "origin",
+            "text": "Ich komme {country} und bin in {birthplace} geboren.",
+            "when": {}
+          },
+          {
+            "key": "living",
+            "text": "Seit {since} lebe ich in Deutschland. Jetzt wohne ich in {city}.",
+            "when": {}
+          },
+          {
+            "key": "family",
+            "text": "Ich bin {status} und habe {children}.",
+            "when": {}
+          },
+          {
+            "key": "job",
+            "text": "Ich arbeite als {job}.",
+            "when": {
+              "work": "job"
+            }
+          },
+          {
+            "key": "search",
+            "text": "Im Moment suche ich Arbeit.",
+            "when": {
+              "work": "search"
+            }
+          },
+          {
+            "key": "course",
+            "text": "Im Moment besuche ich einen Deutschkurs.",
+            "when": {
+              "work": "course"
+            }
+          },
+          {
+            "key": "home",
+            "text": "Im Moment bin ich zu Hause und kümmere mich um meine Familie.",
+            "when": {
+              "work": "home"
+            }
+          },
+          {
+            "key": "training",
+            "text": "Im Moment mache ich eine Ausbildung.",
+            "when": {
+              "work": "training"
+            }
+          },
+          {
+            "key": "before",
+            "text": "In meinem Heimatland habe ich als {home_job} gearbeitet.",
+            "when": {
+              "home_job": "filled"
+            }
+          },
+          {
+            "key": "languages",
+            "text": "Ich spreche {languages}, und seit {german_since} lerne ich Deutsch.",
+            "when": {}
+          },
+          {
+            "key": "free",
+            "text": "In meiner Freizeit {hobby}.",
+            "when": {
+              "hobby": "filled"
+            }
+          },
+          {
+            "key": "goal",
+            "text": "Deutsch ist mir sehr wichtig, {goal}.",
+            "when": {
+              "goal": "filled"
+            }
+          }
+        ]
+      }
+    ],
+    "texts": {
+      "ar": {
+        "name": "امتحان DTZ (A2–B1)",
+        "intro": "التحضير لامتحان اللغة الألمانية للمهاجرين، على طريقتنا. الامتحان الشفهي هو الأهم، لأن شهادة B1 تحتاج إلى B1 في الشفهي.",
+        "and": " و",
+        "parts": {
+          "sprechen-1": {
+            "title": "الشفهي – الجزء 1: قدّم نفسك",
+            "intro": "في الامتحان تقدّم نفسك لمدة دقيقة تقريبًا، مستعينًا بكلمات على ورقة. املأ معلوماتك مرة واحدة، فنكتب لك نصًا شخصيًا بمستوى B1. ثم تتدرّب عليه جملةً جملة حتى تقوله بطلاقة.",
+            "keywords": "الكلمات على ورقة الامتحان",
+            "fields": {
+              "name": {
+                "label": "اسمك",
+                "help": "كما تقوله للممتحِن"
+              },
+              "country": {
+                "label": "من أي بلد أنت؟"
+              },
+              "birthplace": {
+                "label": "مكان الولادة",
+                "help": "اسم المدينة، مثلًا Aleppo أو Bagdad"
+              },
+              "city": {
+                "label": "أين تسكن الآن؟",
+                "help": "اسم المدينة في ألمانيا"
+              },
+              "since": {
+                "label": "منذ أي سنة تعيش في ألمانيا؟"
+              },
+              "status": {
+                "label": "الحالة الاجتماعية"
+              },
+              "children": {
+                "label": "عدد الأطفال"
+              },
+              "work": {
+                "label": "ماذا تفعل الآن؟"
+              },
+              "job": {
+                "label": "عملك بالألمانية",
+                "help": "مثلًا: Koch / Köchin، Fahrer / Fahrerin، Verkäufer / Verkäuferin"
+              },
+              "home_job": {
+                "label": "عملك في بلدك (اختياري)",
+                "help": "بالألمانية، مثلًا: Lehrer / Lehrerin، Friseur / Friseurin"
+              },
+              "languages": {
+                "label": "ما اللغات التي تتكلمها؟"
+              },
+              "german_since": {
+                "label": "منذ أي سنة تتعلم الألمانية؟"
+              },
+              "hobby": {
+                "label": "ماذا تحب أن تفعل في وقت فراغك؟ (اختياري)"
+              },
+              "goal": {
+                "label": "لماذا تتعلم الألمانية؟ (اختياري)"
+              }
+            },
+            "options": {
+              "country": {
+                "syria": "سوريا",
+                "iraq": "العراق",
+                "lebanon": "لبنان",
+                "palestine": "فلسطين",
+                "jordan": "الأردن",
+                "egypt": "مصر",
+                "sudan": "السودان",
+                "libya": "ليبيا",
+                "tunisia": "تونس",
+                "algeria": "الجزائر",
+                "morocco": "المغرب",
+                "yemen": "اليمن",
+                "saudi": "السعودية",
+                "somalia": "الصومال",
+                "eritrea": "إريتريا",
+                "afghanistan": "أفغانستان",
+                "iran": "إيران",
+                "turkey": "تركيا"
+              },
+              "status": {
+                "single": "أعزب / عزباء",
+                "married": "متزوج / متزوجة",
+                "divorced": "مطلّق / مطلّقة",
+                "widowed": "أرمل / أرملة"
+              },
+              "children": {
+                "0": "ليس لديّ أطفال",
+                "1": "لديّ طفل واحد",
+                "2": "لديّ طفلان",
+                "3": "لديّ ثلاثة أطفال",
+                "4": "لديّ أربعة أطفال",
+                "5": "لديّ خمسة أطفال",
+                "6": "لديّ ستة أطفال"
+              },
+              "work": {
+                "job": "أعمل",
+                "search": "أبحث عن عمل",
+                "course": "أدرس في دورة لغة",
+                "home": "في البيت مع العائلة",
+                "training": "أعمل Ausbildung"
+              },
+              "languages": {
+                "arabic": "العربية",
+                "kurdish": "الكردية",
+                "english": "الإنجليزية",
+                "french": "الفرنسية",
+                "turkish": "التركية",
+                "persian": "الفارسية",
+                "somali": "الصومالية",
+                "tigrinya": "التغرينية"
+              },
+              "hobby": {
+                "cooking": "الطبخ",
+                "football": "كرة القدم",
+                "reading": "القراءة",
+                "walking": "المشي",
+                "family": "الوقت مع العائلة",
+                "music": "الموسيقى",
+                "sport": "الرياضة"
+              },
+              "goal": {
+                "work": "لأعمل هنا",
+                "training": "لأعمل Ausbildung",
+                "study": "لأدرس هنا",
+                "children": "لأساعد أطفالي في المدرسة",
+                "life": "لأتكلم مع الناس هنا"
+              }
+            },
+            "lines": {
+              "name": "مرحبًا، اسمي {name}.",
+              "origin": "أنا من {country}، ووُلدت في {birthplace}.",
+              "living": "أعيش في ألمانيا منذ {since}. والآن أسكن في {city}.",
+              "family": "أنا {status}، و{children}.",
+              "job": "عملي هنا: {job}.",
+              "search": "أبحث حاليًا عن عمل.",
+              "course": "أدرس حاليًا في دورة لغة ألمانية.",
+              "home": "أنا حاليًا في البيت وأهتم بعائلتي.",
+              "training": "أعمل حاليًا Ausbildung (تدريب مهني).",
+              "before": "في بلدي كان عملي: {home_job}.",
+              "languages": "أتكلم {languages}، وأتعلم الألمانية منذ {german_since}.",
+              "free": "في وقت فراغي أحب {hobby}.",
+              "goal": "الألمانية مهمة جدًا لي، {goal}."
+            }
+          }
+        }
+      },
+      "en": {
+        "name": "DTZ exam (A2–B1)",
+        "intro": "Prepare for the German test for immigrants, our way. The speaking part decides, because a B1 certificate needs B1 in speaking.",
+        "and": " and ",
+        "parts": {
+          "sprechen-1": {
+            "title": "Speaking – part 1: introduce yourself",
+            "intro": "In the exam you introduce yourself for about a minute, using keywords on a sheet. Fill in your details once and we write a personal B1 text. Then you practise it sentence by sentence until it comes out fluently.",
+            "keywords": "The keywords on the exam sheet",
+            "fields": {
+              "name": {
+                "label": "Your name",
+                "help": "as you say it to the examiner"
+              },
+              "country": {
+                "label": "Which country are you from?"
+              },
+              "birthplace": {
+                "label": "Place of birth",
+                "help": "the name of the city, e.g. Aleppo or Bagdad"
+              },
+              "city": {
+                "label": "Where do you live now?",
+                "help": "the city in Germany"
+              },
+              "since": {
+                "label": "Since which year have you lived in Germany?"
+              },
+              "status": {
+                "label": "Marital status"
+              },
+              "children": {
+                "label": "Number of children"
+              },
+              "work": {
+                "label": "What do you do now?"
+              },
+              "job": {
+                "label": "Your job in German",
+                "help": "e.g. Koch / Köchin, Fahrer / Fahrerin, Verkäufer / Verkäuferin"
+              },
+              "home_job": {
+                "label": "Your work in your home country (optional)",
+                "help": "in German, e.g. Lehrer / Lehrerin, Friseur / Friseurin"
+              },
+              "languages": {
+                "label": "Which languages do you speak?"
+              },
+              "german_since": {
+                "label": "Since which year have you been learning German?"
+              },
+              "hobby": {
+                "label": "What do you like doing in your free time? (optional)"
+              },
+              "goal": {
+                "label": "Why are you learning German? (optional)"
+              }
+            },
+            "options": {
+              "country": {
+                "syria": "Syria",
+                "iraq": "Iraq",
+                "lebanon": "Lebanon",
+                "palestine": "Palestine",
+                "jordan": "Jordan",
+                "egypt": "Egypt",
+                "sudan": "Sudan",
+                "libya": "Libya",
+                "tunisia": "Tunisia",
+                "algeria": "Algeria",
+                "morocco": "Morocco",
+                "yemen": "Yemen",
+                "saudi": "Saudi Arabia",
+                "somalia": "Somalia",
+                "eritrea": "Eritrea",
+                "afghanistan": "Afghanistan",
+                "iran": "Iran",
+                "turkey": "Turkey"
+              },
+              "status": {
+                "single": "single",
+                "married": "married",
+                "divorced": "divorced",
+                "widowed": "widowed"
+              },
+              "children": {
+                "0": "no children",
+                "1": "one child",
+                "2": "two children",
+                "3": "three children",
+                "4": "four children",
+                "5": "five children",
+                "6": "six children"
+              },
+              "work": {
+                "job": "I work",
+                "search": "I am looking for work",
+                "course": "I am in a language course",
+                "home": "at home with the family",
+                "training": "I am doing vocational training"
+              },
+              "languages": {
+                "arabic": "Arabic",
+                "kurdish": "Kurdish",
+                "english": "English",
+                "french": "French",
+                "turkish": "Turkish",
+                "persian": "Persian",
+                "somali": "Somali",
+                "tigrinya": "Tigrinya"
+              },
+              "hobby": {
+                "cooking": "cooking",
+                "football": "playing football",
+                "reading": "reading",
+                "walking": "going for walks",
+                "family": "time with my family",
+                "music": "listening to music",
+                "sport": "doing sport"
+              },
+              "goal": {
+                "work": "because I want to work well here",
+                "training": "because I want to do vocational training",
+                "study": "because I want to study here",
+                "children": "because I want to help my children at school",
+                "life": "because I want to talk with the people here"
+              }
+            },
+            "lines": {
+              "name": "Hello, my name is {name}.",
+              "origin": "I come from {country} and was born in {birthplace}.",
+              "living": "I have lived in Germany since {since}. Now I live in {city}.",
+              "family": "I am {status} and have {children}.",
+              "job": "I work as {job}.",
+              "search": "At the moment I am looking for work.",
+              "course": "At the moment I am attending a German course.",
+              "home": "At the moment I am at home and look after my family.",
+              "training": "At the moment I am doing vocational training.",
+              "before": "In my home country I worked as {home_job}.",
+              "languages": "I speak {languages}, and I have been learning German since {german_since}.",
+              "free": "In my free time I like {hobby}.",
+              "goal": "German is very important to me, {goal}."
+            }
+          }
+        }
+      },
+      "nl": {
+        "name": "DTZ-examen (A2–B1)",
+        "intro": "Voorbereiden op het Duitse examen voor nieuwkomers, op onze manier. Het mondelinge deel beslist, want een B1-diploma vraagt B1 voor spreken.",
+        "and": " en ",
+        "parts": {
+          "sprechen-1": {
+            "title": "Spreken – deel 1: jezelf voorstellen",
+            "intro": "In het examen stel je jezelf ongeveer een minuut voor, met trefwoorden op een blad. Vul één keer je gegevens in, dan maken we een persoonlijke B1-tekst. Die oefen je zin voor zin tot hij er vloeiend uitkomt.",
+            "keywords": "De trefwoorden op het examenblad",
+            "fields": {
+              "name": {
+                "label": "Je naam",
+                "help": "zoals je hem tegen de examinator zegt"
+              },
+              "country": {
+                "label": "Uit welk land kom je?"
+              },
+              "birthplace": {
+                "label": "Geboorteplaats",
+                "help": "de naam van de stad, bijv. Aleppo of Bagdad"
+              },
+              "city": {
+                "label": "Waar woon je nu?",
+                "help": "de stad in Duitsland"
+              },
+              "since": {
+                "label": "Sinds welk jaar woon je in Duitsland?"
+              },
+              "status": {
+                "label": "Burgerlijke staat"
+              },
+              "children": {
+                "label": "Aantal kinderen"
+              },
+              "work": {
+                "label": "Wat doe je nu?"
+              },
+              "job": {
+                "label": "Je beroep in het Duits",
+                "help": "bijv. Koch / Köchin, Fahrer / Fahrerin, Verkäufer / Verkäuferin"
+              },
+              "home_job": {
+                "label": "Je werk in je thuisland (mag leeg)",
+                "help": "in het Duits, bijv. Lehrer / Lehrerin, Friseur / Friseurin"
+              },
+              "languages": {
+                "label": "Welke talen spreek je?"
+              },
+              "german_since": {
+                "label": "Sinds welk jaar leer je Duits?"
+              },
+              "hobby": {
+                "label": "Wat doe je graag in je vrije tijd? (mag leeg)"
+              },
+              "goal": {
+                "label": "Waarom leer je Duits? (mag leeg)"
+              }
+            },
+            "options": {
+              "country": {
+                "syria": "Syrië",
+                "iraq": "Irak",
+                "lebanon": "Libanon",
+                "palestine": "Palestina",
+                "jordan": "Jordanië",
+                "egypt": "Egypte",
+                "sudan": "Soedan",
+                "libya": "Libië",
+                "tunisia": "Tunesië",
+                "algeria": "Algerije",
+                "morocco": "Marokko",
+                "yemen": "Jemen",
+                "saudi": "Saoedi-Arabië",
+                "somalia": "Somalië",
+                "eritrea": "Eritrea",
+                "afghanistan": "Afghanistan",
+                "iran": "Iran",
+                "turkey": "Turkije"
+              },
+              "status": {
+                "single": "ongehuwd",
+                "married": "getrouwd",
+                "divorced": "gescheiden",
+                "widowed": "weduwe / weduwnaar"
+              },
+              "children": {
+                "0": "geen kinderen",
+                "1": "één kind",
+                "2": "twee kinderen",
+                "3": "drie kinderen",
+                "4": "vier kinderen",
+                "5": "vijf kinderen",
+                "6": "zes kinderen"
+              },
+              "work": {
+                "job": "ik werk",
+                "search": "ik zoek werk",
+                "course": "ik volg een taalcursus",
+                "home": "thuis bij het gezin",
+                "training": "ik doe een opleiding"
+              },
+              "languages": {
+                "arabic": "Arabisch",
+                "kurdish": "Koerdisch",
+                "english": "Engels",
+                "french": "Frans",
+                "turkish": "Turks",
+                "persian": "Perzisch",
+                "somali": "Somalisch",
+                "tigrinya": "Tigrinya"
+              },
+              "hobby": {
+                "cooking": "koken",
+                "football": "voetballen",
+                "reading": "lezen",
+                "walking": "wandelen",
+                "family": "tijd met mijn gezin",
+                "music": "muziek luisteren",
+                "sport": "sporten"
+              },
+              "goal": {
+                "work": "om hier goed te werken",
+                "training": "om een opleiding te doen",
+                "study": "om hier te studeren",
+                "children": "om mijn kinderen op school te helpen",
+                "life": "om met de mensen hier te praten"
+              }
+            },
+            "lines": {
+              "name": "Goedendag, ik heet {name}.",
+              "origin": "Ik kom uit {country} en ben in {birthplace} geboren.",
+              "living": "Sinds {since} woon ik in Duitsland. Nu woon ik in {city}.",
+              "family": "Ik ben {status} en heb {children}.",
+              "job": "Ik werk als {job}.",
+              "search": "Op dit moment zoek ik werk.",
+              "course": "Op dit moment volg ik een cursus Duits.",
+              "home": "Op dit moment ben ik thuis en zorg ik voor mijn gezin.",
+              "training": "Op dit moment doe ik een beroepsopleiding.",
+              "before": "In mijn thuisland heb ik als {home_job} gewerkt.",
+              "languages": "Ik spreek {languages}, en sinds {german_since} leer ik Duits.",
+              "free": "In mijn vrije tijd houd ik van {hobby}.",
+              "goal": "Duits is heel belangrijk voor me, {goal}."
+            }
+          }
+        }
+      }
+    }
+  }
+}

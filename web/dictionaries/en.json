@@ -417,5 +417,17 @@
     ],
     "editionsTitle": "All languages",
     "other": "Learn another language"
+  },
+  "exam": {
+    "choose": "Choose…",
+    "required": "Please fill in the marked questions.",
+    "private": "Your details stay on this device only.",
+    "makeText": "Make my text",
+    "yourText": "Your introduction",
+    "minute": "{n} sentences: about one minute, just what the exam asks.",
+    "practise": "Practise sentence by sentence",
+    "hearAll": "Hear the whole text",
+    "edit": "Change my details",
+    "done": "Well done! Practise it again tomorrow: after a few days you will say it without looking."
   }
 }

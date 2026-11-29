@@ -1,0 +1,51 @@
+# The DTZ exam (content/exams/de/dtz.yaml) as an Arabic speaker sees it around the German: names, help, meanings.
+# Keys follow dtz.yaml; {field} in a meaning is the learner's answer (an option's label here, or the typed text).
+# Still needs a native speaker's review.
+name: امتحان DTZ (A2–B1)
+intro: التحضير لامتحان اللغة الألمانية للمهاجرين، على طريقتنا. الامتحان الشفهي هو الأهم، لأن شهادة B1 تحتاج إلى B1 في الشفهي.
+and: " و"  # how a list ends: the last two joined with this (spaces included)
+parts:
+  sprechen-1:
+    title: "الشفهي – الجزء 1: قدّم نفسك"
+    intro: في الامتحان تقدّم نفسك لمدة دقيقة تقريبًا، مستعينًا بكلمات على ورقة. املأ معلوماتك مرة واحدة، فنكتب لك نصًا شخصيًا بمستوى B1. ثم تتدرّب عليه جملةً جملة حتى تقوله بطلاقة.
+    keywords: الكلمات على ورقة الامتحان
+    fields:
+      name: {label: اسمك, help: "كما تقوله للممتحِن"}
+      country: {label: من أي بلد أنت؟}
+      birthplace: {label: مكان الولادة, help: "اسم المدينة، مثلًا Aleppo أو Bagdad"}
+      city: {label: أين تسكن الآن؟, help: "اسم المدينة في ألمانيا"}
+      since: {label: منذ أي سنة تعيش في ألمانيا؟}
+      status: {label: الحالة الاجتماعية}
+      children: {label: عدد الأطفال}
+      work: {label: ماذا تفعل الآن؟}
+      job: {label: عملك بالألمانية, help: "مثلًا: Koch / Köchin، Fahrer / Fahrerin، Verkäufer / Verkäuferin"}
+      home_job: {label: عملك في بلدك (اختياري), help: "بالألمانية، مثلًا: Lehrer / Lehrerin، Friseur / Friseurin"}
+      languages: {label: ما اللغات التي تتكلمها؟}
+      german_since: {label: منذ أي سنة تتعلم الألمانية؟}
+      hobby: {label: ماذا تحب أن تفعل في وقت فراغك؟ (اختياري)}
+      goal: {label: لماذا تتعلم الألمانية؟ (اختياري)}
+    options:
+      country: {syria: سوريا, iraq: العراق, lebanon: لبنان, palestine: فلسطين, jordan: الأردن, egypt: مصر, sudan: السودان,
+                libya: ليبيا, tunisia: تونس, algeria: الجزائر, morocco: المغرب, yemen: اليمن, saudi: السعودية,
+                somalia: الصومال, eritrea: إريتريا, afghanistan: أفغانستان, iran: إيران, turkey: تركيا}
+      status: {single: أعزب / عزباء, married: متزوج / متزوجة, divorced: مطلّق / مطلّقة, widowed: أرمل / أرملة}
+      children: {"0": ليس لديّ أطفال, "1": لديّ طفل واحد, "2": لديّ طفلان, "3": لديّ ثلاثة أطفال, "4": لديّ أربعة أطفال, "5": لديّ خمسة أطفال, "6": لديّ ستة أطفال}
+      work: {job: أعمل, search: أبحث عن عمل, course: أدرس في دورة لغة, home: في البيت مع العائلة, training: أعمل Ausbildung}
+      languages: {arabic: العربية, kurdish: الكردية, english: الإنجليزية, french: الفرنسية, turkish: التركية, persian: الفارسية,
+                  somali: الصومالية, tigrinya: التغرينية}
+      hobby: {cooking: الطبخ, football: كرة القدم, reading: القراءة, walking: المشي, family: الوقت مع العائلة, music: الموسيقى, sport: الرياضة}
+      goal: {work: لأعمل هنا, training: لأعمل Ausbildung, study: لأدرس هنا, children: لأساعد أطفالي في المدرسة, life: لأتكلم مع الناس هنا}
+    lines:
+      name: مرحبًا، اسمي {name}.
+      origin: أنا من {country}، ووُلدت في {birthplace}.
+      living: أعيش في ألمانيا منذ {since}. والآن أسكن في {city}.
+      family: أنا {status}، و{children}.
+      job: "عملي هنا: {job}."
+      search: أبحث حاليًا عن عمل.
+      course: أدرس حاليًا في دورة لغة ألمانية.
+      home: أنا حاليًا في البيت وأهتم بعائلتي.
+      training: أعمل حاليًا Ausbildung (تدريب مهني).
+      before: "في بلدي كان عملي: {home_job}."
+      languages: أتكلم {languages}، وأتعلم الألمانية منذ {german_since}.
+      free: في وقت فراغي أحب {hobby}.
+      goal: الألمانية مهمة جدًا لي، {goal}.

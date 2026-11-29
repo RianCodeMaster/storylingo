@@ -4,10 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { canListen, listen, wordsHeard, type StopListening } from "@/lib/listen";
 import { canRecord, record, type Recording } from "@/lib/record";
-import { playPart, stopSpeaking } from "@/lib/speech";
+import { playPart, speak, stopSpeaking } from "@/lib/speech";
 import type { Sentence, Story } from "@/lib/types";
 
-export type ShadowLine = Sentence & { audioUrl: string };
+// A sentence of a recording (audioUrl, start and end in seconds), or one without a recording (audioUrl null, e.g. the
+// learner's own text for an exam): that one is spoken by the browser voice.
+export type ShadowLine = Sentence & { audioUrl: string | null };
+
+/** Hear one line: its part of the recording, or the browser voice. */
+function hear(line: ShadowLine, lang: string, onEnd?: () => void) {
+  if (line.audioUrl) playPart(line.audioUrl, line.start, line.end, onEnd);
+  else speak(line.text, lang, "story", onEnd);
+}
+
+/** How long the line takes to say: from the recording, or estimated (about 2.5 words a second, spoken slowly). */
+const lengthOf = (line: ShadowLine) =>
+  line.audioUrl ? line.end - line.start : line.text.split(/\s+/).length / 2.5;
 
 const MAX_LINES = 6;
 const MAX_WORDS = 12;
@@ -68,9 +80,9 @@ export default function Shadowing({ lines, lang, onDone }: { lines: ShadowLine[]
 
   // Every new sentence is heard first.
   useEffect(() => {
-    playPart(line.audioUrl, line.start, line.end);
+    hear(line, lang);
     return stopSpeaking;
-  }, [line]);
+  }, [line, lang]);
 
   // A recording lives only as long as its sentence is on screen.
   useEffect(() => () => void (mine && URL.revokeObjectURL(mine)), [mine]);
@@ -95,7 +107,7 @@ export default function Shadowing({ lines, lang, onDone }: { lines: ShadowLine[]
 
   function hearNarrator() {
     silence();
-    playPart(line.audioUrl, line.start, line.end);
+    hear(line, lang);
   }
 
   async function start() {
@@ -104,7 +116,7 @@ export default function Shadowing({ lines, lang, onDone }: { lines: ShadowLine[]
     setMine(null);
     try {
       // Room for a slower learner: the narrator's length and a half, plus a moment to begin.
-      const r = await record((line.end - line.start) * 1500 + 1500);
+      const r = await record(lengthOf(line) * 1500 + 1500);
       setRecording(r);
       let recognized = () => {};
       const ended = new Promise<void>((resolve) => (recognized = resolve));
@@ -136,7 +148,7 @@ export default function Shadowing({ lines, lang, onDone }: { lines: ShadowLine[]
     if (!url) return;
     silence();
     own.current = new Audio(url);
-    own.current.onended = () => playPart(line.audioUrl, line.start, line.end);
+    own.current.onended = () => hear(line, lang);
     own.current.play().catch(() => {});
   }
 

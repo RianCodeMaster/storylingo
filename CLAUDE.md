@@ -111,6 +111,12 @@ and `storylingo.py check` must end with "complete and in sync"; every problem it
   A list word is the same lexeme as a story glossary word with the same dictionary form. The app's card screen is
   shared: `components/Phrases.tsx` with `section="words"` (texts in `dict.vocab`, since `dict.words` is the story's
   core-word intro). Recipe: `words <lang> <level>` → read → `localize-words <lang> <base>` → `sync` → `check`.
+- **Exam training (docs/dtz.md):** `content/exams/<target>/<exam>.yaml` (in the target language: parts, fields,
+  sentence templates) + `<exam>.<base>.yaml` per base language (labels, help, meanings). No database: `sync` writes
+  `web/lib/exams.json`, `check` reports missing keys or placeholders. Every edition with that target offers it at
+  `/<edition>/exam/<exam>` (`components/ExamPage.tsx`, one screen per part kind). Kind `self-intro` (DTZ Sprechen
+  Teil 1): the learner's answers stay in the browser (localStorage, personal data), `lib/exam.ts compose()` builds
+  the text, `Shadowing` practises it with the browser voice. Own tasks in the exam's format, never official texts.
 - **Audio is MP3** (64 kbit/s, `media.mp3`), part of every recording's fingerprint (`fingerprint.AUDIO_FORMAT`).
 - **Levels:** a story's targets must be in `content/curriculum/<lang>.yaml` at its level or below, with the same
   concept; `check` fails otherwise and warns (⚠) when >10% of non-core words are above the level. Learners have a

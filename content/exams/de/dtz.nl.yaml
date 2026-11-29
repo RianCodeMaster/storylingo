@@ -1,0 +1,50 @@
+# The DTZ exam (content/exams/de/dtz.yaml) as a Dutch speaker sees it around the German: names, help, meanings.
+# Keys follow dtz.yaml; {field} in a meaning is the learner's answer (an option's label here, or the typed text).
+name: DTZ-examen (A2–B1)
+intro: Voorbereiden op het Duitse examen voor nieuwkomers, op onze manier. Het mondelinge deel beslist, want een B1-diploma vraagt B1 voor spreken.
+and: " en "  # how a list ends: the last two joined with this (spaces included)
+parts:
+  sprechen-1:
+    title: "Spreken – deel 1: jezelf voorstellen"
+    intro: In het examen stel je jezelf ongeveer een minuut voor, met trefwoorden op een blad. Vul één keer je gegevens in, dan maken we een persoonlijke B1-tekst. Die oefen je zin voor zin tot hij er vloeiend uitkomt.
+    keywords: De trefwoorden op het examenblad
+    fields:
+      name: {label: Je naam, help: "zoals je hem tegen de examinator zegt"}
+      country: {label: "Uit welk land kom je?"}
+      birthplace: {label: Geboorteplaats, help: "de naam van de stad, bijv. Aleppo of Bagdad"}
+      city: {label: "Waar woon je nu?", help: "de stad in Duitsland"}
+      since: {label: "Sinds welk jaar woon je in Duitsland?"}
+      status: {label: Burgerlijke staat}
+      children: {label: Aantal kinderen}
+      work: {label: "Wat doe je nu?"}
+      job: {label: Je beroep in het Duits, help: "bijv. Koch / Köchin, Fahrer / Fahrerin, Verkäufer / Verkäuferin"}
+      home_job: {label: Je werk in je thuisland (mag leeg), help: "in het Duits, bijv. Lehrer / Lehrerin, Friseur / Friseurin"}
+      languages: {label: "Welke talen spreek je?"}
+      german_since: {label: "Sinds welk jaar leer je Duits?"}
+      hobby: {label: "Wat doe je graag in je vrije tijd? (mag leeg)"}
+      goal: {label: "Waarom leer je Duits? (mag leeg)"}
+    options:
+      country: {syria: Syrië, iraq: Irak, lebanon: Libanon, palestine: Palestina, jordan: Jordanië, egypt: Egypte, sudan: Soedan,
+                libya: Libië, tunisia: Tunesië, algeria: Algerije, morocco: Marokko, yemen: Jemen, saudi: Saoedi-Arabië,
+                somalia: Somalië, eritrea: Eritrea, afghanistan: Afghanistan, iran: Iran, turkey: Turkije}
+      status: {single: ongehuwd, married: getrouwd, divorced: gescheiden, widowed: weduwe / weduwnaar}
+      children: {"0": geen kinderen, "1": één kind, "2": twee kinderen, "3": drie kinderen, "4": vier kinderen, "5": vijf kinderen, "6": zes kinderen}
+      work: {job: ik werk, search: ik zoek werk, course: ik volg een taalcursus, home: thuis bij het gezin, training: ik doe een opleiding}
+      languages: {arabic: Arabisch, kurdish: Koerdisch, english: Engels, french: Frans, turkish: Turks, persian: Perzisch,
+                  somali: Somalisch, tigrinya: Tigrinya}
+      hobby: {cooking: koken, football: voetballen, reading: lezen, walking: wandelen, family: tijd met mijn gezin, music: muziek luisteren, sport: sporten}
+      goal: {work: om hier goed te werken, training: om een opleiding te doen, study: om hier te studeren, children: om mijn kinderen op school te helpen, life: om met de mensen hier te praten}
+    lines:
+      name: Goedendag, ik heet {name}.
+      origin: Ik kom uit {country} en ben in {birthplace} geboren.
+      living: Sinds {since} woon ik in Duitsland. Nu woon ik in {city}.
+      family: Ik ben {status} en heb {children}.
+      job: Ik werk als {job}.
+      search: Op dit moment zoek ik werk.
+      course: Op dit moment volg ik een cursus Duits.
+      home: Op dit moment ben ik thuis en zorg ik voor mijn gezin.
+      training: Op dit moment doe ik een beroepsopleiding.
+      before: In mijn thuisland heb ik als {home_job} gewerkt.
+      languages: Ik spreek {languages}, en sinds {german_since} leer ik Duits.
+      free: In mijn vrije tijd houd ik van {hobby}.
+      goal: Duits is heel belangrijk voor me, {goal}.

@@ -1,0 +1,50 @@
+# The DTZ exam (content/exams/de/dtz.yaml) as an English speaker sees it around the German: names, help, meanings.
+# Keys follow dtz.yaml; {field} in a meaning is the learner's answer (an option's label here, or the typed text).
+name: DTZ exam (A2–B1)
+intro: Prepare for the German test for immigrants, our way. The speaking part decides, because a B1 certificate needs B1 in speaking.
+and: " and "  # how a list ends: the last two joined with this (spaces included)
+parts:
+  sprechen-1:
+    title: "Speaking – part 1: introduce yourself"
+    intro: In the exam you introduce yourself for about a minute, using keywords on a sheet. Fill in your details once and we write a personal B1 text. Then you practise it sentence by sentence until it comes out fluently.
+    keywords: The keywords on the exam sheet
+    fields:
+      name: {label: Your name, help: "as you say it to the examiner"}
+      country: {label: "Which country are you from?"}
+      birthplace: {label: Place of birth, help: "the name of the city, e.g. Aleppo or Bagdad"}
+      city: {label: "Where do you live now?", help: "the city in Germany"}
+      since: {label: "Since which year have you lived in Germany?"}
+      status: {label: Marital status}
+      children: {label: Number of children}
+      work: {label: "What do you do now?"}
+      job: {label: Your job in German, help: "e.g. Koch / Köchin, Fahrer / Fahrerin, Verkäufer / Verkäuferin"}
+      home_job: {label: Your work in your home country (optional), help: "in German, e.g. Lehrer / Lehrerin, Friseur / Friseurin"}
+      languages: {label: "Which languages do you speak?"}
+      german_since: {label: "Since which year have you been learning German?"}
+      hobby: {label: "What do you like doing in your free time? (optional)"}
+      goal: {label: "Why are you learning German? (optional)"}
+    options:
+      country: {syria: Syria, iraq: Iraq, lebanon: Lebanon, palestine: Palestine, jordan: Jordan, egypt: Egypt, sudan: Sudan,
+                libya: Libya, tunisia: Tunisia, algeria: Algeria, morocco: Morocco, yemen: Yemen, saudi: Saudi Arabia,
+                somalia: Somalia, eritrea: Eritrea, afghanistan: Afghanistan, iran: Iran, turkey: Turkey}
+      status: {single: single, married: married, divorced: divorced, widowed: widowed}
+      children: {"0": no children, "1": one child, "2": two children, "3": three children, "4": four children, "5": five children, "6": six children}
+      work: {job: I work, search: I am looking for work, course: I am in a language course, home: at home with the family, training: I am doing vocational training}
+      languages: {arabic: Arabic, kurdish: Kurdish, english: English, french: French, turkish: Turkish, persian: Persian,
+                  somali: Somali, tigrinya: Tigrinya}
+      hobby: {cooking: cooking, football: playing football, reading: reading, walking: going for walks, family: time with my family, music: listening to music, sport: doing sport}
+      goal: {work: because I want to work well here, training: because I want to do vocational training, study: because I want to study here, children: because I want to help my children at school, life: because I want to talk with the people here}
+    lines:
+      name: Hello, my name is {name}.
+      origin: I come from {country} and was born in {birthplace}.
+      living: I have lived in Germany since {since}. Now I live in {city}.
+      family: I am {status} and have {children}.
+      job: I work as {job}.
+      search: At the moment I am looking for work.
+      course: At the moment I am attending a German course.
+      home: At the moment I am at home and look after my family.
+      training: At the moment I am doing vocational training.
+      before: In my home country I worked as {home_job}.
+      languages: I speak {languages}, and I have been learning German since {german_since}.
+      free: In my free time I like {hobby}.
+      goal: German is very important to me, {goal}.

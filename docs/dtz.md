@@ -1,0 +1,124 @@
+# DTZ-training in Qissio — onderzoek en ontwerp (concept ter review, 29 nov 2026)
+
+Volgorde (afspraak met de eigenaar): **eerst het product, dan pas DTZ-Shorts en DTZ-reclame.** De reclames
+`dtz` en `dtz2` blijven tot die tijd op de plank.
+
+## 1. Hoe het DTZ-examen eruitziet
+
+Bron: *Deutsch-Test für Zuwanderer – Prüfungsziele, Testbeschreibung* (Goethe-Institut / telc), Kurzbeschreibung
+(p. 9–10), Sprechen (p. 37–44, 61–65), Schreiben (p. 59–60), Handlungsfelder (p. 21–22). Sinds 2023 neemt g.a.s.t. het
+examen af; het formaat is hetzelfde gebleven. Dat moeten we nog controleren met een recent oefenexamen
+(Übungssatz van g.a.s.t., telc-oefenboek).
+
+Het examen bestaat uit een schriftelijk deel (individueel) en een mondeling deel (in tweetallen).
+
+| Deel | Taken | Soort tekst/situatie | Tijd |
+|---|---|---|---|
+| Hören 1 | 4 | telefoonberichten, omroepberichten (station, winkel) | 25 min (samen) |
+| Hören 2 | 5 | radioberichten (weer, verkeer, nieuws) | |
+| Hören 3 | 8 | korte gesprekken in het dagelijks leven | |
+| Hören 4 | 3 | meningen van mensen over een onderwerp | |
+| Lesen 1 | 5 | overzichten, registers (wegwijzer in een gebouw, catalogus) | 45 min (samen) |
+| Lesen 2 | 5 | advertenties: welke past bij wie? | |
+| Lesen 3 | 6 | krantenberichtjes, officiële mededelingen | |
+| Lesen 4 | 3 | informatiefolders | |
+| Lesen 5 | 6 | formele brief (gaten invullen) | |
+| Schreiben | 1 | korte brief/e-mail: situatie + **4 punkten**, keuze uit 2 opdrachten, met aanhef en groet | 30 min |
+| Sprechen 1 | 1a/1b | **jezelf voorstellen** aan de hand van trefwoorden (naam, geboorteplaats, woonplaats, werk, familie, talen), ±1 min, daarna 1–2 vragen van de examinator | ±2 min p.p. |
+| Sprechen 2 | 2a/2b | **foto beschrijven** + eigen ervaring vertellen + **vergelijken met je thuisland**, ±1–2 min, daarna vragen (op A2- of B1-niveau) | ±3 min p.p. |
+| Sprechen 3 | 1 | **samen iets plannen** met je partner (bijv. een buurtfeest: wanneer, eten, wie betaalt, muziek, waar) | ±6 min |
+
+Er is geen voorbereidingstijd en je mag geen hulpmiddelen gebruiken.
+
+**Zo haal je B1:**
+- Hören en Lesen tellen samen: **20 van 45 goed = A2, 33 van 45 = B1**.
+- Schreiben en Sprechen worden door twee beoordelaars per criterium op A2 of B1 gezet.
+  - Sprechen: uitspraak, vloeiendheid, correctheid, woordenschat, en per deel of de taak goed is uitgevoerd.
+  - Schreiben: communicatieve vormgeving, correctheid, woordenschat, en inhoud (0–5 punten: zijn alle 4 punten behandeld?).
+- **Eindresultaat B1 = B1 voor Sprechen + B1 voor minstens één schriftelijk deel** (Hören/Lesen óf Schreiben).
+
+**Sprechen beslist dus.** Wie mondeling geen B1 haalt, haalt nooit een B1-diploma, hoe goed de rest ook gaat.
+
+**Onderwerpen.** Het examen gebruikt 12 Handlungsfelder: Ämter und Behörden, Arbeit, Arbeitssuche, Aus- und
+Weiterbildung, Banken und Versicherungen, Betreuung und Ausbildung der Kinder, Einkaufen, Gesundheit, Mediennutzung,
+Mobilität, Unterricht en Wohnen. Daarnaast komen steeds terug: Umgang mit der Migrationssituation, gevoelens en
+meningen, conflicten, sociale contacten en het eigen leren. **In elke examenversie zitten:** migratiesituatie,
+kinderen/school, instanties, gezondheid en werk zoeken.
+
+## 2. Wat Qissio nu heeft
+
+- **Verhalen** (12 Duitse verhalen, A1–B1), met plaatjes, stem, vragen en hardop antwoorden (spraakherkenning).
+- **Zinnen**: 600 zinnen in 8 onderwerpen (everyday, health, housing, office, shopping, social, travel, work), met
+  herhaling via FSRS.
+- **Woordentrainer**: 2.239 woorden met voorbeeldzinnen.
+- **Track `/almanya/b1-examen`**: alleen een eigen welkomstpagina en een voorkeur voor bepaalde verhalen. **Er zit
+  nog geen examenspecifieke training in.** De reclame belooft dus meer dan er nu is. Dat bevestigt de volgorde.
+
+## 3. Ontwerp: DTZ trainen op de Qissio-manier
+
+Het principe blijft gelijk: begrijpelijke verhalen, hardop zeggen, en herhaling op het juiste moment. Per examendeel
+betekent dat:
+
+### A. Sprechen (eerst bouwen: beslist het examen, en past het best bij wat we al hebben)
+
+1. **Mijn voorstelling (Teil 1).** De leerling vult zijn eigen gegevens in: naam, geboorteplaats, woonplaats, werk,
+   familie, talen, sinds wanneer in Duitsland. De app maakt daar een **persoonlijke B1-tekst** van, met verbindingen
+   zoals *weil*, *seit*, *dass* en *aber*. Die tekst krijgt een stem. De leerling oefent hem in stukjes: luisteren,
+   nazeggen en het stukje laten herkennen, en daarna de stukjes laten terugkomen via FSRS tot hij er vloeiend uit
+   komt. Daarbij komt een catalogus met de **vervolgvragen** van de examinator ("Erzählen Sie mehr über Ihre
+   Familie…"), met voorbeeldantwoorden.
+   *Waarom:* dit deel is altijd hetzelfde en dus volledig voor te bereiden. Iedereen kan hier B1 halen. Het is ook de
+   gratis instap: snel resultaat, en een goede reden om terug te komen.
+2. **Foto en eigen ervaring (Teil 2).** Per Handlungsfeld een plaatje in onze stijl, zoals in de verhalen.
+   De leerling leert een **vast raamwerk**: wat zie ik, wat voor situatie is het, mijn ervaring, en hoe het in mijn
+   land gaat tegenover Duitsland. Bij elk plaatje hoort een voorbeeldbeschrijving als kort verhaal met stem.
+   Daarna beschrijft de leerling het zelf hardop, en volgen de vragen van de examinator op A2- en B1-niveau.
+   *Waarom:* de vergelijking met het thuisland komt altijd terug. Dat is voor onze doelgroep een sterk punt dat ze
+   moeten leren uitspreken.
+3. **Samen plannen (Teil 3).** Een gespreksverhaal tussen twee personages die iets plannen, zoals een buurtfeest,
+   een uitstapje, een verhuizing of een afscheidsfeestje. De leerling speelt één rol en de app speelt de partner.
+   Met **Redemittel** als zinnen in de zinnentrainer: een voorstel doen, instemmen, beleefd afwijzen, een alternatief
+   geven, samenvatten.
+
+### B. Schreiben (daarna: goedkoop te maken en goed te trainen)
+
+- De vaste opbouw: aanhef, reden, de 4 punten en een groet. Per punt bouwstenen als zinnen, met herhaling.
+- Opdrachten per situatie: afzeggen bij de cursus, een afspraak verzetten, de verhuurder vragen om een reparatie,
+  de kita, ziek melden bij de werkgever, een klacht.
+- Oefenvorm: eerst de brief opbouwen uit bouwstenen, daarna zelf schrijven.
+- **Later**, als de betaalbereidheid is bewezen: automatisch feedback op de 4 punten, met een kosten-afweging.
+
+### C. Hören en Lesen (daarna: formaattraining)
+
+- Korte stukken luister- en leestekst in exact het examenformaat: omroepberichten, telefoonberichten, radioberichten,
+  advertenties koppelen, formele brieven met gaten. Met onze eigen stemmen en dezelfde vraagvormen (a/b/c,
+  richtig/falsch, koppelen).
+- Kan grotendeels met de bestaande speler (verhaal → vragen) en de bestaande content-pipeline.
+
+### D. Rond het examen
+
+- **Examendatum en dagplan**: "nog 23 dagen". Elke dag 5–10 minuten verdeeld over de delen, de zwakste delen eerst.
+- **B1-meter per deel**: een inschatting of je op A2 of B1 zit, op basis van oefenresultaten.
+- **Proefexamen** aan het eind, met tijdsdruk.
+
+### Gratis en Plus
+
+- **Gratis**: Teil 1 (mijn voorstelling) volledig, plus van Teil 2, Teil 3 en Schreiben steeds de eerste opdracht.
+  Daarmee laat je zien dat het werkt.
+- **Plus**: alle foto's, planningsgesprekken, brieven, Hören/Lesen-sets en het proefexamen. Wie examen doet, heeft
+  een duidelijke en urgente reden om te betalen.
+
+## 4. Voorgestelde bouwvolgorde
+
+1. **Controle van het formaat** met een recent g.a.s.t.-oefenexamen (formaat, niet de teksten overnemen).
+2. **MVP Sprechen**: Teil 1 helemaal, en Teil 2 en 3 met elk 3 opdrachten. Daarna testen met een paar echte
+   leerlingen (bijvoorbeeld via de Facebook-groepen).
+3. Schreiben, daarna Hören/Lesen, daarna dagplan, B1-meter en proefexamen.
+4. **Pas als 1–2 af zijn:** DTZ-Shorts met echte examenopdrachten (bijv. "zo stel je je voor in het DTZ") en de
+   DTZ-reclame. De reclames `dtz` en `dtz2` worden dan aangepast aan wat het product echt doet.
+
+**Spelregels:**
+- **Auteursrecht**: we maken eigen opdrachten in hetzelfde formaat. Nooit officiële examenteksten kopiëren.
+- **Generiek bouwen**: het examenformaat wordt een eigen inhoudstype, zodat later ook andere examens erin passen
+  (Goethe B1, het Nederlandse inburgeringsexamen, DELE). De DTZ is de eerste invulling.
+- **Moedertaalcontrole** van de Arabische uitleg en van de Duitse voorbeeldteksten (B1-niveau, natuurlijk Duits).

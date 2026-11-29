@@ -60,6 +60,7 @@ load_dotenv(Path(__file__).parent / ".env")
 import content  # noqa: E402
 import db  # noqa: E402  (reads DATABASE_URL, so .env must be loaded first)
 import editions  # noqa: E402
+import exams  # noqa: E402
 import languages  # noqa: E402
 import media  # noqa: E402
 import phrases  # noqa: E402
@@ -99,6 +100,8 @@ def sync(slug: str | None = None) -> None:
         print("  web/lib/editions.json updated")
     if products.write_web():
         print("  web/lib/products.json updated")
+    if exams.write_web():
+        print("  web/lib/exams.json updated")
     for language in phrases.languages_with_phrases() if not slug else []:
         bases = [b for b in languages.all_languages() if languages.get(b).is_base]
         changes = db.sync_phrases(language, phrases.all_sets(language), {b: phrases.meanings(language, b) for b in bases})

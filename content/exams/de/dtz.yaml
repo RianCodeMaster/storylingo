@@ -1,0 +1,122 @@
+# An exam you can train for (target language German): the Deutsch-Test für Zuwanderer (A2–B1), docs/dtz.md.
+# Everything here is in the target language; content/exams/de/dtz.<base>.yaml holds the texts around it per base
+# language (labels, help, meanings). `storylingo.py sync` writes both into web/lib/exams.json; `check` reports gaps.
+#
+# Our own tasks in the format of the exam, never official exam texts.
+id: dtz
+target: de
+level: B1
+# How a list ends in this language: "Arabisch, Englisch und Kurdisch" (spaces included).
+and: " und "
+parts:
+  # Sprechen Teil 1: introduce yourself from keywords on a sheet (about one minute), then one or two questions.
+  # The learner fills in their own facts once; the app builds a personal B1 text from the lines below, in this
+  # order, and they practise it sentence by sentence until it comes out fluently.
+  - key: sprechen-1
+    kind: self-intro
+    # What the exam sheet shows (the learner sees the same keywords in the exam).
+    keywords: [Name, Geburtsort, Wohnort, Arbeit / Beruf, Familie, Sprachen]
+    # A field is asked once. kind: text (typed in the target language), year, choice (one option), multi (several).
+    # An option's `say` is how it sounds in a sentence; a line uses it as {field}.
+    fields:
+      - {key: name, kind: text}
+      - key: country
+        kind: choice
+        options:
+          - {key: syria, say: aus Syrien}
+          - {key: iraq, say: aus dem Irak}
+          - {key: lebanon, say: aus dem Libanon}
+          - {key: palestine, say: aus Palästina}
+          - {key: jordan, say: aus Jordanien}
+          - {key: egypt, say: aus Ägypten}
+          - {key: sudan, say: aus dem Sudan}
+          - {key: libya, say: aus Libyen}
+          - {key: tunisia, say: aus Tunesien}
+          - {key: algeria, say: aus Algerien}
+          - {key: morocco, say: aus Marokko}
+          - {key: yemen, say: aus dem Jemen}
+          - {key: saudi, say: aus Saudi-Arabien}
+          - {key: somalia, say: aus Somalia}
+          - {key: eritrea, say: aus Eritrea}
+          - {key: afghanistan, say: aus Afghanistan}
+          - {key: iran, say: aus dem Iran}
+          - {key: turkey, say: aus der Türkei}
+      - {key: birthplace, kind: text}
+      - {key: city, kind: text}
+      - {key: since, kind: year}
+      - key: status
+        kind: choice
+        options:
+          - {key: single, say: ledig}
+          - {key: married, say: verheiratet}
+          - {key: divorced, say: geschieden}
+          - {key: widowed, say: verwitwet}
+      - key: children
+        kind: choice
+        options:
+          - {key: "0", say: keine Kinder}
+          - {key: "1", say: ein Kind}
+          - {key: "2", say: zwei Kinder}
+          - {key: "3", say: drei Kinder}
+          - {key: "4", say: vier Kinder}
+          - {key: "5", say: fünf Kinder}
+          - {key: "6", say: sechs Kinder}
+      - key: work
+        kind: choice
+        options:
+          - {key: job, say: ""}
+          - {key: search, say: ""}
+          - {key: course, say: ""}
+          - {key: home, say: ""}
+          - {key: training, say: ""}
+      - {key: job, kind: text, when: {work: job}}
+      - {key: home_job, kind: text, optional: true}
+      - key: languages
+        kind: multi
+        options:
+          - {key: arabic, say: Arabisch}
+          - {key: kurdish, say: Kurdisch}
+          - {key: english, say: Englisch}
+          - {key: french, say: Französisch}
+          - {key: turkish, say: Türkisch}
+          - {key: persian, say: Persisch}
+          - {key: somali, say: Somali}
+          - {key: tigrinya, say: Tigrinya}
+      - {key: german_since, kind: year}
+      - key: hobby
+        kind: choice
+        optional: true
+        options:
+          - {key: cooking, say: koche ich gern}
+          - {key: football, say: spiele ich gern Fußball}
+          - {key: reading, say: lese ich gern}
+          - {key: walking, say: gehe ich gern spazieren}
+          - {key: family, say: bin ich gern mit meiner Familie zusammen}
+          - {key: music, say: höre ich gern Musik}
+          - {key: sport, say: mache ich gern Sport}
+      - key: goal
+        kind: choice
+        optional: true
+        options:
+          - {key: work, say: weil ich hier gut arbeiten möchte}
+          - {key: training, say: weil ich eine Ausbildung machen möchte}
+          - {key: study, say: weil ich hier studieren möchte}
+          - {key: children, say: weil ich meinen Kindern in der Schule helfen möchte}
+          - {key: life, say: weil ich mit den Menschen hier sprechen möchte}
+    # The text, line by line. {field} is the learner's answer (an option's `say`, or the typed text; a multi field
+    # joins its options: "Arabisch, Englisch und Kurdisch"). A line with `when` is only said when that field has that
+    # option (or, with `filled`, any answer). B1 shows in connected sentences: seit, weil, und, aber.
+    lines:
+      - {key: name, text: "Guten Tag, ich heiße {name}."}
+      - {key: origin, text: "Ich komme {country} und bin in {birthplace} geboren."}
+      - {key: living, text: "Seit {since} lebe ich in Deutschland. Jetzt wohne ich in {city}."}
+      - {key: family, text: "Ich bin {status} und habe {children}."}
+      - {key: job, text: "Ich arbeite als {job}.", when: {work: job}}
+      - {key: search, text: "Im Moment suche ich Arbeit.", when: {work: search}}
+      - {key: course, text: "Im Moment besuche ich einen Deutschkurs.", when: {work: course}}
+      - {key: home, text: "Im Moment bin ich zu Hause und kümmere mich um meine Familie.", when: {work: home}}
+      - {key: training, text: "Im Moment mache ich eine Ausbildung.", when: {work: training}}
+      - {key: before, text: "In meinem Heimatland habe ich als {home_job} gearbeitet.", when: {home_job: filled}}
+      - {key: languages, text: "Ich spreche {languages}, und seit {german_since} lerne ich Deutsch."}
+      - {key: free, text: "In meiner Freizeit {hobby}.", when: {hobby: filled}}
+      - {key: goal, text: "Deutsch ist mir sehr wichtig, {goal}.", when: {goal: filled}}

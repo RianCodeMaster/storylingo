@@ -1315,3 +1315,55 @@ button.secondary:hover { border-color: var(--primary); }
 .word-example { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; padding-top: 10px;
   border-top: 1px solid var(--border); text-align: center; line-height: 1.45; }
 .waiting { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+
+/* Exam training (components/SelfIntro.tsx): the keywords of the exam sheet, the form, and the learner's own text. */
+.exam-keywords {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+.exam-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.exam-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.exam-field > span:first-child {
+  font-weight: 700;
+}
+.exam-field input,
+.exam-field select {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+}
+.exam-field select option {
+  color: #0f172a;
+}
+.exam-field.invalid input,
+.exam-field.invalid select,
+.exam-field.invalid .topic-chips {
+  outline: 2px solid var(--wrong);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+.exam-line {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.exam-line:last-of-type {
+  border-bottom: none;
+}
+.exam-line .story-text {
+  margin: 0 0 2px;
+}
+.error {
+  color: var(--wrong);
+}
