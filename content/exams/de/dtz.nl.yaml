@@ -48,3 +48,91 @@ parts:
       languages: Ik spreek {languages}, en sinds {german_since} leer ik Duits.
       free: In mijn vrije tijd houd ik van {hobby}.
       goal: Duits is heel belangrijk voor me, {goal}.
+  sprechen-2:
+    title: "Spreken – deel 2: foto beschrijven en je ervaring vertellen"
+    intro: >-
+      De examinator geeft je een foto. Je beschrijft wat je ziet, vertelt je eigen ervaring met het onderwerp en
+      vergelijkt je land met Duitsland, één tot twee minuten. Daarna stelt hij een paar vragen. Leer dit raamwerk één
+      keer: het past bij elke foto. De voorbeeldtekst is een voorbeeld: maak de ervaring passend bij je eigen leven.
+    task: Wat zie je op de foto? Vertel eens.
+    frame: Je raamwerk voor elke foto
+    try: Kijk naar de foto en probeer eerst zelf hardop te praten. Bekijk daarna het voorbeeld.
+    steps:
+      describe: "1. Wat zie ik?"
+      experience: "2. Mijn ervaring"
+      home: "3. In mijn land en in Duitsland"
+    phrases:
+      see: Op de foto zie ik …
+      place: In het midden … / Links … / Rechts …
+      back: Op de voorgrond … / Op de achtergrond …
+      guess: Ik denk dat … / Misschien …
+      me: Ik heb ook al eens … / Bij mij is dat zo …
+      home: In mijn land … In Duitsland daarentegen …
+      word: Ik weet het woord niet, maar …
+    topics:
+      market:
+        title: De markt
+        lines:
+          d1: Op de foto zie ik een weekmarkt.
+          d2: Rechts staat een vrouw met een muts en ze kijkt naar de groente.
+          d3: Vooraan zie je veel kratten met tomaten, paprika en sla.
+          d4: Op de achtergrond zijn nog meer kramen en heel veel mensen.
+          d5: Ik denk dat het zaterdagochtend is, want de markt is heel vol.
+          e1: Ik ga ook graag naar de markt, omdat de groente daar vers is.
+          e2: Meestal doe ik mijn boodschappen wel in de supermarkt, omdat dat sneller gaat.
+          h1: In mijn land is er bijna elke dag een markt.
+          h2: Daar praat je ook over de prijs. In Duitsland doet men dat niet.
+        questions:
+          q1:
+            question: Waar doe je het liefst boodschappen?
+            answer: Het liefst in de supermarkt, omdat die dicht bij mijn huis is.
+          q2:
+            question: Wat koop je op de markt?
+            answer: Daar koop ik fruit en groente, en soms ook kaas.
+          q3:
+            question: Wat is er anders bij het boodschappen doen in je land?
+            answer: Bij ons zijn de winkels langer open, vaak tot laat in de nacht.
+      doctor:
+        title: Bij de dokter
+        lines:
+          d1: Op de foto zie ik een wachtkamer bij een dokter.
+          d2: Links zit een moeder, en haar dochtertje zit op haar schoot.
+          d3: Ze lezen samen. Het meisje ziet er moe uit, misschien is ze ziek.
+          d4: Rechts zit een oude man met een baard en hij leest een krant.
+          d5: Op de achtergrond zie je een raam en veel planten. De kamer is rustig.
+          e1: Bij de dokter moet ik ook vaak lang wachten.
+          e2: Daarom maak ik altijd vooraf een afspraak, telefonisch of op internet.
+          h1: In mijn land gaat men vaak direct naar het ziekenhuis.
+          h2: In Duitsland ga je eerst naar de huisarts, en die stuurt je dan door naar de specialist.
+        questions:
+          q1:
+            question: Hoe vaak ga je naar de dokter?
+            answer: Niet zo vaak, misschien twee of drie keer per jaar.
+          q2:
+            question: Wat doe je als je kind ziek is?
+            answer: Dan bel ik de kinderarts en maak ik een afspraak. Op het werk meld ik het.
+          q3:
+            question: Hoe gaat het in je land als je ziek bent?
+            answer: Bij ons koopt men veel medicijnen direct bij de apotheek, ook zonder recept.
+      school:
+        title: Op school
+        lines:
+          d1: Op de foto zie ik een klaslokaal in een school.
+          d2: Vooraan links zit een man met een bril aan een tafel, misschien is hij een vader.
+          d3: In het midden schrijft een oudere vrouw iets in een schrift, en een leraar helpt haar.
+          d4: Op de achtergrond zitten kinderen, en een lerares staat bij het bord.
+          d5: Ik denk dat het vandaag open dag is, en dat de ouders de klas bezoeken.
+          e1: Mijn kinderen gaan hier ook naar school, en ik ga naar elke ouderavond.
+          e2: In het begin was dat moeilijk voor me, omdat ik niet alles begreep.
+          h1: In mijn land praten de ouders niet zo vaak met de leraren.
+          h2: Hier in Duitsland is het contact tussen school en ouders heel belangrijk.
+        questions:
+          q1:
+            question: Wat doen je kinderen na school?
+            answer: Eerst maken ze huiswerk, en dan voetballen ze bij de club.
+          q2:
+            question: Hoe ging je in je land naar school?
+            answer: Ik liep naar school, want de school was heel dichtbij.
+          q3:
+            question: Wat vind jij belangrijk op school?
+            answer: Ik vind het belangrijk dat de kinderen goed Duits leren en vrienden vinden.

@@ -8,12 +8,16 @@ language whose texts miss a key or a {placeholder}. Nothing here belongs to one 
 Part kinds (each has its own screen in the app):
   self-intro   introduce yourself: the learner's own facts (fields) fill sentence templates (lines) into a personal
                text, practised sentence by sentence (DTZ Sprechen Teil 1).
+  photo        talk about a photo: a fixed frame (steps and phrases) that fits every photo, and per topic a photo,
+               a model answer in that frame and the examiner's questions with model answers (DTZ Sprechen Teil 2).
+               The photo is web/public/exams/<exam>/<topic>.webp, made from the topic's `picture` (`exams.py
+               pictures`, with the local generator).
 """
 import json
 import re
 from functools import cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, Field as Alias, model_validator
 
@@ -22,6 +26,7 @@ import yamlio
 ROOT = Path(__file__).parent.parent
 EXAMS = ROOT / "content" / "exams"
 WEB_FILE = ROOT / "web" / "lib" / "exams.json"
+WEB_PUBLIC = ROOT / "web" / "public" / "exams"  # the photos of photo parts, served as /exams/<exam>/<topic>.webp
 SLOT = re.compile(r"\{(\w+)\}")
 
 
@@ -44,7 +49,7 @@ class Line(BaseModel):
     when: dict[str, str] = {}  # said only when the field has this option, or any answer ("filled")
 
 
-class Part(BaseModel):
+class SelfIntro(BaseModel):
     key: str
     kind: Literal["self-intro"]
     keywords: list[str] = []
@@ -67,6 +72,54 @@ class Part(BaseModel):
             if f.kind in ("choice", "multi") and not f.options:
                 raise ValueError(f"{self.key}/{f.key}: a {f.kind} field needs options")
         return self
+
+
+class Phrase(BaseModel):
+    key: str
+    step: str
+    text: str
+
+
+class TopicLine(BaseModel):
+    key: str
+    step: str  # which step of the frame this sentence belongs to
+    text: str
+
+
+class Question(BaseModel):
+    key: str
+    text: str  # what the examiner asks
+    answer: str  # a model answer
+
+
+class Topic(BaseModel):
+    key: str
+    picture: str  # what the photo shows, for the image generator (English)
+    lines: list[TopicLine]
+    questions: list[Question] = []
+
+
+class Photo(BaseModel):
+    key: str
+    kind: Literal["photo"]
+    task: str  # what the examiner says when handing over the photo
+    steps: list[str]
+    phrases: list[Phrase] = []
+    topics: list[Topic]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        for phrase in self.phrases:
+            if phrase.step not in self.steps:
+                raise ValueError(f"{self.key}/{phrase.key}: step {phrase.step} is not one of {self.steps}")
+        for topic in self.topics:
+            for line in topic.lines:
+                if line.step not in self.steps:
+                    raise ValueError(f"{self.key}/{topic.key}/{line.key}: step {line.step} is not one of {self.steps}")
+        return self
+
+
+Part = Annotated[Union[SelfIntro, Photo], Alias(discriminator="kind")]
 
 
 class Exam(BaseModel):
@@ -116,22 +169,79 @@ def gaps(exam: Exam, base: str) -> list[str]:
     for part in exam.parts:
         p = (t.get("parts") or {}).get(part.key) or {}
         where = f"{exam.id} [{base}] {part.key}"
-        problems += [f"{where}: missing {k} {fix}" for k in ("title", "intro", "keywords") if not p.get(k)]
-        labels = p.get("fields") or {}
-        problems += [f"{where}: no label for field {f.key} {fix}" for f in part.fields
-                     if not (labels.get(f.key) or {}).get("label")]
-        options = p.get("options") or {}
-        for f in part.fields:
-            problems += [f"{where}: no name for {f.key} option {o.key} {fix}" for o in f.options
-                         if not (options.get(f.key) or {}).get(o.key)]
-        meanings = p.get("lines") or {}
-        for line in part.lines:
-            meaning = meanings.get(line.key)
-            if not meaning:
-                problems.append(f"{where}: no meaning for line {line.key} {fix}")
-            elif set(SLOT.findall(meaning)) != set(SLOT.findall(line.text)):
-                problems.append(f"{where}: line {line.key} has other placeholders than the German {fix}")
+        if isinstance(part, SelfIntro):
+            problems += _self_intro_gaps(part, p, where, fix)
+        else:
+            problems += _photo_gaps(part, p, where, fix)
     return problems
+
+
+def _self_intro_gaps(part: SelfIntro, p: dict, where: str, fix: str) -> list[str]:
+    problems = [f"{where}: missing {k} {fix}" for k in ("title", "intro", "keywords") if not p.get(k)]
+    labels = p.get("fields") or {}
+    problems += [f"{where}: no label for field {f.key} {fix}" for f in part.fields
+                 if not (labels.get(f.key) or {}).get("label")]
+    options = p.get("options") or {}
+    for f in part.fields:
+        problems += [f"{where}: no name for {f.key} option {o.key} {fix}" for o in f.options
+                     if not (options.get(f.key) or {}).get(o.key)]
+    meanings = p.get("lines") or {}
+    for line in part.lines:
+        meaning = meanings.get(line.key)
+        if not meaning:
+            problems.append(f"{where}: no meaning for line {line.key} {fix}")
+        elif set(SLOT.findall(meaning)) != set(SLOT.findall(line.text)):
+            problems.append(f"{where}: line {line.key} has other placeholders than the German {fix}")
+    return problems
+
+
+def _photo_gaps(part: Photo, p: dict, where: str, fix: str) -> list[str]:
+    problems = [f"{where}: missing {k} {fix}" for k in ("title", "intro", "task", "frame", "try") if not p.get(k)]
+    steps, phrases = p.get("steps") or {}, p.get("phrases") or {}
+    problems += [f"{where}: no name for step {s} {fix}" for s in part.steps if not steps.get(s)]
+    problems += [f"{where}: no meaning for phrase {ph.key} {fix}" for ph in part.phrases if not phrases.get(ph.key)]
+    for topic in part.topics:
+        tt = (p.get("topics") or {}).get(topic.key) or {}
+        at = f"{where} {topic.key}"
+        if not tt.get("title"):
+            problems.append(f"{at}: no title {fix}")
+        meanings, questions = tt.get("lines") or {}, tt.get("questions") or {}
+        problems += [f"{at}: no meaning for line {line.key} {fix}" for line in topic.lines if not meanings.get(line.key)]
+        problems += [f"{at}: no meaning for question {q.key} {fix}" for q in topic.questions
+                     if not ((questions.get(q.key) or {}).get("question") and (questions.get(q.key) or {}).get("answer"))]
+    return problems
+
+
+def photo_path(exam: Exam, topic: Topic) -> Path:
+    return WEB_PUBLIC / exam.id / f"{topic.key}.webp"
+
+
+def pictures(redo: bool = False) -> None:
+    """Make the missing photos of every photo part with the local generator (free; localgen/server.py), as webp
+    through ffmpeg (a photo is about 60 KB instead of 1.5 MB)."""
+    import subprocess
+    import tempfile
+
+    import media
+
+    maker = None
+    for exam in all_exams().values():
+        for part in exam.parts:
+            if not isinstance(part, Photo):
+                continue
+            for topic in part.topics:
+                path = photo_path(exam, topic)
+                if path.exists() and not redo:
+                    continue
+                maker = maker or media.provider("local")
+                print(f"  {path.relative_to(ROOT)}")
+                image = maker.image(topic.picture, None)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryDirectory() as tmp:
+                    png = Path(tmp) / "photo.png"
+                    png.write_bytes(image.data)
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(png), "-quality", "82", str(path)],
+                                   check=True)
 
 
 def web_data() -> dict:
@@ -163,4 +273,17 @@ def problems() -> list[str]:
     for exam in all_exams().values():
         for base in bases_of(exam):
             found += gaps(exam, base)
+        for part in exam.parts:
+            if isinstance(part, Photo):
+                found += [f"{exam.id} {part.key}: no photo for {t.key} (fix: py exams.py pictures)"
+                          for t in part.topics if not photo_path(exam, t).exists()]
     return found
+
+
+if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:2] == ["pictures"]:
+        pictures(redo="--redo" in sys.argv)
+    else:
+        raise SystemExit("usage: py exams.py pictures [--redo]")

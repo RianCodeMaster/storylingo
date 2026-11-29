@@ -1367,3 +1367,48 @@ button.secondary:hover { border-color: var(--primary); }
 .error {
   color: var(--wrong);
 }
+
+/* Exam part "talk about a photo" (components/PhotoTalk.tsx): the photos to choose from, the photo, the frame. */
+.exam-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+.exam-photo-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.exam-photo-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.exam-photo {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.exam-step {
+  margin-top: 12px;
+}
+.exam-step > p:first-child {
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+.exam-speak {
+  padding: 0 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+}

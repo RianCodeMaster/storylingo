@@ -48,3 +48,91 @@ parts:
       languages: I speak {languages}, and I have been learning German since {german_since}.
       free: In my free time I like {hobby}.
       goal: German is very important to me, {goal}.
+  sprechen-2:
+    title: "Speaking – part 2: describe a photo and tell your experience"
+    intro: >-
+      The examiner gives you a photo. You describe what you see, tell your own experience with the topic and compare
+      your country with Germany, for one to two minutes. Then you answer a few questions. Learn this frame once: it
+      fits every photo. The model answer is an example: change the experience to fit your own life.
+    task: What do you see in the photo? Please tell me.
+    frame: Your frame for every photo
+    try: Look at the photo and first try to talk out loud yourself. Then look at the model answer.
+    steps:
+      describe: "1. What do I see?"
+      experience: "2. My experience"
+      home: "3. In my country and in Germany"
+    phrases:
+      see: In the picture I see …
+      place: In the middle … / On the left … / On the right …
+      back: In the foreground … / In the background …
+      guess: I think … / Maybe …
+      me: I have also … / For me it is like this …
+      home: In my home country … In Germany, on the other hand …
+      word: I do not know the word, but …
+    topics:
+      market:
+        title: The market
+        lines:
+          d1: In the picture I see a weekly market.
+          d2: On the right a woman with a hat is standing and looking at the vegetables.
+          d3: In front you can see lots of crates with tomatoes, peppers and lettuce.
+          d4: In the background there are more stalls and lots of people.
+          d5: I think it is Saturday morning, because the market is very full.
+          e1: I like going to the market too, because the vegetables there are fresh.
+          e2: But mostly I shop at the supermarket, because that is quicker.
+          h1: In my home country there is a market almost every day.
+          h2: There people also talk about the price. In Germany people do not do that.
+        questions:
+          q1:
+            question: Where do you like to shop best?
+            answer: I like shopping at the supermarket best, because it is near my flat.
+          q2:
+            question: What do you buy at the market?
+            answer: I buy fruit and vegetables there, and sometimes cheese too.
+          q3:
+            question: What is different about shopping in your home country?
+            answer: Shops are open longer at home, often until late at night.
+      doctor:
+        title: At the doctor
+        lines:
+          d1: In the picture I see a waiting room at a doctor's practice.
+          d2: On the left sits a mother, and her little daughter is sitting on her lap.
+          d3: They are reading together. The girl looks tired, maybe she is ill.
+          d4: On the right an old man with a beard is sitting and reading a newspaper.
+          d5: In the background you can see a window and lots of plants. The room is quiet.
+          e1: I often have to wait a long time at the doctor too.
+          e2: That is why I always make an appointment first, by phone or online.
+          h1: In my home country people often go straight to the hospital.
+          h2: In Germany you first go to your GP, and they then send you to a specialist.
+        questions:
+          q1:
+            question: How often do you go to the doctor?
+            answer: Not that often, maybe two or three times a year.
+          q2:
+            question: What do you do when your child is ill?
+            answer: Then I call the paediatrician and make an appointment. I tell them at work.
+          q3:
+            question: What is it like in your home country when you are ill?
+            answer: At home people buy lots of medicine straight from the pharmacy, even without a prescription.
+      school:
+        title: At school
+        lines:
+          d1: In the picture I see a classroom in a school.
+          d2: In front on the left a man with glasses sits at a table, maybe he is a father.
+          d3: In the middle an older woman is writing something in a notebook, and a teacher is helping her.
+          d4: In the background children are sitting, and a teacher is standing at the board.
+          d5: I think today is an open day, and the parents are visiting the class.
+          e1: My children go to school here too, and I go to every parents' evening.
+          e2: At first that was hard for me, because I did not understand everything.
+          h1: In my home country parents do not talk to the teachers that often.
+          h2: Here in Germany contact between school and parents is very important.
+        questions:
+          q1:
+            question: What do your children do after school?
+            answer: First they do their homework, and then they play football at the club.
+          q2:
+            question: How did you go to school in your home country?
+            answer: I walked to school, because the school was very close.
+          q3:
+            question: What is important to you at school?
+            answer: It is important to me that the children learn German well and find friends.

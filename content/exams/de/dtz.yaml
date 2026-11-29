@@ -120,3 +120,151 @@ parts:
       - {key: languages, text: "Ich spreche {languages}, und seit {german_since} lerne ich Deutsch."}
       - {key: free, text: "In meiner Freizeit {hobby}.", when: {hobby: filled}}
       - {key: goal, text: "Deutsch ist mir sehr wichtig, {goal}.", when: {goal: filled}}
+
+  # Sprechen Teil 2: the examiner gives a photo ("Was sehen Sie? Erzählen Sie."); the learner describes it, tells
+  # their own experience with the topic and compares it with their home country (one to two minutes), then answers
+  # a few questions. The learner gets a fixed frame (steps and phrases) that fits every photo, and per photo a model
+  # answer in that frame plus the examiner's questions with model answers. Photos are our own pictures
+  # (web/public/exams/<exam>/<topic>.webp, made from `picture` with the local generator).
+  - key: sprechen-2
+    kind: photo
+    task: Was sehen Sie auf dem Foto? Erzählen Sie bitte.
+    # The frame: a model answer goes through these steps in this order.
+    steps: [describe, experience, home]
+    # Phrases that work for any photo (shown with the steps they belong to).
+    phrases:
+      - {key: see, step: describe, text: "Auf dem Bild sehe ich …"}
+      - {key: place, step: describe, text: "In der Mitte … / Links … / Rechts …"}
+      - {key: back, step: describe, text: "Im Vordergrund … / Im Hintergrund …"}
+      - {key: guess, step: describe, text: "Ich glaube, … / Vielleicht …"}
+      - {key: me, step: experience, text: "Ich habe auch schon … / Bei mir ist das so: …"}
+      - {key: home, step: home, text: "In meinem Heimatland … In Deutschland dagegen …"}
+      - {key: word, step: describe, text: "Ich weiß das Wort nicht, aber …"}
+    topics:
+      - key: market
+        picture: >-
+          a busy weekly farmers market in a German town square, a woman with a shopping bag buying tomatoes and
+          peppers at a vegetable stall, a smiling market seller behind crates of fruit and vegetables, more stalls
+          and shoppers in the background, morning sun
+        lines:
+          - key: d1
+            step: describe
+            text: Auf dem Bild sehe ich einen Wochenmarkt.
+          - key: d2
+            step: describe
+            text: Rechts steht eine Frau mit einer Mütze und schaut auf das Gemüse.
+          - key: d3
+            step: describe
+            text: Vorne sieht man viele Kisten mit Tomaten, Paprika und Salat.
+          - key: d4
+            step: describe
+            text: Im Hintergrund sind noch mehr Stände und sehr viele Menschen.
+          - key: d5
+            step: describe
+            text: Ich glaube, es ist Samstagvormittag, denn der Markt ist sehr voll.
+          - key: e1
+            step: experience
+            text: Ich gehe auch gern auf den Markt, weil das Gemüse dort frisch ist.
+          - key: e2
+            step: experience
+            text: Meistens kaufe ich aber im Supermarkt ein, weil das schneller geht.
+          - key: h1
+            step: home
+            text: In meinem Heimatland gibt es fast jeden Tag einen Markt.
+          - key: h2
+            step: home
+            text: Dort spricht man auch über den Preis. In Deutschland macht man das nicht.
+        questions:
+          - key: q1
+            text: Wo kaufen Sie am liebsten ein?
+            answer: Am liebsten kaufe ich im Supermarkt ein, weil er in der Nähe von meiner Wohnung ist.
+          - key: q2
+            text: Was kaufen Sie auf dem Markt?
+            answer: Dort kaufe ich Obst und Gemüse, und manchmal auch Käse.
+          - key: q3
+            text: Was ist beim Einkaufen in Ihrem Heimatland anders?
+            answer: Bei uns sind die Geschäfte länger offen, oft bis spät in der Nacht.
+      - key: doctor
+        picture: >-
+          waiting room of a doctor's practice, a young mother sitting on a chair holding a sick little girl on her
+          lap, an old man sitting next to them reading a magazine, empty chairs, plants
+        lines:
+          - key: d1
+            step: describe
+            text: Auf dem Bild sehe ich ein Wartezimmer bei einem Arzt.
+          - key: d2
+            step: describe
+            text: Links sitzt eine Mutter, und ihre kleine Tochter sitzt auf ihrem Schoß.
+          - key: d3
+            step: describe
+            text: Sie lesen zusammen. Das Mädchen sieht müde aus, vielleicht ist es krank.
+          - key: d4
+            step: describe
+            text: Rechts sitzt ein alter Mann mit Bart und liest eine Zeitung.
+          - key: d5
+            step: describe
+            text: Im Hintergrund sieht man ein Fenster und viele Pflanzen. Das Zimmer ist ruhig.
+          - key: e1
+            step: experience
+            text: Beim Arzt muss ich auch oft lange warten.
+          - key: e2
+            step: experience
+            text: Deshalb mache ich immer vorher einen Termin, am Telefon oder im Internet.
+          - key: h1
+            step: home
+            text: In meinem Heimatland geht man oft direkt ins Krankenhaus.
+          - key: h2
+            step: home
+            text: In Deutschland geht man zuerst zum Hausarzt, und er schickt einen dann zum Facharzt.
+        questions:
+          - key: q1
+            text: Wie oft gehen Sie zum Arzt?
+            answer: Nicht so oft, vielleicht zwei- oder dreimal im Jahr.
+          - key: q2
+            text: Was machen Sie, wenn Ihr Kind krank ist?
+            answer: Dann rufe ich beim Kinderarzt an und mache einen Termin. Bei der Arbeit sage ich Bescheid.
+          - key: q3
+            text: Wie ist das in Ihrem Heimatland, wenn man krank ist?
+            answer: Bei uns kauft man viele Medikamente direkt in der Apotheke, auch ohne Rezept.
+      - key: school
+        picture: >-
+          a parent-teacher meeting, a teacher and a mother and a father sitting together at one small table in an
+          empty classroom, the teacher shows them an open notebook, their son sits next to his parents
+        lines:
+          - key: d1
+            step: describe
+            text: Auf dem Bild sehe ich ein Klassenzimmer in einer Schule.
+          - key: d2
+            step: describe
+            text: Vorne links sitzt ein Mann mit Brille an einem Tisch, vielleicht ist er ein Vater.
+          - key: d3
+            step: describe
+            text: In der Mitte schreibt eine ältere Frau etwas in ein Heft, und ein Lehrer hilft ihr.
+          - key: d4
+            step: describe
+            text: Im Hintergrund sitzen Kinder, und eine Lehrerin steht an der Tafel.
+          - key: d5
+            step: describe
+            text: Ich glaube, heute ist ein Tag der offenen Tür, und die Eltern besuchen die Klasse.
+          - key: e1
+            step: experience
+            text: Meine Kinder gehen hier auch zur Schule, und ich gehe zu jedem Elternabend.
+          - key: e2
+            step: experience
+            text: Am Anfang war das schwer für mich, weil ich nicht alles verstanden habe.
+          - key: h1
+            step: home
+            text: In meinem Heimatland sprechen die Eltern nicht so oft mit den Lehrern.
+          - key: h2
+            step: home
+            text: Hier in Deutschland ist der Kontakt zwischen Schule und Eltern sehr wichtig.
+        questions:
+          - key: q1
+            text: Was machen Ihre Kinder nach der Schule?
+            answer: Zuerst machen sie Hausaufgaben, und dann spielen sie Fußball im Verein.
+          - key: q2
+            text: Wie sind Sie in Ihrem Heimatland zur Schule gegangen?
+            answer: Ich bin zu Fuß zur Schule gegangen, denn die Schule war ganz in der Nähe.
+          - key: q3
+            text: Was ist für Sie in der Schule wichtig?
+            answer: Für mich ist wichtig, dass die Kinder gut Deutsch lernen und Freunde finden.

@@ -428,6 +428,15 @@
     "practise": "Practise sentence by sentence",
     "hearAll": "Hear the whole text",
     "edit": "Change my details",
-    "done": "Well done! Practise it again tomorrow: after a few days you will say it without looking."
+    "done": "Well done! Practise it again tomorrow: after a few days you will say it without looking.",
+    "photos": "Choose a photo",
+    "hearTask": "Hear the task",
+    "showModel": "Show the model answer",
+    "model": "Model answer",
+    "questions": "The examiner's questions",
+    "showAnswer": "Show answer",
+    "practiseAnswers": "Practise the answers",
+    "otherPhoto": "Other photo",
+    "photoDone": "Well done! Now try the same photo without looking, then another photo."
   }
 }

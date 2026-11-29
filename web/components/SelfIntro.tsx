@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  type Answers, asked, compose, type Exam, type Field, loadAnswers, missing, type Part, saveAnswers,
+  type Answers, asked, compose, type Exam, type Field, loadAnswers, missing, saveAnswers, type SelfIntroPart,
+  type SelfIntroTexts,
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak, stopSpeaking } from "@/lib/speech";
@@ -15,9 +16,9 @@ type Step = "form" | "text" | "practise" | "done";
  * app turns them into a personal text at the exam's level (lib/exam.ts compose), and they practise it sentence by
  * sentence with the shadowing screen until it comes out fluently. The answers stay on this device.
  */
-export default function SelfIntro({ exam, part }: { exam: Exam; part: Part }) {
+export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroPart }) {
   const { dict, edition, fill } = useI18n();
-  const T = exam.texts[edition.base].parts[part.key];
+  const T = exam.texts[edition.base].parts[part.key] as SelfIntroTexts;
   const [answers, setAnswers] = useState<Answers>({});
   const [step, setStep] = useState<Step>("form");
   const [tried, setTried] = useState(false); // asked to go on with fields still empty: show which

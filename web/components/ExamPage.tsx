@@ -1,24 +1,42 @@
 "use client";
 
+import { useState } from "react";
 import { EXAMS } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import PhotoTalk from "./PhotoTalk";
 import SelfIntro from "./SelfIntro";
 import TopBar from "./TopBar";
 
 /**
- * An exam's training (docs/dtz.md): its name and intro, then its parts. For now one part kind exists, introducing
- * yourself; every new kind gets its own screen here. A screen of the app, not a page for search results.
+ * An exam's training (docs/dtz.md): its name and intro, then one part at a time (chosen at the top), each kind with
+ * its own screen: introducing yourself (SelfIntro) and talking about a photo (PhotoTalk). A screen of the app, not a
+ * page for search results.
  */
 export default function ExamPage({ examId }: { examId: string }) {
   const { edition } = useI18n();
   const exam = EXAMS[examId];
   const texts = exam?.texts[edition.base];
+  const [open, setOpen] = useState(exam?.parts[0]?.key);
   if (!exam || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
+  const part = exam.parts.find((p) => p.key === open) ?? exam.parts[0];
+  // A part's title is "Speaking – part 2: describe a photo …"; the tab shows what comes after the colon.
+  const short = (key: string) => texts.parts[key]?.title.split(":").at(-1)?.trim() ?? key;
   return (
     <main>
       <TopBar title={texts.name} />
       <p className="muted">{texts.intro}</p>
-      {exam.parts.map((part) => (part.kind === "self-intro" ? <SelfIntro key={part.key} exam={exam} part={part} /> : null))}
+      <span className="topic-chips">
+        {exam.parts.map((p, i) => (
+          <button key={p.key} className={p.key === part.key ? "chosen-level" : ""} onClick={() => setOpen(p.key)}>
+            {i + 1}. {short(p.key)}
+          </button>
+        ))}
+      </span>
+      {part.kind === "self-intro" ? (
+        <SelfIntro key={part.key} exam={exam} part={part} />
+      ) : (
+        <PhotoTalk key={part.key} exam={exam} part={part} />
+      )}
     </main>
   );
 }

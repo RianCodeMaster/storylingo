@@ -108,6 +108,13 @@ betekent dat:
 - **Plus**: alle foto's, planningsgesprekken, brieven, Hören/Lesen-sets en het proefexamen. Wie examen doet, heeft
   een duidelijke en urgente reden om te betalen.
 
+## Stand van de bouw
+
+- **Teil 1 (jezelf voorstellen):** klaar. Formulier → persoonlijke B1-tekst → zin voor zin oefenen.
+- **Teil 2 (foto):** 3 foto's (markt, dokter, school). Eerst het raamwerk, dan per foto: zelf proberen, voorbeeld
+  met betekenis, zin voor zin oefenen, vragen van de examinator met voorbeeldantwoord. Nog niet: Plus-slot (gratis
+  = eerste foto), meer foto's, Teil 1b (vervolgvragen bij je voorstelling).
+
 ## 4. Voorgestelde bouwvolgorde
 
 1. **Controle van het formaat** met een recent g.a.s.t.-oefenexamen (formaat, niet de teksten overnemen).

@@ -428,6 +428,15 @@
     "practise": "Zin voor zin oefenen",
     "hearAll": "Hele tekst beluisteren",
     "edit": "Gegevens aanpassen",
-    "done": "Goed gedaan! Oefen hem morgen nog eens: na een paar dagen zeg je hem zonder te kijken."
+    "done": "Goed gedaan! Oefen hem morgen nog eens: na een paar dagen zeg je hem zonder te kijken.",
+    "photos": "Kies een foto",
+    "hearTask": "Opdracht beluisteren",
+    "showModel": "Toon het voorbeeld",
+    "model": "Voorbeeldantwoord",
+    "questions": "Vragen van de examinator",
+    "showAnswer": "Toon antwoord",
+    "practiseAnswers": "Antwoorden oefenen",
+    "otherPhoto": "Andere foto",
+    "photoDone": "Goed gedaan! Probeer nu dezelfde foto zonder te kijken, en daarna een andere foto."
   }
 }

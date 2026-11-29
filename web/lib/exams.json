@@ -424,6 +424,259 @@
             }
           }
         ]
+      },
+      {
+        "key": "sprechen-2",
+        "kind": "photo",
+        "task": "Was sehen Sie auf dem Foto? Erzählen Sie bitte.",
+        "steps": [
+          "describe",
+          "experience",
+          "home"
+        ],
+        "phrases": [
+          {
+            "key": "see",
+            "step": "describe",
+            "text": "Auf dem Bild sehe ich …"
+          },
+          {
+            "key": "place",
+            "step": "describe",
+            "text": "In der Mitte … / Links … / Rechts …"
+          },
+          {
+            "key": "back",
+            "step": "describe",
+            "text": "Im Vordergrund … / Im Hintergrund …"
+          },
+          {
+            "key": "guess",
+            "step": "describe",
+            "text": "Ich glaube, … / Vielleicht …"
+          },
+          {
+            "key": "me",
+            "step": "experience",
+            "text": "Ich habe auch schon … / Bei mir ist das so: …"
+          },
+          {
+            "key": "home",
+            "step": "home",
+            "text": "In meinem Heimatland … In Deutschland dagegen …"
+          },
+          {
+            "key": "word",
+            "step": "describe",
+            "text": "Ich weiß das Wort nicht, aber …"
+          }
+        ],
+        "topics": [
+          {
+            "key": "market",
+            "picture": "a busy weekly farmers market in a German town square, a woman with a shopping bag buying tomatoes and peppers at a vegetable stall, a smiling market seller behind crates of fruit and vegetables, more stalls and shoppers in the background, morning sun",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich einen Wochenmarkt."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Rechts steht eine Frau mit einer Mütze und schaut auf das Gemüse."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "Vorne sieht man viele Kisten mit Tomaten, Paprika und Salat."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Im Hintergrund sind noch mehr Stände und sehr viele Menschen."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Ich glaube, es ist Samstagvormittag, denn der Markt ist sehr voll."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Ich gehe auch gern auf den Markt, weil das Gemüse dort frisch ist."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Meistens kaufe ich aber im Supermarkt ein, weil das schneller geht."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland gibt es fast jeden Tag einen Markt."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "Dort spricht man auch über den Preis. In Deutschland macht man das nicht."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "text": "Wo kaufen Sie am liebsten ein?",
+                "answer": "Am liebsten kaufe ich im Supermarkt ein, weil er in der Nähe von meiner Wohnung ist."
+              },
+              {
+                "key": "q2",
+                "text": "Was kaufen Sie auf dem Markt?",
+                "answer": "Dort kaufe ich Obst und Gemüse, und manchmal auch Käse."
+              },
+              {
+                "key": "q3",
+                "text": "Was ist beim Einkaufen in Ihrem Heimatland anders?",
+                "answer": "Bei uns sind die Geschäfte länger offen, oft bis spät in der Nacht."
+              }
+            ]
+          },
+          {
+            "key": "doctor",
+            "picture": "waiting room of a doctor's practice, a young mother sitting on a chair holding a sick little girl on her lap, an old man sitting next to them reading a magazine, empty chairs, plants",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich ein Wartezimmer bei einem Arzt."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Links sitzt eine Mutter, und ihre kleine Tochter sitzt auf ihrem Schoß."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "Sie lesen zusammen. Das Mädchen sieht müde aus, vielleicht ist es krank."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Rechts sitzt ein alter Mann mit Bart und liest eine Zeitung."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Im Hintergrund sieht man ein Fenster und viele Pflanzen. Das Zimmer ist ruhig."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Beim Arzt muss ich auch oft lange warten."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Deshalb mache ich immer vorher einen Termin, am Telefon oder im Internet."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland geht man oft direkt ins Krankenhaus."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "In Deutschland geht man zuerst zum Hausarzt, und er schickt einen dann zum Facharzt."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "text": "Wie oft gehen Sie zum Arzt?",
+                "answer": "Nicht so oft, vielleicht zwei- oder dreimal im Jahr."
+              },
+              {
+                "key": "q2",
+                "text": "Was machen Sie, wenn Ihr Kind krank ist?",
+                "answer": "Dann rufe ich beim Kinderarzt an und mache einen Termin. Bei der Arbeit sage ich Bescheid."
+              },
+              {
+                "key": "q3",
+                "text": "Wie ist das in Ihrem Heimatland, wenn man krank ist?",
+                "answer": "Bei uns kauft man viele Medikamente direkt in der Apotheke, auch ohne Rezept."
+              }
+            ]
+          },
+          {
+            "key": "school",
+            "picture": "a parent-teacher meeting, a teacher and a mother and a father sitting together at one small table in an empty classroom, the teacher shows them an open notebook, their son sits next to his parents",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich ein Klassenzimmer in einer Schule."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Vorne links sitzt ein Mann mit Brille an einem Tisch, vielleicht ist er ein Vater."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "In der Mitte schreibt eine ältere Frau etwas in ein Heft, und ein Lehrer hilft ihr."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Im Hintergrund sitzen Kinder, und eine Lehrerin steht an der Tafel."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Ich glaube, heute ist ein Tag der offenen Tür, und die Eltern besuchen die Klasse."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Meine Kinder gehen hier auch zur Schule, und ich gehe zu jedem Elternabend."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Am Anfang war das schwer für mich, weil ich nicht alles verstanden habe."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland sprechen die Eltern nicht so oft mit den Lehrern."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "Hier in Deutschland ist der Kontakt zwischen Schule und Eltern sehr wichtig."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "text": "Was machen Ihre Kinder nach der Schule?",
+                "answer": "Zuerst machen sie Hausaufgaben, und dann spielen sie Fußball im Verein."
+              },
+              {
+                "key": "q2",
+                "text": "Wie sind Sie in Ihrem Heimatland zur Schule gegangen?",
+                "answer": "Ich bin zu Fuß zur Schule gegangen, denn die Schule war ganz in der Nähe."
+              },
+              {
+                "key": "q3",
+                "text": "Was ist für Sie in der Schule wichtig?",
+                "answer": "Für mich ist wichtig, dass die Kinder gut Deutsch lernen und Freunde finden."
+              }
+            ]
+          }
+        ]
       }
     ],
     "texts": {
@@ -569,6 +822,113 @@
               "languages": "أتكلم {languages}، وأتعلم الألمانية منذ {german_since}.",
               "free": "في وقت فراغي أحب {hobby}.",
               "goal": "الألمانية مهمة جدًا لي، {goal}."
+            }
+          },
+          "sprechen-2": {
+            "title": "الشفهي – الجزء 2: صِف الصورة واحكِ تجربتك",
+            "intro": "يعطيك الممتحِن صورة. تصف ما تراه، ثم تحكي تجربتك مع الموضوع، وتقارن بين بلدك وألمانيا، لمدة دقيقة إلى دقيقتين. بعد ذلك يسألك بعض الأسئلة. تعلّم هذا الإطار مرة واحدة، فهو يصلح لكل صورة. النص النموذجي مثال فقط: غيّر التجربة لتناسب حياتك.",
+            "task": "ماذا ترى في الصورة؟ احكِ من فضلك.",
+            "frame": "إطارك لكل صورة",
+            "try": "انظر إلى الصورة وحاول أن تتكلم بصوت عالٍ أولًا، ثم شاهد النموذج.",
+            "steps": {
+              "describe": "1. ماذا أرى؟",
+              "experience": "2. تجربتي",
+              "home": "3. في بلدي وفي ألمانيا"
+            },
+            "phrases": {
+              "see": "في الصورة أرى …",
+              "place": "في الوسط … / على اليسار … / على اليمين …",
+              "back": "في المقدمة … / في الخلفية …",
+              "guess": "أظن أن … / ربما …",
+              "me": "أنا أيضًا … / عندي الأمر هكذا …",
+              "home": "في بلدي … أما في ألمانيا …",
+              "word": "لا أعرف الكلمة، لكن …"
+            },
+            "topics": {
+              "market": {
+                "title": "السوق",
+                "lines": {
+                  "d1": "في الصورة أرى سوقًا أسبوعيًا.",
+                  "d2": "على اليمين تقف امرأة تلبس قبعة وتنظر إلى الخضار.",
+                  "d3": "في المقدمة نرى صناديق كثيرة فيها طماطم وفلفل وخس.",
+                  "d4": "في الخلفية توجد بسطات أخرى وناس كثيرون جدًا.",
+                  "d5": "أظن أنه صباح يوم السبت، لأن السوق مزدحم جدًا.",
+                  "e1": "أنا أيضًا أحب الذهاب إلى السوق، لأن الخضار هناك طازجة.",
+                  "e2": "لكني غالبًا أتسوّق في السوبرماركت، لأن ذلك أسرع.",
+                  "h1": "في بلدي يوجد سوق تقريبًا كل يوم.",
+                  "h2": "هناك نتفاوض أيضًا على السعر. في ألمانيا لا يفعل الناس ذلك."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "أين تحب أن تتسوّق؟",
+                    "answer": "أحب التسوّق في السوبرماركت، لأنه قريب من بيتي."
+                  },
+                  "q2": {
+                    "question": "ماذا تشتري من السوق؟",
+                    "answer": "أشتري هناك فواكه وخضارًا، وأحيانًا جبنة أيضًا."
+                  },
+                  "q3": {
+                    "question": "ما المختلف في التسوّق في بلدك؟",
+                    "answer": "عندنا تبقى المحلات مفتوحة وقتًا أطول، غالبًا حتى وقت متأخر من الليل."
+                  }
+                }
+              },
+              "doctor": {
+                "title": "عند الطبيب",
+                "lines": {
+                  "d1": "في الصورة أرى غرفة انتظار عند طبيب.",
+                  "d2": "على اليسار تجلس أم، وابنتها الصغيرة تجلس في حضنها.",
+                  "d3": "تقرآن معًا. تبدو البنت متعبة، ربما هي مريضة.",
+                  "d4": "على اليمين يجلس رجل عجوز له لحية ويقرأ جريدة.",
+                  "d5": "في الخلفية نرى نافذة ونباتات كثيرة. الغرفة هادئة.",
+                  "e1": "أنا أيضًا أنتظر غالبًا وقتًا طويلًا عند الطبيب.",
+                  "e2": "لذلك آخذ دائمًا موعدًا مسبقًا، بالهاتف أو على الإنترنت.",
+                  "h1": "في بلدي يذهب الناس غالبًا إلى المستشفى مباشرة.",
+                  "h2": "في ألمانيا تذهب أولًا إلى طبيب العائلة، وهو يرسلك بعد ذلك إلى الطبيب المختص."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "كم مرة تذهب إلى الطبيب؟",
+                    "answer": "ليس كثيرًا، ربما مرتين أو ثلاث مرات في السنة."
+                  },
+                  "q2": {
+                    "question": "ماذا تفعل عندما يمرض طفلك؟",
+                    "answer": "أتصل بطبيب الأطفال وآخذ موعدًا. وأُخبر العمل بذلك."
+                  },
+                  "q3": {
+                    "question": "كيف يكون الأمر في بلدك عندما يمرض الإنسان؟",
+                    "answer": "عندنا يشتري الناس أدوية كثيرة من الصيدلية مباشرة، حتى بدون وصفة طبية."
+                  }
+                }
+              },
+              "school": {
+                "title": "في المدرسة",
+                "lines": {
+                  "d1": "في الصورة أرى صفًا في مدرسة.",
+                  "d2": "في المقدمة على اليسار يجلس رجل بنظارة إلى طاولة، ربما هو أب.",
+                  "d3": "في الوسط تكتب امرأة كبيرة في السن شيئًا في دفتر، ومعلّم يساعدها.",
+                  "d4": "في الخلفية يجلس أطفال، ومعلّمة تقف عند السبورة.",
+                  "d5": "أظن أن اليوم يوم مفتوح، والأهل يزورون الصف.",
+                  "e1": "أولادي أيضًا يذهبون إلى المدرسة هنا، وأنا أحضر كل اجتماع للأهالي.",
+                  "e2": "في البداية كان ذلك صعبًا عليّ، لأني لم أفهم كل شيء.",
+                  "h1": "في بلدي لا يتكلم الأهل كثيرًا مع المعلّمين.",
+                  "h2": "هنا في ألمانيا التواصل بين المدرسة والأهل مهم جدًا."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "ماذا يفعل أولادك بعد المدرسة؟",
+                    "answer": "أولًا يكتبون الواجبات، ثم يلعبون كرة القدم في النادي."
+                  },
+                  "q2": {
+                    "question": "كيف كنت تذهب إلى المدرسة في بلدك؟",
+                    "answer": "كنت أذهب إلى المدرسة مشيًا، لأن المدرسة كانت قريبة جدًا."
+                  },
+                  "q3": {
+                    "question": "ما المهم بالنسبة لك في المدرسة؟",
+                    "answer": "المهم بالنسبة لي أن يتعلم الأولاد الألمانية جيدًا ويجدوا أصدقاء."
+                  }
+                }
+              }
             }
           }
         }
@@ -716,6 +1076,113 @@
               "free": "In my free time I like {hobby}.",
               "goal": "German is very important to me, {goal}."
             }
+          },
+          "sprechen-2": {
+            "title": "Speaking – part 2: describe a photo and tell your experience",
+            "intro": "The examiner gives you a photo. You describe what you see, tell your own experience with the topic and compare your country with Germany, for one to two minutes. Then you answer a few questions. Learn this frame once: it fits every photo. The model answer is an example: change the experience to fit your own life.",
+            "task": "What do you see in the photo? Please tell me.",
+            "frame": "Your frame for every photo",
+            "try": "Look at the photo and first try to talk out loud yourself. Then look at the model answer.",
+            "steps": {
+              "describe": "1. What do I see?",
+              "experience": "2. My experience",
+              "home": "3. In my country and in Germany"
+            },
+            "phrases": {
+              "see": "In the picture I see …",
+              "place": "In the middle … / On the left … / On the right …",
+              "back": "In the foreground … / In the background …",
+              "guess": "I think … / Maybe …",
+              "me": "I have also … / For me it is like this …",
+              "home": "In my home country … In Germany, on the other hand …",
+              "word": "I do not know the word, but …"
+            },
+            "topics": {
+              "market": {
+                "title": "The market",
+                "lines": {
+                  "d1": "In the picture I see a weekly market.",
+                  "d2": "On the right a woman with a hat is standing and looking at the vegetables.",
+                  "d3": "In front you can see lots of crates with tomatoes, peppers and lettuce.",
+                  "d4": "In the background there are more stalls and lots of people.",
+                  "d5": "I think it is Saturday morning, because the market is very full.",
+                  "e1": "I like going to the market too, because the vegetables there are fresh.",
+                  "e2": "But mostly I shop at the supermarket, because that is quicker.",
+                  "h1": "In my home country there is a market almost every day.",
+                  "h2": "There people also talk about the price. In Germany people do not do that."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Where do you like to shop best?",
+                    "answer": "I like shopping at the supermarket best, because it is near my flat."
+                  },
+                  "q2": {
+                    "question": "What do you buy at the market?",
+                    "answer": "I buy fruit and vegetables there, and sometimes cheese too."
+                  },
+                  "q3": {
+                    "question": "What is different about shopping in your home country?",
+                    "answer": "Shops are open longer at home, often until late at night."
+                  }
+                }
+              },
+              "doctor": {
+                "title": "At the doctor",
+                "lines": {
+                  "d1": "In the picture I see a waiting room at a doctor's practice.",
+                  "d2": "On the left sits a mother, and her little daughter is sitting on her lap.",
+                  "d3": "They are reading together. The girl looks tired, maybe she is ill.",
+                  "d4": "On the right an old man with a beard is sitting and reading a newspaper.",
+                  "d5": "In the background you can see a window and lots of plants. The room is quiet.",
+                  "e1": "I often have to wait a long time at the doctor too.",
+                  "e2": "That is why I always make an appointment first, by phone or online.",
+                  "h1": "In my home country people often go straight to the hospital.",
+                  "h2": "In Germany you first go to your GP, and they then send you to a specialist."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "How often do you go to the doctor?",
+                    "answer": "Not that often, maybe two or three times a year."
+                  },
+                  "q2": {
+                    "question": "What do you do when your child is ill?",
+                    "answer": "Then I call the paediatrician and make an appointment. I tell them at work."
+                  },
+                  "q3": {
+                    "question": "What is it like in your home country when you are ill?",
+                    "answer": "At home people buy lots of medicine straight from the pharmacy, even without a prescription."
+                  }
+                }
+              },
+              "school": {
+                "title": "At school",
+                "lines": {
+                  "d1": "In the picture I see a classroom in a school.",
+                  "d2": "In front on the left a man with glasses sits at a table, maybe he is a father.",
+                  "d3": "In the middle an older woman is writing something in a notebook, and a teacher is helping her.",
+                  "d4": "In the background children are sitting, and a teacher is standing at the board.",
+                  "d5": "I think today is an open day, and the parents are visiting the class.",
+                  "e1": "My children go to school here too, and I go to every parents' evening.",
+                  "e2": "At first that was hard for me, because I did not understand everything.",
+                  "h1": "In my home country parents do not talk to the teachers that often.",
+                  "h2": "Here in Germany contact between school and parents is very important."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "What do your children do after school?",
+                    "answer": "First they do their homework, and then they play football at the club."
+                  },
+                  "q2": {
+                    "question": "How did you go to school in your home country?",
+                    "answer": "I walked to school, because the school was very close."
+                  },
+                  "q3": {
+                    "question": "What is important to you at school?",
+                    "answer": "It is important to me that the children learn German well and find friends."
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -861,6 +1328,113 @@
               "languages": "Ik spreek {languages}, en sinds {german_since} leer ik Duits.",
               "free": "In mijn vrije tijd houd ik van {hobby}.",
               "goal": "Duits is heel belangrijk voor me, {goal}."
+            }
+          },
+          "sprechen-2": {
+            "title": "Spreken – deel 2: foto beschrijven en je ervaring vertellen",
+            "intro": "De examinator geeft je een foto. Je beschrijft wat je ziet, vertelt je eigen ervaring met het onderwerp en vergelijkt je land met Duitsland, één tot twee minuten. Daarna stelt hij een paar vragen. Leer dit raamwerk één keer: het past bij elke foto. De voorbeeldtekst is een voorbeeld: maak de ervaring passend bij je eigen leven.",
+            "task": "Wat zie je op de foto? Vertel eens.",
+            "frame": "Je raamwerk voor elke foto",
+            "try": "Kijk naar de foto en probeer eerst zelf hardop te praten. Bekijk daarna het voorbeeld.",
+            "steps": {
+              "describe": "1. Wat zie ik?",
+              "experience": "2. Mijn ervaring",
+              "home": "3. In mijn land en in Duitsland"
+            },
+            "phrases": {
+              "see": "Op de foto zie ik …",
+              "place": "In het midden … / Links … / Rechts …",
+              "back": "Op de voorgrond … / Op de achtergrond …",
+              "guess": "Ik denk dat … / Misschien …",
+              "me": "Ik heb ook al eens … / Bij mij is dat zo …",
+              "home": "In mijn land … In Duitsland daarentegen …",
+              "word": "Ik weet het woord niet, maar …"
+            },
+            "topics": {
+              "market": {
+                "title": "De markt",
+                "lines": {
+                  "d1": "Op de foto zie ik een weekmarkt.",
+                  "d2": "Rechts staat een vrouw met een muts en ze kijkt naar de groente.",
+                  "d3": "Vooraan zie je veel kratten met tomaten, paprika en sla.",
+                  "d4": "Op de achtergrond zijn nog meer kramen en heel veel mensen.",
+                  "d5": "Ik denk dat het zaterdagochtend is, want de markt is heel vol.",
+                  "e1": "Ik ga ook graag naar de markt, omdat de groente daar vers is.",
+                  "e2": "Meestal doe ik mijn boodschappen wel in de supermarkt, omdat dat sneller gaat.",
+                  "h1": "In mijn land is er bijna elke dag een markt.",
+                  "h2": "Daar praat je ook over de prijs. In Duitsland doet men dat niet."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Waar doe je het liefst boodschappen?",
+                    "answer": "Het liefst in de supermarkt, omdat die dicht bij mijn huis is."
+                  },
+                  "q2": {
+                    "question": "Wat koop je op de markt?",
+                    "answer": "Daar koop ik fruit en groente, en soms ook kaas."
+                  },
+                  "q3": {
+                    "question": "Wat is er anders bij het boodschappen doen in je land?",
+                    "answer": "Bij ons zijn de winkels langer open, vaak tot laat in de nacht."
+                  }
+                }
+              },
+              "doctor": {
+                "title": "Bij de dokter",
+                "lines": {
+                  "d1": "Op de foto zie ik een wachtkamer bij een dokter.",
+                  "d2": "Links zit een moeder, en haar dochtertje zit op haar schoot.",
+                  "d3": "Ze lezen samen. Het meisje ziet er moe uit, misschien is ze ziek.",
+                  "d4": "Rechts zit een oude man met een baard en hij leest een krant.",
+                  "d5": "Op de achtergrond zie je een raam en veel planten. De kamer is rustig.",
+                  "e1": "Bij de dokter moet ik ook vaak lang wachten.",
+                  "e2": "Daarom maak ik altijd vooraf een afspraak, telefonisch of op internet.",
+                  "h1": "In mijn land gaat men vaak direct naar het ziekenhuis.",
+                  "h2": "In Duitsland ga je eerst naar de huisarts, en die stuurt je dan door naar de specialist."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Hoe vaak ga je naar de dokter?",
+                    "answer": "Niet zo vaak, misschien twee of drie keer per jaar."
+                  },
+                  "q2": {
+                    "question": "Wat doe je als je kind ziek is?",
+                    "answer": "Dan bel ik de kinderarts en maak ik een afspraak. Op het werk meld ik het."
+                  },
+                  "q3": {
+                    "question": "Hoe gaat het in je land als je ziek bent?",
+                    "answer": "Bij ons koopt men veel medicijnen direct bij de apotheek, ook zonder recept."
+                  }
+                }
+              },
+              "school": {
+                "title": "Op school",
+                "lines": {
+                  "d1": "Op de foto zie ik een klaslokaal in een school.",
+                  "d2": "Vooraan links zit een man met een bril aan een tafel, misschien is hij een vader.",
+                  "d3": "In het midden schrijft een oudere vrouw iets in een schrift, en een leraar helpt haar.",
+                  "d4": "Op de achtergrond zitten kinderen, en een lerares staat bij het bord.",
+                  "d5": "Ik denk dat het vandaag open dag is, en dat de ouders de klas bezoeken.",
+                  "e1": "Mijn kinderen gaan hier ook naar school, en ik ga naar elke ouderavond.",
+                  "e2": "In het begin was dat moeilijk voor me, omdat ik niet alles begreep.",
+                  "h1": "In mijn land praten de ouders niet zo vaak met de leraren.",
+                  "h2": "Hier in Duitsland is het contact tussen school en ouders heel belangrijk."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Wat doen je kinderen na school?",
+                    "answer": "Eerst maken ze huiswerk, en dan voetballen ze bij de club."
+                  },
+                  "q2": {
+                    "question": "Hoe ging je in je land naar school?",
+                    "answer": "Ik liep naar school, want de school was heel dichtbij."
+                  },
+                  "q3": {
+                    "question": "Wat vind jij belangrijk op school?",
+                    "answer": "Ik vind het belangrijk dat de kinderen goed Duits leren en vrienden vinden."
+                  }
+                }
+              }
             }
           }
         }

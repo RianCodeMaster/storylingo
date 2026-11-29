@@ -116,7 +116,10 @@ and `storylingo.py check` must end with "complete and in sync"; every problem it
   `web/lib/exams.json`, `check` reports missing keys or placeholders. Every edition with that target offers it at
   `/<edition>/exam/<exam>` (`components/ExamPage.tsx`, one screen per part kind). Kind `self-intro` (DTZ Sprechen
   Teil 1): the learner's answers stay in the browser (localStorage, personal data), `lib/exam.ts compose()` builds
-  the text, `Shadowing` practises it with the browser voice. Own tasks in the exam's format, never official texts.
+  the text, `Shadowing` practises it with the browser voice. Kind `photo` (Teil 2): a frame (steps + phrases) and per
+  topic a photo, model answer and examiner questions; photos are `web/public/exams/<exam>/<topic>.webp`, made free
+  with the local generator by `.venv/Scripts/python exams.py pictures` (write the model answer to what the photo
+  really shows). Own tasks in the exam's format, never official texts.
 - **Audio is MP3** (64 kbit/s, `media.mp3`), part of every recording's fingerprint (`fingerprint.AUDIO_FORMAT`).
 - **Levels:** a story's targets must be in `content/curriculum/<lang>.yaml` at its level or below, with the same
   concept; `check` fails otherwise and warns (⚠) when >10% of non-core words are above the level. Learners have a

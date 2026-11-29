@@ -22,14 +22,36 @@ export interface Line {
   text: string;
   when: Record<string, string>;
 }
-export interface Part {
+export interface SelfIntroPart {
   key: string;
   kind: "self-intro";
   keywords: string[];
   fields: Field[];
   lines: Line[];
 }
-export interface PartTexts {
+/** A sentence of a photo's model answer, in one step of the frame (describe, experience, home). */
+export interface TopicLine {
+  key: string;
+  step: string;
+  text: string;
+}
+export interface Topic {
+  key: string;
+  picture: string;
+  lines: TopicLine[];
+  questions: { key: string; text: string; answer: string }[];
+}
+export interface PhotoPart {
+  key: string;
+  kind: "photo";
+  task: string;
+  steps: string[];
+  phrases: { key: string; step: string; text: string }[];
+  topics: Topic[];
+}
+export type Part = SelfIntroPart | PhotoPart;
+
+export interface SelfIntroTexts {
   title: string;
   intro: string;
   keywords: string;
@@ -37,6 +59,20 @@ export interface PartTexts {
   options: Record<string, Record<string, string>>;
   lines: Record<string, string>;
 }
+export interface PhotoTexts {
+  title: string;
+  intro: string;
+  task: string;
+  frame: string;
+  try: string;
+  steps: Record<string, string>;
+  phrases: Record<string, string>;
+  topics: Record<
+    string,
+    { title: string; lines: Record<string, string>; questions: Record<string, { question: string; answer: string }> }
+  >;
+}
+export type PartTexts = SelfIntroTexts | PhotoTexts;
 export interface ExamTexts {
   name: string;
   intro: string;
@@ -68,7 +104,7 @@ export const asked = (field: Field, answers: Answers) =>
   Object.entries(field.when).every(([name, value]) => answers[name] === value);
 
 /** Missing answers that the text needs (the optional fields may stay empty). */
-export const missing = (part: Part, answers: Answers) =>
+export const missing = (part: SelfIntroPart, answers: Answers) =>
   part.fields.filter((f) => !f.optional && asked(f, answers) && !filled(answers[f.key])).map((f) => f.key);
 
 /** "A", "A und B", "A, B und C": a list as one says it in that language. */
@@ -88,8 +124,8 @@ export interface PersonalLine {
  * sound as their `say` ("aus dem Irak"), in the meaning as the base language's name for them ("العراق"); typed
  * answers stay as typed in both.
  */
-export function compose(exam: Exam, part: Part, base: string, answers: Answers): PersonalLine[] {
-  const texts = exam.texts[base].parts[part.key];
+export function compose(exam: Exam, part: SelfIntroPart, base: string, answers: Answers): PersonalLine[] {
+  const texts = exam.texts[base].parts[part.key] as SelfIntroTexts;
   const fields = Object.fromEntries(part.fields.map((f) => [f.key, f]));
   const value = (key: string, inTarget: boolean) => {
     const field = fields[key];
@@ -114,6 +150,9 @@ export function compose(exam: Exam, part: Part, base: string, answers: Answers):
     meaning: fill(texts.lines[line.key] ?? "", false),
   }));
 }
+
+/** Where a photo part's picture is served (made by `py exams.py pictures` into web/public/exams/). */
+export const photoUrl = (exam: Exam, topic: Topic) => `/exams/${exam.id}/${topic.key}.webp`;
 
 // The answers stay on this device only (they are personal: name, family, birthplace), per exam and part.
 const storeKey = (exam: string, part: string) => `qissio.exam.${exam}.${part}`;
