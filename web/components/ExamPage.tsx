@@ -16,7 +16,7 @@ import { Waitlist } from "./Waitlist";
 /**
  * An exam's training (docs/dtz.md): its name and intro, then one part at a time (chosen at the top), each kind with
  * its own screen: introducing yourself (SelfIntro), talking about a photo (PhotoTalk), planning together
- * (PlanTalk), writing an e-mail (LetterTalk) and reading (ReadingTalk). A screen of the app, not a
+ * (PlanTalk), writing an e-mail (LetterTalk), reading and listening (ReadingTalk). A screen of the app, not a
  * page for search results. Below, what is offered for this exam (content/products, exams:): a waitlist while it is
  * coming, the product once it is for sale.
  */

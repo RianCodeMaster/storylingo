@@ -110,3 +110,47 @@ export function stopSpeaking() {
   player.ontimeupdate = null;
   player.onloadedmetadata = null;
 }
+
+/** A line of a listening script: "Herr Demir: Ja, genau." is spoken by Herr Demir; a line without a name by the narrator. */
+export function scriptLines(script: string): { speaker: string | null; text: string }[] {
+  return script
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      // A name is one or two capitalised words ("Anna", "Frau Weiß"), so "Und nun das Wetter: …" is not a speaker.
+      const m = l.match(/^(\p{Lu}[\p{L}.]*(?: \p{Lu}[\p{L}.]*)?):\s+(.+)$/u);
+      return m ? { speaker: m[1], text: m[2] } : { speaker: null, text: l };
+    });
+}
+
+/**
+ * A listening text in an exam's format (announcements, radio, conversations): spoken in one go, each speaker in
+ * their own voice where the browser has several, else at their own pitch, at a speed close to natural.
+ * `onEnd` comes after the last line.
+ */
+export function speakScript(script: string, language: string, onEnd?: () => void) {
+  // No speech in this browser: say so at once rather than leave the player waiting.
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return onEnd?.();
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  player?.pause();
+  const tag = speechTag(language);
+  const all = synth.getVoices().filter((v) => v.lang.replace("_", "-").startsWith(tag));
+  const voices = [...all.filter((v) => /natural|online|google/i.test(v.name)), ...all.filter((v) => !/natural|online|google/i.test(v.name))];
+  const lines = scriptLines(script);
+  const speakers = [...new Set(lines.map((l) => l.speaker ?? ""))];
+  const PITCH = [1, 0.8, 1.2, 0.9];
+  lines.forEach((line, i) => {
+    const who = speakers.indexOf(line.speaker ?? "");
+    const utterance = new SpeechSynthesisUtterance(line.text);
+    utterance.lang = tag;
+    const voice = voices.length ? voices[who % voices.length] : undefined;
+    if (voice) utterance.voice = voice;
+    // One voice for everyone: a different pitch tells the speakers apart.
+    utterance.pitch = voices.length > who ? 1 : PITCH[who % PITCH.length];
+    utterance.rate = 0.95;
+    if (i === lines.length - 1 && onEnd) utterance.onend = onEnd;
+    synth.speak(utterance);
+  });
+}

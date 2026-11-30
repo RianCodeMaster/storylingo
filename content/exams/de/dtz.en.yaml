@@ -400,3 +400,47 @@ parts:
           "23": "„zurück“: Geld zurückbekommen means getting money back."
           "24": "„schicken“: Sie takes the form schicken („Bitte schicken Sie mir …“)."
           "25": "„Mit freundlichen Grüßen“: after freundlichen always comes Grüßen, with -en."
+  hoeren:
+    title: "Listening: announcements, radio and conversations"
+    intro: >-
+      In the exam you hear announcements, radio pieces, conversations and a survey in about 25 minutes, with 20
+      questions in all, and you hear everything only once. So read the question first and then listen for the answer.
+      Here your browser's voice reads the texts; in the mock exam each piece plays only once. After checking you see
+      the text and why the answer is right.
+    sections:
+      teil1:
+        title: Announcements
+        instruction: You hear four announcements. Each has one question. Choose a, b or c. You hear each text once.
+        items:
+          "1": "„In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz“: in urgent cases you go to Dr Yilmaz."
+          "2": "„fährt heute ausnahmsweise von Gleis 7“: today, as an exception, from platform 7. Platform 4 is the usual one."
+          "3": "„bitte holen Sie sie heute früher ab, am besten bis 13 Uhr“: she should pick Lina up by 1 pm."
+          "4": "„Alle Wintermäntel und Jacken … kosten 30 Prozent weniger“: coats and jackets are cheaper. The ground floor only has a puppet show."
+      teil2:
+        title: Radio
+        instruction: You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once.
+        items:
+          "5": "„am Nachmittag regnet es“: in the afternoon it rains. It is only sunny in the morning."
+          "6": "„die Autobahn zu verlassen und über die B1 zu fahren“: leave the motorway and take another road."
+          "7": "„Am Samstag … in den Stadtgarten“, and entry is free („Der Eintritt ist frei“)."
+          "8": "For pupils and pensioners the price stays the same („bleibt der Preis gleich“), so it gets more expensive for the other passengers."
+          "9": "„Wie finde ich eine Wohnung?“: it is about looking for a flat."
+      teil3:
+        title: Conversations
+        instruction: You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once.
+        items:
+          "10": "True: „Sie haben gestern ein Paket für mich angenommen“ – „Ja, genau.“"
+          "11": "„Könnten Sie vielleicht meine Blumen gießen?“ – „Natürlich, gern.“ She will water the plants."
+          "12": "False: his qualification is not yet recognised here („noch nicht anerkannt“). First the recognition has to be sorted out."
+          "13": "„Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen“: first have the certificates translated."
+          "14": "True: „Ich rufe an, weil Emil … seine Hausaufgaben nicht gemacht hat.“"
+          "15": "Thursday does not work for her (she works until 5 pm). They meet on „Freitag um 14 Uhr“."
+          "16": "False: there is no fixed appointment. He can come „ohne Termin“ to the open consultation hours and may have to wait."
+          "17": "„Ja, bitte Ihre Versichertenkarte.“: bring his health insurance card."
+      teil4:
+        title: A radio survey
+        instruction: You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once.
+        items:
+          "18": "Anna: her daughter only gets a phone at twelve („Ein Handy kann sie mit zwölf bekommen“), so later."
+          "19": "Thomas: his son can call him when the bus does not come („Mit dem Handy kann er mich anrufen“). Parents and children can reach each other."
+          "20": "Leyla: „nur ein einfaches, ohne Internet“: a phone without internet is fine."

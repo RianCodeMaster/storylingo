@@ -1671,6 +1671,356 @@
             ]
           }
         ]
+      },
+      {
+        "key": "hoeren",
+        "kind": "listening",
+        "timing": {
+          "minutes": 25
+        },
+        "score": {
+          "A2": 9,
+          "B1": 15
+        },
+        "labels": {
+          "richtig": "Richtig",
+          "falsch": "Falsch",
+          "none": "x"
+        },
+        "sections": [
+          {
+            "key": "teil1",
+            "instruction": "Sie hören vier Ansagen. Zu jeder Ansage gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.",
+            "texts": [
+              {
+                "key": "doctor",
+                "title": null,
+                "body": "Praxis Dr. Becker, guten Tag. Unsere Praxis ist vom 2. bis zum 16. August wegen Urlaub geschlossen. In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz in der Goethestraße 12, Telefon 0201 778899. Ab dem 17. August sind wir wieder für Sie da."
+              },
+              {
+                "key": "station",
+                "title": null,
+                "body": "Achtung an Gleis 4: Der Regionalexpress nach Düsseldorf, planmäßige Abfahrt 14 Uhr 12, fährt heute ausnahmsweise von Gleis 7. Bitte beachten Sie die Gleisänderung."
+              },
+              {
+                "key": "kita",
+                "title": null,
+                "body": "Hallo Frau Rahimi, hier ist Petra Lang von der Kita Sonnenschein. Ihre Tochter Lina hat seit einer Stunde Fieber. Sie schläft jetzt, aber bitte holen Sie sie heute früher ab, am besten bis 13 Uhr. Wenn Sie es nicht schaffen, rufen Sie uns bitte kurz zurück. Danke!"
+              },
+              {
+                "key": "store",
+                "title": null,
+                "body": "Liebe Kundinnen und Kunden, nur heute: Alle Wintermäntel und Jacken im zweiten Stock kosten 30 Prozent weniger. Und für unsere Kleinsten gibt es um 15 Uhr im Erdgeschoss ein Kasperletheater. Wir wünschen Ihnen einen schönen Einkauf!"
+              }
+            ],
+            "items": [
+              {
+                "key": "1",
+                "type": "choice",
+                "prompt": "Was sollen Sie in einem dringenden Fall tun?",
+                "options": [
+                  "Am 17. August wieder anrufen.",
+                  "Zu Dr. Yilmaz gehen.",
+                  "Ins Krankenhaus fahren."
+                ],
+                "text": "doctor",
+                "answer": "b"
+              },
+              {
+                "key": "2",
+                "type": "choice",
+                "prompt": "Wo fährt der Zug nach Düsseldorf heute ab?",
+                "options": [
+                  "Gleis 7",
+                  "Gleis 4",
+                  "Gleis 12"
+                ],
+                "text": "station",
+                "answer": "a"
+              },
+              {
+                "key": "3",
+                "type": "choice",
+                "prompt": "Was soll Frau Rahimi tun?",
+                "options": [
+                  "Mit Lina zum Arzt gehen.",
+                  "Lina bis 13 Uhr abholen.",
+                  "Die Kita morgen anrufen."
+                ],
+                "text": "kita",
+                "answer": "b"
+              },
+              {
+                "key": "4",
+                "type": "choice",
+                "prompt": "Was ist heute billiger?",
+                "options": [
+                  "Kinderkleidung im Erdgeschoss",
+                  "Schuhe",
+                  "Mäntel und Jacken"
+                ],
+                "text": "store",
+                "answer": "c"
+              }
+            ]
+          },
+          {
+            "key": "teil2",
+            "instruction": "Sie hören fünf Informationen aus dem Radio. Zu jedem Text gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.",
+            "texts": [
+              {
+                "key": "weather",
+                "title": null,
+                "body": "Und nun das Wetter für morgen: Am Vormittag ist es noch sonnig und trocken. Ab Mittag ziehen von Westen Wolken auf, und am Nachmittag regnet es in ganz Nordrhein-Westfalen. Die Temperaturen liegen bei 12 bis 15 Grad."
+              },
+              {
+                "key": "traffic",
+                "title": null,
+                "body": "Hier die Verkehrsmeldungen: Auf der A40 zwischen Essen-Zentrum und Bochum gibt es nach einem Unfall zehn Kilometer Stau. Die Polizei empfiehlt, die Autobahn zu verlassen und über die B1 zu fahren."
+              },
+              {
+                "key": "festival",
+                "title": null,
+                "body": "Am Samstag lädt die Stadt zum Fest der Kulturen in den Stadtgarten ein. Von 11 bis 20 Uhr gibt es Musik, Tanz und Essen aus vielen Ländern. Der Eintritt ist frei, und Kinder können kostenlos an einem Malwettbewerb teilnehmen."
+              },
+              {
+                "key": "ticket",
+                "title": null,
+                "body": "Ab dem 1. Januar steigt in unserer Stadt der Preis für ein Monatsticket von 58 auf 63 Euro. Für Schüler und Rentner bleibt der Preis gleich. Das teilte der Verkehrsverbund gestern mit."
+              },
+              {
+                "key": "show",
+                "title": null,
+                "body": "Heute Abend um 20 Uhr in unserer Sendung „Leben in Deutschland“: Wie finde ich eine Wohnung? Eine Expertin vom Mieterverein beantwortet Ihre Fragen. Rufen Sie an unter 0800 123 45 67, der Anruf ist kostenlos."
+              }
+            ],
+            "items": [
+              {
+                "key": "5",
+                "type": "choice",
+                "prompt": "Wie wird das Wetter morgen am Nachmittag?",
+                "options": [
+                  "sonnig",
+                  "regnerisch",
+                  "windig und kalt"
+                ],
+                "text": "weather",
+                "answer": "b"
+              },
+              {
+                "key": "6",
+                "type": "choice",
+                "prompt": "Was empfiehlt die Polizei?",
+                "options": [
+                  "Auf der A40 warten.",
+                  "Langsam fahren.",
+                  "Eine andere Straße nehmen."
+                ],
+                "text": "traffic",
+                "answer": "c"
+              },
+              {
+                "key": "7",
+                "type": "choice",
+                "prompt": "Das Fest der Kulturen …",
+                "options": [
+                  "kostet für Kinder Eintritt.",
+                  "ist am Samstag im Stadtgarten.",
+                  "beginnt am Abend."
+                ],
+                "text": "festival",
+                "answer": "b"
+              },
+              {
+                "key": "8",
+                "type": "choice",
+                "prompt": "Für wen wird das Monatsticket teurer?",
+                "options": [
+                  "Für die meisten Fahrgäste.",
+                  "Für Schüler.",
+                  "Für Rentner."
+                ],
+                "text": "ticket",
+                "answer": "a"
+              },
+              {
+                "key": "9",
+                "type": "choice",
+                "prompt": "Worum geht es in der Sendung heute Abend?",
+                "options": [
+                  "Um Arbeit.",
+                  "Um Gesundheit.",
+                  "Um die Wohnungssuche."
+                ],
+                "text": "show",
+                "answer": "c"
+              }
+            ]
+          },
+          {
+            "key": "teil3",
+            "instruction": "Sie hören vier Gespräche. Zu jedem Gespräch gibt es zwei Aufgaben. Ist die Aussage richtig oder falsch, und welche Lösung a, b oder c passt? Sie hören jedes Gespräch einmal.",
+            "texts": [
+              {
+                "key": "neighbours",
+                "title": null,
+                "body": "Frau Weiß: Hallo Herr Demir! Sie haben gestern ein Paket für mich angenommen, oder?\nHerr Demir: Ja, genau, am Nachmittag. Moment, ich hole es schnell. Es ist ziemlich schwer.\nFrau Weiß: Vielen Dank! Das sind Bücher für meinen Sohn. Kann ich Ihnen auch mal helfen?\nHerr Demir: Nächste Woche bin ich im Urlaub. Könnten Sie vielleicht meine Blumen gießen?\nFrau Weiß: Natürlich, gern. Geben Sie mir einfach den Schlüssel."
+              },
+              {
+                "key": "jobcenter",
+                "title": null,
+                "body": "Frau Krüger: Guten Tag, Herr Haddad. Sie suchen eine Stelle als Elektriker, richtig?\nHerr Haddad: Ja. In Syrien habe ich zehn Jahre als Elektriker gearbeitet, aber hier ist mein Abschluss noch nicht anerkannt.\nFrau Krüger: Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen und einen Antrag auf Anerkennung stellen. Ich gebe Ihnen die Adresse der Beratungsstelle.\nHerr Haddad: Wie lange dauert das?\nFrau Krüger: Meistens zwei bis drei Monate. In der Zwischenzeit können Sie als Helfer in einer Firma arbeiten."
+              },
+              {
+                "key": "teacher",
+                "title": null,
+                "body": "Herr Brandt: Guten Tag, Frau Nowak, hier ist Herr Brandt, der Klassenlehrer von Emil. Ich rufe an, weil Emil diese Woche dreimal seine Hausaufgaben nicht gemacht hat.\nFrau Nowak: Oh, das wusste ich nicht. Er sagt mir immer, dass er keine Hausaufgaben hat.\nHerr Brandt: Vielleicht können wir uns treffen und darüber sprechen. Passt Ihnen Donnerstag um 16 Uhr?\nFrau Nowak: Donnerstag arbeite ich bis 17 Uhr. Geht es auch am Freitag?\nHerr Brandt: Ja, Freitag um 14 Uhr ist gut."
+              },
+              {
+                "key": "practice",
+                "title": null,
+                "body": "Frau Wolf: Praxis Dr. Wolf, guten Morgen.\nHerr Karimi: Guten Morgen, mein Name ist Ali Karimi. Ich habe seit drei Tagen starke Rückenschmerzen. Kann ich heute noch kommen?\nFrau Wolf: Heute ist es schwierig, wir sind sehr voll. Aber Sie können ohne Termin in die offene Sprechstunde kommen, von 8 bis 10 Uhr. Dann müssen Sie vielleicht warten.\nHerr Karimi: Das ist kein Problem. Muss ich etwas mitbringen?\nFrau Wolf: Ja, bitte Ihre Versichertenkarte."
+              }
+            ],
+            "items": [
+              {
+                "key": "10",
+                "type": "truefalse",
+                "prompt": "Herr Demir hat ein Paket für seine Nachbarin angenommen.",
+                "options": [],
+                "text": "neighbours",
+                "answer": "richtig"
+              },
+              {
+                "key": "11",
+                "type": "choice",
+                "prompt": "Was soll Frau Weiß nächste Woche machen?",
+                "options": [
+                  "Bücher kaufen.",
+                  "Die Blumen gießen.",
+                  "Ein Paket abholen."
+                ],
+                "text": "neighbours",
+                "answer": "b"
+              },
+              {
+                "key": "12",
+                "type": "truefalse",
+                "prompt": "Herr Haddad kann sofort als Elektriker arbeiten.",
+                "options": [],
+                "text": "jobcenter",
+                "answer": "falsch"
+              },
+              {
+                "key": "13",
+                "type": "choice",
+                "prompt": "Was soll Herr Haddad zuerst tun?",
+                "options": [
+                  "Seine Zeugnisse übersetzen lassen.",
+                  "Eine Firma anrufen.",
+                  "Einen Deutschkurs machen."
+                ],
+                "text": "jobcenter",
+                "answer": "a"
+              },
+              {
+                "key": "14",
+                "type": "truefalse",
+                "prompt": "Der Lehrer ruft wegen Emils Hausaufgaben an.",
+                "options": [],
+                "text": "teacher",
+                "answer": "richtig"
+              },
+              {
+                "key": "15",
+                "type": "choice",
+                "prompt": "Wann treffen sie sich?",
+                "options": [
+                  "Am Donnerstag um 16 Uhr.",
+                  "Am Donnerstag um 17 Uhr.",
+                  "Am Freitag um 14 Uhr."
+                ],
+                "text": "teacher",
+                "answer": "c"
+              },
+              {
+                "key": "16",
+                "type": "truefalse",
+                "prompt": "Herr Karimi bekommt heute einen festen Termin.",
+                "options": [],
+                "text": "practice",
+                "answer": "falsch"
+              },
+              {
+                "key": "17",
+                "type": "choice",
+                "prompt": "Was soll Herr Karimi mitbringen?",
+                "options": [
+                  "Ein Rezept.",
+                  "Eine Überweisung.",
+                  "Seine Versichertenkarte."
+                ],
+                "text": "practice",
+                "answer": "c"
+              }
+            ]
+          },
+          {
+            "key": "teil4",
+            "instruction": "Sie hören eine Umfrage im Radio. Welcher Satz passt zu welcher Person? Wählen Sie für die Aufgaben 18 bis 20 einen Satz a bis e. Sie hören den Text einmal.",
+            "texts": [
+              {
+                "key": "survey",
+                "title": null,
+                "body": "Moderatorin: In unserer Sendung fragen wir heute: Sollen Kinder schon in der Grundschule ein Handy haben?\nAnna: Meine Tochter ist neun und hat noch kein Handy. Ich finde, Kinder sollen lieber draußen spielen und mit Freunden reden. Ein Handy kann sie mit zwölf bekommen.\nThomas: Mein Sohn fährt allein mit dem Bus zur Schule. Mit dem Handy kann er mich anrufen, wenn der Bus nicht kommt. Das gibt mir Sicherheit.\nLeyla: Ein Handy ja, aber nur ein einfaches, ohne Internet. Spiele und Videos sind für kleine Kinder nicht gut."
+              }
+            ],
+            "items": [
+              {
+                "key": "18",
+                "type": "choice",
+                "prompt": "Anna",
+                "options": [
+                  "Ein Handy ist gut, damit Eltern und Kinder sich erreichen können.",
+                  "Kinder sollen erst später ein Handy bekommen.",
+                  "Kinder brauchen ein Handy für die Hausaufgaben.",
+                  "Ein Handy ohne Internet ist für Kinder in Ordnung.",
+                  "Die Schule soll Handys verbieten."
+                ],
+                "text": "survey",
+                "answer": "b"
+              },
+              {
+                "key": "19",
+                "type": "choice",
+                "prompt": "Thomas",
+                "options": [
+                  "Ein Handy ist gut, damit Eltern und Kinder sich erreichen können.",
+                  "Kinder sollen erst später ein Handy bekommen.",
+                  "Kinder brauchen ein Handy für die Hausaufgaben.",
+                  "Ein Handy ohne Internet ist für Kinder in Ordnung.",
+                  "Die Schule soll Handys verbieten."
+                ],
+                "text": "survey",
+                "answer": "a"
+              },
+              {
+                "key": "20",
+                "type": "choice",
+                "prompt": "Leyla",
+                "options": [
+                  "Ein Handy ist gut, damit Eltern und Kinder sich erreichen können.",
+                  "Kinder sollen erst später ein Handy bekommen.",
+                  "Kinder brauchen ein Handy für die Hausaufgaben.",
+                  "Ein Handy ohne Internet ist für Kinder in Ordnung.",
+                  "Die Schule soll Handys verbieten."
+                ],
+                "text": "survey",
+                "answer": "d"
+              }
+            ]
+          }
+        ]
       }
     ],
     "texts": {
@@ -2277,6 +2627,56 @@
                   "23": "„zurück“: Geld zurückbekommen يعني أن تستردّ المال.",
                   "24": "„schicken“: مع Sie تأتي صيغة schicken („Bitte schicken Sie mir …“).",
                   "25": "„Mit freundlichen Grüßen“: بعد freundlichen تأتي دائمًا Grüßen بالنهاية ‎-en."
+                }
+              }
+            }
+          },
+          "hoeren": {
+            "title": "الاستماع: إعلانات وراديو ومحادثات",
+            "intro": "في الامتحان تسمع في حوالي 25 دقيقة إعلانات ومقاطع من الراديو ومحادثات واستطلاعًا، فيها 20 سؤالًا، وتسمع كل شيء مرة واحدة فقط. لذلك اقرأ السؤال أولًا ثم استمع وأنت تبحث عن الجواب. هنا يقرأ صوت المتصفح النصوص؛ وفي الامتحان التجريبي يُشغَّل كل مقطع مرة واحدة فقط. بعد التصحيح ترى النص ولماذا الجواب صحيح.",
+            "sections": {
+              "teil1": {
+                "title": "إعلانات",
+                "instruction": "تسمع أربعة إعلانات. لكل إعلان سؤال واحد. اختر a أو b أو c. تسمع كل نص مرة واحدة.",
+                "items": {
+                  "1": "„In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz“: في الحالات المستعجلة تذهب إلى الدكتور يلماز.",
+                  "2": "„fährt heute ausnahmsweise von Gleis 7“: اليوم استثناءً من الرصيف 7. الرصيف 4 هو المعتاد.",
+                  "3": "„bitte holen Sie sie heute früher ab, am besten bis 13 Uhr“: يجب أن تأخذ لينا قبل الساعة الواحدة ظهرًا.",
+                  "4": "„Alle Wintermäntel und Jacken … kosten 30 Prozent weniger“: المعاطف والجاكيتات أرخص. في الطابق الأرضي يوجد فقط مسرح دمى."
+                }
+              },
+              "teil2": {
+                "title": "الراديو",
+                "instruction": "تسمع خمسة مقاطع من الراديو. لكل مقطع سؤال واحد. اختر a أو b أو c. تسمع كل نص مرة واحدة.",
+                "items": {
+                  "5": "„am Nachmittag regnet es“: بعد الظهر تمطر. الجو مشمس في الصباح فقط.",
+                  "6": "„die Autobahn zu verlassen und über die B1 zu fahren“: أن تترك الطريق السريع وتأخذ طريقًا آخر.",
+                  "7": "„Am Samstag … in den Stadtgarten“، والدخول مجاني („Der Eintritt ist frei“).",
+                  "8": "للتلاميذ والمتقاعدين يبقى السعر كما هو („bleibt der Preis gleich“)، إذن يصبح أغلى لباقي الركاب.",
+                  "9": "„Wie finde ich eine Wohnung?“: البرنامج عن البحث عن شقة."
+                }
+              },
+              "teil3": {
+                "title": "محادثات",
+                "instruction": "تسمع أربع محادثات. لكل محادثة سؤالان. هل الجملة صحيحة أم خاطئة، وأي جواب a أو b أو c يناسب؟ تسمع كل محادثة مرة واحدة.",
+                "items": {
+                  "10": "صحيح: „Sie haben gestern ein Paket für mich angenommen“ – „Ja, genau.“",
+                  "11": "„Könnten Sie vielleicht meine Blumen gießen?“ – „Natürlich, gern.“ ستسقي النباتات.",
+                  "12": "خطأ: شهادته غير معترف بها هنا بعد („noch nicht anerkannt“). يجب أولًا ترتيب الاعتراف.",
+                  "13": "„Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen“: أولًا ترجمة الشهادات.",
+                  "14": "صحيح: „Ich rufe an, weil Emil … seine Hausaufgaben nicht gemacht hat.“",
+                  "15": "الخميس لا يناسبها (تعمل حتى الخامسة). يتفقان على „Freitag um 14 Uhr“ (الجمعة الساعة 2).",
+                  "16": "خطأ: لا يوجد موعد ثابت. يمكنه أن يأتي „ohne Termin“ (بدون موعد) إلى العيادة المفتوحة وقد ينتظر.",
+                  "17": "„Ja, bitte Ihre Versichertenkarte.“: يحضر بطاقة التأمين الصحي."
+                }
+              },
+              "teil4": {
+                "title": "استطلاع في الراديو",
+                "instruction": "تسمع استطلاعًا في الراديو. أي جملة تناسب أي شخص؟ اختر للأسئلة من 18 إلى 20 جملة من a إلى e. تسمع النص مرة واحدة.",
+                "items": {
+                  "18": "آنا: ابنتها ستحصل على هاتف في سن الثانية عشرة فقط („Ein Handy kann sie mit zwölf bekommen“)، أي لاحقًا.",
+                  "19": "توماس: ابنه يستطيع الاتصال به إذا لم يأتِ الباص („Mit dem Handy kann er mich anrufen“). الأهل والأطفال يستطيعون الوصول إلى بعضهم.",
+                  "20": "ليلى: „nur ein einfaches, ohne Internet“: هاتف بدون إنترنت مناسب."
                 }
               }
             }
@@ -2889,6 +3289,56 @@
                 }
               }
             }
+          },
+          "hoeren": {
+            "title": "Listening: announcements, radio and conversations",
+            "intro": "In the exam you hear announcements, radio pieces, conversations and a survey in about 25 minutes, with 20 questions in all, and you hear everything only once. So read the question first and then listen for the answer. Here your browser's voice reads the texts; in the mock exam each piece plays only once. After checking you see the text and why the answer is right.",
+            "sections": {
+              "teil1": {
+                "title": "Announcements",
+                "instruction": "You hear four announcements. Each has one question. Choose a, b or c. You hear each text once.",
+                "items": {
+                  "1": "„In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz“: in urgent cases you go to Dr Yilmaz.",
+                  "2": "„fährt heute ausnahmsweise von Gleis 7“: today, as an exception, from platform 7. Platform 4 is the usual one.",
+                  "3": "„bitte holen Sie sie heute früher ab, am besten bis 13 Uhr“: she should pick Lina up by 1 pm.",
+                  "4": "„Alle Wintermäntel und Jacken … kosten 30 Prozent weniger“: coats and jackets are cheaper. The ground floor only has a puppet show."
+                }
+              },
+              "teil2": {
+                "title": "Radio",
+                "instruction": "You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once.",
+                "items": {
+                  "5": "„am Nachmittag regnet es“: in the afternoon it rains. It is only sunny in the morning.",
+                  "6": "„die Autobahn zu verlassen und über die B1 zu fahren“: leave the motorway and take another road.",
+                  "7": "„Am Samstag … in den Stadtgarten“, and entry is free („Der Eintritt ist frei“).",
+                  "8": "For pupils and pensioners the price stays the same („bleibt der Preis gleich“), so it gets more expensive for the other passengers.",
+                  "9": "„Wie finde ich eine Wohnung?“: it is about looking for a flat."
+                }
+              },
+              "teil3": {
+                "title": "Conversations",
+                "instruction": "You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once.",
+                "items": {
+                  "10": "True: „Sie haben gestern ein Paket für mich angenommen“ – „Ja, genau.“",
+                  "11": "„Könnten Sie vielleicht meine Blumen gießen?“ – „Natürlich, gern.“ She will water the plants.",
+                  "12": "False: his qualification is not yet recognised here („noch nicht anerkannt“). First the recognition has to be sorted out.",
+                  "13": "„Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen“: first have the certificates translated.",
+                  "14": "True: „Ich rufe an, weil Emil … seine Hausaufgaben nicht gemacht hat.“",
+                  "15": "Thursday does not work for her (she works until 5 pm). They meet on „Freitag um 14 Uhr“.",
+                  "16": "False: there is no fixed appointment. He can come „ohne Termin“ to the open consultation hours and may have to wait.",
+                  "17": "„Ja, bitte Ihre Versichertenkarte.“: bring his health insurance card."
+                }
+              },
+              "teil4": {
+                "title": "A radio survey",
+                "instruction": "You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once.",
+                "items": {
+                  "18": "Anna: her daughter only gets a phone at twelve („Ein Handy kann sie mit zwölf bekommen“), so later.",
+                  "19": "Thomas: his son can call him when the bus does not come („Mit dem Handy kann er mich anrufen“). Parents and children can reach each other.",
+                  "20": "Leyla: „nur ein einfaches, ohne Internet“: a phone without internet is fine."
+                }
+              }
+            }
           }
         }
       },
@@ -3495,6 +3945,56 @@
                   "23": "„zurück“: Geld zurückbekommen is geld terugkrijgen.",
                   "24": "„schicken“: bij Sie hoort de vorm schicken („Bitte schicken Sie mir …“).",
                   "25": "„Mit freundlichen Grüßen“: na freundlichen komt altijd Grüßen, met -en."
+                }
+              }
+            }
+          },
+          "hoeren": {
+            "title": "Luisteren: berichten, radio en gesprekken",
+            "intro": "In het examen hoor je in ongeveer 25 minuten berichten, radiofragmenten, gesprekken en een enquête, met samen 20 vragen, en je hoort alles maar één keer. Lees daarom eerst de vraag en luister dan gericht naar het antwoord. Hier leest de stem van je browser de teksten voor; in het proefexamen kun je elk fragment maar één keer afspelen. Na het nakijken zie je de tekst en waarom het antwoord klopt.",
+            "sections": {
+              "teil1": {
+                "title": "Berichten en omroepen",
+                "instruction": "Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.",
+                "items": {
+                  "1": "„In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz“: in dringende gevallen ga je naar dokter Yilmaz.",
+                  "2": "„fährt heute ausnahmsweise von Gleis 7“: vandaag bij uitzondering van spoor 7. Spoor 4 is het gewone spoor.",
+                  "3": "„bitte holen Sie sie heute früher ab, am besten bis 13 Uhr“: ze moet Lina vóór 13 uur ophalen.",
+                  "4": "„Alle Wintermäntel und Jacken … kosten 30 Prozent weniger“: jassen zijn goedkoper. Op de begane grond is alleen een poppenkast."
+                }
+              },
+              "teil2": {
+                "title": "Radio",
+                "instruction": "Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.",
+                "items": {
+                  "5": "„am Nachmittag regnet es“: 's middags regent het. Zonnig is het alleen 's ochtends.",
+                  "6": "„die Autobahn zu verlassen und über die B1 zu fahren“: de snelweg verlaten en een andere weg nemen.",
+                  "7": "„Am Samstag … in den Stadtgarten“, en de toegang is gratis („Der Eintritt ist frei“).",
+                  "8": "Voor scholieren en gepensioneerden blijft de prijs gelijk („bleibt der Preis gleich“), dus wordt het duurder voor de andere reizigers.",
+                  "9": "„Wie finde ich eine Wohnung?“: het gaat over een woning zoeken."
+                }
+              },
+              "teil3": {
+                "title": "Gesprekken",
+                "instruction": "Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer.",
+                "items": {
+                  "10": "Goed: „Sie haben gestern ein Paket für mich angenommen“ – „Ja, genau.“",
+                  "11": "„Könnten Sie vielleicht meine Blumen gießen?“ – „Natürlich, gern.“ Ze gaat de planten water geven.",
+                  "12": "Fout: zijn diploma is hier nog niet erkend („noch nicht anerkannt“). Eerst moet de erkenning geregeld worden.",
+                  "13": "„Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen“: eerst de diploma's laten vertalen.",
+                  "14": "Goed: „Ich rufe an, weil Emil … seine Hausaufgaben nicht gemacht hat.“",
+                  "15": "Donderdag kan zij niet (ze werkt tot 17 uur). Ze spreken af op „Freitag um 14 Uhr“.",
+                  "16": "Fout: er is geen vaste afspraak. Hij kan „ohne Termin“ naar het open spreekuur komen en moet misschien wachten.",
+                  "17": "„Ja, bitte Ihre Versichertenkarte.“: zijn zorgpas meenemen."
+                }
+              },
+              "teil4": {
+                "title": "Een radio-enquête",
+                "instruction": "Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer.",
+                "items": {
+                  "18": "Anna: haar dochter krijgt pas met twaalf een telefoon („Ein Handy kann sie mit zwölf bekommen“), dus later.",
+                  "19": "Thomas: zijn zoon kan hem bellen als de bus niet komt („Mit dem Handy kann er mich anrufen“). Ouders en kinderen kunnen elkaar bereiken.",
+                  "20": "Leyla: „nur ein einfaches, ohne Internet“: een telefoon zonder internet is goed."
                 }
               }
             }

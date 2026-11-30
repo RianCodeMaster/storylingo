@@ -512,6 +512,11 @@
     "open": "Nog {n} open",
     "rightAnswer": "Juist antwoord: {answer}",
     "otherSection": "Ander deel",
-    "timeLeft": "{time} over"
+    "timeLeft": "{time} over",
+    "mockListening": "Proefexamen luisteren ({minutes} min)",
+    "play": "Afspelen",
+    "playing": "Speelt af …",
+    "playedOnce": "Al afgespeeld: in het examen hoor je elke tekst maar één keer.",
+    "transcript": "Tekst lezen"
   }
 }

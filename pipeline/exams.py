@@ -20,6 +20,7 @@ Part kinds (each has its own screen in the app):
                computer can (greeting, ending, length, Sie/du, linkers); the learner checks the points.
   reading      reading in the exam's format (DTZ Lesen): sections of texts and items (choice a/b/c, true/false,
                match a text or x), numbered through the part; per item an explanation in the base language.
+  listening    the same, but the texts are scripts spoken by the browser voice (DTZ Hören).
 """
 import json
 import re
@@ -293,8 +294,10 @@ class ReadingSection(BaseModel):
 
 
 class Reading(BaseModel):
+    """Reading, or listening: the same sections and items, but a listening text's body is a script that is spoken
+    ("Name: text" lines are different speakers) and only shown after checking."""
     key: str
-    kind: Literal["reading"]
+    kind: Literal["reading", "listening"]
     timing: LetterTiming
     score: dict[str, int] = {}  # level -> correct items needed (a guideline)
     labels: dict[str, str]  # richtig, falsch, none: the words on the answer sheet

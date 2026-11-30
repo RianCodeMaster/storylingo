@@ -650,3 +650,112 @@ parts:
           - {key: "23", type: choice, prompt: "(23)", options: [wieder, her, zurück], answer: c}
           - {key: "24", type: choice, prompt: "(24)", options: [schickt, schicken, schicke], answer: b}
           - {key: "25", type: choice, prompt: "(25)", options: [Gruß, Grüße, Grüßen], answer: c}
+
+  # Hören: four sections in the exam's format (announcements, radio, conversations, a radio survey), 20 items, each
+  # text heard only once in the exam. Same structure as reading; a text's body is the script, spoken by the browser
+  # voice ("Name: text" lines are different speakers) and shown only after checking. The learner can replay in
+  # practice; the mock exam plays every text once.
+  - key: hoeren
+    kind: listening
+    timing: {minutes: 25}
+    # Hören and Lesen count together (20 of 45 for A2, 33 of 45 for B1); for listening alone the same share.
+    score: {A2: 9, B1: 15}
+    labels: {richtig: Richtig, falsch: Falsch, none: x}
+    sections:
+      - key: teil1
+        instruction: Sie hören vier Ansagen. Zu jeder Ansage gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
+        texts:
+          - key: doctor
+            body: |-
+              Praxis Dr. Becker, guten Tag. Unsere Praxis ist vom 2. bis zum 16. August wegen Urlaub geschlossen. In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz in der Goethestraße 12, Telefon 0201 778899. Ab dem 17. August sind wir wieder für Sie da.
+          - key: station
+            body: |-
+              Achtung an Gleis 4: Der Regionalexpress nach Düsseldorf, planmäßige Abfahrt 14 Uhr 12, fährt heute ausnahmsweise von Gleis 7. Bitte beachten Sie die Gleisänderung.
+          - key: kita
+            body: |-
+              Hallo Frau Rahimi, hier ist Petra Lang von der Kita Sonnenschein. Ihre Tochter Lina hat seit einer Stunde Fieber. Sie schläft jetzt, aber bitte holen Sie sie heute früher ab, am besten bis 13 Uhr. Wenn Sie es nicht schaffen, rufen Sie uns bitte kurz zurück. Danke!
+          - key: store
+            body: |-
+              Liebe Kundinnen und Kunden, nur heute: Alle Wintermäntel und Jacken im zweiten Stock kosten 30 Prozent weniger. Und für unsere Kleinsten gibt es um 15 Uhr im Erdgeschoss ein Kasperletheater. Wir wünschen Ihnen einen schönen Einkauf!
+        items:
+          - {key: "1", type: choice, text: doctor, prompt: "Was sollen Sie in einem dringenden Fall tun?", options: [Am 17. August wieder anrufen., Zu Dr. Yilmaz gehen., Ins Krankenhaus fahren.], answer: b}
+          - {key: "2", type: choice, text: station, prompt: "Wo fährt der Zug nach Düsseldorf heute ab?", options: [Gleis 7, Gleis 4, Gleis 12], answer: a}
+          - {key: "3", type: choice, text: kita, prompt: "Was soll Frau Rahimi tun?", options: [Mit Lina zum Arzt gehen., Lina bis 13 Uhr abholen., Die Kita morgen anrufen.], answer: b}
+          - {key: "4", type: choice, text: store, prompt: "Was ist heute billiger?", options: [Kinderkleidung im Erdgeschoss, Schuhe, Mäntel und Jacken], answer: c}
+      - key: teil2
+        instruction: Sie hören fünf Informationen aus dem Radio. Zu jedem Text gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
+        texts:
+          - key: weather
+            body: |-
+              Und nun das Wetter für morgen: Am Vormittag ist es noch sonnig und trocken. Ab Mittag ziehen von Westen Wolken auf, und am Nachmittag regnet es in ganz Nordrhein-Westfalen. Die Temperaturen liegen bei 12 bis 15 Grad.
+          - key: traffic
+            body: |-
+              Hier die Verkehrsmeldungen: Auf der A40 zwischen Essen-Zentrum und Bochum gibt es nach einem Unfall zehn Kilometer Stau. Die Polizei empfiehlt, die Autobahn zu verlassen und über die B1 zu fahren.
+          - key: festival
+            body: |-
+              Am Samstag lädt die Stadt zum Fest der Kulturen in den Stadtgarten ein. Von 11 bis 20 Uhr gibt es Musik, Tanz und Essen aus vielen Ländern. Der Eintritt ist frei, und Kinder können kostenlos an einem Malwettbewerb teilnehmen.
+          - key: ticket
+            body: |-
+              Ab dem 1. Januar steigt in unserer Stadt der Preis für ein Monatsticket von 58 auf 63 Euro. Für Schüler und Rentner bleibt der Preis gleich. Das teilte der Verkehrsverbund gestern mit.
+          - key: show
+            body: |-
+              Heute Abend um 20 Uhr in unserer Sendung „Leben in Deutschland“: Wie finde ich eine Wohnung? Eine Expertin vom Mieterverein beantwortet Ihre Fragen. Rufen Sie an unter 0800 123 45 67, der Anruf ist kostenlos.
+        items:
+          - {key: "5", type: choice, text: weather, prompt: "Wie wird das Wetter morgen am Nachmittag?", options: [sonnig, regnerisch, windig und kalt], answer: b}
+          - {key: "6", type: choice, text: traffic, prompt: "Was empfiehlt die Polizei?", options: [Auf der A40 warten., Langsam fahren., Eine andere Straße nehmen.], answer: c}
+          - {key: "7", type: choice, text: festival, prompt: "Das Fest der Kulturen …", options: [kostet für Kinder Eintritt., ist am Samstag im Stadtgarten., beginnt am Abend.], answer: b}
+          - {key: "8", type: choice, text: ticket, prompt: "Für wen wird das Monatsticket teurer?", options: [Für die meisten Fahrgäste., Für Schüler., Für Rentner.], answer: a}
+          - {key: "9", type: choice, text: show, prompt: "Worum geht es in der Sendung heute Abend?", options: [Um Arbeit., Um Gesundheit., Um die Wohnungssuche.], answer: c}
+      - key: teil3
+        instruction: Sie hören vier Gespräche. Zu jedem Gespräch gibt es zwei Aufgaben. Ist die Aussage richtig oder falsch, und welche Lösung a, b oder c passt? Sie hören jedes Gespräch einmal.
+        texts:
+          - key: neighbours
+            body: |-
+              Frau Weiß: Hallo Herr Demir! Sie haben gestern ein Paket für mich angenommen, oder?
+              Herr Demir: Ja, genau, am Nachmittag. Moment, ich hole es schnell. Es ist ziemlich schwer.
+              Frau Weiß: Vielen Dank! Das sind Bücher für meinen Sohn. Kann ich Ihnen auch mal helfen?
+              Herr Demir: Nächste Woche bin ich im Urlaub. Könnten Sie vielleicht meine Blumen gießen?
+              Frau Weiß: Natürlich, gern. Geben Sie mir einfach den Schlüssel.
+          - key: jobcenter
+            body: |-
+              Frau Krüger: Guten Tag, Herr Haddad. Sie suchen eine Stelle als Elektriker, richtig?
+              Herr Haddad: Ja. In Syrien habe ich zehn Jahre als Elektriker gearbeitet, aber hier ist mein Abschluss noch nicht anerkannt.
+              Frau Krüger: Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen und einen Antrag auf Anerkennung stellen. Ich gebe Ihnen die Adresse der Beratungsstelle.
+              Herr Haddad: Wie lange dauert das?
+              Frau Krüger: Meistens zwei bis drei Monate. In der Zwischenzeit können Sie als Helfer in einer Firma arbeiten.
+          - key: teacher
+            body: |-
+              Herr Brandt: Guten Tag, Frau Nowak, hier ist Herr Brandt, der Klassenlehrer von Emil. Ich rufe an, weil Emil diese Woche dreimal seine Hausaufgaben nicht gemacht hat.
+              Frau Nowak: Oh, das wusste ich nicht. Er sagt mir immer, dass er keine Hausaufgaben hat.
+              Herr Brandt: Vielleicht können wir uns treffen und darüber sprechen. Passt Ihnen Donnerstag um 16 Uhr?
+              Frau Nowak: Donnerstag arbeite ich bis 17 Uhr. Geht es auch am Freitag?
+              Herr Brandt: Ja, Freitag um 14 Uhr ist gut.
+          - key: practice
+            body: |-
+              Frau Wolf: Praxis Dr. Wolf, guten Morgen.
+              Herr Karimi: Guten Morgen, mein Name ist Ali Karimi. Ich habe seit drei Tagen starke Rückenschmerzen. Kann ich heute noch kommen?
+              Frau Wolf: Heute ist es schwierig, wir sind sehr voll. Aber Sie können ohne Termin in die offene Sprechstunde kommen, von 8 bis 10 Uhr. Dann müssen Sie vielleicht warten.
+              Herr Karimi: Das ist kein Problem. Muss ich etwas mitbringen?
+              Frau Wolf: Ja, bitte Ihre Versichertenkarte.
+        items:
+          - {key: "10", type: truefalse, text: neighbours, prompt: "Herr Demir hat ein Paket für seine Nachbarin angenommen.", answer: richtig}
+          - {key: "11", type: choice, text: neighbours, prompt: "Was soll Frau Weiß nächste Woche machen?", options: [Bücher kaufen., Die Blumen gießen., Ein Paket abholen.], answer: b}
+          - {key: "12", type: truefalse, text: jobcenter, prompt: "Herr Haddad kann sofort als Elektriker arbeiten.", answer: falsch}
+          - {key: "13", type: choice, text: jobcenter, prompt: "Was soll Herr Haddad zuerst tun?", options: [Seine Zeugnisse übersetzen lassen., Eine Firma anrufen., Einen Deutschkurs machen.], answer: a}
+          - {key: "14", type: truefalse, text: teacher, prompt: "Der Lehrer ruft wegen Emils Hausaufgaben an.", answer: richtig}
+          - {key: "15", type: choice, text: teacher, prompt: "Wann treffen sie sich?", options: [Am Donnerstag um 16 Uhr., Am Donnerstag um 17 Uhr., Am Freitag um 14 Uhr.], answer: c}
+          - {key: "16", type: truefalse, text: practice, prompt: "Herr Karimi bekommt heute einen festen Termin.", answer: falsch}
+          - {key: "17", type: choice, text: practice, prompt: "Was soll Herr Karimi mitbringen?", options: [Ein Rezept., Eine Überweisung., Seine Versichertenkarte.], answer: c}
+      - key: teil4
+        instruction: Sie hören eine Umfrage im Radio. Welcher Satz passt zu welcher Person? Wählen Sie für die Aufgaben 18 bis 20 einen Satz a bis e. Sie hören den Text einmal.
+        texts:
+          - key: survey
+            body: |-
+              Moderatorin: In unserer Sendung fragen wir heute: Sollen Kinder schon in der Grundschule ein Handy haben?
+              Anna: Meine Tochter ist neun und hat noch kein Handy. Ich finde, Kinder sollen lieber draußen spielen und mit Freunden reden. Ein Handy kann sie mit zwölf bekommen.
+              Thomas: Mein Sohn fährt allein mit dem Bus zur Schule. Mit dem Handy kann er mich anrufen, wenn der Bus nicht kommt. Das gibt mir Sicherheit.
+              Leyla: Ein Handy ja, aber nur ein einfaches, ohne Internet. Spiele und Videos sind für kleine Kinder nicht gut.
+        items:
+          - {key: "18", type: choice, text: survey, prompt: "Anna", options: &survey ["Ein Handy ist gut, damit Eltern und Kinder sich erreichen können.", "Kinder sollen erst später ein Handy bekommen.", "Kinder brauchen ein Handy für die Hausaufgaben.", "Ein Handy ohne Internet ist für Kinder in Ordnung.", "Die Schule soll Handys verbieten."], answer: b}
+          - {key: "19", type: choice, text: survey, prompt: "Thomas", options: *survey, answer: a}
+          - {key: "20", type: choice, text: survey, prompt: "Leyla", options: *survey, answer: d}

@@ -528,6 +528,11 @@
     "open": "بقي {n} دون إجابة",
     "rightAnswer": "الإجابة الصحيحة: {answer}",
     "otherSection": "جزء آخر",
-    "timeLeft": "بقي {time}"
+    "timeLeft": "بقي {time}",
+    "mockListening": "امتحان تجريبي للاستماع ({minutes} دقيقة)",
+    "play": "تشغيل",
+    "playing": "يُشغَّل …",
+    "playedOnce": "تم التشغيل: في الامتحان تسمع كل نص مرة واحدة فقط.",
+    "transcript": "اقرأ النص"
   }
 }

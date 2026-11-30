@@ -122,7 +122,7 @@ export interface ReadingSection {
 }
 export interface ReadingPart {
   key: string;
-  kind: "reading";
+  kind: "reading" | "listening"; // listening: the texts are scripts, spoken and shown only after checking
   timing: { minutes: number };
   score: Record<string, number>; // level -> correct items needed (a guideline)
   labels: { richtig: string; falsch: string; none: string };

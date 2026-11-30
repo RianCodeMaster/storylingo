@@ -400,3 +400,47 @@ parts:
           "23": "„zurück“: Geld zurückbekommen is geld terugkrijgen."
           "24": "„schicken“: bij Sie hoort de vorm schicken („Bitte schicken Sie mir …“)."
           "25": "„Mit freundlichen Grüßen“: na freundlichen komt altijd Grüßen, met -en."
+  hoeren:
+    title: "Luisteren: berichten, radio en gesprekken"
+    intro: >-
+      In het examen hoor je in ongeveer 25 minuten berichten, radiofragmenten, gesprekken en een enquête, met samen
+      20 vragen, en je hoort alles maar één keer. Lees daarom eerst de vraag en luister dan gericht naar het antwoord.
+      Hier leest de stem van je browser de teksten voor; in het proefexamen kun je elk fragment maar één keer
+      afspelen. Na het nakijken zie je de tekst en waarom het antwoord klopt.
+    sections:
+      teil1:
+        title: Berichten en omroepen
+        instruction: Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.
+        items:
+          "1": "„In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz“: in dringende gevallen ga je naar dokter Yilmaz."
+          "2": "„fährt heute ausnahmsweise von Gleis 7“: vandaag bij uitzondering van spoor 7. Spoor 4 is het gewone spoor."
+          "3": "„bitte holen Sie sie heute früher ab, am besten bis 13 Uhr“: ze moet Lina vóór 13 uur ophalen."
+          "4": "„Alle Wintermäntel und Jacken … kosten 30 Prozent weniger“: jassen zijn goedkoper. Op de begane grond is alleen een poppenkast."
+      teil2:
+        title: Radio
+        instruction: Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.
+        items:
+          "5": "„am Nachmittag regnet es“: 's middags regent het. Zonnig is het alleen 's ochtends."
+          "6": "„die Autobahn zu verlassen und über die B1 zu fahren“: de snelweg verlaten en een andere weg nemen."
+          "7": "„Am Samstag … in den Stadtgarten“, en de toegang is gratis („Der Eintritt ist frei“)."
+          "8": "Voor scholieren en gepensioneerden blijft de prijs gelijk („bleibt der Preis gleich“), dus wordt het duurder voor de andere reizigers."
+          "9": "„Wie finde ich eine Wohnung?“: het gaat over een woning zoeken."
+      teil3:
+        title: Gesprekken
+        instruction: Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer.
+        items:
+          "10": "Goed: „Sie haben gestern ein Paket für mich angenommen“ – „Ja, genau.“"
+          "11": "„Könnten Sie vielleicht meine Blumen gießen?“ – „Natürlich, gern.“ Ze gaat de planten water geven."
+          "12": "Fout: zijn diploma is hier nog niet erkend („noch nicht anerkannt“). Eerst moet de erkenning geregeld worden."
+          "13": "„Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen“: eerst de diploma's laten vertalen."
+          "14": "Goed: „Ich rufe an, weil Emil … seine Hausaufgaben nicht gemacht hat.“"
+          "15": "Donderdag kan zij niet (ze werkt tot 17 uur). Ze spreken af op „Freitag um 14 Uhr“."
+          "16": "Fout: er is geen vaste afspraak. Hij kan „ohne Termin“ naar het open spreekuur komen en moet misschien wachten."
+          "17": "„Ja, bitte Ihre Versichertenkarte.“: zijn zorgpas meenemen."
+      teil4:
+        title: Een radio-enquête
+        instruction: Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer.
+        items:
+          "18": "Anna: haar dochter krijgt pas met twaalf een telefoon („Ein Handy kann sie mit zwölf bekommen“), dus later."
+          "19": "Thomas: zijn zoon kan hem bellen als de bus niet komt („Mit dem Handy kann er mich anrufen“). Ouders en kinderen kunnen elkaar bereiken."
+          "20": "Leyla: „nur ein einfaches, ohne Internet“: een telefoon zonder internet is goed."

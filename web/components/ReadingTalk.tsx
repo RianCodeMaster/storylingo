@@ -3,14 +3,17 @@
 import { useEffect, useState } from "react";
 import { type Exam, letter, type ReadingItem, type ReadingPart, type ReadingSection, type ReadingTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { scriptLines, speakScript, stopSpeaking } from "@/lib/speech";
 import { clock } from "./takes";
 
 type Mode = { kind: "list" } | { kind: "section"; section: ReadingSection } | { kind: "mock" };
 
 /**
- * Exam part "reading" (DTZ Lesen, docs/dtz.md): practise one section at a time, or the whole part as a mock exam
- * against the clock. Either way the learner answers first and checks afterwards; then every item shows the right
- * answer and why (which sentence of the text gives it away), in their own language. Nothing is stored.
+ * Exam part "reading" (DTZ Lesen) or "listening" (DTZ Hören), docs/dtz.md: practise one section at a time, or the
+ * whole part as a mock exam against the clock. Either way the learner answers first and checks afterwards; then every
+ * item shows the right answer and why (which sentence gives it away), in their own language. In listening the texts
+ * are spoken by the browser voice (each speaker their own voice) and shown only after checking; in the mock exam
+ * each plays once, as in the exam. Nothing is stored.
  */
 export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingPart }) {
   const { dict, edition, fill } = useI18n();
@@ -37,13 +40,14 @@ export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingP
       <h2>{T.title}</h2>
       <p className="muted">{T.intro}</p>
       <button className="primary" onClick={() => setMode({ kind: "mock" })}>
-        🎓 {fill(dict.exam.mockReading, { minutes: part.timing.minutes })} <span className="arrow">→</span>
+        🎓 {fill(part.kind === "listening" ? dict.exam.mockListening : dict.exam.mockReading, { minutes: part.timing.minutes })}{" "}
+        <span className="arrow">→</span>
       </button>
       <strong>{dict.exam.chooseSection}</strong>
       <nav className="tiles">
         {part.sections.map((s, i) => (
           <button key={s.key} className="tile" onClick={() => setMode({ kind: "section", section: s })}>
-            <span className="tile-icon">📄</span>
+            <span className="tile-icon">{part.kind === "listening" ? "🎧" : "📄"}</span>
             <strong>
               {fill(dict.exam.sectionN, { n: i + 1 })}: {T.sections[s.key]?.title}
             </strong>
@@ -70,7 +74,18 @@ function ReadingSet({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [played, setPlayed] = useState<Set<string>>(new Set()); // listening: texts heard (once in the mock exam)
+  const [playing, setPlaying] = useState<string | null>(null);
+  const listening = part.kind === "listening";
   const items = sections.flatMap((s) => s.items);
+
+  useEffect(() => stopSpeaking, []);
+
+  function play(id: string, script: string) {
+    setPlayed((p) => new Set(p).add(id));
+    setPlaying(id);
+    speakScript(script, exam.target, () => setPlaying((now) => (now === id ? null : now)));
+  }
   const right = items.filter((i) => answers[i.key] === i.answer).length;
   const open = items.filter((i) => !answers[i.key]).length;
 
@@ -84,9 +99,12 @@ function ReadingSet({
   }, [minutes, checked]);
 
   function again() {
+    stopSpeaking();
     setAnswers({});
     setChecked(false);
     setSeconds(0);
+    setPlayed(new Set());
+    setPlaying(null);
     window.scrollTo(0, 0);
   }
 
@@ -114,11 +132,23 @@ function ReadingSet({
             <p className="small muted">{S?.instruction}</p>
             {section.texts.map((t) => (
               <div key={t.key}>
-                <div className="card exam-text" dir="ltr" lang={exam.target}>
-                  {section.items.some((i) => i.type === "match") && <span className="exam-point">{t.key}</span>}
-                  {t.title && <strong>{t.title}</strong>}
-                  <p>{t.body}</p>
-                </div>
+                {listening ? (
+                  <Player
+                    id={`${section.key}/${t.key}`}
+                    script={t.body}
+                    once={minutes !== null}
+                    played={played.has(`${section.key}/${t.key}`)}
+                    playing={playing === `${section.key}/${t.key}`}
+                    checked={checked}
+                    onPlay={play}
+                  />
+                ) : (
+                  <div className="card exam-text" dir="ltr" lang={exam.target}>
+                    {section.items.some((i) => i.type === "match") && <span className="exam-point">{t.key}</span>}
+                    {t.title && <strong>{t.title}</strong>}
+                    <p>{t.body}</p>
+                  </div>
+                )}
                 {section.items.filter((i) => i.text === t.key).map((item) => (
                   <Item key={item.key} item={item} section={section} part={part} texts={S?.items ?? {}}
                     value={answers[item.key]} checked={checked}
@@ -147,6 +177,46 @@ function ReadingSet({
       )}
       <button onClick={onBack}>← {dict.exam.otherSection}</button>
     </>
+  );
+}
+
+/**
+ * A listening text: a button to hear it (in the mock exam only once, as in the exam), and after checking the script
+ * with who says what.
+ */
+function Player({
+  id, script, once, played, playing, checked, onPlay,
+}: {
+  id: string;
+  script: string;
+  once: boolean;
+  played: boolean;
+  playing: boolean;
+  checked: boolean;
+  onPlay: (id: string, script: string) => void;
+}) {
+  const { dict } = useI18n();
+  const locked = once && played && !checked;
+  return (
+    <div className="card exam-text">
+      <button className={playing ? "primary" : ""} disabled={locked || playing} onClick={() => onPlay(id, script)}>
+        {playing ? `🔊 ${dict.exam.playing}` : `▶ ${dict.exam.play}`}
+      </button>
+      {locked && !playing && <p className="small muted">{dict.exam.playedOnce}</p>}
+      {checked && (
+        <details>
+          <summary className="small">{dict.exam.transcript}</summary>
+          <div dir="ltr">
+            {scriptLines(script).map((l, i) => (
+              <p key={i} className="story-text">
+                {l.speaker && <strong>{l.speaker}: </strong>}
+                {l.text}
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
   );
 }
 

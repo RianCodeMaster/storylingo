@@ -401,3 +401,46 @@ parts:
           "23": "„zurück“: Geld zurückbekommen يعني أن تستردّ المال."
           "24": "„schicken“: مع Sie تأتي صيغة schicken („Bitte schicken Sie mir …“)."
           "25": "„Mit freundlichen Grüßen“: بعد freundlichen تأتي دائمًا Grüßen بالنهاية ‎-en."
+  hoeren:
+    title: "الاستماع: إعلانات وراديو ومحادثات"
+    intro: >-
+      في الامتحان تسمع في حوالي 25 دقيقة إعلانات ومقاطع من الراديو ومحادثات واستطلاعًا، فيها 20 سؤالًا، وتسمع كل
+      شيء مرة واحدة فقط. لذلك اقرأ السؤال أولًا ثم استمع وأنت تبحث عن الجواب. هنا يقرأ صوت المتصفح النصوص؛ وفي
+      الامتحان التجريبي يُشغَّل كل مقطع مرة واحدة فقط. بعد التصحيح ترى النص ولماذا الجواب صحيح.
+    sections:
+      teil1:
+        title: إعلانات
+        instruction: تسمع أربعة إعلانات. لكل إعلان سؤال واحد. اختر a أو b أو c. تسمع كل نص مرة واحدة.
+        items:
+          "1": "„In dringenden Fällen wenden Sie sich bitte an die Praxis Dr. Yilmaz“: في الحالات المستعجلة تذهب إلى الدكتور يلماز."
+          "2": "„fährt heute ausnahmsweise von Gleis 7“: اليوم استثناءً من الرصيف 7. الرصيف 4 هو المعتاد."
+          "3": "„bitte holen Sie sie heute früher ab, am besten bis 13 Uhr“: يجب أن تأخذ لينا قبل الساعة الواحدة ظهرًا."
+          "4": "„Alle Wintermäntel und Jacken … kosten 30 Prozent weniger“: المعاطف والجاكيتات أرخص. في الطابق الأرضي يوجد فقط مسرح دمى."
+      teil2:
+        title: الراديو
+        instruction: تسمع خمسة مقاطع من الراديو. لكل مقطع سؤال واحد. اختر a أو b أو c. تسمع كل نص مرة واحدة.
+        items:
+          "5": "„am Nachmittag regnet es“: بعد الظهر تمطر. الجو مشمس في الصباح فقط."
+          "6": "„die Autobahn zu verlassen und über die B1 zu fahren“: أن تترك الطريق السريع وتأخذ طريقًا آخر."
+          "7": "„Am Samstag … in den Stadtgarten“، والدخول مجاني („Der Eintritt ist frei“)."
+          "8": "للتلاميذ والمتقاعدين يبقى السعر كما هو („bleibt der Preis gleich“)، إذن يصبح أغلى لباقي الركاب."
+          "9": "„Wie finde ich eine Wohnung?“: البرنامج عن البحث عن شقة."
+      teil3:
+        title: محادثات
+        instruction: تسمع أربع محادثات. لكل محادثة سؤالان. هل الجملة صحيحة أم خاطئة، وأي جواب a أو b أو c يناسب؟ تسمع كل محادثة مرة واحدة.
+        items:
+          "10": "صحيح: „Sie haben gestern ein Paket für mich angenommen“ – „Ja, genau.“"
+          "11": "„Könnten Sie vielleicht meine Blumen gießen?“ – „Natürlich, gern.“ ستسقي النباتات."
+          "12": "خطأ: شهادته غير معترف بها هنا بعد („noch nicht anerkannt“). يجب أولًا ترتيب الاعتراف."
+          "13": "„Dann sollten Sie zuerst Ihre Zeugnisse übersetzen lassen“: أولًا ترجمة الشهادات."
+          "14": "صحيح: „Ich rufe an, weil Emil … seine Hausaufgaben nicht gemacht hat.“"
+          "15": "الخميس لا يناسبها (تعمل حتى الخامسة). يتفقان على „Freitag um 14 Uhr“ (الجمعة الساعة 2)."
+          "16": "خطأ: لا يوجد موعد ثابت. يمكنه أن يأتي „ohne Termin“ (بدون موعد) إلى العيادة المفتوحة وقد ينتظر."
+          "17": "„Ja, bitte Ihre Versichertenkarte.“: يحضر بطاقة التأمين الصحي."
+      teil4:
+        title: استطلاع في الراديو
+        instruction: تسمع استطلاعًا في الراديو. أي جملة تناسب أي شخص؟ اختر للأسئلة من 18 إلى 20 جملة من a إلى e. تسمع النص مرة واحدة.
+        items:
+          "18": "آنا: ابنتها ستحصل على هاتف في سن الثانية عشرة فقط („Ein Handy kann sie mit zwölf bekommen“)، أي لاحقًا."
+          "19": "توماس: ابنه يستطيع الاتصال به إذا لم يأتِ الباص („Mit dem Handy kann er mich anrufen“). الأهل والأطفال يستطيعون الوصول إلى بعضهم."
+          "20": "ليلى: „nur ein einfaches, ohne Internet“: هاتف بدون إنترنت مناسب."

@@ -512,6 +512,11 @@
     "open": "{n} still open",
     "rightAnswer": "Right answer: {answer}",
     "otherSection": "Other section",
-    "timeLeft": "{time} left"
+    "timeLeft": "{time} left",
+    "mockListening": "Listening mock exam ({minutes} min)",
+    "play": "Play",
+    "playing": "Playing …",
+    "playedOnce": "Already played: in the exam you hear every text only once.",
+    "transcript": "Read the text"
   }
 }

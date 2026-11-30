@@ -129,7 +129,10 @@ betekent dat:
 - **Lesen:** één complete set in het examenformaat (5 delen, 25 vragen, eigen teksten). Per deel oefenen of als
   proefexamen met klok (45 min); na het nakijken per vraag het juiste antwoord en waarom (welke zin het verraadt).
   Richtlijn voor lezen alleen: 11 goed ≈ A2, 18 goed ≈ B1 (in het examen telt lezen samen met luisteren).
-- **Nog te bouwen voor een compleet DTZ:** Hören (4 delen),
+- **Hören:** één complete set (4 delen, 20 vragen, eigen teksten), gebouwd op het leesonderdeel: de browserstem leest
+  de teksten voor (elke spreker een eigen stem of toonhoogte), in het proefexamen elk fragment één keer; na het nakijken
+  de uitgeschreven tekst en de uitleg. Later eventueel echte stemmen voor de beste sets.
+- **Nog te bouwen voor een compleet DTZ:**
   meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 
 ## 4. Voorgestelde bouwvolgorde
