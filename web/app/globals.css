@@ -1412,3 +1412,82 @@ button.secondary:hover { border-color: var(--primary); }
   cursor: pointer;
   font-size: 1rem;
 }
+
+/* Exam mode for a photo (components/PhotoExam.tsx): the clock, the minimum on the bar, the result. */
+.exam-clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.4rem;
+}
+.exam-clock .good,
+.exam-verdict.good {
+  color: var(--primary);
+}
+.exam-verdict.short {
+  color: var(--wrong);
+}
+.exam-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  margin: 8px 0;
+}
+.exam-bar > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--primary);
+}
+.exam-bar > span {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: currentColor;
+}
+.rec-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--wrong);
+  animation: rec-blink 1s infinite;
+}
+@keyframes rec-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+.exam-word {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.exam-word.used {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.exam-audio {
+  width: 100%;
+  margin: 6px 0;
+}
+.exam-heard {
+  font-style: italic;
+  margin: 0 0 6px;
+}
+.exam-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+}
+.speech-note {
+  margin: 10px 0 0;
+}
+.speech-note summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

@@ -438,6 +438,34 @@
     "showAnswer": "Toon antwoord",
     "practiseAnswers": "Antwoorden oefenen",
     "otherPhoto": "Andere foto",
-    "photoDone": "Goed gedaan! Probeer nu dezelfde foto zonder te kijken, en daarna een andere foto."
+    "photoDone": "Goed gedaan! Probeer nu dezelfde foto zonder te kijken, en daarna een andere foto.",
+    "examMode": "Examenstand",
+    "examModeHint": "Zoals in het echte examen: alleen de foto, geen tekst. Je praat 1 à 2 minuten, daarna stelt de examinator twee vragen. Je opname blijft op je apparaat.",
+    "start": "Start",
+    "talkNow": "Praat over de foto",
+    "finished": "Klaar",
+    "repeat": "Vraag herhalen",
+    "againHint": "Verstond je de vraag niet? In het examen mag je vragen:",
+    "minimum": "minstens {time}",
+    "questionN": "Vraag {n} van {total}",
+    "result": "Zo ging het",
+    "longEnough": "Goed: je praatte {time}.",
+    "tooShort": "Te kort ({time}): probeer minstens {min} te praten.",
+    "yourRecording": "Jouw opname",
+    "heard": "Dit verstond de computer (een ruwe indruk, geen cijfer):",
+    "linkersUsed": "B1-woorden die je gebruikte:",
+    "linkersTry": "Probeer er ook in te stoppen:",
+    "noListen": "Je browser kan je spraak niet herkennen: luister je opname terug en vergelijk.",
+    "noMic": "Geen microfoon: je oefent zonder opname.",
+    "selfCheck": "Controleer jezelf",
+    "checkLinked": "Ik gaf redenen (weil, denn, deshalb …)",
+    "checkFluent": "Ik bleef praten, zonder lange stiltes",
+    "tryAgain": "Opnieuw proberen",
+    "speechNoteTitle": "Over de spraakherkenning",
+    "speechNote": [
+      "Je browser luistert mee om te laten zien welke woorden hij verstond. Dat werkt het best in Chrome of Edge (op een iPhone: Safari). Firefox kan het niet; dan krijg je alleen je opname.",
+      "Het is een ruwe indruk, geen cijfer. Een accent wordt minder goed verstaan dan een Duitse stem, en de computer mist soms woorden die je wel goed zei.",
+      "Twijfel je? Luister je opname terug en druk bij het voorbeeld op 🔊: zo hoort het echt te klinken."
+    ]
   }
 }

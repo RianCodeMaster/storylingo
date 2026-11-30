@@ -429,6 +429,23 @@
         "key": "sprechen-2",
         "kind": "photo",
         "task": "Was sehen Sie auf dem Foto? Erzählen Sie bitte.",
+        "again": "Können Sie die Frage bitte wiederholen?",
+        "timing": {
+          "talk_min": 60,
+          "talk_max": 150,
+          "answer_max": 45
+        },
+        "linkers": [
+          "weil",
+          "denn",
+          "deshalb",
+          "dass",
+          "wenn",
+          "obwohl",
+          "trotzdem",
+          "damit",
+          "als"
+        ],
         "steps": [
           "describe",
           "experience",
@@ -525,18 +542,33 @@
             "questions": [
               {
                 "key": "q1",
+                "level": "A2",
                 "text": "Wo kaufen Sie am liebsten ein?",
                 "answer": "Am liebsten kaufe ich im Supermarkt ein, weil er in der Nähe von meiner Wohnung ist."
               },
               {
                 "key": "q2",
+                "level": "A2",
                 "text": "Was kaufen Sie auf dem Markt?",
                 "answer": "Dort kaufe ich Obst und Gemüse, und manchmal auch Käse."
               },
               {
                 "key": "q3",
+                "level": "A2",
                 "text": "Was ist beim Einkaufen in Ihrem Heimatland anders?",
                 "answer": "Bei uns sind die Geschäfte länger offen, oft bis spät in der Nacht."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Was finden Sie besser, den Markt oder den Supermarkt? Warum?",
+                "answer": "Ich finde den Markt besser, weil das Obst dort frischer ist. Aber der Supermarkt ist billiger und länger offen."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Viele Leute kaufen heute im Internet ein. Was denken Sie darüber?",
+                "answer": "Kleidung kaufe ich gern online, das ist praktisch. Aber Lebensmittel kaufe ich lieber im Geschäft, denn ich möchte sie sehen."
               }
             ]
           },
@@ -593,18 +625,33 @@
             "questions": [
               {
                 "key": "q1",
+                "level": "A2",
                 "text": "Wie oft gehen Sie zum Arzt?",
                 "answer": "Nicht so oft, vielleicht zwei- oder dreimal im Jahr."
               },
               {
                 "key": "q2",
+                "level": "A2",
                 "text": "Was machen Sie, wenn Ihr Kind krank ist?",
                 "answer": "Dann rufe ich beim Kinderarzt an und mache einen Termin. Bei der Arbeit sage ich Bescheid."
               },
               {
                 "key": "q3",
+                "level": "A2",
                 "text": "Wie ist das in Ihrem Heimatland, wenn man krank ist?",
                 "answer": "Bei uns kauft man viele Medikamente direkt in der Apotheke, auch ohne Rezept."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Was kann man machen, damit man beim Arzt nicht so lange warten muss?",
+                "answer": "Man sollte früh einen Termin machen. Und wenn man nur ein Rezept braucht, kann man vorher anrufen."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Welches System finden Sie besser: das in Deutschland oder das in Ihrem Heimatland?",
+                "answer": "Ich finde das deutsche System gut, weil alles organisiert ist. Aber auf einen Termin beim Facharzt muss man oft lange warten."
               }
             ]
           },
@@ -661,18 +708,33 @@
             "questions": [
               {
                 "key": "q1",
+                "level": "A2",
                 "text": "Was machen Ihre Kinder nach der Schule?",
                 "answer": "Zuerst machen sie Hausaufgaben, und dann spielen sie Fußball im Verein."
               },
               {
                 "key": "q2",
+                "level": "A2",
                 "text": "Wie sind Sie in Ihrem Heimatland zur Schule gegangen?",
                 "answer": "Ich bin zu Fuß zur Schule gegangen, denn die Schule war ganz in der Nähe."
               },
               {
                 "key": "q3",
+                "level": "A2",
                 "text": "Was ist für Sie in der Schule wichtig?",
                 "answer": "Für mich ist wichtig, dass die Kinder gut Deutsch lernen und Freunde finden."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Was sollten Eltern machen, damit ihre Kinder in der Schule gut sind?",
+                "answer": "Ich denke, die Eltern sollten jeden Tag fragen, wie es in der Schule war, und bei den Hausaufgaben helfen."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Sollen Kinder in Deutschland auch ihre Muttersprache lernen? Warum?",
+                "answer": "Ja, das finde ich wichtig, denn so können sie mit ihren Großeltern sprechen und vergessen ihre Kultur nicht."
               }
             ]
           }
@@ -870,6 +932,14 @@
                   "q3": {
                     "question": "ما المختلف في التسوّق في بلدك؟",
                     "answer": "عندنا تبقى المحلات مفتوحة وقتًا أطول، غالبًا حتى وقت متأخر من الليل."
+                  },
+                  "q4": {
+                    "question": "ما الأفضل برأيك، السوق أم السوبرماركت؟ لماذا؟",
+                    "answer": "أرى أن السوق أفضل، لأن الفواكه هناك أطزج. لكن السوبرماركت أرخص ومفتوح لوقت أطول."
+                  },
+                  "q5": {
+                    "question": "كثير من الناس يشترون اليوم عبر الإنترنت. ما رأيك في ذلك؟",
+                    "answer": "أحب شراء الملابس عبر الإنترنت، فهذا عملي. لكني أفضّل شراء الطعام من المحل، لأني أريد أن أراه."
                   }
                 }
               },
@@ -898,6 +968,14 @@
                   "q3": {
                     "question": "كيف يكون الأمر في بلدك عندما يمرض الإنسان؟",
                     "answer": "عندنا يشتري الناس أدوية كثيرة من الصيدلية مباشرة، حتى بدون وصفة طبية."
+                  },
+                  "q4": {
+                    "question": "ماذا يمكن أن نفعل حتى لا ننتظر طويلًا عند الطبيب؟",
+                    "answer": "يجب أن نأخذ موعدًا مبكرًا. وإذا كنا نحتاج وصفة طبية فقط، يمكن أن نتصل قبل ذلك."
+                  },
+                  "q5": {
+                    "question": "أي نظام تراه أفضل: النظام في ألمانيا أم في بلدك؟",
+                    "answer": "أرى أن النظام الألماني جيد، لأن كل شيء منظم. لكن غالبًا ننتظر طويلًا للحصول على موعد عند الطبيب المختص."
                   }
                 }
               },
@@ -926,6 +1004,14 @@
                   "q3": {
                     "question": "ما المهم بالنسبة لك في المدرسة؟",
                     "answer": "المهم بالنسبة لي أن يتعلم الأولاد الألمانية جيدًا ويجدوا أصدقاء."
+                  },
+                  "q4": {
+                    "question": "ماذا يجب أن يفعل الأهل حتى ينجح أولادهم في المدرسة؟",
+                    "answer": "أظن أن على الأهل أن يسألوا كل يوم كيف كان اليوم في المدرسة، وأن يساعدوا في الواجبات."
+                  },
+                  "q5": {
+                    "question": "هل يجب أن يتعلم الأطفال في ألمانيا لغتهم الأم أيضًا؟ لماذا؟",
+                    "answer": "نعم، أرى ذلك مهمًا، لأنهم هكذا يستطيعون التكلم مع أجدادهم ولا ينسون ثقافتهم."
                   }
                 }
               }
@@ -1123,6 +1209,14 @@
                   "q3": {
                     "question": "What is different about shopping in your home country?",
                     "answer": "Shops are open longer at home, often until late at night."
+                  },
+                  "q4": {
+                    "question": "Which do you think is better, the market or the supermarket? Why?",
+                    "answer": "I think the market is better, because the fruit there is fresher. But the supermarket is cheaper and open longer."
+                  },
+                  "q5": {
+                    "question": "Many people shop online today. What do you think about that?",
+                    "answer": "I like buying clothes online, it is practical. But I prefer buying food in a shop, because I want to see it."
                   }
                 }
               },
@@ -1151,6 +1245,14 @@
                   "q3": {
                     "question": "What is it like in your home country when you are ill?",
                     "answer": "At home people buy lots of medicine straight from the pharmacy, even without a prescription."
+                  },
+                  "q4": {
+                    "question": "What can you do so that you do not have to wait so long at the doctor?",
+                    "answer": "You should make an appointment early. And if you only need a prescription, you can call in advance."
+                  },
+                  "q5": {
+                    "question": "Which system do you think is better: the one in Germany or the one in your home country?",
+                    "answer": "I think the German system is good, because everything is organised. But you often have to wait a long time for an appointment with a specialist."
                   }
                 }
               },
@@ -1179,6 +1281,14 @@
                   "q3": {
                     "question": "What is important to you at school?",
                     "answer": "It is important to me that the children learn German well and find friends."
+                  },
+                  "q4": {
+                    "question": "What should parents do so that their children do well at school?",
+                    "answer": "I think parents should ask every day how school was, and help with the homework."
+                  },
+                  "q5": {
+                    "question": "Should children in Germany also learn their mother tongue? Why?",
+                    "answer": "Yes, I think that is important, because then they can talk to their grandparents and do not forget their culture."
                   }
                 }
               }
@@ -1376,6 +1486,14 @@
                   "q3": {
                     "question": "Wat is er anders bij het boodschappen doen in je land?",
                     "answer": "Bij ons zijn de winkels langer open, vaak tot laat in de nacht."
+                  },
+                  "q4": {
+                    "question": "Wat vind je beter, de markt of de supermarkt? Waarom?",
+                    "answer": "Ik vind de markt beter, omdat het fruit daar verser is. Maar de supermarkt is goedkoper en langer open."
+                  },
+                  "q5": {
+                    "question": "Veel mensen kopen tegenwoordig op internet. Wat vind je daarvan?",
+                    "answer": "Kleding koop ik graag online, dat is handig. Maar eten koop ik liever in de winkel, want ik wil het zien."
                   }
                 }
               },
@@ -1404,6 +1522,14 @@
                   "q3": {
                     "question": "Hoe gaat het in je land als je ziek bent?",
                     "answer": "Bij ons koopt men veel medicijnen direct bij de apotheek, ook zonder recept."
+                  },
+                  "q4": {
+                    "question": "Wat kun je doen zodat je bij de dokter niet zo lang hoeft te wachten?",
+                    "answer": "Je moet vroeg een afspraak maken. En als je alleen een recept nodig hebt, kun je van tevoren bellen."
+                  },
+                  "q5": {
+                    "question": "Welk systeem vind je beter: dat in Duitsland of dat in je eigen land?",
+                    "answer": "Ik vind het Duitse systeem goed, omdat alles georganiseerd is. Maar op een afspraak bij de specialist moet je vaak lang wachten."
                   }
                 }
               },
@@ -1432,6 +1558,14 @@
                   "q3": {
                     "question": "Wat vind jij belangrijk op school?",
                     "answer": "Ik vind het belangrijk dat de kinderen goed Duits leren en vrienden vinden."
+                  },
+                  "q4": {
+                    "question": "Wat moeten ouders doen zodat hun kinderen het goed doen op school?",
+                    "answer": "Ik denk dat ouders elke dag moeten vragen hoe het op school was, en moeten helpen met het huiswerk."
+                  },
+                  "q5": {
+                    "question": "Moeten kinderen in Duitsland ook hun moedertaal leren? Waarom?",
+                    "answer": "Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet."
                   }
                 }
               }

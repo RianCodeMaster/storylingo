@@ -438,6 +438,34 @@
     "showAnswer": "Show answer",
     "practiseAnswers": "Practise the answers",
     "otherPhoto": "Other photo",
-    "photoDone": "Well done! Now try the same photo without looking, then another photo."
+    "photoDone": "Well done! Now try the same photo without looking, then another photo.",
+    "examMode": "Exam mode",
+    "examModeHint": "Like the real exam: only the photo, no text. You talk for 1 to 2 minutes, then the examiner asks two questions. Your recording stays on your device.",
+    "start": "Start",
+    "talkNow": "Talk about the photo",
+    "finished": "Done",
+    "repeat": "Repeat the question",
+    "againHint": "Did not understand the question? In the exam you may ask:",
+    "minimum": "at least {time}",
+    "questionN": "Question {n} of {total}",
+    "result": "How it went",
+    "longEnough": "Good: you talked for {time}.",
+    "tooShort": "Too short ({time}): try to talk for at least {min}.",
+    "yourRecording": "Your recording",
+    "heard": "What the computer understood (a rough impression, not a grade):",
+    "linkersUsed": "B1 words you used:",
+    "linkersTry": "Try to use these too:",
+    "noListen": "Your browser cannot recognise speech: listen to your recording and compare.",
+    "noMic": "No microphone: you practise without a recording.",
+    "selfCheck": "Check yourself",
+    "checkLinked": "I gave reasons (weil, denn, deshalb …)",
+    "checkFluent": "I kept talking, without long silences",
+    "tryAgain": "Try again",
+    "speechNoteTitle": "About the speech recognition",
+    "speechNote": [
+      "Your browser listens along to show which words it understood. This works best in Chrome or Edge (on an iPhone: Safari). Firefox cannot do it; then you only get your recording.",
+      "It is a rough impression, not a grade. An accent is understood less well than a German voice, and the computer sometimes misses words you said correctly.",
+      "Not sure? Listen to your recording and tap 🔊 at the model answer: that is how it really should sound."
+    ]
   }
 }

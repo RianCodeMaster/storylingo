@@ -39,12 +39,15 @@ export interface Topic {
   key: string;
   picture: string;
   lines: TopicLine[];
-  questions: { key: string; text: string; answer: string }[];
+  questions: { key: string; level: "A2" | "B1"; text: string; answer: string }[];
 }
 export interface PhotoPart {
   key: string;
   kind: "photo";
   task: string;
+  again: string; // how to ask the examiner to repeat a question
+  timing: { talk_min: number; talk_max: number; answer_max: number }; // seconds, for exam mode
+  linkers: string[]; // words that make it sound B1 (weil, denn …)
   steps: string[];
   phrases: { key: string; step: string; text: string }[];
   topics: Topic[];

@@ -88,8 +88,15 @@ class TopicLine(BaseModel):
 
 class Question(BaseModel):
     key: str
+    level: Literal["A2", "B1"] = "A2"  # B1: an opinion, a reason, a comparison
     text: str  # what the examiner asks
     answer: str  # a model answer
+
+
+class Timing(BaseModel):
+    talk_min: int  # seconds: talking about the photo, at least
+    talk_max: int  # and at most (the recording stops there)
+    answer_max: int  # per question
 
 
 class Topic(BaseModel):
@@ -103,6 +110,9 @@ class Photo(BaseModel):
     key: str
     kind: Literal["photo"]
     task: str  # what the examiner says when handing over the photo
+    again: str  # how to ask the examiner to repeat a question
+    timing: Timing
+    linkers: list[str] = []  # words that make it sound B1 (weil, denn …), shown in exam mode when heard
     steps: list[str]
     phrases: list[Phrase] = []
     topics: list[Topic]
@@ -113,6 +123,9 @@ class Photo(BaseModel):
             if phrase.step not in self.steps:
                 raise ValueError(f"{self.key}/{phrase.key}: step {phrase.step} is not one of {self.steps}")
         for topic in self.topics:
+            levels = {q.level for q in topic.questions}
+            if topic.questions and levels != {"A2", "B1"}:
+                raise ValueError(f"{self.key}/{topic.key}: exam mode asks one A2 and one B1 question; it has {levels}")
             for line in topic.lines:
                 if line.step not in self.steps:
                     raise ValueError(f"{self.key}/{topic.key}/{line.key}: step {line.step} is not one of {self.steps}")

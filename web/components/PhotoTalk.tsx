@@ -4,16 +4,17 @@ import { useEffect, useState } from "react";
 import { type Exam, type PhotoPart, type PhotoTexts, photoUrl, type Topic } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak, stopSpeaking } from "@/lib/speech";
+import PhotoExam from "./PhotoExam";
 import Shadowing from "./Shadowing";
 
-type Step = "try" | "model" | "practise" | "answers" | "done";
+type Step = "try" | "exam" | "model" | "practise" | "answers" | "done";
 
 /**
  * Exam part "talk about a photo" (DTZ Sprechen Teil 2, docs/dtz.md). The learner first learns one frame that fits
  * every photo (describe, own experience, home country versus here, with phrases for each step). Per photo they
  * first try it out loud themselves, then see a model answer in that frame with its meaning, practise it sentence by
  * sentence, and answer the examiner's questions. Trying before seeing the model is the point: in the exam there is
- * no text, only the photo.
+ * no text, only the photo. Exam mode (PhotoExam) is that try as in the exam room: clock, recording, two questions.
  */
 export default function PhotoTalk({ exam, part }: { exam: Exam; part: PhotoPart }) {
   const { dict, edition } = useI18n();
@@ -42,9 +43,14 @@ export default function PhotoTalk({ exam, part }: { exam: Exam; part: PhotoPart 
 
   return (
     <>
-      <h2>{T.title}</h2>
-      <p className="muted">{T.intro}</p>
-      <Frame part={part} texts={T} />
+      {/* In exam mode only the photo: no intro, no frame (as in the exam room). */}
+      {step !== "exam" && (
+        <>
+          <h2>{T.title}</h2>
+          <p className="muted">{T.intro}</p>
+          <Frame part={part} texts={T} />
+        </>
+      )}
 
       {!topic && (
         <>
@@ -112,6 +118,12 @@ function TopicView({
   const T = texts.topics[topic.key];
   const [shown, setShown] = useState<Set<string>>(new Set()); // questions whose model answer is open
 
+  if (step === "exam") {
+    return (
+      <PhotoExam exam={exam} part={part} texts={texts} topic={topic} onModel={() => onStep("model")} onBack={onBack} />
+    );
+  }
+
   function hearAll(i = 0) {
     if (i >= topic.lines.length) return;
     speak(topic.lines[i].text, exam.target, "story", () => hearAll(i + 1));
@@ -131,9 +143,10 @@ function TopicView({
       {step === "try" && (
         <>
           <p className="card nudge">🎤 {texts.try}</p>
-          <button className="primary" onClick={() => onStep("model")}>
-            {dict.exam.showModel} <span className="arrow">→</span>
+          <button className="primary" onClick={() => onStep("exam")}>
+            🎓 {dict.exam.examMode} <span className="arrow">→</span>
           </button>
+          <button onClick={() => onStep("model")}>{dict.exam.showModel}</button>
         </>
       )}
 

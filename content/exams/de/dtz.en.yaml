@@ -92,6 +92,12 @@ parts:
           q3:
             question: What is different about shopping in your home country?
             answer: Shops are open longer at home, often until late at night.
+          q4:
+            question: "Which do you think is better, the market or the supermarket? Why?"
+            answer: "I think the market is better, because the fruit there is fresher. But the supermarket is cheaper and open longer."
+          q5:
+            question: "Many people shop online today. What do you think about that?"
+            answer: "I like buying clothes online, it is practical. But I prefer buying food in a shop, because I want to see it."
       doctor:
         title: At the doctor
         lines:
@@ -114,6 +120,12 @@ parts:
           q3:
             question: What is it like in your home country when you are ill?
             answer: At home people buy lots of medicine straight from the pharmacy, even without a prescription.
+          q4:
+            question: "What can you do so that you do not have to wait so long at the doctor?"
+            answer: "You should make an appointment early. And if you only need a prescription, you can call in advance."
+          q5:
+            question: "Which system do you think is better: the one in Germany or the one in your home country?"
+            answer: "I think the German system is good, because everything is organised. But you often have to wait a long time for an appointment with a specialist."
       school:
         title: At school
         lines:
@@ -136,3 +148,9 @@ parts:
           q3:
             question: What is important to you at school?
             answer: It is important to me that the children learn German well and find friends.
+          q4:
+            question: "What should parents do so that their children do well at school?"
+            answer: "I think parents should ask every day how school was, and help with the homework."
+          q5:
+            question: "Should children in Germany also learn their mother tongue? Why?"
+            answer: "Yes, I think that is important, because then they can talk to their grandparents and do not forget their culture."

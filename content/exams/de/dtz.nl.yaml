@@ -92,6 +92,12 @@ parts:
           q3:
             question: Wat is er anders bij het boodschappen doen in je land?
             answer: Bij ons zijn de winkels langer open, vaak tot laat in de nacht.
+          q4:
+            question: "Wat vind je beter, de markt of de supermarkt? Waarom?"
+            answer: "Ik vind de markt beter, omdat het fruit daar verser is. Maar de supermarkt is goedkoper en langer open."
+          q5:
+            question: "Veel mensen kopen tegenwoordig op internet. Wat vind je daarvan?"
+            answer: "Kleding koop ik graag online, dat is handig. Maar eten koop ik liever in de winkel, want ik wil het zien."
       doctor:
         title: Bij de dokter
         lines:
@@ -114,6 +120,12 @@ parts:
           q3:
             question: Hoe gaat het in je land als je ziek bent?
             answer: Bij ons koopt men veel medicijnen direct bij de apotheek, ook zonder recept.
+          q4:
+            question: "Wat kun je doen zodat je bij de dokter niet zo lang hoeft te wachten?"
+            answer: "Je moet vroeg een afspraak maken. En als je alleen een recept nodig hebt, kun je van tevoren bellen."
+          q5:
+            question: "Welk systeem vind je beter: dat in Duitsland of dat in je eigen land?"
+            answer: "Ik vind het Duitse systeem goed, omdat alles georganiseerd is. Maar op een afspraak bij de specialist moet je vaak lang wachten."
       school:
         title: Op school
         lines:
@@ -136,3 +148,9 @@ parts:
           q3:
             question: Wat vind jij belangrijk op school?
             answer: Ik vind het belangrijk dat de kinderen goed Duits leren en vrienden vinden.
+          q4:
+            question: "Wat moeten ouders doen zodat hun kinderen het goed doen op school?"
+            answer: "Ik denk dat ouders elke dag moeten vragen hoe het op school was, en moeten helpen met het huiswerk."
+          q5:
+            question: "Moeten kinderen in Duitsland ook hun moedertaal leren? Waarom?"
+            answer: "Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet."

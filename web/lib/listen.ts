@@ -160,3 +160,59 @@ function compare(a: number[], b: number[]): number {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i];
   return 0;
 }
+
+/**
+ * Listen for a longer stretch of speech (talking about a photo for a minute or two). The recognizer stops on its own
+ * after a silence on some phones, so it is started again until `finish()` or the stop function is called; `onEnd`
+ * then gets everything it heard as one text (rough: a mirror of what came across, not a transcript to grade).
+ */
+export function listenLong(language: string, onEnd: (text: string, error: ListenError) => void): StopListening {
+  const Recognizer = recognizer();
+  if (!Recognizer) {
+    onEnd("", "failed");
+    return Object.assign(() => {}, { finish: () => {} });
+  }
+  const parts: string[] = [];
+  let active = true;
+  let error: ListenError = null;
+  let r: Recognition & { continuous: boolean };
+  const start = () => {
+    r = new Recognizer() as Recognition & { continuous: boolean };
+    r.lang = speechTag(language);
+    r.continuous = true;
+    r.interimResults = false;
+    r.maxAlternatives = 1;
+    r.onresult = (e) => {
+      const event = e as unknown as { resultIndex?: number; results: ArrayLike<ArrayLike<{ transcript: string }>> };
+      for (let i = event.resultIndex ?? 0; i < event.results.length; i++) parts.push(event.results[i][0]?.transcript ?? "");
+    };
+    r.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") error = "blocked";
+      else if (e.error !== "no-speech" && e.error !== "aborted") error = "failed";
+    };
+    r.onend = () => {
+      if (active && !error) start();
+      else onEnd(parts.join(" ").trim(), error);
+    };
+    r.start();
+  };
+  start();
+  const stop = () => {
+    active = false;
+    r.onresult = null;
+    r.onend = null;
+    r.abort();
+  };
+  return Object.assign(stop, {
+    finish: () => {
+      active = false;
+      r.stop();
+    },
+  });
+}
+
+/** Which of these words (e.g. weil, denn, deshalb) occur in what the recognizer heard. */
+export function wordsUsed(text: string, wanted: string[], language: string): string[] {
+  const heard = new Set(words(text, language));
+  return wanted.filter((w) => words(w, language).every((part) => heard.has(part)));
+}

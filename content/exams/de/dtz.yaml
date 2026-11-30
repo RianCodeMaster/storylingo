@@ -129,6 +129,14 @@ parts:
   - key: sprechen-2
     kind: photo
     task: Was sehen Sie auf dem Foto? Erzählen Sie bitte.
+    # What the learner may say when they did not understand a question (taught in exam mode).
+    again: Können Sie die Frage bitte wiederholen?
+    # Exam mode: talk about the photo for talk_min..talk_max seconds (stopped at talk_max), then answer two of the
+    # examiner's questions (one A2, one B1), each for at most answer_max seconds.
+    timing: {talk_min: 60, talk_max: 150, answer_max: 45}
+    # Words that make spoken German sound B1 (reasons, consequences, conditions): exam mode shows which ones the
+    # browser heard the learner use. A rough mirror, not a grade.
+    linkers: [weil, denn, deshalb, dass, wenn, obwohl, trotzdem, damit, als]
     # The frame: a model answer goes through these steps in this order.
     steps: [describe, experience, home]
     # Phrases that work for any photo (shown with the steps they belong to).
@@ -184,6 +192,14 @@ parts:
           - key: q3
             text: Was ist beim Einkaufen in Ihrem Heimatland anders?
             answer: Bei uns sind die Geschäfte länger offen, oft bis spät in der Nacht.
+          - key: q4
+            level: B1
+            text: "Was finden Sie besser, den Markt oder den Supermarkt? Warum?"
+            answer: "Ich finde den Markt besser, weil das Obst dort frischer ist. Aber der Supermarkt ist billiger und länger offen."
+          - key: q5
+            level: B1
+            text: "Viele Leute kaufen heute im Internet ein. Was denken Sie darüber?"
+            answer: "Kleidung kaufe ich gern online, das ist praktisch. Aber Lebensmittel kaufe ich lieber im Geschäft, denn ich möchte sie sehen."
       - key: doctor
         picture: >-
           waiting room of a doctor's practice, a young mother sitting on a chair holding a sick little girl on her
@@ -226,6 +242,14 @@ parts:
           - key: q3
             text: Wie ist das in Ihrem Heimatland, wenn man krank ist?
             answer: Bei uns kauft man viele Medikamente direkt in der Apotheke, auch ohne Rezept.
+          - key: q4
+            level: B1
+            text: "Was kann man machen, damit man beim Arzt nicht so lange warten muss?"
+            answer: "Man sollte früh einen Termin machen. Und wenn man nur ein Rezept braucht, kann man vorher anrufen."
+          - key: q5
+            level: B1
+            text: "Welches System finden Sie besser: das in Deutschland oder das in Ihrem Heimatland?"
+            answer: "Ich finde das deutsche System gut, weil alles organisiert ist. Aber auf einen Termin beim Facharzt muss man oft lange warten."
       - key: school
         picture: >-
           a parent-teacher meeting, a teacher and a mother and a father sitting together at one small table in an
@@ -268,3 +292,11 @@ parts:
           - key: q3
             text: Was ist für Sie in der Schule wichtig?
             answer: Für mich ist wichtig, dass die Kinder gut Deutsch lernen und Freunde finden.
+          - key: q4
+            level: B1
+            text: "Was sollten Eltern machen, damit ihre Kinder in der Schule gut sind?"
+            answer: "Ich denke, die Eltern sollten jeden Tag fragen, wie es in der Schule war, und bei den Hausaufgaben helfen."
+          - key: q5
+            level: B1
+            text: "Sollen Kinder in Deutschland auch ihre Muttersprache lernen? Warum?"
+            answer: "Ja, das finde ich wichtig, denn so können sie mit ihren Großeltern sprechen und vergessen ihre Kultur nicht."

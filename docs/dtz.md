@@ -114,6 +114,9 @@ betekent dat:
 - **Teil 2 (foto):** 3 foto's (markt, dokter, school). Eerst het raamwerk, dan per foto: zelf proberen, voorbeeld
   met betekenis, zin voor zin oefenen, vragen van de examinator met voorbeeldantwoord. Nog niet: Plus-slot (gratis
   = eerste foto), meer foto's, Teil 1b (vervolgvragen bij je voorstelling).
+- **Examenstand (Teil 2):** alleen de foto en de stem van de examinator, klok met minimum (1:00, stop op 2:30),
+  opname, daarna één A2- en één B1-vraag (mening, reden). Na afloop: opnames terugluisteren, wat de browser verstond,
+  welke B1-woorden (weil, denn, deshalb …) vielen, zelfcontrole op het raamwerk, dan pas het voorbeeld.
 
 ## 4. Voorgestelde bouwvolgorde
 
