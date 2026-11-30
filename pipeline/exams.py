@@ -316,11 +316,33 @@ class Reading(BaseModel):
 Part = Annotated[Union[SelfIntro, Photo, Plan, Letter, Reading], Alias(discriminator="kind")]
 
 
+class PlanPhase(BaseModel):
+    key: str  # base, train, final: its name and advice are in the app's dictionaries
+    weeks: int  # this phase while more than this many weeks are left
+    basics: int  # percent of the week for words, phrases and stories
+    parts: int  # exam parts to train per week
+
+
+class StudyPlan(BaseModel):
+    basics: dict[Literal["words", "phrases", "stories"], int]
+    phases: list[PlanPhase]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        if sum(self.basics.values()) != 100:
+            raise ValueError("plan: the basics must add up to 100 percent")
+        weeks = [ph.weeks for ph in self.phases]
+        if weeks != sorted(weeks, reverse=True) or weeks[-1] != 0:
+            raise ValueError("plan: phases from most weeks left to 0")
+        return self
+
+
 class Exam(BaseModel):
     id: str
     target: str
     level: str
     and_: str = Alias(alias="and")  # how a list ends: "Arabisch, Englisch und Kurdisch"
+    plan: StudyPlan | None = None
     parts: list[Part]
 
 

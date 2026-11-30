@@ -8,6 +8,15 @@ target: de
 level: B1
 # How a list ends in this language: "Arabisch, Englisch und Kurdisch" (spaces included).
 and: " und "
+# The study plan by exam date (web/components/StudyPlan.tsx). Per phase, chosen by the weeks left (the first whose
+# `weeks` is below the weeks left): the share of the week for the basics (words, phrases, stories: the input every
+# part of the exam needs) and how many exam parts to train that week, in turn; the rest of the week goes to them.
+plan:
+  basics: {words: 40, phrases: 30, stories: 30}  # how the basics' time is split, in percent
+  phases:
+    - {key: base, weeks: 12, basics: 70, parts: 1}  # more than 12 weeks left: lay the foundation
+    - {key: train, weeks: 4, basics: 40, parts: 2}  # 12 to 4 weeks: exam modes
+    - {key: final, weeks: 0, basics: 20, parts: 6}  # the last weeks: every part, mock exams
 parts:
   # Sprechen Teil 1: introduce yourself from keywords on a sheet (about one minute), then one or two questions.
   # The learner fills in their own facts once; the app builds a personal B1 text from the lines below, in this

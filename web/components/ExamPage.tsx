@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EXAMS } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { examProducts, ownedProducts } from "@/lib/products";
@@ -10,6 +10,7 @@ import PhotoTalk from "./PhotoTalk";
 import PlanTalk from "./PlanTalk";
 import ReadingTalk from "./ReadingTalk";
 import SelfIntro from "./SelfIntro";
+import StudyPlan from "./StudyPlan";
 import TopBar from "./TopBar";
 import { Waitlist } from "./Waitlist";
 
@@ -26,6 +27,7 @@ export default function ExamPage({ examId }: { examId: string }) {
   const texts = exam?.texts[edition.base];
   const [open, setOpen] = useState(exam?.parts[0]?.key);
   const [owned, setOwned] = useState<Set<string>>(new Set());
+  const tabs = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     ownedProducts().then(setOwned, () => {});
   }, []);
@@ -37,7 +39,15 @@ export default function ExamPage({ examId }: { examId: string }) {
     <main>
       <TopBar title={texts.name} />
       <p className="muted">{texts.intro}</p>
-      <span className="topic-chips">
+      {/* The week's plan by exam date; an exam part in it opens below. */}
+      <StudyPlan
+        exam={exam}
+        onPart={(key) => {
+          setOpen(key);
+          tabs.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
+      <span className="topic-chips" ref={tabs}>
         {exam.parts.map((p, i) => (
           <button key={p.key} className={p.key === part.key ? "chosen-level" : ""} onClick={() => setOpen(p.key)}>
             {i + 1}. {short(p.key)}

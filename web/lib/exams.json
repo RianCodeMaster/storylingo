@@ -4,6 +4,33 @@
     "target": "de",
     "level": "B1",
     "and": " und ",
+    "plan": {
+      "basics": {
+        "words": 40,
+        "phrases": 30,
+        "stories": 30
+      },
+      "phases": [
+        {
+          "key": "base",
+          "weeks": 12,
+          "basics": 70,
+          "parts": 1
+        },
+        {
+          "key": "train",
+          "weeks": 4,
+          "basics": 40,
+          "parts": 2
+        },
+        {
+          "key": "final",
+          "weeks": 0,
+          "basics": 20,
+          "parts": 6
+        }
+      ]
+    },
     "parts": [
       {
         "key": "sprechen-1",

@@ -518,5 +518,42 @@
     "playing": "Speelt af …",
     "playedOnce": "Al afgespeeld: in het examen hoor je elke tekst maar één keer.",
     "transcript": "Tekst lezen"
+  },
+  "plan": {
+    "title": "Mijn studieplan",
+    "make": "📅 Maak je studieplan",
+    "makeHint": "Vul je examendatum en je uren per week in. Je krijgt elke week een plan: eerst vooral woorden, zinnen en verhalen, en hoe dichter bij het examen, hoe meer examentraining.",
+    "examDate": "Wanneer is je examen?",
+    "hours": "Hoeveel uur per week kun je leren?",
+    "hoursN": "{n} uur",
+    "create": "Maak mijn plan",
+    "weeksLeft": "Nog {n} weken tot je examen ({date})",
+    "oneWeek": "Nog 1 week tot je examen ({date})",
+    "past": "Je examendatum is vandaag of voorbij. Succes! Kies een nieuwe datum als je verder wilt oefenen.",
+    "thisWeek": "Deze week (5 studiedagen)",
+    "perDay": "≈ {n} min per dag",
+    "minutes": "{n} min",
+    "done": "{done} van {total} gedaan deze week",
+    "change": "Plan aanpassen",
+    "private": "Je plan blijft op dit apparaat.",
+    "basics": {
+      "words": "Woorden",
+      "phrases": "Zinnen",
+      "stories": "Verhalen"
+    },
+    "phases": {
+      "base": {
+        "name": "Basis leggen",
+        "text": "Nu vooral woorden, zinnen en verhalen: daarop bouw je alle examendelen. Elke week leer je ook één examendeel kennen."
+      },
+      "train": {
+        "name": "Examentraining",
+        "text": "Je basis staat. Nu twee examendelen per week, in de examenstand: zonder tekst en met de klok."
+      },
+      "final": {
+        "name": "De laatste weken",
+        "text": "Elke week alle delen in de examenstand en de proefexamens lezen en luisteren. De basis houd je bij met herhalen."
+      }
+    }
   }
 }

@@ -217,6 +217,11 @@ export interface Exam {
   target: string;
   level: string;
   and: string;
+  /** The study plan's rules (lib/plan.ts): the basics' split and the phases by weeks left. */
+  plan: {
+    basics: Record<"words" | "phrases" | "stories", number>;
+    phases: { key: string; weeks: number; basics: number; parts: number }[];
+  } | null;
   parts: Part[];
   texts: Record<string, ExamTexts>;
 }

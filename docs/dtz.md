@@ -132,6 +132,10 @@ betekent dat:
 - **Hören:** één complete set (4 delen, 20 vragen, eigen teksten), gebouwd op het leesonderdeel: de browserstem leest
   de teksten voor (elke spreker een eigen stem of toonhoogte), in het proefexamen elk fragment één keer; na het nakijken
   de uitgeschreven tekst en de uitleg. Later eventueel echte stemmen voor de beste sets.
+- **Studieplan op examendatum:** examendatum + uren per week → elke week een plan (minuten voor woorden, zinnen,
+  verhalen en de examendelen van die week, om de beurt) met vinkjes. Drie fases op weken tot het examen (regels in
+  `plan:` van het examenbestand): >12 weken basis leggen (70% basis, 1 deel), 12–4 examentraining (40%, 2 delen),
+  laatste 4 weken alles (20%, alle delen). Alles op het apparaat (`lib/plan.ts`).
 - **Nog te bouwen voor een compleet DTZ:**
   meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 

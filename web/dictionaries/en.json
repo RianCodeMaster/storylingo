@@ -518,5 +518,42 @@
     "playing": "Playing …",
     "playedOnce": "Already played: in the exam you hear every text only once.",
     "transcript": "Read the text"
+  },
+  "plan": {
+    "title": "My study plan",
+    "make": "📅 Make your study plan",
+    "makeHint": "Enter your exam date and your hours a week. Every week you get a plan: first mostly words, phrases and stories, and the closer the exam, the more exam training.",
+    "examDate": "When is your exam?",
+    "hours": "How many hours a week can you study?",
+    "hoursN": "{n} hours",
+    "create": "Make my plan",
+    "weeksLeft": "{n} weeks until your exam ({date})",
+    "oneWeek": "1 week until your exam ({date})",
+    "past": "Your exam date is today or has passed. Good luck! Choose a new date if you want to keep practising.",
+    "thisWeek": "This week (5 study days)",
+    "perDay": "≈ {n} min a day",
+    "minutes": "{n} min",
+    "done": "{done} of {total} done this week",
+    "change": "Change the plan",
+    "private": "Your plan stays on this device.",
+    "basics": {
+      "words": "Words",
+      "phrases": "Phrases",
+      "stories": "Stories"
+    },
+    "phases": {
+      "base": {
+        "name": "Laying the foundation",
+        "text": "Now mostly words, phrases and stories: every part of the exam is built on them. Each week you also get to know one exam part."
+      },
+      "train": {
+        "name": "Exam training",
+        "text": "Your foundation is there. Now two exam parts a week, in exam mode: without text and against the clock."
+      },
+      "final": {
+        "name": "The last weeks",
+        "text": "Every week all parts in exam mode and the reading and listening mock exams. Keep up the basics with review."
+      }
+    }
   }
 }
