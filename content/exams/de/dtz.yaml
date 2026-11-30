@@ -343,6 +343,107 @@ parts:
             text: "Sollen Kinder in Deutschland auch ihre Muttersprache lernen? Warum?"
             answer: "Ja, das finde ich wichtig, denn so können sie mit ihren Großeltern sprechen und vergessen ihre Kultur nicht."
 
+      - key: work
+        picture: >-
+          two colleagues in work clothes having a coffee break at a table in a small factory canteen, one man laughing
+          and one woman holding a cup, a clock on the wall, lockers in the background
+        lines:
+          - {key: d1, step: describe, text: "Auf dem Bild sehe ich zwei Kolleginnen in der Pause."}
+          - {key: d2, step: describe, text: "Sie sitzen an einem Tisch und trinken Kaffee."}
+          - {key: d3, step: describe, text: "Links trägt eine Frau orange Arbeitskleidung, vielleicht arbeitet sie in einer Fabrik."}
+          - {key: d4, step: describe, text: "Beide lachen, ich glaube, sie erzählen sich etwas Lustiges."}
+          - {key: d5, step: describe, text: "Im Hintergrund sieht man eine Uhr und viele Regale mit Tassen."}
+          - {key: e1, step: experience, text: "In meiner Pause trinke ich auch gern einen Kaffee mit meinen Kollegen."}
+          - {key: e2, step: experience, text: "So lerne ich die Kollegen besser kennen, und ich spreche viel Deutsch."}
+          - {key: h1, step: home, text: "In meinem Heimatland sind die Pausen oft länger, und man isst zusammen."}
+          - {key: h2, step: home, text: "In Deutschland ist die Pause kürzer, aber sie ist genau geregelt."}
+        questions:
+          - {key: q1, text: "Was machen Sie in Ihrer Pause?", answer: "In meiner Pause esse ich etwas und trinke einen Tee mit meinen Kollegen."}
+          - {key: q2, text: "Wie lange ist Ihre Pause?", answer: "Meine Pause ist eine halbe Stunde lang, von zwölf bis halb eins."}
+          - {key: q3, text: "Arbeiten Sie gern mit anderen zusammen?", answer: "Ja, sehr gern, weil man zusammen schneller arbeitet und mehr lacht."}
+          - {key: q4, level: B1, text: "Warum ist ein gutes Verhältnis zu den Kollegen wichtig?", answer: "Ich finde das sehr wichtig, denn wir sehen uns jeden Tag. Wenn das Klima gut ist, macht die Arbeit mehr Spaß."}
+          - {key: q5, level: B1, text: "Was würden Sie machen, wenn Sie Streit mit einem Kollegen hätten?", answer: "Ich würde zuerst ruhig mit ihm sprechen. Wenn das nicht hilft, würde ich mit meinem Chef reden."}
+      - key: moving
+        picture: >-
+          a family moving into a new apartment, a father and a mother carrying cardboard boxes into the house, a small
+          girl carrying a little box, a moving van parked in front of the house
+        lines:
+          - {key: d1, step: describe, text: "Auf dem Bild sehe ich eine Familie vor einem Haus."}
+          - {key: d2, step: describe, text: "Der Vater trägt einen großen Karton, ich glaube, die Familie zieht um."}
+          - {key: d3, step: describe, text: "Neben ihm gehen die Mutter und ihre Tochter, sie halten sich fest."}
+          - {key: d4, step: describe, text: "Alle sehen glücklich aus und lachen."}
+          - {key: d5, step: describe, text: "Im Hintergrund sieht man ein Haus aus roten Steinen und einen Zaun. Die Sonne scheint."}
+          - {key: e1, step: experience, text: "Ich bin in Deutschland schon zweimal umgezogen."}
+          - {key: e2, step: experience, text: "Das war viel Arbeit, aber Freunde aus meinem Kurs haben mir geholfen."}
+          - {key: h1, step: home, text: "In meinem Heimatland hilft bei einem Umzug die ganze Familie."}
+          - {key: h2, step: home, text: "In Deutschland bezahlen viele Leute eine Firma oder mieten einen Transporter."}
+        questions:
+          - {key: q1, text: "Wohnen Sie in einer Wohnung oder in einem Haus?", answer: "Ich wohne in einer Wohnung im dritten Stock. Sie hat drei Zimmer und einen Balkon."}
+          - {key: q2, text: "Wer hat Ihnen beim Umzug geholfen?", answer: "Meine Nachbarn und zwei Freunde aus dem Deutschkurs haben mir geholfen."}
+          - {key: q3, text: "Was gefällt Ihnen an Ihrer Wohnung?", answer: "Mir gefällt, dass die Wohnung hell ist und dass die Schule in der Nähe ist."}
+          - {key: q4, level: B1, text: "Warum ist es in Deutschland so schwer, eine Wohnung zu finden?", answer: "Es gibt zu wenige Wohnungen, und die Mieten sind hoch. Außerdem wollen viele Vermieter einen festen Arbeitsvertrag sehen."}
+          - {key: q5, level: B1, text: "Möchten Sie lieber in der Stadt oder auf dem Land wohnen? Warum?", answer: "Ich wohne lieber in der Stadt, weil dort Busse fahren und die Schulen und Ärzte in der Nähe sind."}
+      - key: office
+        picture: >-
+          a waiting area in a public office, people sitting on chairs holding number tickets, a big screen on the wall
+          with numbers, a woman at a small table filling in a form
+        lines:
+          - {key: d1, step: describe, text: "Auf dem Bild sehe ich einen großen Raum, vielleicht in einem Amt."}
+          - {key: d2, step: describe, text: "Viele Leute sitzen auf Stühlen und warten."}
+          - {key: d3, step: describe, text: "Vorne hängt ein großer Bildschirm mit vielen Zahlen."}
+          - {key: d4, step: describe, text: "Links steht eine Frau, sie zeigt auf den Bildschirm und erklärt etwas."}
+          - {key: d5, step: describe, text: "Ich glaube, die Leute warten darauf, dass ihre Nummer kommt."}
+          - {key: e1, step: experience, text: "Ich war auch schon oft im Bürgeramt und bei der Ausländerbehörde."}
+          - {key: e2, step: experience, text: "Man muss dort meistens lange warten, deshalb nehme ich immer etwas zu lesen mit."}
+          - {key: h1, step: home, text: "In meinem Heimatland gibt es oft keine Termine, man steht einfach in einer Schlange."}
+          - {key: h2, step: home, text: "In Deutschland braucht man für fast alles einen Termin und viele Formulare."}
+        questions:
+          - {key: q1, text: "Waren Sie schon einmal im Bürgeramt?", answer: "Ja, ich war im Bürgeramt, weil ich meine neue Adresse anmelden musste."}
+          - {key: q2, text: "Was nehmen Sie zu einem Termin beim Amt mit?", answer: "Ich nehme meinen Pass, meine Aufenthaltserlaubnis und alle Briefe mit."}
+          - {key: q3, text: "Wie machen Sie einen Termin beim Amt?", answer: "Meistens mache ich den Termin im Internet. Manchmal rufe ich auch an."}
+          - {key: q4, level: B1, text: "Was finden Sie schwierig bei den Ämtern in Deutschland?", answer: "Die Briefe sind oft schwer zu verstehen, weil die Sprache sehr kompliziert ist. Deshalb frage ich manchmal bei einer Beratungsstelle."}
+          - {key: q5, level: B1, text: "Was kann man machen, wenn man einen Brief vom Amt nicht versteht?", answer: "Man kann zu einer Beratungsstelle gehen oder Freunde fragen. Man kann auch beim Amt anrufen und um eine Erklärung bitten."}
+      - key: bus
+        picture: >-
+          inside a crowded city bus in the morning, people standing and holding handles, a young man standing up to give
+          his seat to an old woman with a walking stick, the street seen through the windows
+        lines:
+          - {key: d1, step: describe, text: "Auf dem Bild sehe ich einen Bus. Er ist sehr voll."}
+          - {key: d2, step: describe, text: "Viele Leute sitzen, aber viele müssen auch stehen."}
+          - {key: d3, step: describe, text: "In der Mitte steht eine ältere Frau mit einem roten Kopftuch. Sie lächelt."}
+          - {key: d4, step: describe, text: "Ich glaube, die meisten Leute fahren zur Arbeit oder in die Stadt."}
+          - {key: d5, step: describe, text: "Durch die Fenster sieht man die Häuser der Stadt."}
+          - {key: e1, step: experience, text: "Ich fahre jeden Tag mit dem Bus zu meinem Deutschkurs."}
+          - {key: e2, step: experience, text: "Am Morgen ist der Bus auch oft so voll, deshalb fahre ich manchmal früher los."}
+          - {key: h1, step: home, text: "In meinem Heimatland fahren viele Leute mit kleinen Bussen oder mit dem Taxi."}
+          - {key: h2, step: home, text: "In Deutschland fahren die Busse nach einem Fahrplan, und man braucht ein Ticket."}
+        questions:
+          - {key: q1, text: "Wie kommen Sie zu Ihrem Deutschkurs?", answer: "Ich fahre mit dem Bus. Die Fahrt dauert zwanzig Minuten."}
+          - {key: q2, text: "Haben Sie ein Monatsticket?", answer: "Ja, ich habe ein Monatsticket. Das ist billiger als viele einzelne Tickets."}
+          - {key: q3, text: "Fahren Sie auch Fahrrad?", answer: "Im Sommer fahre ich gern Fahrrad, aber im Winter nehme ich lieber den Bus."}
+          - {key: q4, level: B1, text: "Was ist besser: ein eigenes Auto oder Bus und Bahn? Warum?", answer: "In der Stadt finde ich Bus und Bahn besser, weil man keinen Parkplatz suchen muss. Auf dem Land braucht man aber oft ein Auto."}
+          - {key: q5, level: B1, text: "Was sollte man im Bus tun, wenn eine ältere Person keinen Platz hat?", answer: "Man sollte aufstehen und ihr den Platz anbieten. Das ist höflich, und bei uns macht man das auch."}
+      - key: park
+        picture: >-
+          a family picnic in a green city park on a sunny day, a father playing football with his son, a mother and a
+          grandmother sitting on a blanket with food and drinks, trees in the background
+        lines:
+          - {key: d1, step: describe, text: "Auf dem Bild sehe ich vier Leute bei einem Picknick im Park."}
+          - {key: d2, step: describe, text: "Sie sitzen auf einer Decke im Gras und essen zusammen."}
+          - {key: d3, step: describe, text: "Auf der Decke stehen viele Teller mit Obst, Gemüse und Getränken."}
+          - {key: d4, step: describe, text: "Ich glaube, das ist eine Familie: die Großeltern und ihre Kinder."}
+          - {key: d5, step: describe, text: "Im Hintergrund sieht man große Bäume und andere Leute auf Bänken. Das Wetter ist schön."}
+          - {key: e1, step: experience, text: "Im Sommer gehe ich am Wochenende auch gern mit meiner Familie in den Park."}
+          - {key: e2, step: experience, text: "Wir nehmen Essen mit, und die Kinder spielen Fußball."}
+          - {key: h1, step: home, text: "In meinem Heimatland grillt man am Wochenende oft mit der ganzen Familie draußen."}
+          - {key: h2, step: home, text: "In Deutschland darf man nicht überall grillen, nur an bestimmten Plätzen."}
+        questions:
+          - {key: q1, text: "Was machen Sie am Wochenende?", answer: "Am Wochenende schlafe ich lange, und dann gehe ich mit meiner Familie spazieren."}
+          - {key: q2, text: "Gibt es in Ihrer Nähe einen Park?", answer: "Ja, es gibt einen großen Park zehn Minuten von meiner Wohnung entfernt."}
+          - {key: q3, text: "Was essen Sie gern bei einem Picknick?", answer: "Bei einem Picknick esse ich gern Brot, Käse, Obst und Salat."}
+          - {key: q4, level: B1, text: "Warum ist es wichtig, Zeit mit der Familie zu verbringen?", answer: "Ich finde das wichtig, weil man in der Woche wenig Zeit hat. Am Wochenende kann man zusammen reden und sich entspannen."}
+          - {key: q5, level: B1, text: "Was finden Sie besser: Freizeit in der Stadt oder in der Natur?", answer: "Ich bin lieber in der Natur, denn dort ist es ruhig und die Luft ist sauber. Aber im Winter gehe ich gern ins Museum."}
+
   # Sprechen Teil 3: plan something together with the other candidate (about six minutes), from a sheet with the
   # situation and points (the sheet is on the table, so the learner sees it in exam mode too). What counts for B1:
   # making proposals, reacting, saying no with a reason, asking the partner, and deciding together. The app plays
@@ -457,7 +558,7 @@ parts:
   - key: schreiben
     kind: letter
     timing: {minutes: 30}
-    words: 70  # a guideline for the length, not an exam rule
+    words: 60  # a guideline for the length, not an exam rule (the model letters have 64–85 words)
     linkers: [weil, denn, deshalb, dass, wenn, obwohl, trotzdem, damit, aber]
     # Letters a learner's keyboard may not have, as buttons above the text field.
     keys: [ä, ö, ü, ß, Ä, Ö, Ü]
@@ -533,6 +634,96 @@ parts:
           - {key: l5, point: 4, text: "Außerdem möchte ich gern mit Ihnen über seine Noten sprechen. Wann hätten Sie nächste Woche Zeit für ein Gespräch?"}
           - {key: l6, point: 0, text: "Mit freundlichen Grüßen"}
           - {key: l7, point: 0, text: "Leila Haddad"}
+
+      - key: sick
+        register: formal
+        situation: >-
+          Sie sind krank und können morgen nicht zur Arbeit kommen. Schreiben Sie eine E-Mail an Ihre Chefin, Frau
+          Berger.
+        points:
+          - Grund für Ihr Schreiben
+          - Wie lange fehlen Sie?
+          - Krankmeldung vom Arzt
+          - Wer übernimmt Ihre Arbeit?
+        letter:
+          - {key: l1, point: 0, text: "Sehr geehrte Frau Berger,"}
+          - {key: l2, point: 1, text: "leider muss ich Ihnen mitteilen, dass ich krank bin. Ich habe seit gestern Abend Fieber und Halsschmerzen."}
+          - {key: l3, point: 2, text: "Ich kann morgen und wahrscheinlich auch übermorgen nicht zur Arbeit kommen."}
+          - {key: l4, point: 3, text: "Heute Nachmittag gehe ich zum Arzt. Die Krankmeldung schicke ich Ihnen danach sofort."}
+          - {key: l5, point: 4, text: "Mein Kollege Herr Schulz weiß, welche Aufträge noch offen sind. Er kann meine Arbeit diese Woche übernehmen."}
+          - {key: l6, point: 0, text: "Mit freundlichen Grüßen"}
+          - {key: l7, point: 0, text: "Karim Mansour"}
+      - key: noise
+        register: formal
+        situation: >-
+          Die Nachbarn über Ihnen sind seit Wochen nachts sehr laut. Schreiben Sie eine E-Mail an Ihre Hausverwaltung.
+        points:
+          - Grund für Ihr Schreiben
+          - Seit wann gibt es das Problem?
+          - Welche Folgen hat es für Ihre Familie?
+          - Bitte um Hilfe
+        letter:
+          - {key: l1, point: 0, text: "Sehr geehrte Damen und Herren,"}
+          - {key: l2, point: 1, text: "ich wohne in der Bergstraße 14 im zweiten Stock und möchte mich über den Lärm in unserem Haus beschweren."}
+          - {key: l3, point: 2, text: "Seit ungefähr drei Wochen hören die Nachbarn über uns fast jede Nacht bis zwei Uhr laute Musik."}
+          - {key: l4, point: 3, text: "Meine Kinder können deshalb nicht schlafen und sind morgens in der Schule sehr müde."}
+          - {key: l5, point: 4, text: "Ich habe schon mit den Nachbarn gesprochen, aber es hat nichts geändert. Könnten Sie bitte einen Brief an die Nachbarn schreiben?"}
+          - {key: l6, point: 0, text: "Vielen Dank im Voraus."}
+          - {key: l7, point: 0, text: "Mit freundlichen Grüßen"}
+          - {key: l8, point: 0, text: "Fatima Rahimi"}
+      - key: help
+        register: informal
+        situation: >-
+          Sie ziehen nächsten Monat um. Schreiben Sie Ihrem Freund Jonas eine E-Mail und bitten Sie ihn um Hilfe.
+        points:
+          - Wann ist der Umzug?
+          - Warum ziehen Sie um?
+          - Wobei brauchen Sie Hilfe?
+          - Dank und Einladung zum Essen
+        letter:
+          - {key: l1, point: 0, text: "Lieber Jonas,"}
+          - {key: l2, point: 1, text: "wie geht es dir? Ich habe eine gute Nachricht: Am Samstag, dem 15. März, ziehe ich um."}
+          - {key: l3, point: 2, text: "Meine neue Wohnung ist größer und liegt näher an meiner Arbeit, deshalb freue ich mich sehr."}
+          - {key: l4, point: 3, text: "Kannst du mir helfen, die Möbel zu tragen? Ich habe einen Transporter gemietet, aber das Sofa und der Schrank sind sehr schwer."}
+          - {key: l5, point: 4, text: "Als Dankeschön koche ich danach für alle ein syrisches Essen. Du bist herzlich eingeladen!"}
+          - {key: l6, point: 0, text: "Viele Grüße"}
+          - {key: l7, point: 0, text: "Rami"}
+      - key: dentist
+        register: formal
+        situation: >-
+          Sie haben nächste Woche einen Termin bei Ihrem Zahnarzt, Dr. Hoffmann. Sie können aber nicht kommen.
+          Schreiben Sie eine E-Mail an die Praxis.
+        points:
+          - Grund für Ihr Schreiben
+          - Warum können Sie nicht kommen?
+          - Entschuldigung
+          - Bitte um einen neuen Termin
+        letter:
+          - {key: l1, point: 0, text: "Sehr geehrte Damen und Herren,"}
+          - {key: l2, point: 1, text: "ich habe am Dienstag, dem 12. Mai, um 10 Uhr einen Termin bei Dr. Hoffmann. Leider muss ich diesen Termin absagen."}
+          - {key: l3, point: 2, text: "Ich habe eine neue Arbeitsstelle und muss an diesem Tag zu einer Schulung gehen."}
+          - {key: l4, point: 3, text: "Es tut mir leid, dass ich so kurzfristig absage."}
+          - {key: l5, point: 4, text: "Könnten Sie mir bitte einen neuen Termin geben? Am besten passt es mir nachmittags ab 16 Uhr."}
+          - {key: l6, point: 0, text: "Mit freundlichen Grüßen"}
+          - {key: l7, point: 0, text: "Amal Nasser"}
+      - key: dinner
+        register: informal
+        situation: >-
+          Ihre Kollegin Lisa hat Sie am Samstag zum Abendessen eingeladen. Sie kommen gern. Schreiben Sie Lisa eine
+          E-Mail.
+        points:
+          - Dank für die Einladung
+          - Was bringen Sie mit?
+          - Wer kommt noch?
+          - Frage nach der Adresse
+        letter:
+          - {key: l1, point: 0, text: "Liebe Lisa,"}
+          - {key: l2, point: 1, text: "vielen Dank für deine Einladung zum Abendessen am Samstag! Ich komme sehr gern."}
+          - {key: l3, point: 2, text: "Soll ich etwas mitbringen? Ich kann zum Beispiel einen Nachtisch machen, ich backe nämlich sehr gern."}
+          - {key: l4, point: 3, text: "Wer kommt denn noch? Kommen auch die anderen Kollegen aus unserem Team?"}
+          - {key: l5, point: 4, text: "Kannst du mir bitte noch deine Adresse schicken? Ich war noch nie bei dir und finde den Weg sonst nicht."}
+          - {key: l6, point: 0, text: "Bis Samstag und liebe Grüße"}
+          - {key: l7, point: 0, text: "Nour"}
 
   # Lesen: five sections in the exam's format (wayfinding list, small ads, short news, a longer leaflet, a formal
   # letter with gaps), 25 items in 45 minutes. Items are numbered through the whole part, as on the answer sheet.

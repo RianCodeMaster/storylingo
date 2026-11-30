@@ -136,6 +136,9 @@ betekent dat:
   verhalen en de examendelen van die week, om de beurt) met vinkjes. Drie fases op weken tot het examen (regels in
   `plan:` van het examenbestand): >12 weken basis leggen (70% basis, 1 deel), 12–4 examentraining (40%, 2 delen),
   laatste 4 weken alles (20%, alle delen). Alles op het apparaat (`lib/plan.ts`).
+- **Uitbreiding 1 (30 nov):** foto's 3 → 8 (werk, verhuizen, instantie, bus, park) en brieven 3 → 8 (ziekmelding,
+  klacht over lawaai, vriend om hulp vragen, afspraak afzeggen, uitnodiging aannemen). Richtlijn brief 60 woorden.
+  Volgende: planopdrachten, meer lees- en luistersets (dan eerst 'sets' binnen één onderdeel), B1-verhalen.
 - **Nog te bouwen voor een compleet DTZ:**
   meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 

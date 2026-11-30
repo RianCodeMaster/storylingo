@@ -173,6 +173,96 @@ parts:
           q5:
             question: "Moeten kinderen in Duitsland ook hun moedertaal leren? Waarom?"
             answer: "Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet."
+      work:
+        title: Pauze op het werk
+        lines:
+          d1: "Op de foto zie ik twee collega's in de pauze."
+          d2: "Ze zitten aan een tafel en drinken koffie."
+          d3: "Links draagt een vrouw oranje werkkleding, misschien werkt ze in een fabriek."
+          d4: "Ze lachen allebei, ik denk dat ze elkaar iets grappigs vertellen."
+          d5: "Op de achtergrond zie je een klok en veel planken met kopjes."
+          e1: "In mijn pauze drink ik ook graag een kop koffie met mijn collega's."
+          e2: "Zo leer ik mijn collega's beter kennen, en ik spreek veel Duits."
+          h1: "In mijn land zijn de pauzes vaak langer, en men eet samen."
+          h2: "In Duitsland is de pauze korter, maar hij is precies geregeld."
+        questions:
+          q1: {question: "Wat doe je in je pauze?", answer: "In mijn pauze eet ik iets en drink ik thee met mijn collega's."}
+          q2: {question: "Hoe lang is je pauze?", answer: "Mijn pauze duurt een half uur, van twaalf tot half een."}
+          q3: {question: "Werk je graag samen met anderen?", answer: "Ja, heel graag, omdat je samen sneller werkt en meer lacht."}
+          q4: {question: "Waarom is een goede band met je collega's belangrijk?", answer: "Dat vind ik heel belangrijk, want we zien elkaar elke dag. Als de sfeer goed is, is het werk leuker."}
+          q5: {question: "Wat zou je doen als je ruzie had met een collega?", answer: "Ik zou eerst rustig met hem praten. Als dat niet helpt, zou ik met mijn baas praten."}
+      moving:
+        title: Verhuizen
+        lines:
+          d1: "Op de foto zie ik een gezin voor een huis."
+          d2: "De vader draagt een grote doos, ik denk dat het gezin verhuist."
+          d3: "Naast hem lopen de moeder en haar dochter, ze houden elkaar vast."
+          d4: "Iedereen ziet er blij uit en lacht."
+          d5: "Op de achtergrond zie je een huis van rode stenen en een hek. De zon schijnt."
+          e1: "Ik ben in Duitsland al twee keer verhuisd."
+          e2: "Dat was veel werk, maar vrienden van mijn cursus hebben me geholpen."
+          h1: "In mijn land helpt bij een verhuizing de hele familie."
+          h2: "In Duitsland betalen veel mensen een bedrijf of huren ze een bestelbus."
+        questions:
+          q1: {question: "Woon je in een appartement of in een huis?", answer: "Ik woon in een appartement op de derde verdieping. Het heeft drie kamers en een balkon."}
+          q2: {question: "Wie heeft je geholpen met verhuizen?", answer: "Mijn buren en twee vrienden van de Duitse cursus hebben me geholpen."}
+          q3: {question: "Wat vind je fijn aan je woning?", answer: "Ik vind het fijn dat de woning licht is en dat de school dichtbij is."}
+          q4: {question: "Waarom is het in Duitsland zo moeilijk om een woning te vinden?", answer: "Er zijn te weinig woningen, en de huren zijn hoog. Bovendien willen veel verhuurders een vast arbeidscontract zien."}
+          q5: {question: "Woon je liever in de stad of op het platteland? Waarom?", answer: "Ik woon liever in de stad, omdat daar bussen rijden en de scholen en dokters dichtbij zijn."}
+      office:
+        title: Bij de gemeente
+        lines:
+          d1: "Op de foto zie ik een grote ruimte, misschien bij een overheidsloket."
+          d2: "Veel mensen zitten op stoelen en wachten."
+          d3: "Vooraan hangt een groot scherm met veel nummers."
+          d4: "Links staat een vrouw, ze wijst naar het scherm en legt iets uit."
+          d5: "Ik denk dat de mensen wachten tot hun nummer komt."
+          e1: "Ik ben ook al vaak bij het Bürgeramt en bij de vreemdelingendienst geweest."
+          e2: "Je moet daar meestal lang wachten, daarom neem ik altijd iets te lezen mee."
+          h1: "In mijn land zijn er vaak geen afspraken, je staat gewoon in een rij."
+          h2: "In Duitsland heb je voor bijna alles een afspraak en veel formulieren nodig."
+        questions:
+          q1: {question: "Ben je al eens bij het Bürgeramt geweest?", answer: "Ja, ik was bij het Bürgeramt, omdat ik mijn nieuwe adres moest doorgeven."}
+          q2: {question: "Wat neem je mee naar een afspraak bij een instantie?", answer: "Ik neem mijn paspoort, mijn verblijfsvergunning en alle brieven mee."}
+          q3: {question: "Hoe maak je een afspraak bij een instantie?", answer: "Meestal maak ik de afspraak op internet. Soms bel ik ook."}
+          q4: {question: "Wat vind je moeilijk aan de instanties in Duitsland?", answer: "De brieven zijn vaak moeilijk te begrijpen, omdat de taal heel ingewikkeld is. Daarom vraag ik soms hulp bij een adviesbureau."}
+          q5: {question: "Wat kun je doen als je een brief van een instantie niet begrijpt?", answer: "Je kunt naar een adviesbureau gaan of vrienden vragen. Je kunt ook de instantie bellen en om uitleg vragen."}
+      bus:
+        title: In de bus
+        lines:
+          d1: "Op de foto zie ik een bus. Hij is heel vol."
+          d2: "Veel mensen zitten, maar veel mensen moeten ook staan."
+          d3: "In het midden staat een oudere vrouw met een rode hoofddoek. Ze glimlacht."
+          d4: "Ik denk dat de meeste mensen naar hun werk of naar de stad gaan."
+          d5: "Door de ramen zie je de huizen van de stad."
+          e1: "Ik ga elke dag met de bus naar mijn Duitse cursus."
+          e2: "'s Ochtends is de bus ook vaak zo vol, daarom vertrek ik soms eerder."
+          h1: "In mijn land reizen veel mensen met kleine busjes of met de taxi."
+          h2: "In Duitsland rijden de bussen volgens een dienstregeling, en je hebt een kaartje nodig."
+        questions:
+          q1: {question: "Hoe kom je naar je Duitse cursus?", answer: "Ik ga met de bus. De rit duurt twintig minuten."}
+          q2: {question: "Heb je een maandkaart?", answer: "Ja, ik heb een maandkaart. Dat is goedkoper dan veel losse kaartjes."}
+          q3: {question: "Fiets je ook?", answer: "In de zomer fiets ik graag, maar in de winter neem ik liever de bus."}
+          q4: {question: "Wat is beter: een eigen auto of bus en trein? Waarom?", answer: "In de stad vind ik bus en trein beter, omdat je geen parkeerplaats hoeft te zoeken. Op het platteland heb je wel vaak een auto nodig."}
+          q5: {question: "Wat moet je in de bus doen als een ouder persoon geen plaats heeft?", answer: "Je moet opstaan en je plaats aanbieden. Dat is beleefd, en bij ons doet men dat ook."}
+      park:
+        title: In het park
+        lines:
+          d1: "Op de foto zie ik vier mensen bij een picknick in het park."
+          d2: "Ze zitten op een kleed in het gras en eten samen."
+          d3: "Op het kleed staan veel borden met fruit, groente en drinken."
+          d4: "Ik denk dat het een familie is: de grootouders en hun kinderen."
+          d5: "Op de achtergrond zie je grote bomen en andere mensen op bankjes. Het weer is mooi."
+          e1: "In de zomer ga ik in het weekend ook graag met mijn familie naar het park."
+          e2: "We nemen eten mee, en de kinderen voetballen."
+          h1: "In mijn land barbecuet men in het weekend vaak buiten met de hele familie."
+          h2: "In Duitsland mag je niet overal barbecueën, alleen op bepaalde plekken."
+        questions:
+          q1: {question: "Wat doe je in het weekend?", answer: "In het weekend slaap ik lang, en dan ga ik met mijn familie wandelen."}
+          q2: {question: "Is er bij jou in de buurt een park?", answer: "Ja, er is een groot park op tien minuten van mijn woning."}
+          q3: {question: "Wat eet je graag bij een picknick?", answer: "Bij een picknick eet ik graag brood, kaas, fruit en salade."}
+          q4: {question: "Waarom is het belangrijk om tijd met je familie door te brengen?", answer: "Dat vind ik belangrijk, omdat je door de week weinig tijd hebt. In het weekend kun je samen praten en ontspannen."}
+          q5: {question: "Wat vind je beter: vrije tijd in de stad of in de natuur?", answer: "Ik ben liever in de natuur, want daar is het rustig en de lucht is schoon. Maar in de winter ga ik graag naar een museum."}
   sprechen-3:
     title: "Spreken – deel 3: samen iets plannen"
     intro: >-
@@ -348,6 +438,67 @@ parts:
           l5: Verder wil ik graag met u over zijn cijfers praten. Wanneer heeft u volgende week tijd voor een gesprek?
           l6: Met vriendelijke groet
           l7: Leila Haddad
+      sick:
+        title: Je ziek melden
+        situation: "Je bent ziek en kunt morgen niet werken. Schrijf een e-mail aan je leidinggevende, mevrouw Berger."
+        points: ["Waarom je schrijft", "Hoe lang ben je afwezig?", "Ziekmelding van de dokter", "Wie neemt je werk over?"]
+        letter:
+          l1: "Geachte mevrouw Berger,"
+          l2: "helaas moet ik u laten weten dat ik ziek ben. Ik heb sinds gisteravond koorts en keelpijn."
+          l3: "Ik kan morgen en waarschijnlijk ook overmorgen niet komen werken."
+          l4: "Vanmiddag ga ik naar de dokter. De ziekmelding stuur ik u daarna meteen."
+          l5: "Mijn collega meneer Schulz weet welke opdrachten nog open staan. Hij kan deze week mijn werk overnemen."
+          l6: "Met vriendelijke groet"
+          l7: "Karim Mansour"
+      noise:
+        title: Klacht over geluidsoverlast
+        situation: "De buren boven je maken al weken 's nachts veel lawaai. Schrijf een e-mail aan je beheerder."
+        points: ["Waarom je schrijft", "Sinds wanneer is er een probleem?", "Wat zijn de gevolgen voor je gezin?", "Vragen om hulp"]
+        letter:
+          l1: "Geachte dames en heren,"
+          l2: "ik woon in de Bergstraße 14 op de tweede verdieping en wil een klacht indienen over het lawaai in ons huis."
+          l3: "Sinds ongeveer drie weken draaien de buren boven ons bijna elke nacht tot twee uur harde muziek."
+          l4: "Mijn kinderen kunnen daardoor niet slapen en zijn 's ochtends op school erg moe."
+          l5: "Ik heb al met de buren gepraat, maar er is niets veranderd. Zou u alstublieft een brief aan de buren kunnen schrijven?"
+          l6: "Alvast hartelijk dank."
+          l7: "Met vriendelijke groet"
+          l8: "Fatima Rahimi"
+      help:
+        title: Een vriend om hulp vragen
+        situation: "Je verhuist volgende maand. Schrijf je vriend Jonas een e-mail en vraag hem om hulp."
+        points: ["Wanneer is de verhuizing?", "Waarom verhuis je?", "Waarmee heb je hulp nodig?", "Bedanken en uitnodigen om te eten"]
+        letter:
+          l1: "Beste Jonas,"
+          l2: "hoe gaat het met je? Ik heb goed nieuws: op zaterdag 15 maart verhuis ik."
+          l3: "Mijn nieuwe woning is groter en dichter bij mijn werk, daarom ben ik heel blij."
+          l4: "Kun je me helpen de meubels te dragen? Ik heb een bestelbus gehuurd, maar de bank en de kast zijn heel zwaar."
+          l5: "Als bedankje kook ik daarna voor iedereen een Syrische maaltijd. Je bent van harte uitgenodigd!"
+          l6: "Groetjes"
+          l7: "Rami"
+      dentist:
+        title: Een afspraak afzeggen
+        situation: "Je hebt volgende week een afspraak bij je tandarts, dokter Hoffmann. Maar je kunt niet komen. Schrijf een e-mail aan de praktijk."
+        points: ["Waarom je schrijft", "Waarom kun je niet komen?", "Excuses", "Vragen om een nieuwe afspraak"]
+        letter:
+          l1: "Geachte dames en heren,"
+          l2: "ik heb op dinsdag 12 mei om 10 uur een afspraak bij dokter Hoffmann. Helaas moet ik deze afspraak afzeggen."
+          l3: "Ik heb een nieuwe baan en moet die dag naar een training."
+          l4: "Het spijt me dat ik zo kort van tevoren afzeg."
+          l5: "Zou u mij alstublieft een nieuwe afspraak kunnen geven? Het beste komt het mij uit 's middags vanaf 16 uur."
+          l6: "Met vriendelijke groet"
+          l7: "Amal Nasser"
+      dinner:
+        title: Een uitnodiging aannemen
+        situation: "Je collega Lisa heeft je zaterdag uitgenodigd voor het avondeten. Je komt graag. Schrijf Lisa een e-mail."
+        points: ["Bedanken voor de uitnodiging", "Wat neem je mee?", "Wie komt er nog meer?", "Vragen naar het adres"]
+        letter:
+          l1: "Lieve Lisa,"
+          l2: "hartelijk dank voor je uitnodiging voor het avondeten op zaterdag! Ik kom heel graag."
+          l3: "Zal ik iets meenemen? Ik kan bijvoorbeeld een toetje maken, ik bak namelijk heel graag."
+          l4: "Wie komt er nog meer? Komen de andere collega's van ons team ook?"
+          l5: "Kun je me nog je adres sturen? Ik ben nog nooit bij je geweest en vind de weg anders niet."
+          l6: "Tot zaterdag en lieve groetjes"
+          l7: "Nour"
   lesen:
     title: "Lezen: vijf soorten teksten"
     intro: >-

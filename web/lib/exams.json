@@ -828,6 +828,421 @@
                 "answer": "Ja, das finde ich wichtig, denn so können sie mit ihren Großeltern sprechen und vergessen ihre Kultur nicht."
               }
             ]
+          },
+          {
+            "key": "work",
+            "picture": "two colleagues in work clothes having a coffee break at a table in a small factory canteen, one man laughing and one woman holding a cup, a clock on the wall, lockers in the background",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich zwei Kolleginnen in der Pause."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Sie sitzen an einem Tisch und trinken Kaffee."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "Links trägt eine Frau orange Arbeitskleidung, vielleicht arbeitet sie in einer Fabrik."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Beide lachen, ich glaube, sie erzählen sich etwas Lustiges."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Im Hintergrund sieht man eine Uhr und viele Regale mit Tassen."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "In meiner Pause trinke ich auch gern einen Kaffee mit meinen Kollegen."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "So lerne ich die Kollegen besser kennen, und ich spreche viel Deutsch."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland sind die Pausen oft länger, und man isst zusammen."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "In Deutschland ist die Pause kürzer, aber sie ist genau geregelt."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "level": "A2",
+                "text": "Was machen Sie in Ihrer Pause?",
+                "answer": "In meiner Pause esse ich etwas und trinke einen Tee mit meinen Kollegen."
+              },
+              {
+                "key": "q2",
+                "level": "A2",
+                "text": "Wie lange ist Ihre Pause?",
+                "answer": "Meine Pause ist eine halbe Stunde lang, von zwölf bis halb eins."
+              },
+              {
+                "key": "q3",
+                "level": "A2",
+                "text": "Arbeiten Sie gern mit anderen zusammen?",
+                "answer": "Ja, sehr gern, weil man zusammen schneller arbeitet und mehr lacht."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Warum ist ein gutes Verhältnis zu den Kollegen wichtig?",
+                "answer": "Ich finde das sehr wichtig, denn wir sehen uns jeden Tag. Wenn das Klima gut ist, macht die Arbeit mehr Spaß."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Was würden Sie machen, wenn Sie Streit mit einem Kollegen hätten?",
+                "answer": "Ich würde zuerst ruhig mit ihm sprechen. Wenn das nicht hilft, würde ich mit meinem Chef reden."
+              }
+            ]
+          },
+          {
+            "key": "moving",
+            "picture": "a family moving into a new apartment, a father and a mother carrying cardboard boxes into the house, a small girl carrying a little box, a moving van parked in front of the house",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich eine Familie vor einem Haus."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Der Vater trägt einen großen Karton, ich glaube, die Familie zieht um."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "Neben ihm gehen die Mutter und ihre Tochter, sie halten sich fest."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Alle sehen glücklich aus und lachen."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Im Hintergrund sieht man ein Haus aus roten Steinen und einen Zaun. Die Sonne scheint."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Ich bin in Deutschland schon zweimal umgezogen."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Das war viel Arbeit, aber Freunde aus meinem Kurs haben mir geholfen."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland hilft bei einem Umzug die ganze Familie."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "In Deutschland bezahlen viele Leute eine Firma oder mieten einen Transporter."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "level": "A2",
+                "text": "Wohnen Sie in einer Wohnung oder in einem Haus?",
+                "answer": "Ich wohne in einer Wohnung im dritten Stock. Sie hat drei Zimmer und einen Balkon."
+              },
+              {
+                "key": "q2",
+                "level": "A2",
+                "text": "Wer hat Ihnen beim Umzug geholfen?",
+                "answer": "Meine Nachbarn und zwei Freunde aus dem Deutschkurs haben mir geholfen."
+              },
+              {
+                "key": "q3",
+                "level": "A2",
+                "text": "Was gefällt Ihnen an Ihrer Wohnung?",
+                "answer": "Mir gefällt, dass die Wohnung hell ist und dass die Schule in der Nähe ist."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Warum ist es in Deutschland so schwer, eine Wohnung zu finden?",
+                "answer": "Es gibt zu wenige Wohnungen, und die Mieten sind hoch. Außerdem wollen viele Vermieter einen festen Arbeitsvertrag sehen."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Möchten Sie lieber in der Stadt oder auf dem Land wohnen? Warum?",
+                "answer": "Ich wohne lieber in der Stadt, weil dort Busse fahren und die Schulen und Ärzte in der Nähe sind."
+              }
+            ]
+          },
+          {
+            "key": "office",
+            "picture": "a waiting area in a public office, people sitting on chairs holding number tickets, a big screen on the wall with numbers, a woman at a small table filling in a form",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich einen großen Raum, vielleicht in einem Amt."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Viele Leute sitzen auf Stühlen und warten."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "Vorne hängt ein großer Bildschirm mit vielen Zahlen."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Links steht eine Frau, sie zeigt auf den Bildschirm und erklärt etwas."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Ich glaube, die Leute warten darauf, dass ihre Nummer kommt."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Ich war auch schon oft im Bürgeramt und bei der Ausländerbehörde."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Man muss dort meistens lange warten, deshalb nehme ich immer etwas zu lesen mit."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland gibt es oft keine Termine, man steht einfach in einer Schlange."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "In Deutschland braucht man für fast alles einen Termin und viele Formulare."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "level": "A2",
+                "text": "Waren Sie schon einmal im Bürgeramt?",
+                "answer": "Ja, ich war im Bürgeramt, weil ich meine neue Adresse anmelden musste."
+              },
+              {
+                "key": "q2",
+                "level": "A2",
+                "text": "Was nehmen Sie zu einem Termin beim Amt mit?",
+                "answer": "Ich nehme meinen Pass, meine Aufenthaltserlaubnis und alle Briefe mit."
+              },
+              {
+                "key": "q3",
+                "level": "A2",
+                "text": "Wie machen Sie einen Termin beim Amt?",
+                "answer": "Meistens mache ich den Termin im Internet. Manchmal rufe ich auch an."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Was finden Sie schwierig bei den Ämtern in Deutschland?",
+                "answer": "Die Briefe sind oft schwer zu verstehen, weil die Sprache sehr kompliziert ist. Deshalb frage ich manchmal bei einer Beratungsstelle."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Was kann man machen, wenn man einen Brief vom Amt nicht versteht?",
+                "answer": "Man kann zu einer Beratungsstelle gehen oder Freunde fragen. Man kann auch beim Amt anrufen und um eine Erklärung bitten."
+              }
+            ]
+          },
+          {
+            "key": "bus",
+            "picture": "inside a crowded city bus in the morning, people standing and holding handles, a young man standing up to give his seat to an old woman with a walking stick, the street seen through the windows",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich einen Bus. Er ist sehr voll."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Viele Leute sitzen, aber viele müssen auch stehen."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "In der Mitte steht eine ältere Frau mit einem roten Kopftuch. Sie lächelt."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Ich glaube, die meisten Leute fahren zur Arbeit oder in die Stadt."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Durch die Fenster sieht man die Häuser der Stadt."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Ich fahre jeden Tag mit dem Bus zu meinem Deutschkurs."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Am Morgen ist der Bus auch oft so voll, deshalb fahre ich manchmal früher los."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland fahren viele Leute mit kleinen Bussen oder mit dem Taxi."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "In Deutschland fahren die Busse nach einem Fahrplan, und man braucht ein Ticket."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "level": "A2",
+                "text": "Wie kommen Sie zu Ihrem Deutschkurs?",
+                "answer": "Ich fahre mit dem Bus. Die Fahrt dauert zwanzig Minuten."
+              },
+              {
+                "key": "q2",
+                "level": "A2",
+                "text": "Haben Sie ein Monatsticket?",
+                "answer": "Ja, ich habe ein Monatsticket. Das ist billiger als viele einzelne Tickets."
+              },
+              {
+                "key": "q3",
+                "level": "A2",
+                "text": "Fahren Sie auch Fahrrad?",
+                "answer": "Im Sommer fahre ich gern Fahrrad, aber im Winter nehme ich lieber den Bus."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Was ist besser: ein eigenes Auto oder Bus und Bahn? Warum?",
+                "answer": "In der Stadt finde ich Bus und Bahn besser, weil man keinen Parkplatz suchen muss. Auf dem Land braucht man aber oft ein Auto."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Was sollte man im Bus tun, wenn eine ältere Person keinen Platz hat?",
+                "answer": "Man sollte aufstehen und ihr den Platz anbieten. Das ist höflich, und bei uns macht man das auch."
+              }
+            ]
+          },
+          {
+            "key": "park",
+            "picture": "a family picnic in a green city park on a sunny day, a father playing football with his son, a mother and a grandmother sitting on a blanket with food and drinks, trees in the background",
+            "lines": [
+              {
+                "key": "d1",
+                "step": "describe",
+                "text": "Auf dem Bild sehe ich vier Leute bei einem Picknick im Park."
+              },
+              {
+                "key": "d2",
+                "step": "describe",
+                "text": "Sie sitzen auf einer Decke im Gras und essen zusammen."
+              },
+              {
+                "key": "d3",
+                "step": "describe",
+                "text": "Auf der Decke stehen viele Teller mit Obst, Gemüse und Getränken."
+              },
+              {
+                "key": "d4",
+                "step": "describe",
+                "text": "Ich glaube, das ist eine Familie: die Großeltern und ihre Kinder."
+              },
+              {
+                "key": "d5",
+                "step": "describe",
+                "text": "Im Hintergrund sieht man große Bäume und andere Leute auf Bänken. Das Wetter ist schön."
+              },
+              {
+                "key": "e1",
+                "step": "experience",
+                "text": "Im Sommer gehe ich am Wochenende auch gern mit meiner Familie in den Park."
+              },
+              {
+                "key": "e2",
+                "step": "experience",
+                "text": "Wir nehmen Essen mit, und die Kinder spielen Fußball."
+              },
+              {
+                "key": "h1",
+                "step": "home",
+                "text": "In meinem Heimatland grillt man am Wochenende oft mit der ganzen Familie draußen."
+              },
+              {
+                "key": "h2",
+                "step": "home",
+                "text": "In Deutschland darf man nicht überall grillen, nur an bestimmten Plätzen."
+              }
+            ],
+            "questions": [
+              {
+                "key": "q1",
+                "level": "A2",
+                "text": "Was machen Sie am Wochenende?",
+                "answer": "Am Wochenende schlafe ich lange, und dann gehe ich mit meiner Familie spazieren."
+              },
+              {
+                "key": "q2",
+                "level": "A2",
+                "text": "Gibt es in Ihrer Nähe einen Park?",
+                "answer": "Ja, es gibt einen großen Park zehn Minuten von meiner Wohnung entfernt."
+              },
+              {
+                "key": "q3",
+                "level": "A2",
+                "text": "Was essen Sie gern bei einem Picknick?",
+                "answer": "Bei einem Picknick esse ich gern Brot, Käse, Obst und Salat."
+              },
+              {
+                "key": "q4",
+                "level": "B1",
+                "text": "Warum ist es wichtig, Zeit mit der Familie zu verbringen?",
+                "answer": "Ich finde das wichtig, weil man in der Woche wenig Zeit hat. Am Wochenende kann man zusammen reden und sich entspannen."
+              },
+              {
+                "key": "q5",
+                "level": "B1",
+                "text": "Was finden Sie besser: Freizeit in der Stadt oder in der Natur?",
+                "answer": "Ich bin lieber in der Natur, denn dort ist es ruhig und die Luft ist sauber. Aber im Winter gehe ich gern ins Museum."
+              }
+            ]
           }
         ]
       },
@@ -1061,7 +1476,7 @@
         "timing": {
           "minutes": 30
         },
-        "words": 70,
+        "words": 60,
         "linkers": [
           "weil",
           "denn",
@@ -1310,6 +1725,251 @@
                 "key": "l7",
                 "point": 0,
                 "text": "Leila Haddad"
+              }
+            ]
+          },
+          {
+            "key": "sick",
+            "register": "formal",
+            "situation": "Sie sind krank und können morgen nicht zur Arbeit kommen. Schreiben Sie eine E-Mail an Ihre Chefin, Frau Berger.",
+            "points": [
+              "Grund für Ihr Schreiben",
+              "Wie lange fehlen Sie?",
+              "Krankmeldung vom Arzt",
+              "Wer übernimmt Ihre Arbeit?"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Sehr geehrte Frau Berger,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "leider muss ich Ihnen mitteilen, dass ich krank bin. Ich habe seit gestern Abend Fieber und Halsschmerzen."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Ich kann morgen und wahrscheinlich auch übermorgen nicht zur Arbeit kommen."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Heute Nachmittag gehe ich zum Arzt. Die Krankmeldung schicke ich Ihnen danach sofort."
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Mein Kollege Herr Schulz weiß, welche Aufträge noch offen sind. Er kann meine Arbeit diese Woche übernehmen."
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Mit freundlichen Grüßen"
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Karim Mansour"
+              }
+            ]
+          },
+          {
+            "key": "noise",
+            "register": "formal",
+            "situation": "Die Nachbarn über Ihnen sind seit Wochen nachts sehr laut. Schreiben Sie eine E-Mail an Ihre Hausverwaltung.",
+            "points": [
+              "Grund für Ihr Schreiben",
+              "Seit wann gibt es das Problem?",
+              "Welche Folgen hat es für Ihre Familie?",
+              "Bitte um Hilfe"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Sehr geehrte Damen und Herren,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "ich wohne in der Bergstraße 14 im zweiten Stock und möchte mich über den Lärm in unserem Haus beschweren."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Seit ungefähr drei Wochen hören die Nachbarn über uns fast jede Nacht bis zwei Uhr laute Musik."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Meine Kinder können deshalb nicht schlafen und sind morgens in der Schule sehr müde."
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Ich habe schon mit den Nachbarn gesprochen, aber es hat nichts geändert. Könnten Sie bitte einen Brief an die Nachbarn schreiben?"
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Vielen Dank im Voraus."
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Mit freundlichen Grüßen"
+              },
+              {
+                "key": "l8",
+                "point": 0,
+                "text": "Fatima Rahimi"
+              }
+            ]
+          },
+          {
+            "key": "help",
+            "register": "informal",
+            "situation": "Sie ziehen nächsten Monat um. Schreiben Sie Ihrem Freund Jonas eine E-Mail und bitten Sie ihn um Hilfe.",
+            "points": [
+              "Wann ist der Umzug?",
+              "Warum ziehen Sie um?",
+              "Wobei brauchen Sie Hilfe?",
+              "Dank und Einladung zum Essen"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Lieber Jonas,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "wie geht es dir? Ich habe eine gute Nachricht: Am Samstag, dem 15. März, ziehe ich um."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Meine neue Wohnung ist größer und liegt näher an meiner Arbeit, deshalb freue ich mich sehr."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Kannst du mir helfen, die Möbel zu tragen? Ich habe einen Transporter gemietet, aber das Sofa und der Schrank sind sehr schwer."
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Als Dankeschön koche ich danach für alle ein syrisches Essen. Du bist herzlich eingeladen!"
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Viele Grüße"
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Rami"
+              }
+            ]
+          },
+          {
+            "key": "dentist",
+            "register": "formal",
+            "situation": "Sie haben nächste Woche einen Termin bei Ihrem Zahnarzt, Dr. Hoffmann. Sie können aber nicht kommen. Schreiben Sie eine E-Mail an die Praxis.",
+            "points": [
+              "Grund für Ihr Schreiben",
+              "Warum können Sie nicht kommen?",
+              "Entschuldigung",
+              "Bitte um einen neuen Termin"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Sehr geehrte Damen und Herren,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "ich habe am Dienstag, dem 12. Mai, um 10 Uhr einen Termin bei Dr. Hoffmann. Leider muss ich diesen Termin absagen."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Ich habe eine neue Arbeitsstelle und muss an diesem Tag zu einer Schulung gehen."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Es tut mir leid, dass ich so kurzfristig absage."
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Könnten Sie mir bitte einen neuen Termin geben? Am besten passt es mir nachmittags ab 16 Uhr."
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Mit freundlichen Grüßen"
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Amal Nasser"
+              }
+            ]
+          },
+          {
+            "key": "dinner",
+            "register": "informal",
+            "situation": "Ihre Kollegin Lisa hat Sie am Samstag zum Abendessen eingeladen. Sie kommen gern. Schreiben Sie Lisa eine E-Mail.",
+            "points": [
+              "Dank für die Einladung",
+              "Was bringen Sie mit?",
+              "Wer kommt noch?",
+              "Frage nach der Adresse"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Liebe Lisa,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "vielen Dank für deine Einladung zum Abendessen am Samstag! Ich komme sehr gern."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Soll ich etwas mitbringen? Ich kann zum Beispiel einen Nachtisch machen, ich backe nämlich sehr gern."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Wer kommt denn noch? Kommen auch die anderen Kollegen aus unserem Team?"
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Kannst du mir bitte noch deine Adresse schicken? Ich war noch nie bei dir und finde den Weg sonst nicht."
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Bis Samstag und liebe Grüße"
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Nour"
               }
             ]
           }
@@ -2349,6 +3009,186 @@
                     "answer": "نعم، أرى ذلك مهمًا، لأنهم هكذا يستطيعون التكلم مع أجدادهم ولا ينسون ثقافتهم."
                   }
                 }
+              },
+              "work": {
+                "title": "الاستراحة في العمل",
+                "lines": {
+                  "d1": "في الصورة أرى زميلتين في الاستراحة.",
+                  "d2": "تجلسان إلى طاولة وتشربان القهوة.",
+                  "d3": "على اليسار امرأة تلبس ملابس عمل برتقالية، ربما تعمل في مصنع.",
+                  "d4": "الاثنتان تضحكان، أظن أنهما تحكيان لبعضهما شيئًا مضحكًا.",
+                  "d5": "في الخلفية نرى ساعة ورفوفًا كثيرة عليها فناجين.",
+                  "e1": "في استراحتي أحب أيضًا أن أشرب القهوة مع زملائي.",
+                  "e2": "هكذا أتعرّف على زملائي أكثر، وأتكلم الألمانية كثيرًا.",
+                  "h1": "في بلدي تكون الاستراحات غالبًا أطول، ويأكل الناس معًا.",
+                  "h2": "في ألمانيا الاستراحة أقصر، لكنها منظمة بدقة."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "ماذا تفعل في استراحتك؟",
+                    "answer": "في استراحتي آكل شيئًا وأشرب الشاي مع زملائي."
+                  },
+                  "q2": {
+                    "question": "كم مدة استراحتك؟",
+                    "answer": "استراحتي نصف ساعة، من الثانية عشرة حتى الثانية عشرة والنصف."
+                  },
+                  "q3": {
+                    "question": "هل تحب العمل مع الآخرين؟",
+                    "answer": "نعم، كثيرًا، لأننا نعمل معًا بسرعة أكبر ونضحك أكثر."
+                  },
+                  "q4": {
+                    "question": "لماذا العلاقة الجيدة مع الزملاء مهمة؟",
+                    "answer": "أرى ذلك مهمًا جدًا، لأننا نرى بعضنا كل يوم. عندما يكون الجو جيدًا يصبح العمل ممتعًا أكثر."
+                  },
+                  "q5": {
+                    "question": "ماذا كنت ستفعل لو تشاجرت مع زميل؟",
+                    "answer": "كنت سأتكلم معه أولًا بهدوء. وإذا لم يساعد ذلك، كنت سأتكلم مع مديري."
+                  }
+                }
+              },
+              "moving": {
+                "title": "الانتقال إلى بيت جديد",
+                "lines": {
+                  "d1": "في الصورة أرى عائلة أمام بيت.",
+                  "d2": "الأب يحمل صندوقًا كبيرًا، أظن أن العائلة تنتقل إلى بيت جديد.",
+                  "d3": "بجانبه تمشي الأم وابنتها، وهما تمسكان ببعضهما.",
+                  "d4": "الجميع يبدون سعداء ويضحكون.",
+                  "d5": "في الخلفية نرى بيتًا من الحجارة الحمراء وسياجًا. الشمس مشرقة.",
+                  "e1": "انتقلت في ألمانيا مرتين حتى الآن.",
+                  "e2": "كان ذلك عملًا كثيرًا، لكن أصدقاء من دورتي ساعدوني.",
+                  "h1": "في بلدي تساعد العائلة كلها في الانتقال.",
+                  "h2": "في ألمانيا يدفع كثيرون لشركة أو يستأجرون شاحنة صغيرة."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "هل تسكن في شقة أم في بيت؟",
+                    "answer": "أسكن في شقة في الطابق الثالث. فيها ثلاث غرف وشرفة."
+                  },
+                  "q2": {
+                    "question": "من ساعدك في الانتقال؟",
+                    "answer": "ساعدني جيراني وصديقان من دورة الألمانية."
+                  },
+                  "q3": {
+                    "question": "ماذا يعجبك في شقتك؟",
+                    "answer": "يعجبني أن الشقة مضيئة وأن المدرسة قريبة."
+                  },
+                  "q4": {
+                    "question": "لماذا من الصعب جدًا أن تجد شقة في ألمانيا؟",
+                    "answer": "الشقق قليلة جدًا والإيجارات مرتفعة. كما أن كثيرًا من المؤجرين يريدون رؤية عقد عمل ثابت."
+                  },
+                  "q5": {
+                    "question": "هل تفضّل السكن في المدينة أم في الريف؟ لماذا؟",
+                    "answer": "أفضّل السكن في المدينة، لأن هناك باصات والمدارس والأطباء قريبون."
+                  }
+                }
+              },
+              "office": {
+                "title": "في الدائرة الحكومية",
+                "lines": {
+                  "d1": "في الصورة أرى قاعة كبيرة، ربما في دائرة حكومية.",
+                  "d2": "أناس كثيرون يجلسون على كراسٍ وينتظرون.",
+                  "d3": "في الأمام شاشة كبيرة عليها أرقام كثيرة.",
+                  "d4": "على اليسار تقف امرأة، تشير إلى الشاشة وتشرح شيئًا.",
+                  "d5": "أظن أن الناس ينتظرون أن يأتي دور رقمهم.",
+                  "e1": "ذهبت أنا أيضًا مرات كثيرة إلى دائرة المواطنين ودائرة الأجانب.",
+                  "e2": "هناك يجب أن تنتظر غالبًا وقتًا طويلًا، لذلك آخذ معي دائمًا شيئًا للقراءة.",
+                  "h1": "في بلدي لا توجد مواعيد غالبًا، يقف الناس ببساطة في طابور.",
+                  "h2": "في ألمانيا تحتاج لكل شيء تقريبًا موعدًا واستمارات كثيرة."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "هل ذهبت مرة إلى دائرة المواطنين؟",
+                    "answer": "نعم، ذهبت إلى دائرة المواطنين لأنه كان عليّ تسجيل عنواني الجديد."
+                  },
+                  "q2": {
+                    "question": "ماذا تأخذ معك إلى موعد في دائرة حكومية؟",
+                    "answer": "آخذ جواز سفري وإقامتي وكل الرسائل."
+                  },
+                  "q3": {
+                    "question": "كيف تأخذ موعدًا في الدائرة؟",
+                    "answer": "غالبًا آخذ الموعد عبر الإنترنت. وأحيانًا أتصل أيضًا."
+                  },
+                  "q4": {
+                    "question": "ما الصعب برأيك في الدوائر الحكومية في ألمانيا؟",
+                    "answer": "الرسائل غالبًا صعبة الفهم، لأن اللغة معقدة جدًا. لذلك أسأل أحيانًا في مركز استشارات."
+                  },
+                  "q5": {
+                    "question": "ماذا يمكن أن تفعل إذا لم تفهم رسالة من الدائرة؟",
+                    "answer": "يمكنك أن تذهب إلى مركز استشارات أو تسأل أصدقاءك. ويمكنك أيضًا أن تتصل بالدائرة وتطلب شرحًا."
+                  }
+                }
+              },
+              "bus": {
+                "title": "في الباص",
+                "lines": {
+                  "d1": "في الصورة أرى باصًا. إنه مزدحم جدًا.",
+                  "d2": "كثير من الناس جالسون، لكن كثيرين يجب أن يقفوا.",
+                  "d3": "في الوسط تقف امرأة مسنّة تلبس غطاء رأس أحمر. إنها تبتسم.",
+                  "d4": "أظن أن معظم الناس ذاهبون إلى العمل أو إلى المدينة.",
+                  "d5": "من النوافذ نرى بيوت المدينة.",
+                  "e1": "أذهب كل يوم بالباص إلى دورة الألمانية.",
+                  "e2": "في الصباح يكون الباص غالبًا مزدحمًا هكذا، لذلك أخرج أحيانًا أبكر.",
+                  "h1": "في بلدي يسافر كثيرون بباصات صغيرة أو بالتاكسي.",
+                  "h2": "في ألمانيا تسير الباصات حسب جدول مواعيد، وتحتاج إلى تذكرة."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "كيف تصل إلى دورة الألمانية؟",
+                    "answer": "أذهب بالباص. الرحلة تستغرق عشرين دقيقة."
+                  },
+                  "q2": {
+                    "question": "هل عندك تذكرة شهرية؟",
+                    "answer": "نعم، عندي تذكرة شهرية. هذا أرخص من تذاكر كثيرة منفردة."
+                  },
+                  "q3": {
+                    "question": "هل تركب الدراجة أيضًا؟",
+                    "answer": "في الصيف أحب ركوب الدراجة، لكن في الشتاء أفضّل الباص."
+                  },
+                  "q4": {
+                    "question": "ما الأفضل: سيارة خاصة أم الباص والقطار؟ لماذا؟",
+                    "answer": "في المدينة أرى أن الباص والقطار أفضل، لأنك لا تحتاج أن تبحث عن موقف. لكن في الريف تحتاج غالبًا إلى سيارة."
+                  },
+                  "q5": {
+                    "question": "ماذا يجب أن تفعل في الباص إذا لم يجد شخص مسنّ مكانًا؟",
+                    "answer": "يجب أن تقف وتعطيه مكانك. هذا من الأدب، وعندنا نفعل ذلك أيضًا."
+                  }
+                }
+              },
+              "park": {
+                "title": "في الحديقة",
+                "lines": {
+                  "d1": "في الصورة أرى أربعة أشخاص في نزهة في الحديقة.",
+                  "d2": "يجلسون على بساط على العشب ويأكلون معًا.",
+                  "d3": "على البساط صحون كثيرة فيها فواكه وخضار ومشروبات.",
+                  "d4": "أظن أنها عائلة: الجدّان وأولادهما.",
+                  "d5": "في الخلفية نرى أشجارًا كبيرة وأناسًا آخرين على المقاعد. الطقس جميل.",
+                  "e1": "في الصيف أحب أنا أيضًا أن أذهب مع عائلتي إلى الحديقة في عطلة نهاية الأسبوع.",
+                  "e2": "نأخذ معنا طعامًا، والأطفال يلعبون كرة القدم.",
+                  "h1": "في بلدي يشوي الناس غالبًا في الخارج مع العائلة كلها في عطلة نهاية الأسبوع.",
+                  "h2": "في ألمانيا لا يُسمح بالشواء في كل مكان، بل في أماكن معيّنة فقط."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "ماذا تفعل في عطلة نهاية الأسبوع؟",
+                    "answer": "في عطلة نهاية الأسبوع أنام طويلًا، ثم أتمشّى مع عائلتي."
+                  },
+                  "q2": {
+                    "question": "هل توجد حديقة قريبة منك؟",
+                    "answer": "نعم، توجد حديقة كبيرة على بعد عشر دقائق من شقتي."
+                  },
+                  "q3": {
+                    "question": "ماذا تحب أن تأكل في النزهة؟",
+                    "answer": "في النزهة أحب أن آكل الخبز والجبن والفواكه والسلطة."
+                  },
+                  "q4": {
+                    "question": "لماذا من المهم أن تقضي وقتًا مع العائلة؟",
+                    "answer": "أرى ذلك مهمًا، لأن الوقت قليل خلال الأسبوع. في عطلة نهاية الأسبوع يمكننا أن نتكلم معًا ونرتاح."
+                  },
+                  "q5": {
+                    "question": "ما الأفضل برأيك: وقت الفراغ في المدينة أم في الطبيعة؟",
+                    "answer": "أفضّل أن أكون في الطبيعة، لأنها هادئة والهواء نظيف. لكن في الشتاء أحب الذهاب إلى المتحف."
+                  }
+                }
               }
             }
           },
@@ -2593,6 +3433,102 @@
                   "l5": "كما أودّ أن أتحدث معك عن علاماته. متى يكون عندك وقت للحديث الأسبوع القادم؟",
                   "l6": "مع أطيب التحيات",
                   "l7": "ليلى حداد"
+                }
+              },
+              "sick": {
+                "title": "الإبلاغ عن المرض",
+                "situation": "أنت مريض ولا تستطيع الذهاب إلى العمل غدًا. اكتب رسالة إلكترونية إلى مديرتك، السيدة بيرغر.",
+                "points": [
+                  "سبب الكتابة",
+                  "كم ستغيب؟",
+                  "شهادة المرض من الطبيب",
+                  "من سيقوم بعملك؟"
+                ],
+                "letter": {
+                  "l1": "السيدة بيرغر المحترمة،",
+                  "l2": "للأسف يجب أن أخبرك أني مريض. عندي منذ مساء أمس حرارة وألم في الحلق.",
+                  "l3": "لا أستطيع الذهاب إلى العمل غدًا، وربما بعد غد أيضًا.",
+                  "l4": "اليوم بعد الظهر أذهب إلى الطبيب. وسأرسل لك شهادة المرض فورًا بعد ذلك.",
+                  "l5": "زميلي السيد شولتس يعرف أي طلبات ما زالت مفتوحة. يستطيع أن يقوم بعملي هذا الأسبوع.",
+                  "l6": "مع أطيب التحيات",
+                  "l7": "كريم منصور"
+                }
+              },
+              "noise": {
+                "title": "شكوى من الإزعاج",
+                "situation": "الجيران فوقك يزعجون كثيرًا في الليل منذ أسابيع. اكتب رسالة إلكترونية إلى إدارة البناية.",
+                "points": [
+                  "سبب الكتابة",
+                  "منذ متى توجد المشكلة؟",
+                  "ما نتائجها على عائلتك؟",
+                  "طلب المساعدة"
+                ],
+                "letter": {
+                  "l1": "السيدات والسادة المحترمون،",
+                  "l2": "أسكن في شارع بيرغ رقم 14 في الطابق الثاني، وأريد أن أشتكي من الإزعاج في بنايتنا.",
+                  "l3": "منذ حوالي ثلاثة أسابيع يشغّل الجيران فوقنا موسيقى عالية كل ليلة تقريبًا حتى الساعة الثانية.",
+                  "l4": "لذلك لا يستطيع أطفالي النوم، ويكونون متعبين جدًا في المدرسة صباحًا.",
+                  "l5": "تكلمت مع الجيران من قبل، لكن لم يتغير شيء. هل يمكنكم من فضلكم أن تكتبوا رسالة إلى الجيران؟",
+                  "l6": "شكرًا مقدّمًا.",
+                  "l7": "مع أطيب التحيات",
+                  "l8": "فاطمة رحيمي"
+                }
+              },
+              "help": {
+                "title": "طلب المساعدة من صديق",
+                "situation": "ستنتقل إلى شقة جديدة الشهر القادم. اكتب لصديقك يوناس رسالة إلكترونية واطلب منه المساعدة.",
+                "points": [
+                  "متى الانتقال؟",
+                  "لماذا تنتقل؟",
+                  "في ماذا تحتاج المساعدة؟",
+                  "الشكر ودعوة إلى الطعام"
+                ],
+                "letter": {
+                  "l1": "عزيزي يوناس،",
+                  "l2": "كيف حالك؟ عندي خبر جميل: سأنتقل يوم السبت 15 آذار.",
+                  "l3": "شقتي الجديدة أكبر وأقرب إلى عملي، لذلك أنا سعيد جدًا.",
+                  "l4": "هل تستطيع أن تساعدني في حمل الأثاث؟ استأجرت شاحنة صغيرة، لكن الكنبة والخزانة ثقيلتان جدًا.",
+                  "l5": "وشكرًا لكم سأطبخ بعد ذلك للجميع أكلة سورية. أنت مدعو من كل قلبي!",
+                  "l6": "تحياتي",
+                  "l7": "رامي"
+                }
+              },
+              "dentist": {
+                "title": "إلغاء موعد",
+                "situation": "عندك الأسبوع القادم موعد عند طبيب الأسنان، الدكتور هوفمان. لكنك لا تستطيع الحضور. اكتب رسالة إلكترونية إلى العيادة.",
+                "points": [
+                  "سبب الكتابة",
+                  "لماذا لا تستطيع الحضور؟",
+                  "الاعتذار",
+                  "طلب موعد جديد"
+                ],
+                "letter": {
+                  "l1": "السيدات والسادة المحترمون،",
+                  "l2": "عندي موعد عند الدكتور هوفمان يوم الثلاثاء 12 أيار الساعة العاشرة. للأسف يجب أن ألغي هذا الموعد.",
+                  "l3": "عندي عمل جديد، ويجب أن أحضر دورة تدريبية في ذلك اليوم.",
+                  "l4": "آسف لأني ألغي الموعد في وقت قصير جدًا.",
+                  "l5": "هل يمكنكم من فضلكم أن تعطوني موعدًا جديدًا؟ يناسبني أكثر بعد الظهر من الساعة الرابعة.",
+                  "l6": "مع أطيب التحيات",
+                  "l7": "آمال ناصر"
+                }
+              },
+              "dinner": {
+                "title": "قبول دعوة",
+                "situation": "زميلتك ليزا دعتك يوم السبت إلى العشاء. أنت تحب أن تذهب. اكتب لليزا رسالة إلكترونية.",
+                "points": [
+                  "الشكر على الدعوة",
+                  "ماذا ستحضر معك؟",
+                  "من سيأتي أيضًا؟",
+                  "السؤال عن العنوان"
+                ],
+                "letter": {
+                  "l1": "عزيزتي ليزا،",
+                  "l2": "شكرًا جزيلًا على دعوتك إلى العشاء يوم السبت! سآتي بكل سرور.",
+                  "l3": "هل أحضر شيئًا معي؟ يمكنني مثلًا أن أحضّر حلوى، فأنا أحب الخَبز كثيرًا.",
+                  "l4": "من سيأتي أيضًا؟ هل يأتي زملاؤنا الآخرون من الفريق أيضًا؟",
+                  "l5": "هل يمكنك أن ترسلي لي عنوانك؟ لم أزرك من قبل، ولن أجد الطريق بدون العنوان.",
+                  "l6": "إلى اللقاء يوم السبت، مع تحياتي",
+                  "l7": "نور"
                 }
               }
             }
@@ -3008,6 +3944,186 @@
                     "answer": "Yes, I think that is important, because then they can talk to their grandparents and do not forget their culture."
                   }
                 }
+              },
+              "work": {
+                "title": "A break at work",
+                "lines": {
+                  "d1": "In the picture I see two colleagues on their break.",
+                  "d2": "They are sitting at a table and drinking coffee.",
+                  "d3": "On the left a woman is wearing orange work clothes, maybe she works in a factory.",
+                  "d4": "They are both laughing, I think they are telling each other something funny.",
+                  "d5": "In the background you can see a clock and lots of shelves with cups.",
+                  "e1": "On my break I also like having a coffee with my colleagues.",
+                  "e2": "That way I get to know my colleagues better, and I speak a lot of German.",
+                  "h1": "In my home country breaks are often longer, and people eat together.",
+                  "h2": "In Germany the break is shorter, but it is clearly regulated."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "What do you do on your break?",
+                    "answer": "On my break I eat something and drink tea with my colleagues."
+                  },
+                  "q2": {
+                    "question": "How long is your break?",
+                    "answer": "My break is half an hour, from twelve to half past twelve."
+                  },
+                  "q3": {
+                    "question": "Do you like working with others?",
+                    "answer": "Yes, very much, because together you work faster and laugh more."
+                  },
+                  "q4": {
+                    "question": "Why is a good relationship with your colleagues important?",
+                    "answer": "I think that is very important, because we see each other every day. When the atmosphere is good, work is more fun."
+                  },
+                  "q5": {
+                    "question": "What would you do if you had an argument with a colleague?",
+                    "answer": "First I would talk to him calmly. If that does not help, I would talk to my boss."
+                  }
+                }
+              },
+              "moving": {
+                "title": "Moving house",
+                "lines": {
+                  "d1": "In the picture I see a family in front of a house.",
+                  "d2": "The father is carrying a big box, I think the family is moving.",
+                  "d3": "Next to him the mother and her daughter are walking, holding on to each other.",
+                  "d4": "Everyone looks happy and is laughing.",
+                  "d5": "In the background you can see a house made of red bricks and a fence. The sun is shining.",
+                  "e1": "I have already moved twice in Germany.",
+                  "e2": "It was a lot of work, but friends from my course helped me.",
+                  "h1": "In my home country the whole family helps with a move.",
+                  "h2": "In Germany many people pay a company or rent a van."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Do you live in a flat or in a house?",
+                    "answer": "I live in a flat on the third floor. It has three rooms and a balcony."
+                  },
+                  "q2": {
+                    "question": "Who helped you move?",
+                    "answer": "My neighbours and two friends from the German course helped me."
+                  },
+                  "q3": {
+                    "question": "What do you like about your flat?",
+                    "answer": "I like that the flat is bright and that the school is nearby."
+                  },
+                  "q4": {
+                    "question": "Why is it so hard to find a flat in Germany?",
+                    "answer": "There are too few flats, and the rents are high. Also many landlords want to see a permanent work contract."
+                  },
+                  "q5": {
+                    "question": "Would you rather live in the city or in the countryside? Why?",
+                    "answer": "I prefer living in the city, because buses run there and the schools and doctors are nearby."
+                  }
+                }
+              },
+              "office": {
+                "title": "At a public office",
+                "lines": {
+                  "d1": "In the picture I see a large room, maybe in a public office.",
+                  "d2": "Many people are sitting on chairs and waiting.",
+                  "d3": "At the front there is a big screen with lots of numbers.",
+                  "d4": "On the left a woman is standing, pointing at the screen and explaining something.",
+                  "d5": "I think the people are waiting for their number to come up.",
+                  "e1": "I have often been to the citizens' office and the immigration office too.",
+                  "e2": "You usually have to wait a long time there, so I always take something to read.",
+                  "h1": "In my home country there are often no appointments, you just stand in a queue.",
+                  "h2": "In Germany you need an appointment and lots of forms for almost everything."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Have you ever been to the citizens' office?",
+                    "answer": "Yes, I went to the citizens' office because I had to register my new address."
+                  },
+                  "q2": {
+                    "question": "What do you take to an appointment at an office?",
+                    "answer": "I take my passport, my residence permit and all the letters."
+                  },
+                  "q3": {
+                    "question": "How do you make an appointment at an office?",
+                    "answer": "Usually I make the appointment online. Sometimes I also call."
+                  },
+                  "q4": {
+                    "question": "What do you find difficult about the offices in Germany?",
+                    "answer": "The letters are often hard to understand, because the language is very complicated. So I sometimes ask at an advice centre."
+                  },
+                  "q5": {
+                    "question": "What can you do if you do not understand a letter from an office?",
+                    "answer": "You can go to an advice centre or ask friends. You can also call the office and ask for an explanation."
+                  }
+                }
+              },
+              "bus": {
+                "title": "On the bus",
+                "lines": {
+                  "d1": "In the picture I see a bus. It is very full.",
+                  "d2": "Many people are sitting, but many also have to stand.",
+                  "d3": "In the middle an older woman with a red headscarf is standing. She is smiling.",
+                  "d4": "I think most people are going to work or into town.",
+                  "d5": "Through the windows you can see the houses of the city.",
+                  "e1": "I take the bus to my German course every day.",
+                  "e2": "In the morning the bus is often that full too, so I sometimes leave earlier.",
+                  "h1": "In my home country many people travel by minibus or by taxi.",
+                  "h2": "In Germany the buses run to a timetable, and you need a ticket."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "How do you get to your German course?",
+                    "answer": "I go by bus. The journey takes twenty minutes."
+                  },
+                  "q2": {
+                    "question": "Do you have a monthly ticket?",
+                    "answer": "Yes, I have a monthly ticket. That is cheaper than lots of single tickets."
+                  },
+                  "q3": {
+                    "question": "Do you also cycle?",
+                    "answer": "In summer I like cycling, but in winter I prefer to take the bus."
+                  },
+                  "q4": {
+                    "question": "What is better: your own car or bus and train? Why?",
+                    "answer": "In the city I think bus and train are better, because you do not have to look for a parking space. In the countryside you often need a car though."
+                  },
+                  "q5": {
+                    "question": "What should you do on the bus when an older person has no seat?",
+                    "answer": "You should stand up and offer your seat. That is polite, and we do that at home too."
+                  }
+                }
+              },
+              "park": {
+                "title": "In the park",
+                "lines": {
+                  "d1": "In the picture I see four people having a picnic in the park.",
+                  "d2": "They are sitting on a blanket on the grass and eating together.",
+                  "d3": "On the blanket there are lots of plates with fruit, vegetables and drinks.",
+                  "d4": "I think it is a family: the grandparents and their children.",
+                  "d5": "In the background you can see big trees and other people on benches. The weather is nice.",
+                  "e1": "In summer I also like going to the park with my family at the weekend.",
+                  "e2": "We take food with us, and the children play football.",
+                  "h1": "In my home country people often barbecue outside with the whole family at the weekend.",
+                  "h2": "In Germany you are not allowed to barbecue everywhere, only in certain places."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "What do you do at the weekend?",
+                    "answer": "At the weekend I sleep late, and then I go for a walk with my family."
+                  },
+                  "q2": {
+                    "question": "Is there a park near you?",
+                    "answer": "Yes, there is a big park ten minutes from my flat."
+                  },
+                  "q3": {
+                    "question": "What do you like eating at a picnic?",
+                    "answer": "At a picnic I like eating bread, cheese, fruit and salad."
+                  },
+                  "q4": {
+                    "question": "Why is it important to spend time with your family?",
+                    "answer": "I think that is important, because during the week you have little time. At the weekend you can talk together and relax."
+                  },
+                  "q5": {
+                    "question": "What do you prefer: free time in the city or in nature?",
+                    "answer": "I prefer being in nature, because it is quiet there and the air is clean. But in winter I like going to a museum."
+                  }
+                }
               }
             }
           },
@@ -3252,6 +4368,102 @@
                   "l5": "I would also like to talk to you about his marks. When would you have time for a meeting next week?",
                   "l6": "Kind regards",
                   "l7": "Leila Haddad"
+                }
+              },
+              "sick": {
+                "title": "Calling in sick",
+                "situation": "You are ill and cannot come to work tomorrow. Write an e-mail to your manager, Ms Berger.",
+                "points": [
+                  "Why you are writing",
+                  "How long will you be away?",
+                  "Sick note from the doctor",
+                  "Who takes over your work?"
+                ],
+                "letter": {
+                  "l1": "Dear Ms Berger,",
+                  "l2": "unfortunately I have to let you know that I am ill. Since yesterday evening I have had a fever and a sore throat.",
+                  "l3": "I cannot come to work tomorrow and probably not the day after either.",
+                  "l4": "This afternoon I am going to the doctor. I will send you the sick note straight after.",
+                  "l5": "My colleague Mr Schulz knows which orders are still open. He can take over my work this week.",
+                  "l6": "Kind regards",
+                  "l7": "Karim Mansour"
+                }
+              },
+              "noise": {
+                "title": "A complaint about noise",
+                "situation": "The neighbours above you have been very loud at night for weeks. Write an e-mail to your property management.",
+                "points": [
+                  "Why you are writing",
+                  "Since when has there been a problem?",
+                  "What does it mean for your family?",
+                  "Asking for help"
+                ],
+                "letter": {
+                  "l1": "Dear Sir or Madam,",
+                  "l2": "I live at Bergstraße 14 on the second floor and would like to complain about the noise in our building.",
+                  "l3": "For about three weeks the neighbours above us have been playing loud music almost every night until two o'clock.",
+                  "l4": "Because of this my children cannot sleep and are very tired at school in the morning.",
+                  "l5": "I have already talked to the neighbours, but nothing has changed. Could you please write a letter to the neighbours?",
+                  "l6": "Thank you in advance.",
+                  "l7": "Kind regards",
+                  "l8": "Fatima Rahimi"
+                }
+              },
+              "help": {
+                "title": "Asking a friend for help",
+                "situation": "You are moving next month. Write your friend Jonas an e-mail and ask him for help.",
+                "points": [
+                  "When is the move?",
+                  "Why are you moving?",
+                  "What do you need help with?",
+                  "Thanks and an invitation to eat"
+                ],
+                "letter": {
+                  "l1": "Dear Jonas,",
+                  "l2": "how are you? I have good news: I am moving on Saturday, 15 March.",
+                  "l3": "My new flat is bigger and closer to my work, so I am very happy.",
+                  "l4": "Can you help me carry the furniture? I have rented a van, but the sofa and the wardrobe are very heavy.",
+                  "l5": "As a thank you I will cook a Syrian meal for everyone afterwards. You are warmly invited!",
+                  "l6": "Best wishes",
+                  "l7": "Rami"
+                }
+              },
+              "dentist": {
+                "title": "Cancelling an appointment",
+                "situation": "Next week you have an appointment with your dentist, Dr Hoffmann. But you cannot come. Write an e-mail to the practice.",
+                "points": [
+                  "Why you are writing",
+                  "Why can you not come?",
+                  "Apology",
+                  "Asking for a new appointment"
+                ],
+                "letter": {
+                  "l1": "Dear Sir or Madam,",
+                  "l2": "I have an appointment with Dr Hoffmann on Tuesday, 12 May, at 10 am. Unfortunately I have to cancel this appointment.",
+                  "l3": "I have a new job and have to go to a training course on that day.",
+                  "l4": "I am sorry that I am cancelling at such short notice.",
+                  "l5": "Could you please give me a new appointment? Afternoons from 4 pm suit me best.",
+                  "l6": "Kind regards",
+                  "l7": "Amal Nasser"
+                }
+              },
+              "dinner": {
+                "title": "Accepting an invitation",
+                "situation": "Your colleague Lisa has invited you to dinner on Saturday. You are happy to come. Write Lisa an e-mail.",
+                "points": [
+                  "Thanks for the invitation",
+                  "What will you bring?",
+                  "Who else is coming?",
+                  "Asking for the address"
+                ],
+                "letter": {
+                  "l1": "Dear Lisa,",
+                  "l2": "thank you very much for your invitation to dinner on Saturday! I would love to come.",
+                  "l3": "Shall I bring something? I could make a dessert, for example, because I really like baking.",
+                  "l4": "Who else is coming? Are the other colleagues from our team coming too?",
+                  "l5": "Could you send me your address? I have never been to your place and otherwise I will not find the way.",
+                  "l6": "See you on Saturday, love",
+                  "l7": "Nour"
                 }
               }
             }
@@ -3667,6 +4879,186 @@
                     "answer": "Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet."
                   }
                 }
+              },
+              "work": {
+                "title": "Pauze op het werk",
+                "lines": {
+                  "d1": "Op de foto zie ik twee collega's in de pauze.",
+                  "d2": "Ze zitten aan een tafel en drinken koffie.",
+                  "d3": "Links draagt een vrouw oranje werkkleding, misschien werkt ze in een fabriek.",
+                  "d4": "Ze lachen allebei, ik denk dat ze elkaar iets grappigs vertellen.",
+                  "d5": "Op de achtergrond zie je een klok en veel planken met kopjes.",
+                  "e1": "In mijn pauze drink ik ook graag een kop koffie met mijn collega's.",
+                  "e2": "Zo leer ik mijn collega's beter kennen, en ik spreek veel Duits.",
+                  "h1": "In mijn land zijn de pauzes vaak langer, en men eet samen.",
+                  "h2": "In Duitsland is de pauze korter, maar hij is precies geregeld."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Wat doe je in je pauze?",
+                    "answer": "In mijn pauze eet ik iets en drink ik thee met mijn collega's."
+                  },
+                  "q2": {
+                    "question": "Hoe lang is je pauze?",
+                    "answer": "Mijn pauze duurt een half uur, van twaalf tot half een."
+                  },
+                  "q3": {
+                    "question": "Werk je graag samen met anderen?",
+                    "answer": "Ja, heel graag, omdat je samen sneller werkt en meer lacht."
+                  },
+                  "q4": {
+                    "question": "Waarom is een goede band met je collega's belangrijk?",
+                    "answer": "Dat vind ik heel belangrijk, want we zien elkaar elke dag. Als de sfeer goed is, is het werk leuker."
+                  },
+                  "q5": {
+                    "question": "Wat zou je doen als je ruzie had met een collega?",
+                    "answer": "Ik zou eerst rustig met hem praten. Als dat niet helpt, zou ik met mijn baas praten."
+                  }
+                }
+              },
+              "moving": {
+                "title": "Verhuizen",
+                "lines": {
+                  "d1": "Op de foto zie ik een gezin voor een huis.",
+                  "d2": "De vader draagt een grote doos, ik denk dat het gezin verhuist.",
+                  "d3": "Naast hem lopen de moeder en haar dochter, ze houden elkaar vast.",
+                  "d4": "Iedereen ziet er blij uit en lacht.",
+                  "d5": "Op de achtergrond zie je een huis van rode stenen en een hek. De zon schijnt.",
+                  "e1": "Ik ben in Duitsland al twee keer verhuisd.",
+                  "e2": "Dat was veel werk, maar vrienden van mijn cursus hebben me geholpen.",
+                  "h1": "In mijn land helpt bij een verhuizing de hele familie.",
+                  "h2": "In Duitsland betalen veel mensen een bedrijf of huren ze een bestelbus."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Woon je in een appartement of in een huis?",
+                    "answer": "Ik woon in een appartement op de derde verdieping. Het heeft drie kamers en een balkon."
+                  },
+                  "q2": {
+                    "question": "Wie heeft je geholpen met verhuizen?",
+                    "answer": "Mijn buren en twee vrienden van de Duitse cursus hebben me geholpen."
+                  },
+                  "q3": {
+                    "question": "Wat vind je fijn aan je woning?",
+                    "answer": "Ik vind het fijn dat de woning licht is en dat de school dichtbij is."
+                  },
+                  "q4": {
+                    "question": "Waarom is het in Duitsland zo moeilijk om een woning te vinden?",
+                    "answer": "Er zijn te weinig woningen, en de huren zijn hoog. Bovendien willen veel verhuurders een vast arbeidscontract zien."
+                  },
+                  "q5": {
+                    "question": "Woon je liever in de stad of op het platteland? Waarom?",
+                    "answer": "Ik woon liever in de stad, omdat daar bussen rijden en de scholen en dokters dichtbij zijn."
+                  }
+                }
+              },
+              "office": {
+                "title": "Bij de gemeente",
+                "lines": {
+                  "d1": "Op de foto zie ik een grote ruimte, misschien bij een overheidsloket.",
+                  "d2": "Veel mensen zitten op stoelen en wachten.",
+                  "d3": "Vooraan hangt een groot scherm met veel nummers.",
+                  "d4": "Links staat een vrouw, ze wijst naar het scherm en legt iets uit.",
+                  "d5": "Ik denk dat de mensen wachten tot hun nummer komt.",
+                  "e1": "Ik ben ook al vaak bij het Bürgeramt en bij de vreemdelingendienst geweest.",
+                  "e2": "Je moet daar meestal lang wachten, daarom neem ik altijd iets te lezen mee.",
+                  "h1": "In mijn land zijn er vaak geen afspraken, je staat gewoon in een rij.",
+                  "h2": "In Duitsland heb je voor bijna alles een afspraak en veel formulieren nodig."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Ben je al eens bij het Bürgeramt geweest?",
+                    "answer": "Ja, ik was bij het Bürgeramt, omdat ik mijn nieuwe adres moest doorgeven."
+                  },
+                  "q2": {
+                    "question": "Wat neem je mee naar een afspraak bij een instantie?",
+                    "answer": "Ik neem mijn paspoort, mijn verblijfsvergunning en alle brieven mee."
+                  },
+                  "q3": {
+                    "question": "Hoe maak je een afspraak bij een instantie?",
+                    "answer": "Meestal maak ik de afspraak op internet. Soms bel ik ook."
+                  },
+                  "q4": {
+                    "question": "Wat vind je moeilijk aan de instanties in Duitsland?",
+                    "answer": "De brieven zijn vaak moeilijk te begrijpen, omdat de taal heel ingewikkeld is. Daarom vraag ik soms hulp bij een adviesbureau."
+                  },
+                  "q5": {
+                    "question": "Wat kun je doen als je een brief van een instantie niet begrijpt?",
+                    "answer": "Je kunt naar een adviesbureau gaan of vrienden vragen. Je kunt ook de instantie bellen en om uitleg vragen."
+                  }
+                }
+              },
+              "bus": {
+                "title": "In de bus",
+                "lines": {
+                  "d1": "Op de foto zie ik een bus. Hij is heel vol.",
+                  "d2": "Veel mensen zitten, maar veel mensen moeten ook staan.",
+                  "d3": "In het midden staat een oudere vrouw met een rode hoofddoek. Ze glimlacht.",
+                  "d4": "Ik denk dat de meeste mensen naar hun werk of naar de stad gaan.",
+                  "d5": "Door de ramen zie je de huizen van de stad.",
+                  "e1": "Ik ga elke dag met de bus naar mijn Duitse cursus.",
+                  "e2": "'s Ochtends is de bus ook vaak zo vol, daarom vertrek ik soms eerder.",
+                  "h1": "In mijn land reizen veel mensen met kleine busjes of met de taxi.",
+                  "h2": "In Duitsland rijden de bussen volgens een dienstregeling, en je hebt een kaartje nodig."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Hoe kom je naar je Duitse cursus?",
+                    "answer": "Ik ga met de bus. De rit duurt twintig minuten."
+                  },
+                  "q2": {
+                    "question": "Heb je een maandkaart?",
+                    "answer": "Ja, ik heb een maandkaart. Dat is goedkoper dan veel losse kaartjes."
+                  },
+                  "q3": {
+                    "question": "Fiets je ook?",
+                    "answer": "In de zomer fiets ik graag, maar in de winter neem ik liever de bus."
+                  },
+                  "q4": {
+                    "question": "Wat is beter: een eigen auto of bus en trein? Waarom?",
+                    "answer": "In de stad vind ik bus en trein beter, omdat je geen parkeerplaats hoeft te zoeken. Op het platteland heb je wel vaak een auto nodig."
+                  },
+                  "q5": {
+                    "question": "Wat moet je in de bus doen als een ouder persoon geen plaats heeft?",
+                    "answer": "Je moet opstaan en je plaats aanbieden. Dat is beleefd, en bij ons doet men dat ook."
+                  }
+                }
+              },
+              "park": {
+                "title": "In het park",
+                "lines": {
+                  "d1": "Op de foto zie ik vier mensen bij een picknick in het park.",
+                  "d2": "Ze zitten op een kleed in het gras en eten samen.",
+                  "d3": "Op het kleed staan veel borden met fruit, groente en drinken.",
+                  "d4": "Ik denk dat het een familie is: de grootouders en hun kinderen.",
+                  "d5": "Op de achtergrond zie je grote bomen en andere mensen op bankjes. Het weer is mooi.",
+                  "e1": "In de zomer ga ik in het weekend ook graag met mijn familie naar het park.",
+                  "e2": "We nemen eten mee, en de kinderen voetballen.",
+                  "h1": "In mijn land barbecuet men in het weekend vaak buiten met de hele familie.",
+                  "h2": "In Duitsland mag je niet overal barbecueën, alleen op bepaalde plekken."
+                },
+                "questions": {
+                  "q1": {
+                    "question": "Wat doe je in het weekend?",
+                    "answer": "In het weekend slaap ik lang, en dan ga ik met mijn familie wandelen."
+                  },
+                  "q2": {
+                    "question": "Is er bij jou in de buurt een park?",
+                    "answer": "Ja, er is een groot park op tien minuten van mijn woning."
+                  },
+                  "q3": {
+                    "question": "Wat eet je graag bij een picknick?",
+                    "answer": "Bij een picknick eet ik graag brood, kaas, fruit en salade."
+                  },
+                  "q4": {
+                    "question": "Waarom is het belangrijk om tijd met je familie door te brengen?",
+                    "answer": "Dat vind ik belangrijk, omdat je door de week weinig tijd hebt. In het weekend kun je samen praten en ontspannen."
+                  },
+                  "q5": {
+                    "question": "Wat vind je beter: vrije tijd in de stad of in de natuur?",
+                    "answer": "Ik ben liever in de natuur, want daar is het rustig en de lucht is schoon. Maar in de winter ga ik graag naar een museum."
+                  }
+                }
               }
             }
           },
@@ -3911,6 +5303,102 @@
                   "l5": "Verder wil ik graag met u over zijn cijfers praten. Wanneer heeft u volgende week tijd voor een gesprek?",
                   "l6": "Met vriendelijke groet",
                   "l7": "Leila Haddad"
+                }
+              },
+              "sick": {
+                "title": "Je ziek melden",
+                "situation": "Je bent ziek en kunt morgen niet werken. Schrijf een e-mail aan je leidinggevende, mevrouw Berger.",
+                "points": [
+                  "Waarom je schrijft",
+                  "Hoe lang ben je afwezig?",
+                  "Ziekmelding van de dokter",
+                  "Wie neemt je werk over?"
+                ],
+                "letter": {
+                  "l1": "Geachte mevrouw Berger,",
+                  "l2": "helaas moet ik u laten weten dat ik ziek ben. Ik heb sinds gisteravond koorts en keelpijn.",
+                  "l3": "Ik kan morgen en waarschijnlijk ook overmorgen niet komen werken.",
+                  "l4": "Vanmiddag ga ik naar de dokter. De ziekmelding stuur ik u daarna meteen.",
+                  "l5": "Mijn collega meneer Schulz weet welke opdrachten nog open staan. Hij kan deze week mijn werk overnemen.",
+                  "l6": "Met vriendelijke groet",
+                  "l7": "Karim Mansour"
+                }
+              },
+              "noise": {
+                "title": "Klacht over geluidsoverlast",
+                "situation": "De buren boven je maken al weken 's nachts veel lawaai. Schrijf een e-mail aan je beheerder.",
+                "points": [
+                  "Waarom je schrijft",
+                  "Sinds wanneer is er een probleem?",
+                  "Wat zijn de gevolgen voor je gezin?",
+                  "Vragen om hulp"
+                ],
+                "letter": {
+                  "l1": "Geachte dames en heren,",
+                  "l2": "ik woon in de Bergstraße 14 op de tweede verdieping en wil een klacht indienen over het lawaai in ons huis.",
+                  "l3": "Sinds ongeveer drie weken draaien de buren boven ons bijna elke nacht tot twee uur harde muziek.",
+                  "l4": "Mijn kinderen kunnen daardoor niet slapen en zijn 's ochtends op school erg moe.",
+                  "l5": "Ik heb al met de buren gepraat, maar er is niets veranderd. Zou u alstublieft een brief aan de buren kunnen schrijven?",
+                  "l6": "Alvast hartelijk dank.",
+                  "l7": "Met vriendelijke groet",
+                  "l8": "Fatima Rahimi"
+                }
+              },
+              "help": {
+                "title": "Een vriend om hulp vragen",
+                "situation": "Je verhuist volgende maand. Schrijf je vriend Jonas een e-mail en vraag hem om hulp.",
+                "points": [
+                  "Wanneer is de verhuizing?",
+                  "Waarom verhuis je?",
+                  "Waarmee heb je hulp nodig?",
+                  "Bedanken en uitnodigen om te eten"
+                ],
+                "letter": {
+                  "l1": "Beste Jonas,",
+                  "l2": "hoe gaat het met je? Ik heb goed nieuws: op zaterdag 15 maart verhuis ik.",
+                  "l3": "Mijn nieuwe woning is groter en dichter bij mijn werk, daarom ben ik heel blij.",
+                  "l4": "Kun je me helpen de meubels te dragen? Ik heb een bestelbus gehuurd, maar de bank en de kast zijn heel zwaar.",
+                  "l5": "Als bedankje kook ik daarna voor iedereen een Syrische maaltijd. Je bent van harte uitgenodigd!",
+                  "l6": "Groetjes",
+                  "l7": "Rami"
+                }
+              },
+              "dentist": {
+                "title": "Een afspraak afzeggen",
+                "situation": "Je hebt volgende week een afspraak bij je tandarts, dokter Hoffmann. Maar je kunt niet komen. Schrijf een e-mail aan de praktijk.",
+                "points": [
+                  "Waarom je schrijft",
+                  "Waarom kun je niet komen?",
+                  "Excuses",
+                  "Vragen om een nieuwe afspraak"
+                ],
+                "letter": {
+                  "l1": "Geachte dames en heren,",
+                  "l2": "ik heb op dinsdag 12 mei om 10 uur een afspraak bij dokter Hoffmann. Helaas moet ik deze afspraak afzeggen.",
+                  "l3": "Ik heb een nieuwe baan en moet die dag naar een training.",
+                  "l4": "Het spijt me dat ik zo kort van tevoren afzeg.",
+                  "l5": "Zou u mij alstublieft een nieuwe afspraak kunnen geven? Het beste komt het mij uit 's middags vanaf 16 uur.",
+                  "l6": "Met vriendelijke groet",
+                  "l7": "Amal Nasser"
+                }
+              },
+              "dinner": {
+                "title": "Een uitnodiging aannemen",
+                "situation": "Je collega Lisa heeft je zaterdag uitgenodigd voor het avondeten. Je komt graag. Schrijf Lisa een e-mail.",
+                "points": [
+                  "Bedanken voor de uitnodiging",
+                  "Wat neem je mee?",
+                  "Wie komt er nog meer?",
+                  "Vragen naar het adres"
+                ],
+                "letter": {
+                  "l1": "Lieve Lisa,",
+                  "l2": "hartelijk dank voor je uitnodiging voor het avondeten op zaterdag! Ik kom heel graag.",
+                  "l3": "Zal ik iets meenemen? Ik kan bijvoorbeeld een toetje maken, ik bak namelijk heel graag.",
+                  "l4": "Wie komt er nog meer? Komen de andere collega's van ons team ook?",
+                  "l5": "Kun je me nog je adres sturen? Ik ben nog nooit bij je geweest en vind de weg anders niet.",
+                  "l6": "Tot zaterdag en lieve groetjes",
+                  "l7": "Nour"
                 }
               }
             }

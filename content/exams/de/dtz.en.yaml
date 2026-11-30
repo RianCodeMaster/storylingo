@@ -173,6 +173,96 @@ parts:
           q5:
             question: "Should children in Germany also learn their mother tongue? Why?"
             answer: "Yes, I think that is important, because then they can talk to their grandparents and do not forget their culture."
+      work:
+        title: A break at work
+        lines:
+          d1: "In the picture I see two colleagues on their break."
+          d2: "They are sitting at a table and drinking coffee."
+          d3: "On the left a woman is wearing orange work clothes, maybe she works in a factory."
+          d4: "They are both laughing, I think they are telling each other something funny."
+          d5: "In the background you can see a clock and lots of shelves with cups."
+          e1: "On my break I also like having a coffee with my colleagues."
+          e2: "That way I get to know my colleagues better, and I speak a lot of German."
+          h1: "In my home country breaks are often longer, and people eat together."
+          h2: "In Germany the break is shorter, but it is clearly regulated."
+        questions:
+          q1: {question: "What do you do on your break?", answer: "On my break I eat something and drink tea with my colleagues."}
+          q2: {question: "How long is your break?", answer: "My break is half an hour, from twelve to half past twelve."}
+          q3: {question: "Do you like working with others?", answer: "Yes, very much, because together you work faster and laugh more."}
+          q4: {question: "Why is a good relationship with your colleagues important?", answer: "I think that is very important, because we see each other every day. When the atmosphere is good, work is more fun."}
+          q5: {question: "What would you do if you had an argument with a colleague?", answer: "First I would talk to him calmly. If that does not help, I would talk to my boss."}
+      moving:
+        title: Moving house
+        lines:
+          d1: "In the picture I see a family in front of a house."
+          d2: "The father is carrying a big box, I think the family is moving."
+          d3: "Next to him the mother and her daughter are walking, holding on to each other."
+          d4: "Everyone looks happy and is laughing."
+          d5: "In the background you can see a house made of red bricks and a fence. The sun is shining."
+          e1: "I have already moved twice in Germany."
+          e2: "It was a lot of work, but friends from my course helped me."
+          h1: "In my home country the whole family helps with a move."
+          h2: "In Germany many people pay a company or rent a van."
+        questions:
+          q1: {question: "Do you live in a flat or in a house?", answer: "I live in a flat on the third floor. It has three rooms and a balcony."}
+          q2: {question: "Who helped you move?", answer: "My neighbours and two friends from the German course helped me."}
+          q3: {question: "What do you like about your flat?", answer: "I like that the flat is bright and that the school is nearby."}
+          q4: {question: "Why is it so hard to find a flat in Germany?", answer: "There are too few flats, and the rents are high. Also many landlords want to see a permanent work contract."}
+          q5: {question: "Would you rather live in the city or in the countryside? Why?", answer: "I prefer living in the city, because buses run there and the schools and doctors are nearby."}
+      office:
+        title: At a public office
+        lines:
+          d1: "In the picture I see a large room, maybe in a public office."
+          d2: "Many people are sitting on chairs and waiting."
+          d3: "At the front there is a big screen with lots of numbers."
+          d4: "On the left a woman is standing, pointing at the screen and explaining something."
+          d5: "I think the people are waiting for their number to come up."
+          e1: "I have often been to the citizens' office and the immigration office too."
+          e2: "You usually have to wait a long time there, so I always take something to read."
+          h1: "In my home country there are often no appointments, you just stand in a queue."
+          h2: "In Germany you need an appointment and lots of forms for almost everything."
+        questions:
+          q1: {question: "Have you ever been to the citizens' office?", answer: "Yes, I went to the citizens' office because I had to register my new address."}
+          q2: {question: "What do you take to an appointment at an office?", answer: "I take my passport, my residence permit and all the letters."}
+          q3: {question: "How do you make an appointment at an office?", answer: "Usually I make the appointment online. Sometimes I also call."}
+          q4: {question: "What do you find difficult about the offices in Germany?", answer: "The letters are often hard to understand, because the language is very complicated. So I sometimes ask at an advice centre."}
+          q5: {question: "What can you do if you do not understand a letter from an office?", answer: "You can go to an advice centre or ask friends. You can also call the office and ask for an explanation."}
+      bus:
+        title: On the bus
+        lines:
+          d1: "In the picture I see a bus. It is very full."
+          d2: "Many people are sitting, but many also have to stand."
+          d3: "In the middle an older woman with a red headscarf is standing. She is smiling."
+          d4: "I think most people are going to work or into town."
+          d5: "Through the windows you can see the houses of the city."
+          e1: "I take the bus to my German course every day."
+          e2: "In the morning the bus is often that full too, so I sometimes leave earlier."
+          h1: "In my home country many people travel by minibus or by taxi."
+          h2: "In Germany the buses run to a timetable, and you need a ticket."
+        questions:
+          q1: {question: "How do you get to your German course?", answer: "I go by bus. The journey takes twenty minutes."}
+          q2: {question: "Do you have a monthly ticket?", answer: "Yes, I have a monthly ticket. That is cheaper than lots of single tickets."}
+          q3: {question: "Do you also cycle?", answer: "In summer I like cycling, but in winter I prefer to take the bus."}
+          q4: {question: "What is better: your own car or bus and train? Why?", answer: "In the city I think bus and train are better, because you do not have to look for a parking space. In the countryside you often need a car though."}
+          q5: {question: "What should you do on the bus when an older person has no seat?", answer: "You should stand up and offer your seat. That is polite, and we do that at home too."}
+      park:
+        title: In the park
+        lines:
+          d1: "In the picture I see four people having a picnic in the park."
+          d2: "They are sitting on a blanket on the grass and eating together."
+          d3: "On the blanket there are lots of plates with fruit, vegetables and drinks."
+          d4: "I think it is a family: the grandparents and their children."
+          d5: "In the background you can see big trees and other people on benches. The weather is nice."
+          e1: "In summer I also like going to the park with my family at the weekend."
+          e2: "We take food with us, and the children play football."
+          h1: "In my home country people often barbecue outside with the whole family at the weekend."
+          h2: "In Germany you are not allowed to barbecue everywhere, only in certain places."
+        questions:
+          q1: {question: "What do you do at the weekend?", answer: "At the weekend I sleep late, and then I go for a walk with my family."}
+          q2: {question: "Is there a park near you?", answer: "Yes, there is a big park ten minutes from my flat."}
+          q3: {question: "What do you like eating at a picnic?", answer: "At a picnic I like eating bread, cheese, fruit and salad."}
+          q4: {question: "Why is it important to spend time with your family?", answer: "I think that is important, because during the week you have little time. At the weekend you can talk together and relax."}
+          q5: {question: "What do you prefer: free time in the city or in nature?", answer: "I prefer being in nature, because it is quiet there and the air is clean. But in winter I like going to a museum."}
   sprechen-3:
     title: "Speaking – part 3: plan something together"
     intro: >-
@@ -348,6 +438,67 @@ parts:
           l5: I would also like to talk to you about his marks. When would you have time for a meeting next week?
           l6: Kind regards
           l7: Leila Haddad
+      sick:
+        title: Calling in sick
+        situation: "You are ill and cannot come to work tomorrow. Write an e-mail to your manager, Ms Berger."
+        points: ["Why you are writing", "How long will you be away?", "Sick note from the doctor", "Who takes over your work?"]
+        letter:
+          l1: "Dear Ms Berger,"
+          l2: "unfortunately I have to let you know that I am ill. Since yesterday evening I have had a fever and a sore throat."
+          l3: "I cannot come to work tomorrow and probably not the day after either."
+          l4: "This afternoon I am going to the doctor. I will send you the sick note straight after."
+          l5: "My colleague Mr Schulz knows which orders are still open. He can take over my work this week."
+          l6: "Kind regards"
+          l7: "Karim Mansour"
+      noise:
+        title: A complaint about noise
+        situation: "The neighbours above you have been very loud at night for weeks. Write an e-mail to your property management."
+        points: ["Why you are writing", "Since when has there been a problem?", "What does it mean for your family?", "Asking for help"]
+        letter:
+          l1: "Dear Sir or Madam,"
+          l2: "I live at Bergstraße 14 on the second floor and would like to complain about the noise in our building."
+          l3: "For about three weeks the neighbours above us have been playing loud music almost every night until two o'clock."
+          l4: "Because of this my children cannot sleep and are very tired at school in the morning."
+          l5: "I have already talked to the neighbours, but nothing has changed. Could you please write a letter to the neighbours?"
+          l6: "Thank you in advance."
+          l7: "Kind regards"
+          l8: "Fatima Rahimi"
+      help:
+        title: Asking a friend for help
+        situation: "You are moving next month. Write your friend Jonas an e-mail and ask him for help."
+        points: ["When is the move?", "Why are you moving?", "What do you need help with?", "Thanks and an invitation to eat"]
+        letter:
+          l1: "Dear Jonas,"
+          l2: "how are you? I have good news: I am moving on Saturday, 15 March."
+          l3: "My new flat is bigger and closer to my work, so I am very happy."
+          l4: "Can you help me carry the furniture? I have rented a van, but the sofa and the wardrobe are very heavy."
+          l5: "As a thank you I will cook a Syrian meal for everyone afterwards. You are warmly invited!"
+          l6: "Best wishes"
+          l7: "Rami"
+      dentist:
+        title: Cancelling an appointment
+        situation: "Next week you have an appointment with your dentist, Dr Hoffmann. But you cannot come. Write an e-mail to the practice."
+        points: ["Why you are writing", "Why can you not come?", "Apology", "Asking for a new appointment"]
+        letter:
+          l1: "Dear Sir or Madam,"
+          l2: "I have an appointment with Dr Hoffmann on Tuesday, 12 May, at 10 am. Unfortunately I have to cancel this appointment."
+          l3: "I have a new job and have to go to a training course on that day."
+          l4: "I am sorry that I am cancelling at such short notice."
+          l5: "Could you please give me a new appointment? Afternoons from 4 pm suit me best."
+          l6: "Kind regards"
+          l7: "Amal Nasser"
+      dinner:
+        title: Accepting an invitation
+        situation: "Your colleague Lisa has invited you to dinner on Saturday. You are happy to come. Write Lisa an e-mail."
+        points: ["Thanks for the invitation", "What will you bring?", "Who else is coming?", "Asking for the address"]
+        letter:
+          l1: "Dear Lisa,"
+          l2: "thank you very much for your invitation to dinner on Saturday! I would love to come."
+          l3: "Shall I bring something? I could make a dessert, for example, because I really like baking."
+          l4: "Who else is coming? Are the other colleagues from our team coming too?"
+          l5: "Could you send me your address? I have never been to your place and otherwise I will not find the way."
+          l6: "See you on Saturday, love"
+          l7: "Nour"
   lesen:
     title: "Reading: five kinds of text"
     intro: >-
