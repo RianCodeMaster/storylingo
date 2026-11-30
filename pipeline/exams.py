@@ -18,6 +18,8 @@ Part kinds (each has its own screen in the app):
   letter       write a short e-mail (DTZ Schreiben): building blocks per function and per task a sheet (situation,
                four points) and a model letter whose lines say which point they answer. Exam mode checks what a
                computer can (greeting, ending, length, Sie/du, linkers); the learner checks the points.
+  reading      reading in the exam's format (DTZ Lesen): sections of texts and items (choice a/b/c, true/false,
+               match a text or x), numbered through the part; per item an explanation in the base language.
 """
 import json
 import re
@@ -251,7 +253,64 @@ class Letter(BaseModel):
     tasks: list[LetterTask]
 
 
-Part = Annotated[Union[SelfIntro, Photo, Plan, Letter], Alias(discriminator="kind")]
+class ReadingText(BaseModel):
+    key: str
+    title: str | None = None
+    body: str
+
+
+class ReadingItem(BaseModel):
+    key: str  # its number on the answer sheet
+    type: Literal["choice", "truefalse", "match"]
+    prompt: str
+    options: list[str] = []  # choice: a, b, c …
+    text: str | None = None  # shown right after this text
+    answer: str  # choice: a letter; truefalse: richtig / falsch; match: a text key or x
+
+
+class ReadingSection(BaseModel):
+    key: str
+    instruction: str
+    texts: list[ReadingText] = []
+    items: list[ReadingItem]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        texts = {t.key for t in self.texts}
+        for item in self.items:
+            at = f"{self.key}/{item.key}"
+            if item.text and item.text not in texts:
+                raise ValueError(f"{at}: text {item.text} is not in this section")
+            if item.type == "choice":
+                letters = [chr(ord("a") + i) for i in range(len(item.options))]
+                if len(item.options) < 2 or item.answer not in letters:
+                    raise ValueError(f"{at}: a choice needs options and an answer among {letters}")
+            elif item.type == "truefalse" and item.answer not in ("richtig", "falsch"):
+                raise ValueError(f"{at}: answer richtig or falsch")
+            elif item.type == "match" and item.answer != "x" and item.answer not in texts:
+                raise ValueError(f"{at}: answer is a text of this section or x")
+        return self
+
+
+class Reading(BaseModel):
+    key: str
+    kind: Literal["reading"]
+    timing: LetterTiming
+    score: dict[str, int] = {}  # level -> correct items needed (a guideline)
+    labels: dict[str, str]  # richtig, falsch, none: the words on the answer sheet
+    sections: list[ReadingSection]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        keys = [i.key for s in self.sections for i in s.items]
+        if len(keys) != len(set(keys)):
+            raise ValueError(f"{self.key}: item numbers must be unique")
+        if missing := {"richtig", "falsch", "none"} - set(self.labels):
+            raise ValueError(f"{self.key}: labels need {sorted(missing)}")
+        return self
+
+
+Part = Annotated[Union[SelfIntro, Photo, Plan, Letter, Reading], Alias(discriminator="kind")]
 
 
 class Exam(BaseModel):
@@ -307,8 +366,10 @@ def gaps(exam: Exam, base: str) -> list[str]:
             problems += _photo_gaps(part, p, where, fix)
         elif isinstance(part, Plan):
             problems += _plan_gaps(part, p, where, fix)
-        else:
+        elif isinstance(part, Letter):
             problems += _letter_gaps(part, p, where, fix)
+        else:
+            problems += _reading_gaps(part, p, where, fix)
     return problems
 
 
@@ -388,6 +449,17 @@ def _letter_gaps(part: Letter, p: dict, where: str, fix: str) -> list[str]:
             problems.append(f"{at}: points need one meaning each, in the same order {fix}")
         lines = tt.get("letter") or {}
         problems += [f"{at}: no meaning for line {line.key} {fix}" for line in task.letter if not lines.get(line.key)]
+    return problems
+
+
+def _reading_gaps(part: Reading, p: dict, where: str, fix: str) -> list[str]:
+    problems = [f"{where}: missing {k} {fix}" for k in ("title", "intro") if not p.get(k)]
+    for section in part.sections:
+        st = (p.get("sections") or {}).get(section.key) or {}
+        at = f"{where} {section.key}"
+        problems += [f"{at}: missing {k} {fix}" for k in ("title", "instruction") if not st.get(k)]
+        explained = st.get("items") or {}
+        problems += [f"{at}: no explanation for item {i.key} {fix}" for i in section.items if not explained.get(i.key)]
     return problems
 
 

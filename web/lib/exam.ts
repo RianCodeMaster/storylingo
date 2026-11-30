@@ -105,7 +105,30 @@ export interface LetterPart {
   phrases: { key: string; step: string; text: string }[];
   tasks: LetterTask[];
 }
-export type Part = SelfIntroPart | PhotoPart | PlanPart | LetterPart;
+/** Reading in the exam's format (DTZ Lesen): sections of texts and numbered items. */
+export interface ReadingItem {
+  key: string; // its number on the answer sheet
+  type: "choice" | "truefalse" | "match";
+  prompt: string;
+  options: string[]; // choice: a, b, c …
+  text: string | null; // shown right after this text
+  answer: string; // choice: a letter; truefalse: richtig / falsch; match: a text key or x
+}
+export interface ReadingSection {
+  key: string;
+  instruction: string;
+  texts: { key: string; title: string | null; body: string }[];
+  items: ReadingItem[];
+}
+export interface ReadingPart {
+  key: string;
+  kind: "reading";
+  timing: { minutes: number };
+  score: Record<string, number>; // level -> correct items needed (a guideline)
+  labels: { richtig: string; falsch: string; none: string };
+  sections: ReadingSection[];
+}
+export type Part = SelfIntroPart | PhotoPart | PlanPart | LetterPart | ReadingPart;
 
 export interface SelfIntroTexts {
   title: string;
@@ -154,7 +177,15 @@ export interface LetterTexts {
   phrases: Record<string, string>;
   tasks: Record<string, { title: string; situation: string; points: string[]; letter: Record<string, string> }>;
 }
-export type PartTexts = SelfIntroTexts | PhotoTexts | PlanTexts | LetterTexts;
+export interface ReadingTexts {
+  title: string;
+  intro: string;
+  sections: Record<string, { title: string; instruction: string; items: Record<string, string> }>;
+}
+export type PartTexts = SelfIntroTexts | PhotoTexts | PlanTexts | LetterTexts | ReadingTexts;
+
+/** The letter of the n-th option: a, b, c … */
+export const letter = (i: number) => String.fromCharCode(97 + i);
 
 /** The words of a text, lower case, for the letter checks. */
 const tokens = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);

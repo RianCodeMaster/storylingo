@@ -8,6 +8,7 @@ import { ProductTile } from "./ProductTile";
 import LetterTalk from "./LetterTalk";
 import PhotoTalk from "./PhotoTalk";
 import PlanTalk from "./PlanTalk";
+import ReadingTalk from "./ReadingTalk";
 import SelfIntro from "./SelfIntro";
 import TopBar from "./TopBar";
 import { Waitlist } from "./Waitlist";
@@ -15,7 +16,7 @@ import { Waitlist } from "./Waitlist";
 /**
  * An exam's training (docs/dtz.md): its name and intro, then one part at a time (chosen at the top), each kind with
  * its own screen: introducing yourself (SelfIntro), talking about a photo (PhotoTalk), planning together
- * (PlanTalk) and writing an e-mail (LetterTalk). A screen of the app, not a
+ * (PlanTalk), writing an e-mail (LetterTalk) and reading (ReadingTalk). A screen of the app, not a
  * page for search results. Below, what is offered for this exam (content/products, exams:): a waitlist while it is
  * coming, the product once it is for sale.
  */
@@ -49,8 +50,10 @@ export default function ExamPage({ examId }: { examId: string }) {
         <PhotoTalk key={part.key} exam={exam} part={part} />
       ) : part.kind === "plan" ? (
         <PlanTalk key={part.key} exam={exam} part={part} />
-      ) : (
+      ) : part.kind === "letter" ? (
         <LetterTalk key={part.key} exam={exam} part={part} />
+      ) : (
+        <ReadingTalk key={part.key} exam={exam} part={part} />
       )}
       {examProducts(edition, exam.id, owned).map((p) =>
         p.status === "coming" && !owned.has(p.slug) ? (

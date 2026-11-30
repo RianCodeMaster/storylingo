@@ -501,6 +501,17 @@
     "letterHint": "Like the exam: one e-mail with all the points of the sheet, in about {minutes} minutes. Your text stays on your device.",
     "talkIntro": "Introduce yourself",
     "saidKeyword": "I said something about: {keyword}",
-    "introHint": "Like the exam: only the keywords, not your text. The examiner asks you to introduce yourself, then asks two questions. Your recording stays on your device."
+    "introHint": "Like the exam: only the keywords, not your text. The examiner asks you to introduce yourself, then asks two questions. Your recording stays on your device.",
+    "chooseSection": "Practise one section",
+    "sectionN": "Section {n}",
+    "itemCount": "{n} questions",
+    "mockReading": "Reading mock exam ({minutes} min)",
+    "checkAnswers": "Check",
+    "score": "{right} of {total} correct",
+    "scoreGuide": "Guideline: from {a2} correct about A2, from {b1} correct about B1. In the exam reading counts together with listening.",
+    "open": "{n} still open",
+    "rightAnswer": "Right answer: {answer}",
+    "otherSection": "Other section",
+    "timeLeft": "{time} left"
   }
 }

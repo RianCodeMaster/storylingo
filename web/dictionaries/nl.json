@@ -501,6 +501,17 @@
     "letterHint": "Zoals in het examen: één e-mail met alle punten van het blad, in ongeveer {minutes} minuten. Je tekst blijft op je apparaat.",
     "talkIntro": "Stel jezelf voor",
     "saidKeyword": "Ik zei iets over: {keyword}",
-    "introHint": "Zoals in het examen: alleen de trefwoorden, niet je tekst. De examinator vraagt je jezelf voor te stellen; daarna stelt hij twee vragen. Je opname blijft op je apparaat."
+    "introHint": "Zoals in het examen: alleen de trefwoorden, niet je tekst. De examinator vraagt je jezelf voor te stellen; daarna stelt hij twee vragen. Je opname blijft op je apparaat.",
+    "chooseSection": "Oefen één deel",
+    "sectionN": "Deel {n}",
+    "itemCount": "{n} vragen",
+    "mockReading": "Proefexamen lezen ({minutes} min)",
+    "checkAnswers": "Nakijken",
+    "score": "{right} van {total} goed",
+    "scoreGuide": "Richtlijn: vanaf {a2} goed ongeveer A2, vanaf {b1} goed ongeveer B1. In het examen telt lezen samen met luisteren.",
+    "open": "Nog {n} open",
+    "rightAnswer": "Juist antwoord: {answer}",
+    "otherSection": "Ander deel",
+    "timeLeft": "{time} over"
   }
 }

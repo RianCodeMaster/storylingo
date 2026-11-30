@@ -126,8 +126,11 @@ betekent dat:
   de vier punten controleert de leerling zelf.
 - **Teil 1b + examenstand Teil 1:** zonder tekst, alleen de trefwoorden; daarna één A2- en één B1-vervolgvraag.
   Voorbeeldantwoorden met de eigen gegevens van de leerling ({city}, {german_since}, {hobby}).
+- **Lesen:** één complete set in het examenformaat (5 delen, 25 vragen, eigen teksten). Per deel oefenen of als
+  proefexamen met klok (45 min); na het nakijken per vraag het juiste antwoord en waarom (welke zin het verraadt).
+  Richtlijn voor lezen alleen: 11 goed ≈ A2, 18 goed ≈ B1 (in het examen telt lezen samen met luisteren).
 - **Nog te bouwen voor een compleet DTZ:** Hören (4 delen),
-  Lesen (5 delen), proefexamen met tijd, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
+  meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 
 ## 4. Voorgestelde bouwvolgorde
 

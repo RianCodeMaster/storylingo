@@ -524,3 +524,129 @@ parts:
           - {key: l5, point: 4, text: "Außerdem möchte ich gern mit Ihnen über seine Noten sprechen. Wann hätten Sie nächste Woche Zeit für ein Gespräch?"}
           - {key: l6, point: 0, text: "Mit freundlichen Grüßen"}
           - {key: l7, point: 0, text: "Leila Haddad"}
+
+  # Lesen: five sections in the exam's format (wayfinding list, small ads, short news, a longer leaflet, a formal
+  # letter with gaps), 25 items in 45 minutes. Items are numbered through the whole part, as on the answer sheet.
+  # Item types: choice (a, b, c), truefalse (Richtig / Falsch), match (one of the texts a–h, or x: none fits). An
+  # item with `text` belongs to that text and is shown right after it. Answers: a letter, a text key, x, or
+  # richtig / falsch. Explanations per item are in the base language's file (why this answer, which sentence).
+  - key: lesen
+    kind: reading
+    timing: {minutes: 45}
+    # Hören and Lesen count together in the DTZ (20 of 45 for A2, 33 of 45 for B1); for reading alone the same
+    # share, as a guideline.
+    score: {A2: 11, B1: 18}
+    labels: {richtig: Richtig, falsch: Falsch, none: x}
+    sections:
+      - key: teil1
+        instruction: >-
+          Sie sind im Rathaus und lesen den Wegweiser. Lesen Sie die Aufgaben 1 bis 5 und den Text. In welches
+          Stockwerk gehen Sie? Kreuzen Sie a, b oder c an.
+        texts:
+          - key: t
+            title: Rathaus – Wegweiser
+            body: |-
+              Erdgeschoss: Information · Bürgerbüro (Personalausweis, Reisepass, Anmeldung der Wohnung) · Fundbüro
+              1. Stock: Standesamt (Heirat, Geburt) · Kfz-Zulassungsstelle
+              2. Stock: Sozialamt · Wohngeldstelle
+              3. Stock: Ausländerbehörde (Aufenthaltserlaubnis, Einbürgerung)
+              4. Stock: Jugendamt · Anmeldung Kita und Kindergarten · Schulamt
+        items:
+          - {key: "1", type: choice, prompt: "Sie sind umgezogen und müssen Ihre neue Adresse melden.", options: [Erdgeschoss, 3. Stock, anderes Stockwerk], answer: a}
+          - {key: "2", type: choice, prompt: "Ihre Aufenthaltserlaubnis ist bald nicht mehr gültig.", options: [2. Stock, 4. Stock, anderes Stockwerk], answer: c}
+          - {key: "3", type: choice, prompt: "Sie haben im Bus Ihre Tasche verloren.", options: [1. Stock, Erdgeschoss, anderes Stockwerk], answer: b}
+          - {key: "4", type: choice, prompt: "Ihr Sohn ist drei Jahre alt und soll in einen Kindergarten gehen.", options: [4. Stock, 2. Stock, anderes Stockwerk], answer: a}
+          - {key: "5", type: choice, prompt: "Sie haben wenig Geld und brauchen Hilfe für die Miete.", options: [1. Stock, 3. Stock, anderes Stockwerk], answer: c}
+      - key: teil2
+        instruction: >-
+          Lesen Sie zuerst die Aufgaben 6 bis 10 und suchen Sie dann in den Anzeigen a bis h. Welche Anzeige passt zu
+          welcher Situation? Für eine Aufgabe gibt es keine Lösung. Kreuzen Sie in diesem Fall x an.
+        texts:
+          - {key: a, body: "Verkaufe gut erhaltenen Kinderwagen, blau, mit Regenschutz. Nur 40 Euro! Abholung in Essen-Mitte. Tel. 0176 4471209"}
+          - {key: b, body: "3-Zimmer-Wohnung in Essen-Frohnhausen, 78 m², Balkon, 2. Stock. Grundschule und Kindergarten nur 5 Minuten zu Fuß. Miete 690 € + Nebenkosten. Besichtigung: Tel. 0201 556190"}
+          - {key: c, body: "1-Zimmer-Apartment für Studenten, möbliert, direkt an der Universität. Ab sofort frei. 420 € warm."}
+          - {key: d, body: "Restaurant Bella sucht Koch/Köchin in Vollzeit. Arbeitszeit: Montag bis Freitag von 8 bis 16 Uhr. Erfahrung erwünscht."}
+          - {key: e, body: "Deutschkurs am Samstag und Sonntag! Niveau A2 bis B1, kleine Gruppen, 10 bis 14 Uhr. Volkshochschule Essen, Anmeldung online."}
+          - {key: f, body: "Neue Kinderwagen und Autositze – große Auswahl, Top-Marken, Beratung im Geschäft. Babyland, Kettwiger Straße 12."}
+          - {key: g, body: "Ihr Rad macht Probleme? Wir reparieren alle Fahrräder schnell und günstig. Fahrradwerkstatt Speiche, Montag bis Samstag 9 bis 18 Uhr."}
+          - {key: h, body: "Abendkurs Deutsch für Berufstätige: Montag und Mittwoch von 18 bis 20 Uhr. Volkshochschule Essen."}
+        items:
+          - {key: "6", type: match, prompt: "Sie suchen für Ihre Familie eine Wohnung mit drei Zimmern in der Nähe einer Schule.", answer: b}
+          - {key: "7", type: match, prompt: "Sie möchten am Wochenende Deutsch lernen, weil Sie in der Woche arbeiten.", answer: e}
+          - {key: "8", type: match, prompt: "Sie brauchen einen gebrauchten Kinderwagen. Er soll nicht viel kosten.", answer: a}
+          - {key: "9", type: match, prompt: "Sie arbeiten als Koch und suchen eine Stelle nur am Abend.", answer: x}
+          - {key: "10", type: match, prompt: "Ihr Fahrrad ist kaputt und Sie möchten es reparieren lassen.", answer: g}
+      - key: teil3
+        instruction: Lesen Sie die Meldungen und Mitteilungen und lösen Sie die Aufgaben 11 bis 16.
+        texts:
+          - key: library
+            title: Stadtbibliothek mit neuen Öffnungszeiten
+            body: >-
+              Ab dem 1. März hat die Stadtbibliothek länger geöffnet. Von Montag bis Freitag können Besucher jetzt
+              bis 20 Uhr Bücher ausleihen, am Samstag bis 16 Uhr. Neu ist auch ein Lernraum im ersten Stock: Dort
+              können Schüler und Kursteilnehmer kostenlos lernen und das Internet nutzen. Für den Lernraum braucht man
+              einen Bibliotheksausweis. Der Ausweis kostet für Erwachsene 15 Euro im Jahr, für Kinder und Jugendliche
+              ist er kostenlos.
+          - key: water
+            title: Mitteilung der Hausverwaltung
+            body: >-
+              Liebe Mieterinnen und Mieter, am Dienstag, dem 14. Mai, wird in unserem Haus von 8 bis 12 Uhr das Wasser
+              abgestellt, weil die Leitungen im Keller repariert werden. Bitte füllen Sie vorher einige Flaschen mit
+              Wasser. Die Waschmaschinen im Keller können an diesem Tag erst ab 14 Uhr benutzt werden. Bei Fragen
+              erreichen Sie uns unter 0201 334455. Ihre Hausverwaltung Klein
+          - key: bus
+            title: Mehr Busse für Pendler
+            body: >-
+              Ab Juni fährt die Buslinie 145 zwischen dem Hauptbahnhof und dem Industriegebiet Nord alle zehn statt
+              alle zwanzig Minuten. Viele Arbeitnehmer hatten sich beschwert, weil die Busse am Morgen oft so voll
+              waren, dass nicht alle einsteigen konnten. Die Stadt bezahlt die zusätzlichen Busse zunächst für ein Jahr.
+              Danach will sie entscheiden, ob das Angebot bleibt.
+        items:
+          - {key: "11", type: truefalse, text: library, prompt: "Die Bibliothek ist jetzt am Abend länger geöffnet.", answer: richtig}
+          - {key: "12", type: choice, text: library, prompt: "Den Lernraum …", options: [können nur Schüler benutzen., kann man mit einem Bibliotheksausweis benutzen., kostet 15 Euro pro Besuch.], answer: b}
+          - {key: "13", type: truefalse, text: water, prompt: "Am 14. Mai gibt es den ganzen Tag kein Wasser.", answer: falsch}
+          - {key: "14", type: choice, text: water, prompt: "Die Mieter sollen …", options: [im Keller bei der Reparatur helfen., die Waschmaschinen am Vormittag benutzen., vorher Wasser in Flaschen füllen.], answer: c}
+          - {key: "15", type: truefalse, text: bus, prompt: "Die Busse der Linie 145 fahren ab Juni öfter.", answer: richtig}
+          - {key: "16", type: choice, text: bus, prompt: "Die zusätzlichen Busse …", options: [gibt es zuerst nur ein Jahr lang., fahren nur am Morgen., bezahlen die Firmen im Industriegebiet.], answer: a}
+      - key: teil4
+        instruction: >-
+          Lesen Sie zuerst die Aufgaben 17 bis 19 und suchen Sie danach die Informationen im Text. Sind die Aussagen
+          richtig oder falsch?
+        texts:
+          - key: leaflet
+            title: Hustensaft Pulmofit – Gebrauchsinformation
+            body: >-
+              Pulmofit hilft bei trockenem Husten. Erwachsene und Kinder ab 12 Jahren nehmen dreimal täglich 10 ml.
+              Kinder zwischen 6 und 12 Jahren nehmen dreimal täglich 5 ml. Für Kinder unter 6 Jahren ist Pulmofit
+              nicht geeignet. Nehmen Sie den Saft nach dem Essen mit etwas Wasser ein. Wenn der Husten nach einer Woche
+              nicht besser ist oder wenn Sie Fieber bekommen, gehen Sie bitte zu Ihrem Arzt. Pulmofit kann müde machen.
+              Fahren Sie deshalb nach der Einnahme nicht Auto. Schwangere Frauen sollen vor der Einnahme mit ihrem Arzt
+              sprechen. Bewahren Sie die Flasche bei Zimmertemperatur und für Kinder unerreichbar auf. Nach dem Öffnen
+              ist der Saft drei Monate haltbar.
+        items:
+          - {key: "17", type: truefalse, prompt: "Ein Kind von acht Jahren darf dreimal am Tag 5 ml nehmen.", answer: richtig}
+          - {key: "18", type: truefalse, prompt: "Man soll den Saft vor dem Essen nehmen.", answer: falsch}
+          - {key: "19", type: truefalse, prompt: "Nach der Einnahme soll man nicht Auto fahren.", answer: richtig}
+      - key: teil5
+        instruction: >-
+          Lesen Sie den Text. Welches Wort passt in die Lücken 20 bis 25? Kreuzen Sie a, b oder c an.
+        texts:
+          - key: letter
+            body: |-
+              Sehr geehrte Damen und Herren,
+
+              ich besuche seit Januar den Deutschkurs B1 am Montagabend. Leider muss ich mich (20) ___ Ende des Monats von dem Kurs abmelden, (21) ___ ich eine neue Arbeitsstelle gefunden habe. Ich arbeite ab April im Schichtdienst und kann deshalb am Abend nicht mehr kommen.
+
+              Ich möchte Sie fragen, (22) ___ ich im Sommer einen Kurs am Vormittag besuchen kann. Außerdem habe ich noch eine Frage zur Kursgebühr: Bekomme ich das Geld für April (23) ___? Ich habe die Gebühr schon bis Juni bezahlt.
+
+              Bitte (24) ___ Sie mir eine Bestätigung. Vielen Dank für Ihre Hilfe.
+
+              Mit freundlichen (25) ___
+              Samir Khalil
+        items:
+          - {key: "20", type: choice, prompt: "(20)", options: [im, zum, seit], answer: b}
+          - {key: "21", type: choice, prompt: "(21)", options: [deshalb, weil, trotzdem], answer: b}
+          - {key: "22", type: choice, prompt: "(22)", options: [dass, wenn, ob], answer: c}
+          - {key: "23", type: choice, prompt: "(23)", options: [wieder, her, zurück], answer: c}
+          - {key: "24", type: choice, prompt: "(24)", options: [schickt, schicken, schicke], answer: b}
+          - {key: "25", type: choice, prompt: "(25)", options: [Gruß, Grüße, Grüßen], answer: c}

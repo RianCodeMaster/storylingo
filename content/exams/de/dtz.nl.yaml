@@ -348,3 +348,55 @@ parts:
           l5: Verder wil ik graag met u over zijn cijfers praten. Wanneer heeft u volgende week tijd voor een gesprek?
           l6: Met vriendelijke groet
           l7: Leila Haddad
+  lesen:
+    title: "Lezen: vijf soorten teksten"
+    intro: >-
+      In het examen lees je in 45 minuten vijf soorten teksten met samen 25 vragen: een wegwijzer, advertenties,
+      korte berichten, een bijsluiter en een brief met gaten. Je hoeft niet elk woord te begrijpen: zoek de zin die
+      bij de vraag hoort. Na het nakijken zie je bij elke vraag waarom dit het antwoord is.
+    sections:
+      teil1:
+        title: Wegwijzer
+        instruction: Je bent in het gemeentehuis en leest de wegwijzer. Naar welke verdieping ga je? Kies a, b of c.
+        items:
+          "1": "Een nieuw adres melden heet „Anmeldung der Wohnung“: dat is het Bürgerbüro op de begane grond (Erdgeschoss)."
+          "2": "De „Aufenthaltserlaubnis“ hoort bij de Ausländerbehörde op de 3e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+          "3": "Iets verloren? Dan ga je naar het „Fundbüro“, op de begane grond (Erdgeschoss)."
+          "4": "„Anmeldung Kita und Kindergarten“ staat op de 4e verdieping."
+          "5": "Hulp bij de huur heet „Wohngeld“: de Wohngeldstelle zit op de 2e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+      teil2:
+        title: Advertenties
+        instruction: Lees eerst de vragen en zoek dan in de advertenties a tot h. Welke advertentie past bij welke situatie? Bij één situatie past er geen; kies dan x.
+        items:
+          "6": "Advertentie b: drie kamers („3-Zimmer-Wohnung“) en de school op 5 minuten lopen („Grundschule … nur 5 Minuten zu Fuß“). Advertentie c is maar één kamer."
+          "7": "Advertentie e: „am Samstag und Sonntag“ is het weekend. Advertentie h is ook een cursus, maar op maandag en woensdag."
+          "8": "Advertentie a: „gut erhalten“ betekent gebruikt maar in goede staat, en „nur 40 Euro“ is goedkoop. Advertentie f verkoopt nieuwe kinderwagens."
+          "9": "Geen enkele advertentie past: het restaurant in d zoekt een kok, maar van 8 tot 16 uur, niet 's avonds. Dus x."
+          "10": "Advertentie g: „Wir reparieren alle Fahrräder“. „Rad“ is een kort woord voor Fahrrad."
+      teil3:
+        title: Korte berichten
+        instruction: Lees de berichten en mededelingen en beantwoord de vragen 11 tot 16.
+        items:
+          "11": "Goed: de bibliotheek is nu tot 20 uur open („länger geöffnet … bis 20 Uhr“)."
+          "12": "b: „Für den Lernraum braucht man einen Bibliotheksausweis.“ Niet alleen scholieren mogen erin, en de 15 euro is per jaar, niet per bezoek."
+          "13": "Fout: er is alleen van 8 tot 12 uur geen water („von 8 bis 12 Uhr“), niet de hele dag."
+          "14": "c: „Bitte füllen Sie vorher einige Flaschen mit Wasser.“ De wasmachines kunnen pas vanaf 14 uur."
+          "15": "Goed: de bus rijdt nu elke tien minuten in plaats van elke twintig („alle zehn statt alle zwanzig Minuten“)."
+          "16": "a: de stad betaalt de extra bussen „zunächst für ein Jahr“, dus eerst één jaar. Daarna beslist ze opnieuw."
+      teil4:
+        title: Een langere tekst
+        instruction: Lees eerst de vragen 17 tot 19 en zoek dan de informatie in de tekst. Zijn de zinnen goed of fout?
+        items:
+          "17": "Goed: een kind van acht is tussen 6 en 12 jaar, en die kinderen nemen „dreimal täglich 5 ml“."
+          "18": "Fout: in de tekst staat „nach dem Essen“, dus na het eten."
+          "19": "Goed: „Fahren Sie deshalb nach der Einnahme nicht Auto“, omdat het sap moe kan maken."
+      teil5:
+        title: Brief met gaten
+        instruction: Lees de tekst. Welk woord past in de gaten 20 tot 25? Kies a, b of c.
+        items:
+          "20": "„zum Ende des Monats“: tegen het einde van de maand. „im“ en „seit“ passen niet bij „Ende des Monats“."
+          "21": "„weil“: hij meldt zich af, omdat hij nieuw werk heeft. Na weil staat het werkwoord achteraan („gefunden habe“)."
+          "22": "„ob“: een vraag zonder vraagwoord wordt na „fragen“ ingeleid met ob (of)."
+          "23": "„zurück“: Geld zurückbekommen is geld terugkrijgen."
+          "24": "„schicken“: bij Sie hoort de vorm schicken („Bitte schicken Sie mir …“)."
+          "25": "„Mit freundlichen Grüßen“: na freundlichen komt altijd Grüßen, met -en."

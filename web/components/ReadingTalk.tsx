@@ -1,0 +1,215 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { type Exam, letter, type ReadingItem, type ReadingPart, type ReadingSection, type ReadingTexts } from "@/lib/exam";
+import { useI18n } from "@/lib/i18n";
+import { clock } from "./takes";
+
+type Mode = { kind: "list" } | { kind: "section"; section: ReadingSection } | { kind: "mock" };
+
+/**
+ * Exam part "reading" (DTZ Lesen, docs/dtz.md): practise one section at a time, or the whole part as a mock exam
+ * against the clock. Either way the learner answers first and checks afterwards; then every item shows the right
+ * answer and why (which sentence of the text gives it away), in their own language. Nothing is stored.
+ */
+export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingPart }) {
+  const { dict, edition, fill } = useI18n();
+  const T = exam.texts[edition.base].parts[part.key] as ReadingTexts;
+  const [mode, setMode] = useState<Mode>({ kind: "list" });
+
+  if (mode.kind !== "list") {
+    const sections = mode.kind === "mock" ? part.sections : [mode.section];
+    return (
+      <ReadingSet
+        key={mode.kind === "mock" ? "mock" : mode.section.key}
+        exam={exam}
+        part={part}
+        texts={T}
+        sections={sections}
+        minutes={mode.kind === "mock" ? part.timing.minutes : null}
+        onBack={() => setMode({ kind: "list" })}
+      />
+    );
+  }
+
+  return (
+    <>
+      <h2>{T.title}</h2>
+      <p className="muted">{T.intro}</p>
+      <button className="primary" onClick={() => setMode({ kind: "mock" })}>
+        🎓 {fill(dict.exam.mockReading, { minutes: part.timing.minutes })} <span className="arrow">→</span>
+      </button>
+      <strong>{dict.exam.chooseSection}</strong>
+      <nav className="tiles">
+        {part.sections.map((s, i) => (
+          <button key={s.key} className="tile" onClick={() => setMode({ kind: "section", section: s })}>
+            <span className="tile-icon">📄</span>
+            <strong>
+              {fill(dict.exam.sectionN, { n: i + 1 })}: {T.sections[s.key]?.title}
+            </strong>
+            <span className="tile-sub">{fill(dict.exam.itemCount, { n: s.items.length })}</span>
+          </button>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+/** Some sections answered and checked together: one section to practise, or all of them as a mock exam. */
+function ReadingSet({
+  exam, part, texts, sections, minutes, onBack,
+}: {
+  exam: Exam;
+  part: ReadingPart;
+  texts: ReadingTexts;
+  sections: ReadingSection[];
+  minutes: number | null; // a mock exam's time; null: no clock
+  onBack: () => void;
+}) {
+  const { dict, fill } = useI18n();
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const items = sections.flatMap((s) => s.items);
+  const right = items.filter((i) => answers[i.key] === i.answer).length;
+  const open = items.filter((i) => !answers[i.key]).length;
+
+  // The mock exam's clock runs until checking.
+  useEffect(() => {
+    if (minutes === null || checked) return;
+    const began = Date.now() - seconds * 1000;
+    const tick = setInterval(() => setSeconds((Date.now() - began) / 1000), 1000);
+    return () => clearInterval(tick);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restarts only when the mock exam resumes
+  }, [minutes, checked]);
+
+  function again() {
+    setAnswers({});
+    setChecked(false);
+    setSeconds(0);
+    window.scrollTo(0, 0);
+  }
+
+  const left = minutes !== null ? minutes * 60 - seconds : null;
+  const full = sections.length === part.sections.length;
+
+  return (
+    <>
+      {minutes !== null && !checked && left !== null && (
+        <p className={left < 0 ? "exam-timer error" : "exam-timer"}>⏱ {fill(dict.exam.timeLeft, { time: clock(Math.abs(left)) })}</p>
+      )}
+      {checked && (
+        <Score right={right} total={items.length} guide={full ? part.score : null} />
+      )}
+      {sections.map((section) => {
+        const S = texts.sections[section.key];
+        const number = part.sections.indexOf(section) + 1;
+        const loose = section.items.filter((i) => !i.text);
+        return (
+          <section key={section.key} className="exam-reading">
+            <h3>
+              {fill(dict.exam.sectionN, { n: number })}: {S?.title}
+            </h3>
+            <p className="story-text" dir="ltr">{section.instruction}</p>
+            <p className="small muted">{S?.instruction}</p>
+            {section.texts.map((t) => (
+              <div key={t.key}>
+                <div className="card exam-text" dir="ltr" lang={exam.target}>
+                  {section.items.some((i) => i.type === "match") && <span className="exam-point">{t.key}</span>}
+                  {t.title && <strong>{t.title}</strong>}
+                  <p>{t.body}</p>
+                </div>
+                {section.items.filter((i) => i.text === t.key).map((item) => (
+                  <Item key={item.key} item={item} section={section} part={part} texts={S?.items ?? {}}
+                    value={answers[item.key]} checked={checked}
+                    onChange={(v) => setAnswers((a) => ({ ...a, [item.key]: v }))} />
+                ))}
+              </div>
+            ))}
+            {loose.map((item) => (
+              <Item key={item.key} item={item} section={section} part={part} texts={S?.items ?? {}}
+                value={answers[item.key]} checked={checked}
+                onChange={(v) => setAnswers((a) => ({ ...a, [item.key]: v }))} />
+            ))}
+          </section>
+        );
+      })}
+
+      {!checked ? (
+        <>
+          {open > 0 && <p className="small muted">{fill(dict.exam.open, { n: open })}</p>}
+          <button className="primary" onClick={() => { setChecked(true); window.scrollTo(0, 0); }}>
+            {dict.exam.checkAnswers} <span className="arrow">→</span>
+          </button>
+        </>
+      ) : (
+        <button className="primary" onClick={again}>🔁 {dict.exam.tryAgain}</button>
+      )}
+      <button onClick={onBack}>← {dict.exam.otherSection}</button>
+    </>
+  );
+}
+
+function Score({ right, total, guide }: { right: number; total: number; guide: Record<string, number> | null }) {
+  const { dict, fill } = useI18n();
+  return (
+    <div className="card">
+      <strong className="exam-score">{fill(dict.exam.score, { right, total })}</strong>
+      {guide?.A2 !== undefined && guide?.B1 !== undefined && (
+        <p className="small muted">{fill(dict.exam.scoreGuide, { a2: guide.A2, b1: guide.B1 })}</p>
+      )}
+    </div>
+  );
+}
+
+/** One numbered item: its prompt, its choices as buttons, and after checking right or wrong with the reason. */
+function Item({
+  item, section, part, texts, value, checked, onChange,
+}: {
+  item: ReadingItem;
+  section: ReadingSection;
+  part: ReadingPart;
+  texts: Record<string, string>;
+  value: string | undefined;
+  checked: boolean;
+  onChange: (value: string) => void;
+}) {
+  const { dict, fill } = useI18n();
+  const choices: { value: string; label: string }[] =
+    item.type === "choice"
+      ? item.options.map((o, i) => ({ value: letter(i), label: `${letter(i)}) ${o}` }))
+      : item.type === "truefalse"
+        ? [{ value: "richtig", label: part.labels.richtig }, { value: "falsch", label: part.labels.falsch }]
+        : [...section.texts.map((t) => ({ value: t.key, label: t.key })), { value: "x", label: part.labels.none }];
+  const labelOf = (v: string) => choices.find((c) => c.value === v)?.label ?? v;
+  const good = value === item.answer;
+  return (
+    <div className={`exam-item ${checked ? (good ? "good" : "bad") : ""}`}>
+      <p className="story-text" dir="ltr">
+        <strong>{item.key}</strong> {item.prompt}
+      </p>
+      <span className={item.type === "choice" ? "exam-choices" : "topic-chips"} dir="ltr">
+        {choices.map((c) => {
+          const state = checked ? (c.value === item.answer ? "right" : c.value === value ? "wrong" : "") : "";
+          return (
+            <button
+              key={c.value}
+              type="button"
+              disabled={checked}
+              className={[value === c.value ? "chosen-level" : "", state].join(" ")}
+              onClick={() => onChange(c.value)}
+            >
+              {c.label}
+            </button>
+          );
+        })}
+      </span>
+      {checked && (
+        <>
+          {!good && <p className="small">{fill(dict.exam.rightAnswer, { answer: labelOf(item.answer) })}</p>}
+          <p className="small muted">{texts[item.key]}</p>
+        </>
+      )}
+    </div>
+  );
+}

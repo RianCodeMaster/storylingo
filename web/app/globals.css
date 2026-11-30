@@ -1555,3 +1555,52 @@ button.secondary:hover { border-color: var(--primary); }
   margin: 4px 0;
   padding-inline-start: 18px;
 }
+
+/* Exam part "reading" (components/ReadingTalk.tsx): texts, numbered items, right and wrong after checking. */
+.exam-reading {
+  margin: 20px 0;
+}
+.exam-text p {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.exam-item {
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.exam-item.good {
+  border-color: var(--primary);
+}
+.exam-item.bad {
+  border-color: var(--wrong);
+}
+.exam-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.exam-choices button {
+  text-align: start;
+}
+.exam-item button.right {
+  outline: 2px solid var(--primary);
+}
+.exam-item button.wrong {
+  outline: 2px solid var(--wrong);
+}
+.exam-timer {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 700;
+  width: fit-content;
+}
+.exam-score {
+  font-size: 1.4rem;
+}

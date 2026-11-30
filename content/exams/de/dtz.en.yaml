@@ -348,3 +348,55 @@ parts:
           l5: I would also like to talk to you about his marks. When would you have time for a meeting next week?
           l6: Kind regards
           l7: Leila Haddad
+  lesen:
+    title: "Reading: five kinds of text"
+    intro: >-
+      In the exam you read five kinds of text with 25 questions in 45 minutes: a directory, small ads, short news, a
+      leaflet and a letter with gaps. You do not need to understand every word: look for the sentence that belongs
+      to the question. After checking you see for every question why that is the answer.
+    sections:
+      teil1:
+        title: Directory
+        instruction: You are at the town hall and read the directory. Which floor do you go to? Choose a, b or c.
+        items:
+          "1": "Registering a new address is „Anmeldung der Wohnung“: that is the Bürgerbüro on the ground floor (Erdgeschoss)."
+          "2": "The „Aufenthaltserlaubnis“ belongs to the Ausländerbehörde on the 3rd floor. That is not a or b, so: another floor."
+          "3": "Lost something? Then you go to the „Fundbüro“, on the ground floor (Erdgeschoss)."
+          "4": "„Anmeldung Kita und Kindergarten“ is on the 4th floor."
+          "5": "Help with the rent is called „Wohngeld“: the Wohngeldstelle is on the 2nd floor. That is not a or b, so: another floor."
+      teil2:
+        title: Small ads
+        instruction: First read the questions, then look in the ads a to h. Which ad fits which situation? For one situation none fits; then choose x.
+        items:
+          "6": "Ad b: three rooms („3-Zimmer-Wohnung“) and the school 5 minutes on foot („Grundschule … nur 5 Minuten zu Fuß“). Ad c is only one room."
+          "7": "Ad e: „am Samstag und Sonntag“ is the weekend. Ad h is a course too, but on Monday and Wednesday."
+          "8": "Ad a: „gut erhalten“ means used but in good condition, and „nur 40 Euro“ is cheap. Ad f sells new prams."
+          "9": "No ad fits: the restaurant in d is looking for a cook, but from 8 am to 4 pm, not in the evening. So x."
+          "10": "Ad g: „Wir reparieren alle Fahrräder“. „Rad“ is a short word for Fahrrad."
+      teil3:
+        title: Short news
+        instruction: Read the news and notices and answer questions 11 to 16.
+        items:
+          "11": "True: the library is now open until 8 pm („länger geöffnet … bis 20 Uhr“)."
+          "12": "b: „Für den Lernraum braucht man einen Bibliotheksausweis.“ Not only pupils may use it, and the 15 euros are per year, not per visit."
+          "13": "False: there is only no water from 8 to 12 („von 8 bis 12 Uhr“), not all day."
+          "14": "c: „Bitte füllen Sie vorher einige Flaschen mit Wasser.“ The washing machines can only be used from 2 pm."
+          "15": "True: the bus now runs every ten minutes instead of every twenty („alle zehn statt alle zwanzig Minuten“)."
+          "16": "a: the city pays for the extra buses „zunächst für ein Jahr“, so for one year first. Then it decides again."
+      teil4:
+        title: A longer text
+        instruction: First read questions 17 to 19, then look for the information in the text. Are the sentences true or false?
+        items:
+          "17": "True: a child of eight is between 6 and 12, and those children take „dreimal täglich 5 ml“."
+          "18": "False: the text says „nach dem Essen“, so after eating."
+          "19": "True: „Fahren Sie deshalb nach der Einnahme nicht Auto“, because the syrup can make you tired."
+      teil5:
+        title: Letter with gaps
+        instruction: Read the text. Which word fits in gaps 20 to 25? Choose a, b or c.
+        items:
+          "20": "„zum Ende des Monats“: by the end of the month. „im“ and „seit“ do not go with „Ende des Monats“."
+          "21": "„weil“: he leaves the course because he has a new job. After weil the verb goes to the end („gefunden habe“)."
+          "22": "„ob“: a question without a question word is introduced with ob (whether) after „fragen“."
+          "23": "„zurück“: Geld zurückbekommen means getting money back."
+          "24": "„schicken“: Sie takes the form schicken („Bitte schicken Sie mir …“)."
+          "25": "„Mit freundlichen Grüßen“: after freundlichen always comes Grüßen, with -en."
