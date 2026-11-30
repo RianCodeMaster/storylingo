@@ -423,6 +423,70 @@
               "goal": "filled"
             }
           }
+        ],
+        "task": "Stellen Sie sich bitte vor.",
+        "again": "Können Sie die Frage bitte wiederholen?",
+        "timing": {
+          "talk_min": 45,
+          "talk_max": 120,
+          "answer_max": 45
+        },
+        "linkers": [
+          "weil",
+          "denn",
+          "deshalb",
+          "dass",
+          "wenn",
+          "obwohl",
+          "trotzdem",
+          "damit",
+          "aber"
+        ],
+        "followups": [
+          {
+            "key": "f1",
+            "level": "A2",
+            "question": "Wie lange lernen Sie schon Deutsch?",
+            "answer": "Ich lerne seit {german_since} Deutsch. Am Anfang war es schwer, aber jetzt verstehe ich schon viel.",
+            "when": {}
+          },
+          {
+            "key": "f2",
+            "level": "A2",
+            "question": "Wie gefällt es Ihnen in {city}?",
+            "answer": "Es gefällt mir gut in {city}, weil die Leute freundlich sind. Aber die Wohnungen sind leider sehr teuer.",
+            "when": {}
+          },
+          {
+            "key": "f3",
+            "level": "A2",
+            "question": "Was machen Sie gern in Ihrer Freizeit?",
+            "answer": "In meiner Freizeit {hobby}. Am Wochenende treffe ich auch gern Freunde.",
+            "when": {
+              "hobby": "filled"
+            }
+          },
+          {
+            "key": "f4",
+            "level": "B1",
+            "question": "Warum lernen Sie Deutsch?",
+            "answer": "Ich lerne Deutsch, weil ich hier lebe und gut arbeiten möchte. Außerdem möchte ich alle Briefe selbst verstehen.",
+            "when": {}
+          },
+          {
+            "key": "f5",
+            "level": "B1",
+            "question": "Was möchten Sie in Zukunft beruflich machen?",
+            "answer": "In Zukunft möchte ich eine gute Arbeit finden. Dafür brauche ich das B1-Zertifikat, deshalb lerne ich jeden Tag.",
+            "when": {}
+          },
+          {
+            "key": "f6",
+            "level": "B1",
+            "question": "Was ist in Deutschland anders als in Ihrem Heimatland?",
+            "answer": "In Deutschland ist alles sehr gut organisiert, aber man braucht für alles einen Termin. In meinem Heimatland ist das Leben spontaner.",
+            "when": {}
+          }
         ]
       },
       {
@@ -1368,6 +1432,32 @@
               "languages": "أتكلم {languages}، وأتعلم الألمانية منذ {german_since}.",
               "free": "في وقت فراغي أحب {hobby}.",
               "goal": "الألمانية مهمة جدًا لي، {goal}."
+            },
+            "followups": {
+              "f1": {
+                "question": "منذ متى تتعلم الألمانية؟",
+                "answer": "أتعلم الألمانية منذ {german_since}. في البداية كان الأمر صعبًا، لكني الآن أفهم كثيرًا."
+              },
+              "f2": {
+                "question": "كيف تجد الحياة في {city}؟",
+                "answer": "تعجبني الحياة في {city}، لأن الناس ودودون. لكن الشقق للأسف غالية جدًا."
+              },
+              "f3": {
+                "question": "ماذا تحب أن تفعل في وقت فراغك؟",
+                "answer": "في وقت فراغي أحب {hobby}. وفي عطلة نهاية الأسبوع أحب أيضًا أن ألتقي بأصدقائي."
+              },
+              "f4": {
+                "question": "لماذا تتعلم الألمانية؟",
+                "answer": "أتعلم الألمانية لأني أعيش هنا وأريد أن أعمل بشكل جيد. كما أريد أن أفهم كل رسائلي بنفسي."
+              },
+              "f5": {
+                "question": "ماذا تريد أن تعمل في المستقبل؟",
+                "answer": "في المستقبل أريد أن أجد عملًا جيدًا. ولهذا أحتاج شهادة B1، لذلك أتعلم كل يوم."
+              },
+              "f6": {
+                "question": "ما المختلف في ألمانيا عن بلدك؟",
+                "answer": "في ألمانيا كل شيء منظم جدًا، لكنك تحتاج موعدًا لكل شيء. في بلدي الحياة أكثر عفوية."
+              }
             }
           },
           "sprechen-2": {
@@ -1890,6 +1980,32 @@
               "languages": "I speak {languages}, and I have been learning German since {german_since}.",
               "free": "In my free time I like {hobby}.",
               "goal": "German is very important to me, {goal}."
+            },
+            "followups": {
+              "f1": {
+                "question": "How long have you been learning German?",
+                "answer": "I have been learning German since {german_since}. At first it was hard, but now I already understand a lot."
+              },
+              "f2": {
+                "question": "How do you like it in {city}?",
+                "answer": "I like it in {city}, because the people are friendly. But unfortunately the flats are very expensive."
+              },
+              "f3": {
+                "question": "What do you like doing in your free time?",
+                "answer": "In my free time I like {hobby}. At the weekend I also like meeting friends."
+              },
+              "f4": {
+                "question": "Why are you learning German?",
+                "answer": "I am learning German because I live here and want to work well. I also want to understand all my letters myself."
+              },
+              "f5": {
+                "question": "What would you like to do for work in the future?",
+                "answer": "In the future I would like to find a good job. For that I need the B1 certificate, so I study every day."
+              },
+              "f6": {
+                "question": "What is different in Germany compared to your home country?",
+                "answer": "In Germany everything is very well organised, but you need an appointment for everything. In my home country life is more spontaneous."
+              }
             }
           },
           "sprechen-2": {
@@ -2412,6 +2528,32 @@
               "languages": "Ik spreek {languages}, en sinds {german_since} leer ik Duits.",
               "free": "In mijn vrije tijd houd ik van {hobby}.",
               "goal": "Duits is heel belangrijk voor me, {goal}."
+            },
+            "followups": {
+              "f1": {
+                "question": "Hoe lang leer je al Duits?",
+                "answer": "Ik leer sinds {german_since} Duits. In het begin was het moeilijk, maar nu begrijp ik al veel."
+              },
+              "f2": {
+                "question": "Hoe bevalt het je in {city}?",
+                "answer": "Het bevalt me goed in {city}, omdat de mensen vriendelijk zijn. Maar de woningen zijn helaas erg duur."
+              },
+              "f3": {
+                "question": "Wat doe je graag in je vrije tijd?",
+                "answer": "In mijn vrije tijd houd ik van {hobby}. In het weekend spreek ik ook graag af met vrienden."
+              },
+              "f4": {
+                "question": "Waarom leer je Duits?",
+                "answer": "Ik leer Duits, omdat ik hier woon en goed wil werken. Bovendien wil ik alle brieven zelf begrijpen."
+              },
+              "f5": {
+                "question": "Wat wil je later voor werk doen?",
+                "answer": "Later wil ik goed werk vinden. Daarvoor heb ik het B1-certificaat nodig, daarom leer ik elke dag."
+              },
+              "f6": {
+                "question": "Wat is er in Duitsland anders dan in je eigen land?",
+                "answer": "In Duitsland is alles heel goed georganiseerd, maar je hebt voor alles een afspraak nodig. In mijn land is het leven spontaner."
+              }
             }
           },
           "sprechen-2": {

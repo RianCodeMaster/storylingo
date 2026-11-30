@@ -2,19 +2,21 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  type Answers, asked, compose, type Exam, type Field, loadAnswers, missing, saveAnswers, type SelfIntroPart,
+  type Answers, asked, compose, composeFollowUps, type Exam, type Field, loadAnswers, missing, saveAnswers, type SelfIntroPart,
   type SelfIntroTexts,
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak, stopSpeaking } from "@/lib/speech";
+import SelfIntroExam from "./SelfIntroExam";
 import Shadowing from "./Shadowing";
 
-type Step = "form" | "text" | "practise" | "done";
+type Step = "form" | "text" | "practise" | "exam" | "done";
 
 /**
  * Exam part "introduce yourself" (DTZ Sprechen Teil 1, docs/dtz.md): the learner fills in their own facts once, the
  * app turns them into a personal text at the exam's level (lib/exam.ts compose), and they practise it sentence by
- * sentence with the shadowing screen until it comes out fluently. The answers stay on this device.
+ * sentence with the shadowing screen until it comes out fluently. Then exam mode (SelfIntroExam): without the
+ * text, and with the examiner's follow-up questions (Teil 1b). The answers stay on this device.
  */
 export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroPart }) {
   const { dict, edition, fill } = useI18n();
@@ -35,6 +37,10 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
   useEffect(() => stopSpeaking, []);
 
   const lines = useMemo(() => compose(exam, part, edition.base, answers), [exam, part, edition.base, answers]);
+  const followups = useMemo(
+    () => composeFollowUps(exam, part, edition.base, answers),
+    [exam, part, edition.base, answers],
+  );
   const empty = missing(part, answers);
 
   function set(key: string, value: string | string[]) {
@@ -62,6 +68,10 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
         onDone={() => setStep("done")}
       />
     );
+  }
+
+  if (step === "exam") {
+    return <SelfIntroExam exam={exam} part={part} lines={lines} followups={followups} onBack={() => setStep("text")} />;
   }
 
   return (
@@ -114,6 +124,10 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
           <button className="primary" onClick={() => setStep("practise")}>
             🎤 {dict.exam.practise} <span className="arrow">→</span>
           </button>
+          {/* Once the text comes out fluently: without it, and with the examiner's questions. */}
+          {part.followups.length > 0 && part.timing && (
+            <button onClick={() => setStep("exam")}>🎓 {dict.exam.examMode}</button>
+          )}
           <div className="row">
             <button onClick={() => hearAll()}>🔊 {dict.exam.hearAll}</button>
             <button onClick={() => setStep("form")}>✏️ {dict.exam.edit}</button>

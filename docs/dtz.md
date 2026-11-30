@@ -124,7 +124,9 @@ betekent dat:
   voorbeeldbrief met per zin het punt dat hij beantwoordt, en een schrijfstand met ä/ö/ü/ß-knoppen, klok (30 min),
   woordenteller en concept op het apparaat. Nakijken: aanhef, groet, lengte, geen du in een formele brief, verbindingswoorden;
   de vier punten controleert de leerling zelf.
-- **Nog te bouwen voor een compleet DTZ:** Teil 1b (vervolgvragen), Hören (4 delen),
+- **Teil 1b + examenstand Teil 1:** zonder tekst, alleen de trefwoorden; daarna één A2- en één B1-vervolgvraag.
+  Voorbeeldantwoorden met de eigen gegevens van de leerling ({city}, {german_since}, {hobby}).
+- **Nog te bouwen voor een compleet DTZ:** Hören (4 delen),
   Lesen (5 delen), proefexamen met tijd, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 
 ## 4. Voorgestelde bouwvolgorde

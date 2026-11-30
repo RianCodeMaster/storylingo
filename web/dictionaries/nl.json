@@ -498,6 +498,9 @@
     "pointsCheck": "Staan alle punten erin?",
     "editAgain": "Verder schrijven",
     "tipsTitle": "Tips",
-    "letterHint": "Zoals in het examen: één e-mail met alle punten van het blad, in ongeveer {minutes} minuten. Je tekst blijft op je apparaat."
+    "letterHint": "Zoals in het examen: één e-mail met alle punten van het blad, in ongeveer {minutes} minuten. Je tekst blijft op je apparaat.",
+    "talkIntro": "Stel jezelf voor",
+    "saidKeyword": "Ik zei iets over: {keyword}",
+    "introHint": "Zoals in het examen: alleen de trefwoorden, niet je tekst. De examinator vraagt je jezelf voor te stellen; daarna stelt hij twee vragen. Je opname blijft op je apparaat."
   }
 }

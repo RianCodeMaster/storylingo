@@ -48,6 +48,25 @@ parts:
       languages: I speak {languages}, and I have been learning German since {german_since}.
       free: In my free time I like {hobby}.
       goal: German is very important to me, {goal}.
+    followups:
+      f1:
+        question: "How long have you been learning German?"
+        answer: "I have been learning German since {german_since}. At first it was hard, but now I already understand a lot."
+      f2:
+        question: "How do you like it in {city}?"
+        answer: "I like it in {city}, because the people are friendly. But unfortunately the flats are very expensive."
+      f3:
+        question: "What do you like doing in your free time?"
+        answer: "In my free time I like {hobby}. At the weekend I also like meeting friends."
+      f4:
+        question: "Why are you learning German?"
+        answer: "I am learning German because I live here and want to work well. I also want to understand all my letters myself."
+      f5:
+        question: "What would you like to do for work in the future?"
+        answer: "In the future I would like to find a good job. For that I need the B1 certificate, so I study every day."
+      f6:
+        question: "What is different in Germany compared to your home country?"
+        answer: "In Germany everything is very well organised, but you need an appointment for everything. In my home country life is more spontaneous."
   sprechen-2:
     title: "Speaking – part 2: describe a photo and tell your experience"
     intro: >-

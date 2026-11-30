@@ -120,6 +120,39 @@ parts:
       - {key: languages, text: "Ich spreche {languages}, und seit {german_since} lerne ich Deutsch."}
       - {key: free, text: "In meiner Freizeit {hobby}.", when: {hobby: filled}}
       - {key: goal, text: "Deutsch ist mir sehr wichtig, {goal}.", when: {goal: filled}}
+    # Exam mode (Teil 1b): the examiner asks to introduce yourself, the learner talks for talk_min..talk_max seconds,
+    # then answers one A2 and one B1 follow-up question. Questions and model answers may use the learner's facts
+    # ({city}, {german_since} …) and a `when` like the lines; meanings in the base language's `followups`.
+    task: Stellen Sie sich bitte vor.
+    again: Können Sie die Frage bitte wiederholen?
+    timing: {talk_min: 45, talk_max: 120, answer_max: 45}
+    linkers: [weil, denn, deshalb, dass, wenn, obwohl, trotzdem, damit, aber]
+    followups:
+      - key: f1
+        level: A2
+        question: Wie lange lernen Sie schon Deutsch?
+        answer: Ich lerne seit {german_since} Deutsch. Am Anfang war es schwer, aber jetzt verstehe ich schon viel.
+      - key: f2
+        level: A2
+        question: Wie gefällt es Ihnen in {city}?
+        answer: Es gefällt mir gut in {city}, weil die Leute freundlich sind. Aber die Wohnungen sind leider sehr teuer.
+      - key: f3
+        level: A2
+        question: Was machen Sie gern in Ihrer Freizeit?
+        answer: In meiner Freizeit {hobby}. Am Wochenende treffe ich auch gern Freunde.
+        when: {hobby: filled}
+      - key: f4
+        level: B1
+        question: Warum lernen Sie Deutsch?
+        answer: Ich lerne Deutsch, weil ich hier lebe und gut arbeiten möchte. Außerdem möchte ich alle Briefe selbst verstehen.
+      - key: f5
+        level: B1
+        question: Was möchten Sie in Zukunft beruflich machen?
+        answer: In Zukunft möchte ich eine gute Arbeit finden. Dafür brauche ich das B1-Zertifikat, deshalb lerne ich jeden Tag.
+      - key: f6
+        level: B1
+        question: Was ist in Deutschland anders als in Ihrem Heimatland?
+        answer: In Deutschland ist alles sehr gut organisiert, aber man braucht für alles einen Termin. In meinem Heimatland ist das Leben spontaner.
 
   # Sprechen Teil 2: the examiner gives a photo ("Was sehen Sie? Erzählen Sie."); the learner describes it, tells
   # their own experience with the topic and compares it with their home country (one to two minutes), then answers

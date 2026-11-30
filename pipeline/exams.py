@@ -55,12 +55,33 @@ class Line(BaseModel):
     when: dict[str, str] = {}  # said only when the field has this option, or any answer ("filled")
 
 
+class FollowUp(BaseModel):
+    """A question the examiner asks after the introduction (Teil 1b); question and answer may use the fields."""
+    key: str
+    level: Literal["A2", "B1"]
+    question: str
+    answer: str  # a model answer
+    when: dict[str, str] = {}
+
+
+class IntroTiming(BaseModel):
+    talk_min: int
+    talk_max: int
+    answer_max: int
+
+
 class SelfIntro(BaseModel):
     key: str
     kind: Literal["self-intro"]
     keywords: list[str] = []
     fields: list[Field] = []
     lines: list[Line] = []
+    # Exam mode (all optional: without followups there is none).
+    task: str | None = None  # what the examiner says to begin
+    again: str | None = None
+    timing: IntroTiming | None = None
+    linkers: list[str] = []
+    followups: list[FollowUp] = []
 
     @model_validator(mode="after")
     def _consistent(self):
@@ -77,6 +98,20 @@ class SelfIntro(BaseModel):
         for f in self.fields:
             if f.kind in ("choice", "multi") and not f.options:
                 raise ValueError(f"{self.key}/{f.key}: a {f.kind} field needs options")
+        for q in self.followups:
+            for slot in SLOT.findall(q.question + q.answer):
+                if slot not in fields:
+                    raise ValueError(f"{self.key}/{q.key}: {{{slot}}} is not a field")
+            for name in q.when:
+                if name not in fields:
+                    raise ValueError(f"{self.key}/{q.key}: when {name} is not a field")
+        if self.followups:
+            if not (self.task and self.timing):
+                raise ValueError(f"{self.key}: followups need a task and a timing (exam mode)")
+            # Exam mode asks one of each level; at least one per level must not depend on an optional answer.
+            for level in ("A2", "B1"):
+                if not any(q.level == level and not q.when for q in self.followups):
+                    raise ValueError(f"{self.key}: needs a {level} follow-up without `when`")
         return self
 
 
@@ -286,6 +321,13 @@ def _self_intro_gaps(part: SelfIntro, p: dict, where: str, fix: str) -> list[str
     for f in part.fields:
         problems += [f"{where}: no name for {f.key} option {o.key} {fix}" for o in f.options
                      if not (options.get(f.key) or {}).get(o.key)]
+    followups = p.get("followups") or {}
+    for q in part.followups:
+        m = followups.get(q.key) or {}
+        if not (m.get("question") and m.get("answer")):
+            problems.append(f"{where}: no meaning for follow-up {q.key} {fix}")
+        elif set(SLOT.findall(m["question"] + m["answer"])) != set(SLOT.findall(q.question + q.answer)):
+            problems.append(f"{where}: follow-up {q.key} has other placeholders than the German {fix}")
     meanings = p.get("lines") or {}
     for line in part.lines:
         meaning = meanings.get(line.key)

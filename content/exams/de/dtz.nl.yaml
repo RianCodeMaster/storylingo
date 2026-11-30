@@ -48,6 +48,25 @@ parts:
       languages: Ik spreek {languages}, en sinds {german_since} leer ik Duits.
       free: In mijn vrije tijd houd ik van {hobby}.
       goal: Duits is heel belangrijk voor me, {goal}.
+    followups:
+      f1:
+        question: "Hoe lang leer je al Duits?"
+        answer: "Ik leer sinds {german_since} Duits. In het begin was het moeilijk, maar nu begrijp ik al veel."
+      f2:
+        question: "Hoe bevalt het je in {city}?"
+        answer: "Het bevalt me goed in {city}, omdat de mensen vriendelijk zijn. Maar de woningen zijn helaas erg duur."
+      f3:
+        question: "Wat doe je graag in je vrije tijd?"
+        answer: "In mijn vrije tijd houd ik van {hobby}. In het weekend spreek ik ook graag af met vrienden."
+      f4:
+        question: "Waarom leer je Duits?"
+        answer: "Ik leer Duits, omdat ik hier woon en goed wil werken. Bovendien wil ik alle brieven zelf begrijpen."
+      f5:
+        question: "Wat wil je later voor werk doen?"
+        answer: "Later wil ik goed werk vinden. Daarvoor heb ik het B1-certificaat nodig, daarom leer ik elke dag."
+      f6:
+        question: "Wat is er in Duitsland anders dan in je eigen land?"
+        answer: "In Duitsland is alles heel goed georganiseerd, maar je hebt voor alles een afspraak nodig. In mijn land is het leven spontaner."
   sprechen-2:
     title: "Spreken – deel 2: foto beschrijven en je ervaring vertellen"
     intro: >-

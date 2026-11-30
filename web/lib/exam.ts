@@ -22,12 +22,26 @@ export interface Line {
   text: string;
   when: Record<string, string>;
 }
+/** A question the examiner asks after the introduction (Teil 1b); question and answer may use the learner's facts. */
+export interface FollowUp {
+  key: string;
+  level: "A2" | "B1";
+  question: string;
+  answer: string;
+  when: Record<string, string>;
+}
 export interface SelfIntroPart {
   key: string;
   kind: "self-intro";
   keywords: string[];
   fields: Field[];
   lines: Line[];
+  // Exam mode (when there are follow-ups).
+  task: string | null;
+  again: string | null;
+  timing: { talk_min: number; talk_max: number; answer_max: number } | null;
+  linkers: string[];
+  followups: FollowUp[];
 }
 /** A sentence of a photo's model answer, in one step of the frame (describe, experience, home). */
 export interface TopicLine {
@@ -100,6 +114,7 @@ export interface SelfIntroTexts {
   fields: Record<string, { label: string; help?: string }>;
   options: Record<string, Record<string, string>>;
   lines: Record<string, string>;
+  followups?: Record<string, { question: string; answer: string }>;
 }
 export interface PhotoTexts {
   title: string;
@@ -207,11 +222,11 @@ export interface PersonalLine {
 }
 
 /**
- * The learner's own text: every line whose `when` holds, with the answers filled in. In the German the options
- * sound as their `say` ("aus dem Irak"), in the meaning as the base language's name for them ("العراق"); typed
- * answers stay as typed in both.
+ * Filling the learner's facts into a template: in the target language the options sound as their `say` ("aus dem
+ * Irak"), in the meaning as the base language's name for them ("العراق"); typed answers stay as typed in both. And
+ * whether a `when` holds for these answers.
  */
-export function compose(exam: Exam, part: SelfIntroPart, base: string, answers: Answers): PersonalLine[] {
+function filler(exam: Exam, part: SelfIntroPart, base: string, answers: Answers) {
   const texts = exam.texts[base].parts[part.key] as SelfIntroTexts;
   const fields = Object.fromEntries(part.fields.map((f) => [f.key, f]));
   const value = (key: string, inTarget: boolean) => {
@@ -225,16 +240,43 @@ export function compose(exam: Exam, part: SelfIntroPart, base: string, answers: 
     );
     return list(names.filter(Boolean), inTarget ? exam.and : exam.texts[base].and);
   };
-  const holds = (line: Line) =>
-    Object.entries(line.when).every(([name, want]) =>
-      want === "filled" ? filled(answers[name]) : answers[name] === want,
-    );
-  const fill = (template: string, inTarget: boolean) =>
-    template.replace(/\{(\w+)\}/g, (_, key: string) => value(key, inTarget));
-  return part.lines.filter(holds).map((line) => ({
+  return {
+    texts,
+    holds: (when: Record<string, string>) =>
+      Object.entries(when).every(([name, want]) => (want === "filled" ? filled(answers[name]) : answers[name] === want)),
+    fill: (template: string, inTarget: boolean) => template.replace(/\{(\w+)\}/g, (_, key: string) => value(key, inTarget)),
+  };
+}
+
+/** The learner's own text: every line whose `when` holds, with their answers filled in. */
+export function compose(exam: Exam, part: SelfIntroPart, base: string, answers: Answers): PersonalLine[] {
+  const { texts, holds, fill } = filler(exam, part, base, answers);
+  return part.lines.filter((line) => holds(line.when)).map((line) => ({
     key: line.key,
     text: fill(line.text, true),
     meaning: fill(texts.lines[line.key] ?? "", false),
+  }));
+}
+
+export interface PersonalFollowUp {
+  key: string;
+  level: "A2" | "B1";
+  question: string;
+  questionMeaning: string;
+  answer: string;
+  answerMeaning: string;
+}
+
+/** The examiner's follow-up questions that fit these answers, filled in with them (model answers included). */
+export function composeFollowUps(exam: Exam, part: SelfIntroPart, base: string, answers: Answers): PersonalFollowUp[] {
+  const { texts, holds, fill } = filler(exam, part, base, answers);
+  return part.followups.filter((q) => holds(q.when)).map((q) => ({
+    key: q.key,
+    level: q.level,
+    question: fill(q.question, true),
+    questionMeaning: fill(texts.followups?.[q.key]?.question ?? "", false),
+    answer: fill(q.answer, true),
+    answerMeaning: fill(texts.followups?.[q.key]?.answer ?? "", false),
   }));
 }
 
