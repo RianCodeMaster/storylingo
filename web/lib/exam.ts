@@ -360,3 +360,38 @@ export function saveAnswers(exam: string, part: string, answers: Answers) {
     localStorage.setItem(storeKey(exam, part), JSON.stringify(answers));
   } catch {}
 }
+
+// ---------------------------------------------------------------- navigation (docs/dtz.md, "one thing per page")
+// /<edition>/exam/<exam>                  the exam's home: plan summary, a tile per part, grouped by skill
+// /<edition>/exam/<exam>/plan             the study plan
+// /<edition>/exam/<exam>/<part>           a part: its short intro, its tools, its items to choose from
+// /<edition>/exam/<exam>/<part>/<item>    one item: a photo, a task, a letter, a reading or listening set
+
+export type Skill = "speaking" | "writing" | "reading" | "listening";
+export const SKILLS: Skill[] = ["speaking", "writing", "reading", "listening"];
+
+/** Which skill a part trains, from its kind (every exam's parts sort the same way). */
+export const skillOf = (part: Part): Skill =>
+  part.kind === "letter" ? "writing" : part.kind === "reading" ? "reading" : part.kind === "listening" ? "listening" : "speaking";
+
+/** The items of a part, each with its own page; a self-intro is one page without items. */
+export function itemsOf(part: Part): string[] {
+  switch (part.kind) {
+    case "photo": return part.topics.map((t) => t.key);
+    case "plan": return part.tasks.map((t) => t.key);
+    case "letter": return part.tasks.map((t) => t.key);
+    case "reading":
+    case "listening": return setsOf(part).map((_, i) => `set-${i + 1}`);
+    default: return [];
+  }
+}
+
+export const examHref = (home: string, exam: string, part?: string, item?: string) =>
+  [`${home}/exam/${exam}`, part, item].filter(Boolean).join("/");
+
+/** A part's title is "Speaking – part 2: describe a photo …"; a tile shows what comes after the colon. */
+export function shortTitle(title: string | undefined, key: string): string {
+  const short = title?.split(":").at(-1)?.trim() || key;
+  return short.charAt(0).toLocaleUpperCase() + short.slice(1); // "jezelf voorstellen" → "Jezelf voorstellen"
+}
+

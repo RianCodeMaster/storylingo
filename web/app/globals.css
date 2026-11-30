@@ -1648,3 +1648,43 @@ button.secondary:hover { border-color: var(--primary); }
   font: inherit;
   font-weight: 700;
 }
+
+/* Exam pages (docs/dtz.md, one thing per page): the skill groups on the exam's home, the plan card, the two ways
+   into an item. */
+.exam-skill h2 {
+  margin: 18px 0 6px;
+}
+.plan-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.mode-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 10px;
+  text-align: center;
+  font: inherit;
+  width: 100%;
+}
+.mode-card .mode-icon {
+  font-size: 1.8rem;
+}
+.mode-card strong {
+  font-size: 1.05rem;
+}
+@media (max-width: 360px) {
+  .mode-choice {
+    grid-template-columns: 1fr;
+  }
+}

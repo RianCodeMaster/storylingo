@@ -518,7 +518,23 @@
     "playing": "Playing …",
     "playedOnce": "Already played: in the exam you hear every text only once.",
     "transcript": "Read the text",
-    "setN": "Set {n}"
+    "setN": "Set {n}",
+    "skills": {
+      "speaking": "Speaking",
+      "writing": "Writing",
+      "reading": "Reading",
+      "listening": "Listening"
+    },
+    "countIntro": "Your own introduction",
+    "countPhotos": "{n} photos",
+    "countTasks": "{n} tasks",
+    "countLetters": "{n} e-mails",
+    "countSets": "{n} sets · {items} questions",
+    "learn": "Learn with the model",
+    "learnSub": "With meanings, practise sentence by sentence",
+    "examModeSub": "Like the exam: no text, against the clock",
+    "setTitle": "Set {n}",
+    "frameShort": "Your frame"
   },
   "plan": {
     "title": "My study plan",
@@ -555,6 +571,7 @@
         "name": "The last weeks",
         "text": "Every week all parts in exam mode and the reading and listening mock exams. Keep up the basics with review."
       }
-    }
+    },
+    "open": "see your week"
   }
 }

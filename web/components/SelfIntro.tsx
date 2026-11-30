@@ -76,7 +76,6 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
 
   return (
     <>
-      <h2>{T.title}</h2>
       <p className="muted">{T.intro}</p>
       {/* The sheet the examiner puts on the table: the learner sees the same keywords in the exam. */}
       <div className="card">

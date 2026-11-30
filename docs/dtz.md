@@ -141,6 +141,10 @@ betekent dat:
 - **Uitbreiding 2:** planopdrachten 3 → 6 (ziekenhuisbezoek, leergroep, binnenplaatsfeest); lezen en luisteren
   kunnen meerdere sets hebben (`sets:` in het onderdeel, de leerling kiest Set 1/2): elk nu 2 volledige sets.
   Stand: 8 foto's, 6 planopdrachten, 8 brieven, 2 lees-sets, 2 luistersets. Volgende: B1-verhalen, meer sets.
+- **Herinrichting (1 dec, "één ding per pagina"):** `/exam/<exam>` = overzicht (plankaart + tegels per vaardigheid),
+  `/exam/<exam>/plan` = studieplan, `/exam/<exam>/<part>` = onderdeel (korte uitleg, hulpmiddelen ingeklapt, keuze),
+  `/exam/<exam>/<part>/<item>` = één foto/opdracht/brief/set met twee keuzes (Examenstand / Leren met het voorbeeld).
+  Terug gaat steeds één niveau omhoog (TopBar `back`). Helpers: `skillOf`, `itemsOf`, `examHref` in lib/exam.ts.
 - **Koers (30 nov):** genoeg voor nu; maandelijks uitbreiden tot een grote oefenbank. Daarna dezelfde training
   als generieke "B1-training" voor Nederlands, Engels en Spaans: zelfde onderdelen (content/exams/<taal>/b1.yaml),
   ongeveer in het formaat van het B1-examen van dat land (NL: inburgering/Staatsexamen NT2 I, ES: DELE B1), maar

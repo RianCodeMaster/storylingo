@@ -518,7 +518,23 @@
     "playing": "Speelt af …",
     "playedOnce": "Al afgespeeld: in het examen hoor je elke tekst maar één keer.",
     "transcript": "Tekst lezen",
-    "setN": "Set {n}"
+    "setN": "Set {n}",
+    "skills": {
+      "speaking": "Spreken",
+      "writing": "Schrijven",
+      "reading": "Lezen",
+      "listening": "Luisteren"
+    },
+    "countIntro": "Je eigen voorstelling",
+    "countPhotos": "{n} foto's",
+    "countTasks": "{n} opdrachten",
+    "countLetters": "{n} e-mails",
+    "countSets": "{n} sets · {items} vragen",
+    "learn": "Leren met het voorbeeld",
+    "learnSub": "Met betekenis, zin voor zin oefenen",
+    "examModeSub": "Zoals in het examen: zonder tekst, met de klok",
+    "setTitle": "Set {n}",
+    "frameShort": "Je raamwerk"
   },
   "plan": {
     "title": "Mijn studieplan",
@@ -555,6 +571,7 @@
         "name": "De laatste weken",
         "text": "Elke week alle delen in de examenstand en de proefexamens lezen en luisteren. De basis houd je bij met herhalen."
       }
-    }
+    },
+    "open": "bekijk je week"
   }
 }

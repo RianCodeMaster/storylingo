@@ -1,35 +1,26 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { type Exam, type LetterPart, type LetterTask, type LetterTexts } from "@/lib/exam";
+import { type Exam, examHref, type LetterPart, type LetterTask, type LetterTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import LetterExam, { LetterSheet, ModelLetter } from "./LetterExam";
+import ModeChoice from "./ModeChoice";
 
 type Step = "start" | "write" | "model";
 
 /**
- * Exam part "write a short e-mail" (DTZ Schreiben, docs/dtz.md). First the building blocks per function (greeting,
- * why you write, asking, ending) and a few tips on the form. Per task the sheet with its four points, then writing
- * it yourself in exam mode (LetterExam), or the model letter whose sentences show which point they answer.
+ * Exam part "write a short e-mail" (DTZ Schreiben, docs/dtz.md), in two pages. The part's page (LetterList): the
+ * intro, the building blocks per function and tips on the form (folded), and the tasks. A task's page (LetterItem):
+ * the sheet with its four points, then writing it yourself in exam mode (LetterExam) or the model letter whose
+ * sentences show which point they answer.
  */
-export default function LetterTalk({ exam, part }: { exam: Exam; part: LetterPart }) {
-  const { dict, edition } = useI18n();
+export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
+  const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
-  const [task, setTask] = useState<LetterTask | null>(null);
-  const [step, setStep] = useState<Step>("start");
-
-  function open(t: LetterTask | null) {
-    setTask(t);
-    setStep("start");
-  }
-
-  if (task && step === "write") {
-    return <LetterExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={() => open(null)} />;
-  }
-
   return (
     <>
-      <h2>{T.title}</h2>
       <p className="muted">{T.intro}</p>
       <details className="card">
         <summary>
@@ -55,42 +46,40 @@ export default function LetterTalk({ exam, part }: { exam: Exam; part: LetterPar
           </ul>
         </div>
       </details>
+      <h2>{dict.exam.chooseTask}</h2>
+      <nav className="tiles">
+        {part.tasks.map((t) => (
+          <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
+            <span className="tile-icon">✉️</span>
+            <strong>{T.tasks[t.key]?.title ?? t.key}</strong>
+            <span className="tile-sub">{T.register[t.register]}</span>
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}
 
-      {!task && (
-        <>
-          <strong>{dict.exam.chooseTask}</strong>
-          <nav className="tiles">
-            {part.tasks.map((t) => (
-              <button key={t.key} className="tile" onClick={() => open(t)}>
-                <span className="tile-icon">✉️</span>
-                <strong>{T.tasks[t.key]?.title ?? t.key}</strong>
-                <span className="tile-sub">{T.register[t.register]}</span>
-              </button>
-            ))}
-          </nav>
-        </>
-      )}
+export function LetterItem({ exam, part, task }: { exam: Exam; part: LetterPart; task: LetterTask }) {
+  const { dict, edition, home } = useI18n();
+  const router = useRouter();
+  const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
+  const [step, setStep] = useState<Step>("start");
+  const back = () => router.push(examHref(home, exam.id, part.key));
 
-      {task && (
+  if (step === "write") {
+    return <LetterExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={back} />;
+  }
+  return (
+    <>
+      <LetterSheet texts={T} task={task} />
+      {step === "start" && <ModeChoice onExam={() => setStep("write")} onLearn={() => setStep("model")} />}
+      {step === "model" && (
         <>
-          <LetterSheet texts={T} task={task} />
-          {step === "start" && (
-            <>
-              <button className="primary" onClick={() => setStep("write")}>
-                ✍️ {dict.exam.write} <span className="arrow">→</span>
-              </button>
-              <button onClick={() => setStep("model")}>{dict.exam.showLetter}</button>
-            </>
-          )}
-          {step === "model" && (
-            <>
-              <ModelLetter exam={exam} texts={T} task={task} />
-              <button className="primary" onClick={() => setStep("write")}>
-                ✍️ {dict.exam.write} <span className="arrow">→</span>
-              </button>
-            </>
-          )}
-          <button onClick={() => open(null)}>← {dict.exam.otherTask}</button>
+          <ModelLetter exam={exam} texts={T} task={task} />
+          <button className="primary" onClick={() => setStep("write")}>
+            ✍️ {dict.exam.write} <span className="arrow">→</span>
+          </button>
         </>
       )}
     </>

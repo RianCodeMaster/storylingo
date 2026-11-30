@@ -1,93 +1,51 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { type Exam, type PhotoPart, type PhotoTexts, photoUrl, type Topic } from "@/lib/exam";
+import { type Exam, examHref, type PhotoPart, type PhotoTexts, photoUrl, type Topic } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak, stopSpeaking } from "@/lib/speech";
+import ModeChoice from "./ModeChoice";
 import PhotoExam from "./PhotoExam";
 import Shadowing from "./Shadowing";
 
-type Step = "try" | "exam" | "model" | "practise" | "answers" | "done";
+type Step = "start" | "exam" | "model" | "practise" | "answers" | "done";
 
 /**
- * Exam part "talk about a photo" (DTZ Sprechen Teil 2, docs/dtz.md). The learner first learns one frame that fits
- * every photo (describe, own experience, home country versus here, with phrases for each step). Per photo they
- * first try it out loud themselves, then see a model answer in that frame with its meaning, practise it sentence by
- * sentence, and answer the examiner's questions. Trying before seeing the model is the point: in the exam there is
- * no text, only the photo. Exam mode (PhotoExam) is that try as in the exam room: clock, recording, two questions.
+ * Exam part "talk about a photo" (DTZ Sprechen Teil 2, docs/dtz.md), in two pages. The part's page (PhotoList): the
+ * intro, the frame that fits every photo (folded), and the photos to choose from. A photo's page (PhotoItem): the
+ * photo and the examiner's task, then exam mode (PhotoExam: no text, clock, two questions) or learning with the model
+ * answer in the frame, its meaning, practising it sentence by sentence and the examiner's questions.
  */
-export default function PhotoTalk({ exam, part }: { exam: Exam; part: PhotoPart }) {
-  const { dict, edition } = useI18n();
+export function PhotoList({ exam, part }: { exam: Exam; part: PhotoPart }) {
+  const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PhotoTexts;
-  const [topic, setTopic] = useState<Topic | null>(null);
-  const [step, setStep] = useState<Step>("try");
-
-  useEffect(() => stopSpeaking, []);
-
-  function open(t: Topic | null) {
-    stopSpeaking();
-    setTopic(t);
-    setStep("try");
-  }
-
-  if (topic && (step === "practise" || step === "answers")) {
-    const texts = step === "practise" ? topic.lines.map((l) => l.text) : topic.questions.map((q) => q.answer);
-    return (
-      <Shadowing
-        lines={texts.map((text) => ({ text, start: 0, end: 0, audioUrl: null }))}
-        lang={exam.target}
-        onDone={() => setStep("done")}
-      />
-    );
-  }
-
   return (
     <>
-      {/* In exam mode only the photo: no intro, no frame (as in the exam room). */}
-      {step !== "exam" && (
-        <>
-          <h2>{T.title}</h2>
-          <p className="muted">{T.intro}</p>
-          <Frame part={part} texts={T} />
-        </>
-      )}
-
-      {!topic && (
-        <>
-          <strong>{dict.exam.photos}</strong>
-          <div className="exam-photos">
-            {part.topics.map((t) => (
-              <button key={t.key} className="card exam-photo-tile" onClick={() => open(t)}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small static picture from public/ */}
-                <img src={photoUrl(exam, t)} alt={T.topics[t.key]?.title ?? t.key} loading="lazy" />
-                <span>{T.topics[t.key]?.title ?? t.key}</span>
-              </button>
-            ))}
-          </div>
-        </>
-      )}
-
-      {topic && (
-        <TopicView
-          key={topic.key}
-          exam={exam}
-          part={part}
-          texts={T}
-          topic={topic}
-          step={step}
-          onStep={setStep}
-          onBack={() => open(null)}
-        />
-      )}
+      <p className="muted">{T.intro}</p>
+      <Frame part={part} texts={T} />
+      <h2>{dict.exam.photos}</h2>
+      <div className="exam-photos">
+        {part.topics.map((t) => (
+          <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="card exam-photo-tile">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small static picture from public/ */}
+            <img src={photoUrl(exam, t)} alt="" loading="lazy" />
+            <span>{T.topics[t.key]?.title ?? t.key}</span>
+          </Link>
+        ))}
+      </div>
     </>
   );
 }
 
-/** The frame that fits every photo: the steps in order, each with its phrases (German, and what they mean). */
+/** The frame that fits every photo, folded: the steps in order, each with its phrases (German, and what they mean). */
 function Frame({ part, texts }: { part: PhotoPart; texts: PhotoTexts }) {
   return (
-    <div className="card">
-      <strong>{texts.frame}</strong>
+    <details className="card">
+      <summary>
+        <strong>{texts.frame}</strong>
+      </summary>
       {part.steps.map((s) => (
         <div key={s} className="exam-step">
           <p className="small">{texts.steps[s]}</p>
@@ -99,29 +57,33 @@ function Frame({ part, texts }: { part: PhotoPart; texts: PhotoTexts }) {
           ))}
         </div>
       ))}
-    </div>
+    </details>
   );
 }
 
-function TopicView({
-  exam, part, texts, topic, step, onStep, onBack,
-}: {
-  exam: Exam;
-  part: PhotoPart;
-  texts: PhotoTexts;
-  topic: Topic;
-  step: Step;
-  onStep: (step: Step) => void;
-  onBack: () => void;
-}) {
-  const { dict } = useI18n();
+export function PhotoItem({ exam, part, topic }: { exam: Exam; part: PhotoPart; topic: Topic }) {
+  const { dict, edition, home } = useI18n();
+  const router = useRouter();
+  const texts = exam.texts[edition.base].parts[part.key] as PhotoTexts;
   const T = texts.topics[topic.key];
+  const [step, setStep] = useState<Step>("start");
   const [shown, setShown] = useState<Set<string>>(new Set()); // questions whose model answer is open
+  const back = () => router.push(examHref(home, exam.id, part.key));
 
-  if (step === "exam") {
+  useEffect(() => stopSpeaking, []);
+
+  if (step === "practise" || step === "answers") {
+    const texts_ = step === "practise" ? topic.lines.map((l) => l.text) : topic.questions.map((q) => q.answer);
     return (
-      <PhotoExam exam={exam} part={part} texts={texts} topic={topic} onModel={() => onStep("model")} onBack={onBack} />
+      <Shadowing
+        lines={texts_.map((text) => ({ text, start: 0, end: 0, audioUrl: null }))}
+        lang={exam.target}
+        onDone={() => setStep("done")}
+      />
     );
+  }
+  if (step === "exam") {
+    return <PhotoExam exam={exam} part={part} texts={texts} topic={topic} onModel={() => setStep("model")} onBack={back} />;
   }
 
   function hearAll(i = 0) {
@@ -132,23 +94,18 @@ function TopicView({
   return (
     <>
       <div className="card">
-        <strong>{T.title}</strong>
         {/* eslint-disable-next-line @next/next/no-img-element -- a static picture from public/ */}
         <img className="exam-photo" src={photoUrl(exam, topic)} alt={T.title} />
-        <p className="story-text" dir="ltr">{part.task}</p>
+        <p className="story-text" dir="ltr">
+          <button className="exam-speak" onClick={() => speak(part.task, exam.target)} aria-label={dict.exam.hearTask}>
+            🔊
+          </button>{" "}
+          {part.task}
+        </p>
         <p className="small muted">{texts.task}</p>
-        <button onClick={() => speak(part.task, exam.target)}>🔊 {dict.exam.hearTask}</button>
       </div>
 
-      {step === "try" && (
-        <>
-          <p className="card nudge">🎤 {texts.try}</p>
-          <button className="primary" onClick={() => onStep("exam")}>
-            🎓 {dict.exam.examMode} <span className="arrow">→</span>
-          </button>
-          <button onClick={() => onStep("model")}>{dict.exam.showModel}</button>
-        </>
-      )}
+      {step === "start" && <ModeChoice onExam={() => setStep("exam")} onLearn={() => setStep("model")} />}
 
       {(step === "model" || step === "done") && (
         <>
@@ -167,7 +124,7 @@ function TopicView({
               </div>
             ))}
           </div>
-          <button className="primary" onClick={() => onStep("practise")}>
+          <button className="primary" onClick={() => setStep("practise")}>
             🎤 {dict.exam.practise} <span className="arrow">→</span>
           </button>
           <button onClick={() => hearAll()}>🔊 {dict.exam.hearAll}</button>
@@ -196,13 +153,12 @@ function TopicView({
                   )}
                 </div>
               ))}
-              <button onClick={() => onStep("answers")}>🎤 {dict.exam.practiseAnswers}</button>
+              <button onClick={() => setStep("answers")}>🎤 {dict.exam.practiseAnswers}</button>
             </div>
           )}
+          <button onClick={() => setStep("exam")}>🎓 {dict.exam.examMode}</button>
         </>
       )}
-
-      <button onClick={onBack}>← {dict.exam.otherPhoto}</button>
     </>
   );
 }

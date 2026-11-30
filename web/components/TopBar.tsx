@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 
 /**
- * The bar above every page below the start screen: one way back (to the start screen, never deeper) and the page's
- * name. The app has only two layers, start screen and a section, so getting lost is not possible.
+ * The bar above every page below the start screen: one way back and the page's name. Back is the start screen,
+ * unless a page sits deeper (an exam's part goes back to the exam, an item to its part): always one level up.
  */
-export default function TopBar({ title }: { title: string }) {
+export default function TopBar({ title, back }: { title: string; back?: string }) {
   const { dict, home } = useI18n();
   return (
     <header className="topbar">
-      <Link href={home} className="topbar-back" aria-label={dict.nav.home}>
+      <Link href={back ?? home} className="topbar-back" aria-label={dict.nav.home}>
         <span className="arrow">←</span>
       </Link>
       <h1>{title}</h1>

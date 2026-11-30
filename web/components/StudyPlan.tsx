@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Exam } from "@/lib/exam";
+import { type Exam, examHref } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { loadSettings, loadTicks, type PlanSettings, saveSettings, saveTicks, weekPlan } from "@/lib/plan";
 
@@ -12,10 +12,11 @@ const DAYS = 5; // a week's minutes are shown per day as well, for five study da
 /**
  * The study plan by exam date (lib/plan.ts): the learner gives the date and the hours a week; every week the plan
  * says how many minutes go to words, phrases and stories (links to those parts of the app) and which exam parts to
- * train (they open below), with ticks for what is done. A phase line says where they are: laying the foundation,
- * exam training, the last weeks. Everything stays on this device.
+ * train (links to their pages), with ticks for what is done. A phase line says where they are: laying the
+ * foundation, exam training, the last weeks. Everything stays on this device. On its own page (/<exam>/plan); the
+ * exam's home shows PlanSummary.
  */
-export default function StudyPlan({ exam, onPart }: { exam: Exam; onPart: (key: string) => void }) {
+export default function StudyPlan({ exam }: { exam: Exam }) {
   const { dict, edition, home, fill, lang } = useI18n();
   const T = exam.texts[edition.base];
   const [settings, setSettings] = useState<PlanSettings | null>(null);
@@ -101,7 +102,7 @@ export default function StudyPlan({ exam, onPart }: { exam: Exam; onPart: (key: 
       key: p.key,
       label: T.parts[p.key]?.title ?? p.key,
       minutes: p.minutes,
-      href: null as string | null,
+      href: examHref(home, exam.id, p.key),
       part: p.key,
     })),
   ].filter((r) => r.minutes > 0);
@@ -109,7 +110,7 @@ export default function StudyPlan({ exam, onPart }: { exam: Exam; onPart: (key: 
 
   return (
     <div className="card study-plan">
-      <strong>📅 {dict.plan.title}</strong>
+      {/* On its own page: the bar already says "my study plan". */}
       {plan.weeksLeft === 0 ? (
         <p>{dict.plan.past}</p>
       ) : (
@@ -128,13 +129,10 @@ export default function StudyPlan({ exam, onPart }: { exam: Exam; onPart: (key: 
           {rows.map((r) => (
             <div key={r.key} className="study-row">
               <input type="checkbox" checked={ticks.includes(r.key)} onChange={() => tick(r.key)} aria-label={r.label} />
-              {r.href ? (
-                <Link href={r.href}>{r.label}</Link>
-              ) : (
-                <button type="button" className="study-link" onClick={() => onPart(r.part!)}>
-                  🎓 {r.label}
-                </button>
-              )}
+              <Link href={r.href}>
+                {r.part ? "🎓 " : ""}
+                {r.label}
+              </Link>
               <span className="small muted">
                 {fill(dict.plan.minutes, { n: r.minutes })} · {fill(dict.plan.perDay, { n: Math.max(1, Math.round(r.minutes / DAYS)) })}
               </span>
@@ -155,3 +153,51 @@ export default function StudyPlan({ exam, onPart }: { exam: Exam; onPart: (key: 
     </div>
   );
 }
+
+/**
+ * The plan in one card, for the exam's home: weeks left, the phase, and this week's progress, with a link to the
+ * plan's own page; without a plan, the invitation to make one.
+ */
+export function PlanSummary({ exam }: { exam: Exam }) {
+  const { dict, home, fill, lang } = useI18n();
+  const [settings, setSettings] = useState<PlanSettings | null | undefined>(undefined);
+  const [today, setToday] = useState<Date | null>(null);
+  const [ticks, setTicks] = useState<string[]>([]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only values, unknown during server render
+    setToday(new Date());
+    setSettings(loadSettings(exam.id));
+  }, [exam.id]);
+
+  const plan = settings && today ? weekPlan(exam, settings, today) : null;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- ticks are per week, read from this device
+    if (plan) setTicks(loadTicks(exam.id, plan.week));
+  }, [exam.id, plan?.week]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!exam.plan || settings === undefined) return null;
+  const href = `${examHref(home, exam.id)}/plan`;
+  if (!plan) {
+    return (
+      <Link href={href} className="card nudge plan-summary">
+        <strong>{dict.plan.make}</strong> <span className="arrow">→</span>
+      </Link>
+    );
+  }
+  const total = plan.basics.filter((b) => b.minutes > 0).length + plan.parts.length;
+  const phase = dict.plan.phases[plan.phase as keyof typeof dict.plan.phases];
+  return (
+    <Link href={href} className="card plan-summary">
+      <strong>📅 {plan.weeksLeft === 0 ? dict.plan.title : fill(plan.weeksLeft === 1 ? dict.plan.oneWeek : dict.plan.weeksLeft, {
+        n: plan.weeksLeft,
+        date: new Date(`${settings!.date}T12:00:00`).toLocaleDateString(lang, { day: "numeric", month: "short" }),
+      })}</strong>
+      {phase && <span className="small">{phase.name}</span>}
+      <span className="small muted">
+        {fill(dict.plan.done, { done: ticks.length, total })} · {dict.plan.open} <span className="arrow">→</span>
+      </span>
+    </Link>
+  );
+}
+

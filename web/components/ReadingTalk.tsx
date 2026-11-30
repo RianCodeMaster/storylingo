@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
-  type Exam, letter, type ReadingItem, type ReadingPart, type ReadingSection, type ReadingTexts, setsOf,
+  type Exam, examHref, letter, type ReadingItem, type ReadingPart, type ReadingSection, type ReadingTexts, setsOf,
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { scriptLines, speakScript, stopSpeaking } from "@/lib/speech";
@@ -11,19 +12,40 @@ import { clock } from "./takes";
 type Mode = { kind: "list" } | { kind: "section"; section: ReadingSection } | { kind: "mock" };
 
 /**
- * Exam part "reading" (DTZ Lesen) or "listening" (DTZ Hören), docs/dtz.md: practise one section at a time, or the
- * whole part as a mock exam against the clock. Either way the learner answers first and checks afterwards; then every
- * item shows the right answer and why (which sentence gives it away), in their own language. In listening the texts
- * are spoken by the browser voice (each speaker their own voice) and shown only after checking; in the mock exam
- * each plays once, as in the exam. Nothing is stored.
+ * Exam part "reading" (DTZ Lesen) or "listening" (DTZ Hören), docs/dtz.md, in two pages. The part's page
+ * (ReadingList): the intro and its sets, each a full exam. A set's page (ReadingSetView): the mock exam against the
+ * clock, or one section at a time. Either way the learner answers first and checks afterwards; then every item shows
+ * the right answer and why, in their own language. In listening the texts are spoken by the browser voice (each
+ * speaker their own voice) and shown only after checking; in the mock exam each plays once, as in the exam.
  */
-export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingPart }) {
+export function ReadingList({ exam, part }: { exam: Exam; part: ReadingPart }) {
+  const { dict, edition, home, fill } = useI18n();
+  const T = exam.texts[edition.base].parts[part.key] as ReadingTexts;
+  const sets = setsOf(part);
+  return (
+    <>
+      <p className="muted">{T.intro}</p>
+      <nav className="tiles">
+        {sets.map((group, i) => (
+          <Link key={i} href={examHref(home, exam.id, part.key, `set-${i + 1}`)} className="tile">
+            <span className="tile-icon">{part.kind === "listening" ? "🎧" : "📄"}</span>
+            <strong>{fill(dict.exam.setTitle, { n: i + 1 })}</strong>
+            <span className="tile-sub">
+              {fill(dict.exam.itemCount, { n: group.reduce((n, s) => n + s.items.length, 0) })} · {part.timing.minutes} min
+            </span>
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+/** One set: its mock exam, or one of its sections to practise (on this page, one at a time). */
+export function ReadingSetView({ exam, part, index }: { exam: Exam; part: ReadingPart; index: number }) {
   const { dict, edition, fill } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as ReadingTexts;
   const [mode, setMode] = useState<Mode>({ kind: "list" });
-  const sets = setsOf(part);
-  const [chosen, setChosen] = useState(0); // which set (a full exam) is open
-  const group = sets[chosen] ?? sets[0];
+  const group = setsOf(part)[index];
 
   if (mode.kind !== "list") {
     const sections = mode.kind === "mock" ? group : [mode.section];
@@ -43,22 +65,12 @@ export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingP
 
   return (
     <>
-      <h2>{T.title}</h2>
-      <p className="muted">{T.intro}</p>
-      {sets.length > 1 && (
-        <span className="topic-chips">
-          {sets.map((_, i) => (
-            <button key={i} className={i === chosen ? "chosen-level" : ""} onClick={() => setChosen(i)}>
-              {fill(dict.exam.setN, { n: i + 1 })}
-            </button>
-          ))}
-        </span>
-      )}
-      <button className="primary" onClick={() => setMode({ kind: "mock" })}>
-        🎓 {fill(part.kind === "listening" ? dict.exam.mockListening : dict.exam.mockReading, { minutes: part.timing.minutes })}{" "}
-        <span className="arrow">→</span>
+      <button type="button" className="mode-card primary" onClick={() => setMode({ kind: "mock" })}>
+        <span className="mode-icon">🎓</span>
+        <strong>{fill(part.kind === "listening" ? dict.exam.mockListening : dict.exam.mockReading, { minutes: part.timing.minutes })}</strong>
+        <span className="small">{dict.exam.examModeSub}</span>
       </button>
-      <strong>{dict.exam.chooseSection}</strong>
+      <h2>{dict.exam.chooseSection}</h2>
       <nav className="tiles">
         {group.map((s, i) => (
           <button key={s.key} className="tile" onClick={() => setMode({ kind: "section", section: s })}>

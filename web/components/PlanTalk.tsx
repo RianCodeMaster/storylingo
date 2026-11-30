@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { type Exam, type PlanPart, type PlanTask, type PlanTexts } from "@/lib/exam";
+import { type Exam, examHref, type PlanPart, type PlanTask, type PlanTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak, stopSpeaking } from "@/lib/speech";
+import ModeChoice from "./ModeChoice";
 import PlanExam, { Sheet } from "./PlanExam";
 import Shadowing from "./Shadowing";
 import { Spoken } from "./takes";
@@ -11,75 +14,27 @@ import { Spoken } from "./takes";
 type Step = "start" | "exam" | "model" | "practise" | "done";
 
 /**
- * Exam part "plan something together" (DTZ Sprechen Teil 3, docs/dtz.md). First the toolbox: phrases per thing one
- * does in such a conversation (propose, say yes, say no with a reason, ask, decide). Per task the sheet that lies
- * on the table in the exam, then exam mode with the app as partner (PlanExam), or the model conversation to listen
- * to and practise one's own lines sentence by sentence.
+ * Exam part "plan something together" (DTZ Sprechen Teil 3, docs/dtz.md), in two pages. The part's page (PlanList):
+ * the intro, the toolbox of phrases per function (folded) and the tasks to choose from. A task's page (PlanItem): the
+ * sheet that lies on the table in the exam, then exam mode with the app as partner (PlanExam) or learning with the
+ * model conversation and practising one's own lines.
  */
-export default function PlanTalk({ exam, part }: { exam: Exam; part: PlanPart }) {
-  const { dict, edition } = useI18n();
+export function PlanList({ exam, part }: { exam: Exam; part: PlanPart }) {
+  const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
-  const [task, setTask] = useState<PlanTask | null>(null);
-  const [step, setStep] = useState<Step>("start");
-
-  useEffect(() => stopSpeaking, []);
-
-  function open(t: PlanTask | null) {
-    stopSpeaking();
-    setTask(t);
-    setStep("start");
-  }
-
-  if (task && step === "practise") {
-    return (
-      <Shadowing
-        lines={task.turns.map((t) => ({ text: t.answer, start: 0, end: 0, audioUrl: null }))}
-        lang={exam.target}
-        onDone={() => setStep("done")}
-      />
-    );
-  }
-  if (task && step === "exam") {
-    return <PlanExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={() => open(null)} />;
-  }
-
   return (
     <>
-      <h2>{T.title}</h2>
       <p className="muted">{T.intro}</p>
       <Toolbox part={part} texts={T} />
-
-      {!task && (
-        <>
-          <strong>{dict.exam.chooseTask}</strong>
-          <nav className="tiles">
-            {part.tasks.map((t) => (
-              <button key={t.key} className="tile" onClick={() => open(t)}>
-                <span className="tile-icon">🗓️</span>
-                <strong>{T.tasks[t.key]?.title ?? t.key}</strong>
-              </button>
-            ))}
-          </nav>
-        </>
-      )}
-
-      {task && (
-        <>
-          <Sheet exam={exam} texts={T} task={task} />
-          {step === "start" && (
-            <>
-              <button className="primary" onClick={() => setStep("exam")}>
-                🎓 {dict.exam.examMode} <span className="arrow">→</span>
-              </button>
-              <button onClick={() => setStep("model")}>{dict.exam.showConversation}</button>
-            </>
-          )}
-          {(step === "model" || step === "done") && (
-            <Conversation exam={exam} texts={T} task={task} done={step === "done"} onPractise={() => setStep("practise")} />
-          )}
-          <button onClick={() => open(null)}>← {dict.exam.otherTask}</button>
-        </>
-      )}
+      <h2>{dict.exam.chooseTask}</h2>
+      <nav className="tiles">
+        {part.tasks.map((t) => (
+          <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
+            <span className="tile-icon">🗓️</span>
+            <strong>{T.tasks[t.key]?.title ?? t.key}</strong>
+          </Link>
+        ))}
+      </nav>
     </>
   );
 }
@@ -106,15 +61,56 @@ function Toolbox({ part, texts }: { part: PlanPart; texts: PlanTexts }) {
   );
 }
 
+export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; task: PlanTask }) {
+  const { edition, home } = useI18n();
+  const router = useRouter();
+  const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
+  const [step, setStep] = useState<Step>("start");
+  const back = () => router.push(examHref(home, exam.id, part.key));
+
+  useEffect(() => stopSpeaking, []);
+
+  if (step === "practise") {
+    return (
+      <Shadowing
+        lines={task.turns.map((t) => ({ text: t.answer, start: 0, end: 0, audioUrl: null }))}
+        lang={exam.target}
+        onDone={() => setStep("done")}
+      />
+    );
+  }
+  if (step === "exam") {
+    return <PlanExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={back} />;
+  }
+
+  return (
+    <>
+      <Sheet exam={exam} texts={T} task={task} />
+      {step === "start" && <ModeChoice onExam={() => setStep("exam")} onLearn={() => setStep("model")} />}
+      {(step === "model" || step === "done") && (
+        <Conversation
+          exam={exam}
+          texts={T}
+          task={task}
+          done={step === "done"}
+          onPractise={() => setStep("practise")}
+          onExam={() => setStep("exam")}
+        />
+      )}
+    </>
+  );
+}
+
 /** The model conversation: the partner's lines and the learner's, each with its meaning and voice. */
 function Conversation({
-  exam, texts, task, done, onPractise,
+  exam, texts, task, done, onPractise, onExam,
 }: {
   exam: Exam;
   texts: PlanTexts;
   task: PlanTask;
   done: boolean;
   onPractise: () => void;
+  onExam: () => void;
 }) {
   const { dict } = useI18n();
   const T = texts.tasks[task.key];
@@ -149,6 +145,7 @@ function Conversation({
         🎤 {dict.exam.practiseMine} <span className="arrow">→</span>
       </button>
       <button onClick={() => hearAll()}>🔊 {dict.exam.hearConversation}</button>
+      <button onClick={onExam}>🎓 {dict.exam.examMode}</button>
     </>
   );
 }
