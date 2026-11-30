@@ -41,5 +41,15 @@
   "promo":{"edition":"almanya"},
   "dtz":{"edition":"almanya","page":"exam/dtz"},
   "promo2":{"edition":"almanya"},
-  "dtz2":{"edition":"almanya","page":"exam/dtz"}
+  "dtz2":{"edition":"almanya","page":"exam/dtz"},
+  "dtz01":{"edition":"almanya","page":"exam/dtz"},
+  "dtz02":{"edition":"almanya","page":"exam/dtz"},
+  "dtz03":{"edition":"almanya","page":"exam/dtz"},
+  "dtz04":{"edition":"almanya","page":"exam/dtz"},
+  "dtz05":{"edition":"almanya","page":"exam/dtz"},
+  "dtz06":{"edition":"almanya","page":"exam/dtz"},
+  "dtz07":{"edition":"almanya","page":"exam/dtz"},
+  "dtz08":{"edition":"almanya","page":"exam/dtz"},
+  "dtz09":{"edition":"almanya","page":"exam/dtz"},
+  "dtz10":{"edition":"almanya","page":"exam/dtz"}
 }
