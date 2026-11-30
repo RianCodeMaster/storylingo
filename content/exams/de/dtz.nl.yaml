@@ -369,6 +369,42 @@ parts:
           t7:
             partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
             answer: Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro.
+      visit:
+        title: Een collega in het ziekenhuis bezoeken
+        situation: "Een collega van je ligt na een operatie in het ziekenhuis. Jij en je partner willen haar samen bezoeken."
+        points: ["Wanneer?", "Wat meenemen?", "Hoe ernaartoe?", "Wie gaat er nog mee?", "Hoe lang blijven?"]
+        turns:
+          t1: {partner: "Heb je het gehoord? Maria ligt na haar operatie in het ziekenhuis. Zullen we haar samen bezoeken? Wanneer komt het jou uit?", answer: "Ja, dat is een goed idee. Hoe zou het zijn met woensdag na het werk? Dan is het bezoekuur nog niet voorbij."}
+          t2: {partner: "Woensdag kan. Wat nemen we voor haar mee? Ik dacht aan bloemen.", answer: "Bloemen zijn mooi, maar in sommige ziekenhuizen mogen ze niet. Liever een tijdschrift en wat fruit."}
+          t3: {partner: "Klopt, daar had ik niet aan gedacht. En hoe komen we bij het ziekenhuis?", answer: "Ik stel voor dat we met de tram gaan, want bij het ziekenhuis is bijna geen parkeerplaats."}
+          t4: {partner: "Oké. Zullen we de andere collega's ook vragen?", answer: "Ik vind: niet te veel mensen tegelijk. Misschien alleen Ahmed nog, hij werkt direct met Maria samen."}
+          t5: {partner: "Goed idee. Hoe lang zullen we blijven?", answer: "Niet te lang, misschien een half uur. Na een operatie ben je snel moe."}
+          t6: {partner: "Daar heb je gelijk in. Wie koopt het fruit en het tijdschrift?", answer: "Dat doe ik, de supermarkt is direct naast mijn werk. Kun jij het tegen Ahmed zeggen?"}
+          t7: {partner: "Ja, natuurlijk. Kun je tot slot nog even samenvatten wat we gepland hebben?", answer: "Dus, we bezoeken Maria woensdag na het werk, we gaan met de tram, Ahmed gaat mee, ik koop fruit en een tijdschrift, en we blijven ongeveer een half uur."}
+      study:
+        title: Een leergroep voor het examen
+        situation: "Binnenkort is het examen „Deutsch-Test für Zuwanderer“. Jij en je partner willen met anderen van de cursus een leergroep beginnen."
+        points: ["Wanneer en hoe vaak?", "Waar?", "Wat oefenen?", "Wie doet er mee?", "Wat heb je nodig?"]
+        turns:
+          t1: {partner: "Het examen is al over twee maanden. Zullen we een leergroep maken? Wanneer zou jij tijd hebben?", answer: "Ja, absoluut! Ik heb dinsdag en donderdag na de cursus tijd. Hoe zou het zijn met twee keer per week?"}
+          t2: {partner: "Twee keer per week is goed. Maar waar spreken we af? Bij mij thuis is het helaas te lawaaiig.", answer: "We zouden naar de bibliotheek kunnen gaan. Daar is een studieruimte, en die is gratis."}
+          t3: {partner: "Super. Wat zullen we samen oefenen?", answer: "Ik vind dat we vooral spreken moeten oefenen, omdat je dat alleen niet goed kunt trainen. Brieven kunnen we thuis schrijven."}
+          t4: {partner: "Hm, maar ik heb ook problemen met luisteren. Kunnen we dat ook oefenen?", answer: "Ja, natuurlijk. Dan luisteren we donderdag samen naar oefeningen en praten we er daarna over."}
+          t5: {partner: "Wie moet er nog meedoen? Wat vind jij?", answer: "Ik stel voor dat we Samira en Pavel vragen. Met vier mensen kun je goed gesprekken oefenen."}
+          t6: {partner: "Goed. Wat moeten we meenemen?", answer: "Iedereen neemt zijn cursusboek en een schrift mee. Ik neem ook de oefentoetsen van internet mee."}
+          t7: {partner: "Kun je tot slot nog even samenvatten wat we gepland hebben?", answer: "Dus, we spreken op dinsdag en donderdag na de cursus af in de bibliotheek. We oefenen spreken en luisteren, we vragen Samira en Pavel, en iedereen neemt zijn boek mee."}
+      yard:
+        title: Een feest met de buren
+        situation: "In je gebouw wonen veel gezinnen, maar je kent elkaar nauwelijks. Jij en je partner willen een feest op de binnenplaats organiseren voor alle buren."
+        points: ["Wanneer?", "Uitnodiging?", "Eten en drinken?", "Muziek en spelletjes?", "Opruimen?"]
+        turns:
+          t1: {partner: "Ik ken bijna geen buren in ons gebouw. Zullen we een feest op de binnenplaats geven? Wanneer zou een goede datum zijn?", answer: "Dat vind ik geweldig! Hoe zou het zijn met een zaterdag in juni? Dan is het weer meestal mooi."}
+          t2: {partner: "Juni is goed. Hoe nodigen we de buren uit?", answer: "We zouden een briefje in het trappenhuis kunnen ophangen en in elke brievenbus een uitnodiging doen."}
+          t3: {partner: "En het eten? Zullen we alles kopen?", answer: "Dat is te duur. Ik stel voor dat elk gezin iets meeneemt. Dan is er eten uit veel landen."}
+          t4: {partner: "Leuk. Hebben we ook muziek nodig? Ik kan mijn grote speaker meenemen.", answer: "Ja, maar niet te hard, want sommige buren zijn al oud. Voor de kinderen zouden we spelletjes kunnen doen."}
+          t5: {partner: "Goed idee. En wie ruimt er aan het eind op?", answer: "Het beste allemaal samen. Als iedereen een beetje helpt, zijn we snel klaar."}
+          t6: {partner: "Moeten we het de verhuurder vragen?", answer: "Ja, dat moeten we zeker doen. Ik stuur hem morgen een e-mail."}
+          t7: {partner: "Kun je tot slot nog even samenvatten wat we gepland hebben?", answer: "Dus, we houden het feest op een zaterdag in juni. We nodigen uit met briefjes, elk gezin neemt eten mee, er is zachte muziek en spelletjes voor kinderen, iedereen ruimt samen op, en ik vraag het de verhuurder."}
   schreiben:
     title: "Schrijven: een korte e-mail"
     intro: >-
@@ -551,6 +587,51 @@ parts:
           "23": "„zurück“: Geld zurückbekommen is geld terugkrijgen."
           "24": "„schicken“: bij Sie hoort de vorm schicken („Bitte schicken Sie mir …“)."
           "25": "„Mit freundlichen Grüßen“: na freundlichen komt altijd Grüßen, met -en."
+      teil1-2:
+        title: Wegwijzer
+        instruction: Je bent in een warenhuis en leest de wegwijzer. Naar welke verdieping ga je? Kies a, b of c.
+        items:
+          "1": "Een kookpan valt onder „Haushalt“: dat is de 4e verdieping."
+          "2": "Een jas voor je man is „Herrenmode“: de 2e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+          "3": "Een spel voor een kind is „Spielwaren“: de 3e verdieping."
+          "4": "Brood en melk zijn „Lebensmittel“: in het Untergeschoss (de kelderverdieping)."
+          "5": "Het restaurant is op de 4e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+      teil2-2:
+        title: Advertenties
+        instruction: Lees eerst de vragen en zoek dan in de advertenties a tot h. Welke advertentie past bij welke situatie? Bij één situatie past er geen; kies dan x.
+        items:
+          "6": "Advertentie a: „Integrationskurs am Vormittag“. Advertentie b is 's avonds."
+          "7": "Advertentie c: een wasmachine van drie jaar oud, dus gebruikt. Advertentie d verkoopt nieuwe."
+          "8": "Advertentie e: een rijschool („Fahrschule“, „Führerschein Klasse B“)."
+          "9": "Geen enkele advertentie past: de gastouder in g werkt overdag tot 15 uur, niet op vrijdagavond. Dus x."
+          "10": "Advertentie f: gebruikte meubels „zu kleinen Preisen“. Advertentie h verkoopt nieuwe keukens."
+      teil3-2:
+        title: Korte berichten
+        instruction: Lees de berichten en mededelingen en beantwoord de vragen 11 tot 16.
+        items:
+          "11": "Fout: het advies is alleen voor huurders „mit kleinem Einkommen“, met een laag inkomen."
+          "12": "a: „Bitte bringen Sie Ihren Mietvertrag … mit.“ Je hebt wél een afspraak nodig, en het is op woensdag."
+          "13": "Fout: alleen de eerste speeltuin is in mei klaar; de andere twee volgen in de herfst („im Herbst“)."
+          "14": "b: „Bis Ende März kann man im Internet Ideen und Wünsche … aufschreiben.“"
+          "15": "Goed: „Ab April kann man die Ausländerbehörde nur noch mit Termin besuchen.“"
+          "16": "b: zonder afspraak alleen in dringende gevallen, bijvoorbeeld als de verblijfsvergunning binnen twee weken afloopt."
+      teil4-2:
+        title: Een langere tekst
+        instruction: Lees eerst de vragen 17 tot 19 en zoek dan de informatie in de tekst. Zijn de zinnen goed of fout?
+        items:
+          "17": "Goed: „Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit“: dan moet het stil zijn."
+          "18": "Fout: fietsen horen in de kelder, „nicht in das Treppenhaus“."
+          "19": "Fout: alleen een elektrische grill mag, „Grillen mit Holzkohle ist verboten“."
+      teil5-2:
+        title: Brief met gaten
+        instruction: Lees de tekst. Welk woord past in de gaten 20 tot 25? Kies a, b of c.
+        items:
+          "20": "„in der Zeitung“: iets staat in de krant."
+          "21": "„sich um eine Stelle bewerben“: solliciteren naar een baan gaat in het Duits met um."
+          "22": "„seit vier Jahren“: iets dat vier jaar geleden begon en nu nog doorgaat."
+          "23": "„damit“: zodat. Ze doet de cursus met een doel: het B1-examen kunnen doen."
+          "24": "„Außerdem“: bovendien. Na weil en obwohl zou het werkwoord achteraan moeten staan."
+          "25": "„würde … freuen“: de beleefde vorm „Ich würde mich freuen“ (ik zou het fijn vinden)."
   hoeren:
     title: "Luisteren: berichten, radio en gesprekken"
     intro: >-
@@ -595,3 +676,39 @@ parts:
           "18": "Anna: haar dochter krijgt pas met twaalf een telefoon („Ein Handy kann sie mit zwölf bekommen“), dus later."
           "19": "Thomas: zijn zoon kan hem bellen als de bus niet komt („Mit dem Handy kann er mich anrufen“). Ouders en kinderen kunnen elkaar bereiken."
           "20": "Leyla: „nur ein einfaches, ohne Internet“: een telefoon zonder internet is goed."
+      teil1-2:
+        title: Berichten en omroepen
+        instruction: Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.
+        items:
+          "1": "„Bitte schicken Sie uns aber bis Freitag Ihre Bewerbungsunterlagen“: hij moet zijn sollicitatiepapieren sturen. De afspraak op donderdag gaat niet door."
+          "2": "„schließt heute … schon um 18 Uhr“: vandaag om 18 uur. Om 7 uur gaat de winkel morgen weer open."
+          "3": "„Bitte bringen Sie das Rezept mit.“: het recept meenemen."
+          "4": "„Bitte melden Sie Ihr Kind dafür bis Mittwoch im Sekretariat an“: hun kind voor de opvang aanmelden."
+      teil2-2:
+        title: Radio
+        instruction: Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.
+        items:
+          "5": "„Am Samstag scheint überall die Sonne … bis 25 Grad“: zonnig en warm. Onweer komt pas op zondag."
+          "6": "„Fahrgäste können … die Busse der Linie 30 benutzen“: met bus 30. Lijn 3 rijdt dan niet."
+          "7": "„liest eine Autorin Geschichten auf Deutsch und auf Arabisch“. Het is gratis en voor kinderen."
+          "8": "De stad zoekt vrijwilligers „die älteren Menschen beim Einkaufen helfen“: hulp voor ouderen."
+          "9": "„was man gegen Rückenschmerzen tun kann“: het gaat over rugpijn."
+      teil3-2:
+        title: Gesprekken
+        instruction: Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer.
+        items:
+          "10": "Goed: de leidster vertelt over het uitje: „Nächste Woche machen wir einen Ausflug in den Zoo.“"
+          "11": "„Bitte geben Sie Mira am Dienstag etwas zu trinken und eine Jacke mit.“ De toegang betaalt de opvang."
+          "12": "Fout: „Leider noch nicht.“ Er moet nog een onderdeel komen."
+          "13": "„Sie können es am Freitagnachmittag abholen.“"
+          "14": "Goed: „dass morgen die Heizungen kontrolliert werden“ en „der Techniker kommt“."
+          "15": "Ze moet werken, dus: „Geben Sie ihr einfach den Schlüssel.“ De buurvrouw doet open."
+          "16": "Fout: niet zij, maar haar zoon was ziek („Mein Sohn war krank“)."
+          "17": "„Bitte bringen Sie mir nächstes Mal eine Bescheinigung vom Arzt mit.“"
+      teil4-2:
+        title: Een radio-enquête
+        instruction: Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer.
+        items:
+          "18": "Karin werkt zelf in een supermarkt en wil haar vrije zondag met haar gezin: de winkels moeten dicht blijven."
+          "19": "Mehmet werkt de hele week tot 's avonds: op zondag winkelen zou praktisch zijn voor mensen die werken."
+          "20": "Sabine: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ Af en toe een open zondag is goed."

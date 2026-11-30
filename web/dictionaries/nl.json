@@ -517,7 +517,8 @@
     "play": "Afspelen",
     "playing": "Speelt af …",
     "playedOnce": "Al afgespeeld: in het examen hoor je elke tekst maar één keer.",
-    "transcript": "Tekst lezen"
+    "transcript": "Tekst lezen",
+    "setN": "Set {n}"
   },
   "plan": {
     "title": "Mijn studieplan",

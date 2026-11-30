@@ -127,7 +127,14 @@ export interface ReadingPart {
   score: Record<string, number>; // level -> correct items needed (a guideline)
   labels: { richtig: string; falsch: string; none: string };
   sections: ReadingSection[];
+  sets: string[][]; // several full exams: the section keys of each (empty: all sections are one set)
 }
+
+/** The sets of a reading or listening part: each a full exam's sections, in order. */
+export const setsOf = (part: ReadingPart): ReadingSection[][] =>
+  part.sets.length
+    ? part.sets.map((keys) => keys.map((k) => part.sections.find((s) => s.key === k)!))
+    : [part.sections];
 export type Part = SelfIntroPart | PhotoPart | PlanPart | LetterPart | ReadingPart;
 
 export interface SelfIntroTexts {

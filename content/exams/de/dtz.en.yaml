@@ -369,6 +369,42 @@ parts:
           t7:
             partner: Can you finally sum up what we have planned?
             answer: So, we go by train to the lake on Sunday. If it rains, we go to the museum. Everyone brings food, and it costs ten euros at most.
+      visit:
+        title: Visiting a colleague in hospital
+        situation: "A colleague of yours is in hospital after an operation. You and your partner want to visit her together."
+        points: ["When?", "What to bring?", "How to get there?", "Who else comes?", "How long to stay?"]
+        turns:
+          t1: {partner: "Have you heard? Maria is in hospital after her operation. Shall we visit her together? When suits you?", answer: "Yes, that is a good idea. How about Wednesday after work? Visiting hours are not over then."}
+          t2: {partner: "Wednesday works. What shall we bring her? I was thinking of flowers.", answer: "Flowers are nice, but some hospitals do not allow them. Rather a magazine and some fruit."}
+          t3: {partner: "True, I had not thought of that. And how do we get to the hospital?", answer: "I suggest we take the tram, because there is hardly any parking at the hospital."}
+          t4: {partner: "Okay. Shall we ask the other colleagues too?", answer: "I think not too many people at once. Maybe just Ahmed, he works directly with Maria."}
+          t5: {partner: "Good idea. How long shall we stay?", answer: "Not too long, maybe half an hour. After an operation you get tired quickly."}
+          t6: {partner: "You are right. Who buys the fruit and the magazine?", answer: "I will, the supermarket is right next to my work. Can you tell Ahmed?"}
+          t7: {partner: "Yes, of course. Can you finally sum up what we have planned?", answer: "So, we visit Maria on Wednesday after work, we take the tram, Ahmed comes along, I buy fruit and a magazine, and we stay about half an hour."}
+      study:
+        title: A study group for the exam
+        situation: "The exam „Deutsch-Test für Zuwanderer“ is coming soon. You and your partner want to start a study group with others from the course."
+        points: ["When and how often?", "Where?", "What to practise?", "Who joins?", "What do you need?"]
+        turns:
+          t1: {partner: "The exam is only two months away. Shall we start a study group? When would you have time?", answer: "Yes, definitely! I have time on Tuesday and Thursday after the course. How about twice a week?"}
+          t2: {partner: "Twice a week is good. But where do we meet? Unfortunately it is too noisy at my place.", answer: "We could go to the city library. There is a study room there, and it is free."}
+          t3: {partner: "Great. What shall we practise together?", answer: "I think we should mainly practise speaking, because you cannot train that well on your own. We can write letters at home."}
+          t4: {partner: "Hm, but I also have problems with listening. Can we practise that too?", answer: "Yes, of course. Then on Thursday we listen to exercises together and talk about them afterwards."}
+          t5: {partner: "Who else should join? What do you think?", answer: "I suggest we ask Samira and Pavel. With four people you can practise conversations well."}
+          t6: {partner: "Good. What do we need to bring?", answer: "Everyone brings their course book and a notebook. I will also bring the practice tests from the internet."}
+          t7: {partner: "Can you finally sum up what we have planned?", answer: "So, we meet on Tuesdays and Thursdays after the course in the library. We practise speaking and listening, we ask Samira and Pavel, and everyone brings their book."}
+      yard:
+        title: A party with the neighbours
+        situation: "Many families live in your building, but people hardly know each other. You and your partner want to organise a courtyard party for all the neighbours."
+        points: ["When?", "Invitation?", "Food and drinks?", "Music and games?", "Tidying up?"]
+        turns:
+          t1: {partner: "I hardly know any neighbours in our building. Shall we have a courtyard party? When would be a good date?", answer: "I think that is great! How about a Saturday in June? The weather is usually nice then."}
+          t2: {partner: "June is good. How do we invite the neighbours?", answer: "We could put up a note in the stairwell and put an invitation in every letterbox."}
+          t3: {partner: "And the food? Shall we buy everything?", answer: "That is too expensive. I suggest every family brings something. Then there is food from many countries."}
+          t4: {partner: "Nice. Do we need music too? I can bring my big speaker.", answer: "Yes, but not too loud, because some neighbours are old. For the children we could have games."}
+          t5: {partner: "Good idea. And who tidies up at the end?", answer: "Best all together. If everyone helps a little, we are done quickly."}
+          t6: {partner: "Do we need to ask the landlord?", answer: "Yes, we definitely should. I will write him an e-mail tomorrow."}
+          t7: {partner: "Can you finally sum up what we have planned?", answer: "So, we have the courtyard party on a Saturday in June. We invite people with notes, every family brings food, there is quiet music and games for children, everyone tidies up together, and I ask the landlord."}
   schreiben:
     title: "Writing: a short e-mail"
     intro: >-
@@ -551,6 +587,51 @@ parts:
           "23": "„zurück“: Geld zurückbekommen means getting money back."
           "24": "„schicken“: Sie takes the form schicken („Bitte schicken Sie mir …“)."
           "25": "„Mit freundlichen Grüßen“: after freundlichen always comes Grüßen, with -en."
+      teil1-2:
+        title: Directory
+        instruction: You are in a department store and read the directory. Which floor do you go to? Choose a, b or c.
+        items:
+          "1": "A cooking pot belongs to „Haushalt“ (household): that is the 4th floor."
+          "2": "A jacket for your husband is „Herrenmode“ (menswear): the 2nd floor. That is not a or b, so: another floor."
+          "3": "A game for a child is „Spielwaren“ (toys): the 3rd floor."
+          "4": "Bread and milk are „Lebensmittel“ (food): in the Untergeschoss (basement)."
+          "5": "The restaurant is on the 4th floor. That is not a or b, so: another floor."
+      teil2-2:
+        title: Small ads
+        instruction: First read the questions, then look in the ads a to h. Which ad fits which situation? For one situation none fits; then choose x.
+        items:
+          "6": "Ad a: „Integrationskurs am Vormittag“. Ad b is in the evening."
+          "7": "Ad c: a three-year-old washing machine, so used. Ad d sells new ones."
+          "8": "Ad e: a driving school („Fahrschule“, „Führerschein Klasse B“)."
+          "9": "No ad fits: the childminder in g works in the daytime until 3 pm, not on Friday evening. So x."
+          "10": "Ad f: used furniture „zu kleinen Preisen“ (at low prices). Ad h sells new kitchens."
+      teil3-2:
+        title: Short news
+        instruction: Read the news and notices and answer questions 11 to 16.
+        items:
+          "11": "False: the advice is only for tenants „mit kleinem Einkommen“, on a low income."
+          "12": "a: „Bitte bringen Sie Ihren Mietvertrag … mit.“ You do need an appointment, and it is on Wednesday."
+          "13": "False: only the first playground is ready in May; the other two follow in autumn („im Herbst“)."
+          "14": "b: „Bis Ende März kann man im Internet Ideen und Wünsche … aufschreiben.“"
+          "15": "True: „Ab April kann man die Ausländerbehörde nur noch mit Termin besuchen.“"
+          "16": "b: without an appointment only in urgent cases, for example when the residence permit runs out within two weeks."
+      teil4-2:
+        title: A longer text
+        instruction: First read questions 17 to 19, then look for the information in the text. Are the sentences true or false?
+        items:
+          "17": "True: „Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit“: it should be quiet then."
+          "18": "False: bicycles go in the cellar, „nicht in das Treppenhaus“ (not in the stairwell)."
+          "19": "False: only an electric grill is allowed, „Grillen mit Holzkohle ist verboten“."
+      teil5-2:
+        title: Letter with gaps
+        instruction: Read the text. Which word fits in gaps 20 to 25? Choose a, b or c.
+        items:
+          "20": "„in der Zeitung“: something is in the newspaper."
+          "21": "„sich um eine Stelle bewerben“: applying for a job takes um in German."
+          "22": "„seit vier Jahren“: something that began four years ago and still goes on."
+          "23": "„damit“: so that. She takes the course with a goal: to be able to take the B1 exam."
+          "24": "„Außerdem“: also, besides. After weil and obwohl the verb would have to go to the end."
+          "25": "„würde … freuen“: the polite form „Ich würde mich freuen“ (I would be glad)."
   hoeren:
     title: "Listening: announcements, radio and conversations"
     intro: >-
@@ -595,3 +676,39 @@ parts:
           "18": "Anna: her daughter only gets a phone at twelve („Ein Handy kann sie mit zwölf bekommen“), so later."
           "19": "Thomas: his son can call him when the bus does not come („Mit dem Handy kann er mich anrufen“). Parents and children can reach each other."
           "20": "Leyla: „nur ein einfaches, ohne Internet“: a phone without internet is fine."
+      teil1-2:
+        title: Announcements
+        instruction: You hear four announcements. Each has one question. Choose a, b or c. You hear each text once.
+        items:
+          "1": "„Bitte schicken Sie uns aber bis Freitag Ihre Bewerbungsunterlagen“: he should send his application documents. The appointment on Thursday is cancelled."
+          "2": "„schließt heute … schon um 18 Uhr“: today at 6 pm. At 7 the shop opens again tomorrow."
+          "3": "„Bitte bringen Sie das Rezept mit.“: bring the prescription."
+          "4": "„Bitte melden Sie Ihr Kind dafür bis Mittwoch im Sekretariat an“: register their child for the after-school care."
+      teil2-2:
+        title: Radio
+        instruction: You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once.
+        items:
+          "5": "„Am Samstag scheint überall die Sonne … bis 25 Grad“: sunny and warm. Thunderstorms only come on Sunday."
+          "6": "„Fahrgäste können … die Busse der Linie 30 benutzen“: take bus 30. Line 3 does not run then."
+          "7": "„liest eine Autorin Geschichten auf Deutsch und auf Arabisch“. It is free and for children."
+          "8": "The city is looking for volunteers „die älteren Menschen beim Einkaufen helfen“: helpers for older people."
+          "9": "„was man gegen Rückenschmerzen tun kann“: it is about back pain."
+      teil3-2:
+        title: Conversations
+        instruction: You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once.
+        items:
+          "10": "True: the nursery teacher talks about the trip: „Nächste Woche machen wir einen Ausflug in den Zoo.“"
+          "11": "„Bitte geben Sie Mira am Dienstag etwas zu trinken und eine Jacke mit.“ The nursery pays the entry."
+          "12": "False: „Leider noch nicht.“ A part still has to arrive."
+          "13": "„Sie können es am Freitagnachmittag abholen.“"
+          "14": "True: „dass morgen die Heizungen kontrolliert werden“ and „der Techniker kommt“."
+          "15": "She has to work, so: „Geben Sie ihr einfach den Schlüssel.“ The neighbour opens the door."
+          "16": "False: not she but her son was ill („Mein Sohn war krank“)."
+          "17": "„Bitte bringen Sie mir nächstes Mal eine Bescheinigung vom Arzt mit.“"
+      teil4-2:
+        title: A radio survey
+        instruction: You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once.
+        items:
+          "18": "Karin works in a supermarket herself and wants her free Sunday with her family: shops should stay closed."
+          "19": "Mehmet works all week until the evening: shopping on Sunday would be practical for working people."
+          "20": "Sabine: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ An open Sunday now and then is fine."

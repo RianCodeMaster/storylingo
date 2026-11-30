@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { type Exam, letter, type ReadingItem, type ReadingPart, type ReadingSection, type ReadingTexts } from "@/lib/exam";
+import {
+  type Exam, letter, type ReadingItem, type ReadingPart, type ReadingSection, type ReadingTexts, setsOf,
+} from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { scriptLines, speakScript, stopSpeaking } from "@/lib/speech";
 import { clock } from "./takes";
@@ -19,9 +21,12 @@ export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingP
   const { dict, edition, fill } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as ReadingTexts;
   const [mode, setMode] = useState<Mode>({ kind: "list" });
+  const sets = setsOf(part);
+  const [chosen, setChosen] = useState(0); // which set (a full exam) is open
+  const group = sets[chosen] ?? sets[0];
 
   if (mode.kind !== "list") {
-    const sections = mode.kind === "mock" ? part.sections : [mode.section];
+    const sections = mode.kind === "mock" ? group : [mode.section];
     return (
       <ReadingSet
         key={mode.kind === "mock" ? "mock" : mode.section.key}
@@ -29,6 +34,7 @@ export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingP
         part={part}
         texts={T}
         sections={sections}
+        group={group}
         minutes={mode.kind === "mock" ? part.timing.minutes : null}
         onBack={() => setMode({ kind: "list" })}
       />
@@ -39,13 +45,22 @@ export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingP
     <>
       <h2>{T.title}</h2>
       <p className="muted">{T.intro}</p>
+      {sets.length > 1 && (
+        <span className="topic-chips">
+          {sets.map((_, i) => (
+            <button key={i} className={i === chosen ? "chosen-level" : ""} onClick={() => setChosen(i)}>
+              {fill(dict.exam.setN, { n: i + 1 })}
+            </button>
+          ))}
+        </span>
+      )}
       <button className="primary" onClick={() => setMode({ kind: "mock" })}>
         🎓 {fill(part.kind === "listening" ? dict.exam.mockListening : dict.exam.mockReading, { minutes: part.timing.minutes })}{" "}
         <span className="arrow">→</span>
       </button>
       <strong>{dict.exam.chooseSection}</strong>
       <nav className="tiles">
-        {part.sections.map((s, i) => (
+        {group.map((s, i) => (
           <button key={s.key} className="tile" onClick={() => setMode({ kind: "section", section: s })}>
             <span className="tile-icon">{part.kind === "listening" ? "🎧" : "📄"}</span>
             <strong>
@@ -61,12 +76,13 @@ export default function ReadingTalk({ exam, part }: { exam: Exam; part: ReadingP
 
 /** Some sections answered and checked together: one section to practise, or all of them as a mock exam. */
 function ReadingSet({
-  exam, part, texts, sections, minutes, onBack,
+  exam, part, texts, sections, group, minutes, onBack,
 }: {
   exam: Exam;
   part: ReadingPart;
   texts: ReadingTexts;
   sections: ReadingSection[];
+  group: ReadingSection[]; // the whole set these sections belong to (for numbering and the score guide)
   minutes: number | null; // a mock exam's time; null: no clock
   onBack: () => void;
 }) {
@@ -109,7 +125,7 @@ function ReadingSet({
   }
 
   const left = minutes !== null ? minutes * 60 - seconds : null;
-  const full = sections.length === part.sections.length;
+  const full = sections.length === group.length;
 
   return (
     <>
@@ -121,7 +137,7 @@ function ReadingSet({
       )}
       {sections.map((section) => {
         const S = texts.sections[section.key];
-        const number = part.sections.indexOf(section) + 1;
+        const number = group.indexOf(section) + 1;
         const loose = section.items.filter((i) => !i.text);
         return (
           <section key={section.key} className="exam-reading">

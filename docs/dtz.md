@@ -138,7 +138,13 @@ betekent dat:
   laatste 4 weken alles (20%, alle delen). Alles op het apparaat (`lib/plan.ts`).
 - **Uitbreiding 1 (30 nov):** foto's 3 → 8 (werk, verhuizen, instantie, bus, park) en brieven 3 → 8 (ziekmelding,
   klacht over lawaai, vriend om hulp vragen, afspraak afzeggen, uitnodiging aannemen). Richtlijn brief 60 woorden.
-  Volgende: planopdrachten, meer lees- en luistersets (dan eerst 'sets' binnen één onderdeel), B1-verhalen.
+- **Uitbreiding 2:** planopdrachten 3 → 6 (ziekenhuisbezoek, leergroep, binnenplaatsfeest); lezen en luisteren
+  kunnen meerdere sets hebben (`sets:` in het onderdeel, de leerling kiest Set 1/2): elk nu 2 volledige sets.
+  Stand: 8 foto's, 6 planopdrachten, 8 brieven, 2 lees-sets, 2 luistersets. Volgende: B1-verhalen, meer sets.
+- **Koers (30 nov):** genoeg voor nu; maandelijks uitbreiden tot een grote oefenbank. Daarna dezelfde training
+  als generieke "B1-training" voor Nederlands, Engels en Spaans: zelfde onderdelen (content/exams/<taal>/b1.yaml),
+  ongeveer in het formaat van het B1-examen van dat land (NL: inburgering/Staatsexamen NT2 I, ES: DELE B1), maar
+  niet perfect: het doel is goede B1-oefening, en anders gewoon goed taal leren.
 - **Nog te bouwen voor een compleet DTZ:**
   meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 

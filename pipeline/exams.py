@@ -302,12 +302,27 @@ class Reading(BaseModel):
     score: dict[str, int] = {}  # level -> correct items needed (a guideline)
     labels: dict[str, str]  # richtig, falsch, none: the words on the answer sheet
     sections: list[ReadingSection]
+    # Several full exams in one part: each set lists its sections in order (every section in exactly one set).
+    # Without sets, all sections are one set.
+    sets: list[list[str]] = []
+
+    def groups(self) -> list[list[ReadingSection]]:
+        by_key = {s.key: s for s in self.sections}
+        return [[by_key[k] for k in keys] for keys in self.sets] if self.sets else [self.sections]
 
     @model_validator(mode="after")
     def _consistent(self):
-        keys = [i.key for s in self.sections for i in s.items]
+        keys = [s.key for s in self.sections]
         if len(keys) != len(set(keys)):
-            raise ValueError(f"{self.key}: item numbers must be unique")
+            raise ValueError(f"{self.key}: section keys must be unique")
+        if self.sets:
+            listed = [k for keys_ in self.sets for k in keys_]
+            if sorted(listed) != sorted(keys):
+                raise ValueError(f"{self.key}: every section must be in exactly one set")
+        for group in self.groups():
+            numbers = [i.key for s in group for i in s.items]
+            if len(numbers) != len(set(numbers)):
+                raise ValueError(f"{self.key}: item numbers must be unique within a set")
         if missing := {"richtig", "falsch", "none"} - set(self.labels):
             raise ValueError(f"{self.key}: labels need {sorted(missing)}")
         return self

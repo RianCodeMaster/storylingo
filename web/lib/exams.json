@@ -1467,6 +1467,150 @@
                 "answer": "Also, wir fahren am Sonntag mit dem Zug an den See. Wenn es regnet, gehen wir ins Museum. Jeder bringt Essen mit, und es kostet höchstens zehn Euro."
               }
             ]
+          },
+          {
+            "key": "visit",
+            "situation": "Eine Kollegin von Ihnen liegt nach einer Operation im Krankenhaus. Sie und Ihr Partner / Ihre Partnerin möchten sie zusammen besuchen.",
+            "points": [
+              "Wann?",
+              "Was mitbringen?",
+              "Wie hinkommen?",
+              "Wer kommt noch mit?",
+              "Wie lange bleiben?"
+            ],
+            "turns": [
+              {
+                "key": "t1",
+                "partner": "Hast du gehört? Maria liegt nach ihrer Operation im Krankenhaus. Wollen wir sie zusammen besuchen? Wann passt es dir?",
+                "answer": "Ja, das ist eine gute Idee. Wie wäre es mit Mittwoch nach der Arbeit? Dann sind die Besuchszeiten noch nicht vorbei."
+              },
+              {
+                "key": "t2",
+                "partner": "Mittwoch geht. Was bringen wir ihr mit? Ich dachte an Blumen.",
+                "answer": "Blumen sind schön, aber in manchen Krankenhäusern sind sie nicht erlaubt. Lieber eine Zeitschrift und etwas Obst."
+              },
+              {
+                "key": "t3",
+                "partner": "Stimmt, daran habe ich nicht gedacht. Und wie kommen wir zum Krankenhaus?",
+                "answer": "Ich schlage vor, dass wir mit der Straßenbahn fahren, denn am Krankenhaus gibt es kaum Parkplätze."
+              },
+              {
+                "key": "t4",
+                "partner": "Okay. Sollen wir noch die anderen Kollegen fragen?",
+                "answer": "Ich finde, nicht zu viele Leute auf einmal. Vielleicht nur noch Ahmed, er arbeitet ja direkt mit Maria zusammen."
+              },
+              {
+                "key": "t5",
+                "partner": "Gute Idee. Wie lange sollen wir bleiben?",
+                "answer": "Nicht zu lange, vielleicht eine halbe Stunde. Nach einer Operation ist man schnell müde."
+              },
+              {
+                "key": "t6",
+                "partner": "Da hast du recht. Wer kauft das Obst und die Zeitschrift?",
+                "answer": "Das mache ich, der Supermarkt ist direkt neben meiner Arbeit. Kannst du Ahmed Bescheid sagen?"
+              },
+              {
+                "key": "t7",
+                "partner": "Ja, klar. Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?",
+                "answer": "Also, wir besuchen Maria am Mittwoch nach der Arbeit, wir fahren mit der Straßenbahn, Ahmed kommt mit, ich kaufe Obst und eine Zeitschrift, und wir bleiben etwa eine halbe Stunde."
+              }
+            ]
+          },
+          {
+            "key": "study",
+            "situation": "Bald ist die Prüfung „Deutsch-Test für Zuwanderer“. Sie und Ihr Partner / Ihre Partnerin möchten mit anderen aus dem Kurs eine Lerngruppe gründen.",
+            "points": [
+              "Wann und wie oft?",
+              "Wo?",
+              "Was üben?",
+              "Wer macht mit?",
+              "Was braucht man?"
+            ],
+            "turns": [
+              {
+                "key": "t1",
+                "partner": "Die Prüfung ist schon in zwei Monaten. Wollen wir eine Lerngruppe machen? Wann hättest du Zeit?",
+                "answer": "Ja, unbedingt! Ich habe am Dienstag und am Donnerstag nach dem Kurs Zeit. Wie wäre es mit zweimal pro Woche?"
+              },
+              {
+                "key": "t2",
+                "partner": "Zweimal pro Woche ist gut. Aber wo treffen wir uns? Bei mir zu Hause ist es leider zu laut.",
+                "answer": "Wir könnten in die Stadtbibliothek gehen. Dort gibt es einen Lernraum, und er ist kostenlos."
+              },
+              {
+                "key": "t3",
+                "partner": "Super. Was sollen wir zusammen üben?",
+                "answer": "Ich finde, wir sollten vor allem Sprechen üben, weil man das allein nicht gut trainieren kann. Briefe können wir zu Hause schreiben."
+              },
+              {
+                "key": "t4",
+                "partner": "Hm, ich habe aber auch Probleme mit dem Hören. Können wir das auch üben?",
+                "answer": "Ja, natürlich. Dann hören wir am Donnerstag zusammen Übungen und sprechen danach darüber."
+              },
+              {
+                "key": "t5",
+                "partner": "Wer soll noch mitmachen? Was meinst du?",
+                "answer": "Ich schlage vor, dass wir Samira und Pavel fragen. Mit vier Leuten kann man gut Gespräche üben."
+              },
+              {
+                "key": "t6",
+                "partner": "Gut. Was müssen wir mitbringen?",
+                "answer": "Jeder bringt sein Kursbuch und ein Heft mit. Ich bringe außerdem die Übungstests aus dem Internet mit."
+              },
+              {
+                "key": "t7",
+                "partner": "Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?",
+                "answer": "Also, wir treffen uns dienstags und donnerstags nach dem Kurs in der Bibliothek. Wir üben Sprechen und Hören, wir fragen Samira und Pavel, und jeder bringt sein Buch mit."
+              }
+            ]
+          },
+          {
+            "key": "yard",
+            "situation": "In Ihrem Haus wohnen viele Familien, aber man kennt sich kaum. Sie und Ihr Partner / Ihre Partnerin möchten ein Hoffest für alle Nachbarn organisieren.",
+            "points": [
+              "Wann?",
+              "Einladung?",
+              "Essen und Getränke?",
+              "Musik und Spiele?",
+              "Aufräumen?"
+            ],
+            "turns": [
+              {
+                "key": "t1",
+                "partner": "Ich kenne fast keinen Nachbarn in unserem Haus. Wollen wir ein Hoffest machen? Wann wäre ein guter Termin?",
+                "answer": "Das finde ich toll! Wie wäre es mit einem Samstag im Juni? Dann ist das Wetter meistens schön."
+              },
+              {
+                "key": "t2",
+                "partner": "Juni ist gut. Wie laden wir die Nachbarn ein?",
+                "answer": "Wir könnten einen Zettel im Treppenhaus aufhängen und in jeden Briefkasten eine Einladung werfen."
+              },
+              {
+                "key": "t3",
+                "partner": "Und das Essen? Sollen wir alles kaufen?",
+                "answer": "Das ist zu teuer. Ich schlage vor, dass jede Familie etwas mitbringt. So gibt es Essen aus vielen Ländern."
+              },
+              {
+                "key": "t4",
+                "partner": "Schön. Brauchen wir auch Musik? Ich kann meine große Musikbox mitbringen.",
+                "answer": "Ja, aber nicht zu laut, denn einige Nachbarn sind schon alt. Für die Kinder könnten wir Spiele machen."
+              },
+              {
+                "key": "t5",
+                "partner": "Gute Idee. Und wer räumt am Ende auf?",
+                "answer": "Am besten alle zusammen. Wenn jeder ein bisschen hilft, sind wir schnell fertig."
+              },
+              {
+                "key": "t6",
+                "partner": "Müssen wir den Vermieter fragen?",
+                "answer": "Ja, das sollten wir unbedingt machen. Ich schreibe ihm morgen eine E-Mail."
+              },
+              {
+                "key": "t7",
+                "partner": "Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?",
+                "answer": "Also, wir machen das Hoffest an einem Samstag im Juni. Wir laden mit Zetteln ein, jede Familie bringt Essen mit, es gibt leise Musik und Spiele für Kinder, alle räumen zusammen auf, und ich frage den Vermieter."
+              }
+            ]
           }
         ]
       },
@@ -2356,7 +2500,389 @@
                 "answer": "c"
               }
             ]
+          },
+          {
+            "key": "teil1-2",
+            "instruction": "Sie sind im Kaufhaus und lesen den Wegweiser. Lesen Sie die Aufgaben 1 bis 5 und den Text. In welches Stockwerk gehen Sie? Kreuzen Sie a, b oder c an.",
+            "texts": [
+              {
+                "key": "t",
+                "title": "Kaufhaus Merkur – Wegweiser",
+                "body": "Untergeschoss: Lebensmittel · Getränke · Bäckerei\nErdgeschoss: Kosmetik · Schmuck · Taschen · Information\n1. Stock: Damenmode · Damenschuhe\n2. Stock: Herrenmode · Herrenschuhe · Sportbekleidung\n3. Stock: Kindermode · Spielwaren · Babyartikel\n4. Stock: Haushalt · Elektrogeräte · Restaurant"
+              }
+            ],
+            "items": [
+              {
+                "key": "1",
+                "type": "choice",
+                "prompt": "Sie möchten einen Kochtopf kaufen.",
+                "options": [
+                  "Untergeschoss",
+                  "4. Stock",
+                  "anderes Stockwerk"
+                ],
+                "text": null,
+                "answer": "b"
+              },
+              {
+                "key": "2",
+                "type": "choice",
+                "prompt": "Sie brauchen eine Jacke für Ihren Mann.",
+                "options": [
+                  "1. Stock",
+                  "3. Stock",
+                  "anderes Stockwerk"
+                ],
+                "text": null,
+                "answer": "c"
+              },
+              {
+                "key": "3",
+                "type": "choice",
+                "prompt": "Ihre Tochter hat Geburtstag. Sie suchen ein Spiel für sie.",
+                "options": [
+                  "3. Stock",
+                  "Erdgeschoss",
+                  "anderes Stockwerk"
+                ],
+                "text": null,
+                "answer": "a"
+              },
+              {
+                "key": "4",
+                "type": "choice",
+                "prompt": "Sie möchten Brot und Milch kaufen.",
+                "options": [
+                  "Erdgeschoss",
+                  "Untergeschoss",
+                  "anderes Stockwerk"
+                ],
+                "text": null,
+                "answer": "b"
+              },
+              {
+                "key": "5",
+                "type": "choice",
+                "prompt": "Sie möchten nach dem Einkaufen etwas essen.",
+                "options": [
+                  "2. Stock",
+                  "1. Stock",
+                  "anderes Stockwerk"
+                ],
+                "text": null,
+                "answer": "c"
+              }
+            ]
+          },
+          {
+            "key": "teil2-2",
+            "instruction": "Lesen Sie zuerst die Aufgaben 6 bis 10 und suchen Sie dann in den Anzeigen a bis h. Welche Anzeige passt zu welcher Situation? Für eine Aufgabe gibt es keine Lösung. Kreuzen Sie in diesem Fall x an.",
+            "texts": [
+              {
+                "key": "a",
+                "title": null,
+                "body": "Integrationskurs am Vormittag: Montag bis Freitag 8.30 bis 12.45 Uhr, neue Kurse ab 1. Februar. Sprachschule Lingua, Beratung dienstags und donnerstags 14 bis 17 Uhr."
+              },
+              {
+                "key": "b",
+                "title": null,
+                "body": "Integrationskurs am Abend für Berufstätige: Montag bis Donnerstag 18 bis 21 Uhr. Sprachschule Lingua."
+              },
+              {
+                "key": "c",
+                "title": null,
+                "body": "Verkaufe Waschmaschine, 3 Jahre alt, funktioniert sehr gut, 120 €. Nur Abholung. Tel. 0157 2238811"
+              },
+              {
+                "key": "d",
+                "title": null,
+                "body": "Neue Waschmaschinen ab 349 € – Lieferung und Anschluss kostenlos! Elektromarkt Schneider."
+              },
+              {
+                "key": "e",
+                "title": null,
+                "body": "Fahrschule Sicher: Führerschein Klasse B, Theorie auch auf Arabisch und Türkisch. Anmeldung jederzeit."
+              },
+              {
+                "key": "f",
+                "title": null,
+                "body": "Gebrauchtmöbel-Kaufhaus: Schränke, Tische, Betten und Sofas zu kleinen Preisen. Dienstag bis Samstag 10 bis 18 Uhr."
+              },
+              {
+                "key": "g",
+                "title": null,
+                "body": "Erfahrene Tagesmutter hat Plätze frei für Kinder von 1 bis 3 Jahren, Montag bis Freitag 7 bis 15 Uhr."
+              },
+              {
+                "key": "h",
+                "title": null,
+                "body": "Möbelhaus Wohnwelt: Neue Küchen nach Maß – jetzt 20 % Rabatt!"
+              }
+            ],
+            "items": [
+              {
+                "key": "6",
+                "type": "match",
+                "prompt": "Sie suchen einen Platz in einem Integrationskurs am Vormittag.",
+                "options": [],
+                "text": null,
+                "answer": "a"
+              },
+              {
+                "key": "7",
+                "type": "match",
+                "prompt": "Ihre Waschmaschine ist kaputt. Sie möchten eine gebrauchte kaufen.",
+                "options": [],
+                "text": null,
+                "answer": "c"
+              },
+              {
+                "key": "8",
+                "type": "match",
+                "prompt": "Sie möchten in Deutschland den Führerschein machen.",
+                "options": [],
+                "text": null,
+                "answer": "e"
+              },
+              {
+                "key": "9",
+                "type": "match",
+                "prompt": "Sie suchen eine Babysitterin für Freitagabend.",
+                "options": [],
+                "text": null,
+                "answer": "x"
+              },
+              {
+                "key": "10",
+                "type": "match",
+                "prompt": "Sie möchten günstig Möbel für Ihre neue Wohnung kaufen.",
+                "options": [],
+                "text": null,
+                "answer": "f"
+              }
+            ]
+          },
+          {
+            "key": "teil3-2",
+            "instruction": "Lesen Sie die Meldungen und Mitteilungen und lösen Sie die Aufgaben 11 bis 16.",
+            "texts": [
+              {
+                "key": "tenants",
+                "title": "Kostenlose Beratung für Mieter",
+                "body": "Der Mieterverein bietet ab sofort eine kostenlose Beratung für Mieterinnen und Mieter mit kleinem Einkommen an. Die Beratung findet jeden Mittwoch von 15 bis 18 Uhr im Rathaus, Raum 12, statt. Bitte bringen Sie Ihren Mietvertrag und die letzte Nebenkostenabrechnung mit. Für die Beratung brauchen Sie einen Termin, den Sie telefonisch unter 0201 445566 vereinbaren können."
+              },
+              {
+                "key": "playgrounds",
+                "title": "Drei neue Spielplätze",
+                "body": "Die Stadt baut in diesem Jahr drei neue Spielplätze. Der erste im Park Nord soll schon im Mai fertig sein, die beiden anderen folgen im Herbst. Eltern und Kinder können mitbestimmen: Bis Ende März kann man im Internet Ideen und Wünsche für die Spielplätze aufschreiben. Die Stadt bezahlt die Spielplätze aus einem Programm für Familien."
+              },
+              {
+                "key": "office",
+                "title": "Neue Regeln bei der Ausländerbehörde",
+                "body": "Ab April kann man die Ausländerbehörde nur noch mit Termin besuchen. Termine gibt es im Internet oder am Telefon. Nur in dringenden Fällen, zum Beispiel wenn die Aufenthaltserlaubnis in weniger als zwei Wochen abläuft, kann man montags von 8 bis 12 Uhr auch ohne Termin kommen."
+              }
+            ],
+            "items": [
+              {
+                "key": "11",
+                "type": "truefalse",
+                "prompt": "Die Beratung ist für alle Mieter kostenlos.",
+                "options": [],
+                "text": "tenants",
+                "answer": "falsch"
+              },
+              {
+                "key": "12",
+                "type": "choice",
+                "prompt": "Zur Beratung soll man …",
+                "options": [
+                  "den Mietvertrag mitbringen.",
+                  "ohne Termin kommen.",
+                  "am Samstag gehen."
+                ],
+                "text": "tenants",
+                "answer": "a"
+              },
+              {
+                "key": "13",
+                "type": "truefalse",
+                "prompt": "Alle neuen Spielplätze sind im Mai fertig.",
+                "options": [],
+                "text": "playgrounds",
+                "answer": "falsch"
+              },
+              {
+                "key": "14",
+                "type": "choice",
+                "prompt": "Eltern können …",
+                "options": [
+                  "beim Bauen helfen.",
+                  "ihre Ideen im Internet aufschreiben.",
+                  "die Spielplätze selbst bezahlen."
+                ],
+                "text": "playgrounds",
+                "answer": "b"
+              },
+              {
+                "key": "15",
+                "type": "truefalse",
+                "prompt": "Ab April braucht man normalerweise einen Termin.",
+                "options": [],
+                "text": "office",
+                "answer": "richtig"
+              },
+              {
+                "key": "16",
+                "type": "choice",
+                "prompt": "Ohne Termin kann man kommen, wenn …",
+                "options": [
+                  "man seinen Pass verloren hat.",
+                  "die Aufenthaltserlaubnis bald abläuft.",
+                  "man am Freitag Zeit hat."
+                ],
+                "text": "office",
+                "answer": "b"
+              }
+            ]
+          },
+          {
+            "key": "teil4-2",
+            "instruction": "Lesen Sie zuerst die Aufgaben 17 bis 19 und suchen Sie danach die Informationen im Text. Sind die Aussagen richtig oder falsch?",
+            "texts": [
+              {
+                "key": "rules",
+                "title": "Hausordnung – Wohnanlage Lindenhof",
+                "body": "Bitte nehmen Sie Rücksicht auf Ihre Nachbarn. Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit: In dieser Zeit soll es im Haus leise sein. Trennen Sie bitte den Müll: Papier, Plastik und Restmüll gehören in verschiedene Tonnen. Fahrräder und Kinderwagen stellen Sie bitte in den Keller, nicht in das Treppenhaus. Die Waschküche können Sie von Montag bis Samstag von 7 bis 20 Uhr benutzen. Ab 22 Uhr wird die Haustür abgeschlossen. Auf dem Balkon ist nur ein Elektrogrill erlaubt, Grillen mit Holzkohle ist verboten."
+              }
+            ],
+            "items": [
+              {
+                "key": "17",
+                "type": "truefalse",
+                "prompt": "Am Sonntag soll man im Haus leise sein.",
+                "options": [],
+                "text": null,
+                "answer": "richtig"
+              },
+              {
+                "key": "18",
+                "type": "truefalse",
+                "prompt": "Fahrräder darf man im Treppenhaus abstellen.",
+                "options": [],
+                "text": null,
+                "answer": "falsch"
+              },
+              {
+                "key": "19",
+                "type": "truefalse",
+                "prompt": "Auf dem Balkon darf man mit Holzkohle grillen.",
+                "options": [],
+                "text": null,
+                "answer": "falsch"
+              }
+            ]
+          },
+          {
+            "key": "teil5-2",
+            "instruction": "Lesen Sie den Text. Welches Wort passt in die Lücken 20 bis 25? Kreuzen Sie a, b oder c an.",
+            "texts": [
+              {
+                "key": "letter",
+                "title": null,
+                "body": "Sehr geehrte Frau Lorenz,\n\nmit großem Interesse habe ich Ihre Anzeige (20) ___ der Zeitung gelesen. Ich möchte mich (21) ___ die Stelle als Verkäuferin bewerben.\n\nIch komme aus Afghanistan und lebe (22) ___ vier Jahren in Deutschland. In meinem Heimatland habe ich fünf Jahre in einem Geschäft gearbeitet. Zurzeit besuche ich einen Deutschkurs, (23) ___ ich im Juni die B1-Prüfung machen kann.\n\nIch arbeite gern mit Menschen und bin sehr zuverlässig. (24) ___ kann ich auch am Wochenende arbeiten.\n\nÜber eine Einladung zu einem Vorstellungsgespräch (25) ___ ich mich sehr freuen.\n\nMit freundlichen Grüßen\nZahra Ahmadi"
+              }
+            ],
+            "items": [
+              {
+                "key": "20",
+                "type": "choice",
+                "prompt": "(20)",
+                "options": [
+                  "auf",
+                  "in",
+                  "an"
+                ],
+                "text": null,
+                "answer": "b"
+              },
+              {
+                "key": "21",
+                "type": "choice",
+                "prompt": "(21)",
+                "options": [
+                  "mit",
+                  "an",
+                  "um"
+                ],
+                "text": null,
+                "answer": "c"
+              },
+              {
+                "key": "22",
+                "type": "choice",
+                "prompt": "(22)",
+                "options": [
+                  "seit",
+                  "vor",
+                  "ab"
+                ],
+                "text": null,
+                "answer": "a"
+              },
+              {
+                "key": "23",
+                "type": "choice",
+                "prompt": "(23)",
+                "options": [
+                  "deshalb",
+                  "damit",
+                  "trotzdem"
+                ],
+                "text": null,
+                "answer": "b"
+              },
+              {
+                "key": "24",
+                "type": "choice",
+                "prompt": "(24)",
+                "options": [
+                  "Weil",
+                  "Obwohl",
+                  "Außerdem"
+                ],
+                "text": null,
+                "answer": "c"
+              },
+              {
+                "key": "25",
+                "type": "choice",
+                "prompt": "(25)",
+                "options": [
+                  "würde",
+                  "werde",
+                  "wurde"
+                ],
+                "text": null,
+                "answer": "a"
+              }
+            ]
           }
+        ],
+        "sets": [
+          [
+            "teil1",
+            "teil2",
+            "teil3",
+            "teil4",
+            "teil5"
+          ],
+          [
+            "teil1-2",
+            "teil2-2",
+            "teil3-2",
+            "teil4-2",
+            "teil5-2"
+          ]
         ]
       },
       {
@@ -2706,7 +3232,353 @@
                 "answer": "d"
               }
             ]
+          },
+          {
+            "key": "teil1-2",
+            "instruction": "Sie hören vier Ansagen. Zu jeder Ansage gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.",
+            "texts": [
+              {
+                "key": "jobcenter",
+                "title": null,
+                "body": "Guten Tag, Herr Okafor, hier ist Frau Brandt vom Jobcenter. Ihr Termin am Donnerstag muss leider ausfallen, weil ich krank bin. Sie bekommen einen neuen Termin per Post. Bitte schicken Sie uns aber bis Freitag Ihre Bewerbungsunterlagen per E-Mail. Vielen Dank!"
+              },
+              {
+                "key": "market",
+                "title": null,
+                "body": "Liebe Kundinnen und Kunden, unser Markt schließt heute wegen einer Betriebsversammlung schon um 18 Uhr. Morgen sind wir wieder ab 7 Uhr für Sie da. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "key": "pharmacy",
+                "title": null,
+                "body": "Hallo Frau Çelik, hier ist die Apotheke am Markt. Ihr Medikament ist jetzt da. Sie können es heute ab 15 Uhr abholen. Bitte bringen Sie das Rezept mit. Bis später!"
+              },
+              {
+                "key": "school",
+                "title": null,
+                "body": "Liebe Eltern, am Freitag fällt der Unterricht nach der vierten Stunde aus, weil die Lehrerinnen und Lehrer eine Fortbildung haben. Die Kinder können bis 16 Uhr in der Betreuung bleiben. Bitte melden Sie Ihr Kind dafür bis Mittwoch im Sekretariat an."
+              }
+            ],
+            "items": [
+              {
+                "key": "1",
+                "type": "choice",
+                "prompt": "Was soll Herr Okafor tun?",
+                "options": [
+                  "Am Donnerstag zum Jobcenter gehen.",
+                  "Seine Bewerbungsunterlagen schicken.",
+                  "Frau Brandt zurückrufen."
+                ],
+                "text": "jobcenter",
+                "answer": "b"
+              },
+              {
+                "key": "2",
+                "type": "choice",
+                "prompt": "Wann schließt der Supermarkt heute?",
+                "options": [
+                  "um 20 Uhr",
+                  "um 7 Uhr",
+                  "um 18 Uhr"
+                ],
+                "text": "market",
+                "answer": "c"
+              },
+              {
+                "key": "3",
+                "type": "choice",
+                "prompt": "Was soll Frau Çelik mitbringen?",
+                "options": [
+                  "das Rezept",
+                  "ihre Versichertenkarte",
+                  "Geld"
+                ],
+                "text": "pharmacy",
+                "answer": "a"
+              },
+              {
+                "key": "4",
+                "type": "choice",
+                "prompt": "Was müssen die Eltern bis Mittwoch tun?",
+                "options": [
+                  "Ihr Kind um 12 Uhr abholen.",
+                  "Mit dem Lehrer sprechen.",
+                  "Ihr Kind für die Betreuung anmelden."
+                ],
+                "text": "school",
+                "answer": "c"
+              }
+            ]
+          },
+          {
+            "key": "teil2-2",
+            "instruction": "Sie hören fünf Informationen aus dem Radio. Zu jedem Text gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.",
+            "texts": [
+              {
+                "key": "weather",
+                "title": null,
+                "body": "Das Wetter für das Wochenende: Am Samstag scheint überall die Sonne, bei Temperaturen bis 25 Grad. Am Sonntag gibt es im Süden Gewitter, im Norden bleibt es trocken."
+              },
+              {
+                "key": "tram",
+                "title": null,
+                "body": "Wegen Bauarbeiten fährt die Straßenbahnlinie 3 vom 2. bis zum 15. Juli nicht zwischen Marktplatz und Hauptbahnhof. Fahrgäste können in dieser Zeit die Busse der Linie 30 benutzen."
+              },
+              {
+                "key": "library",
+                "title": null,
+                "body": "Die Stadtbibliothek lädt am Mittwoch um 16 Uhr Kinder ab vier Jahren zum Vorlesen ein. Diesmal liest eine Autorin Geschichten auf Deutsch und auf Arabisch. Die Teilnahme ist kostenlos, eine Anmeldung ist nicht nötig."
+              },
+              {
+                "key": "helpers",
+                "title": null,
+                "body": "Die Stadt sucht ehrenamtliche Helferinnen und Helfer, die älteren Menschen beim Einkaufen helfen. Wer zwei Stunden pro Woche Zeit hat, kann sich beim Seniorenbüro im Rathaus melden."
+              },
+              {
+                "key": "health",
+                "title": null,
+                "body": "Morgen um 10 Uhr in unserer Sendung „Gesund leben“: Unsere Ärztin erklärt, was man gegen Rückenschmerzen tun kann. Sie haben Fragen? Schreiben Sie uns eine E-Mail."
+              }
+            ],
+            "items": [
+              {
+                "key": "5",
+                "type": "choice",
+                "prompt": "Wie wird das Wetter am Samstag?",
+                "options": [
+                  "sonnig und warm",
+                  "kalt und windig",
+                  "Gewitter"
+                ],
+                "text": "weather",
+                "answer": "a"
+              },
+              {
+                "key": "6",
+                "type": "choice",
+                "prompt": "Was können die Fahrgäste im Juli machen?",
+                "options": [
+                  "Die Linie 3 nehmen.",
+                  "Mit dem Bus 30 fahren.",
+                  "Zu Fuß gehen."
+                ],
+                "text": "tram",
+                "answer": "b"
+              },
+              {
+                "key": "7",
+                "type": "choice",
+                "prompt": "Die Veranstaltung in der Bibliothek …",
+                "options": [
+                  "kostet Eintritt.",
+                  "ist für Erwachsene.",
+                  "ist auf Deutsch und Arabisch."
+                ],
+                "text": "library",
+                "answer": "c"
+              },
+              {
+                "key": "8",
+                "type": "choice",
+                "prompt": "Was sucht die Stadt?",
+                "options": [
+                  "Helfer für ältere Menschen.",
+                  "Verkäufer für einen Supermarkt.",
+                  "Pflegekräfte für ein Krankenhaus."
+                ],
+                "text": "helpers",
+                "answer": "a"
+              },
+              {
+                "key": "9",
+                "type": "choice",
+                "prompt": "Worum geht es morgen in der Sendung?",
+                "options": [
+                  "Um gesundes Essen.",
+                  "Um Sport für Kinder.",
+                  "Um Rückenschmerzen."
+                ],
+                "text": "health",
+                "answer": "c"
+              }
+            ]
+          },
+          {
+            "key": "teil3-2",
+            "instruction": "Sie hören vier Gespräche. Zu jedem Gespräch gibt es zwei Aufgaben. Ist die Aussage richtig oder falsch, und welche Lösung a, b oder c passt? Sie hören jedes Gespräch einmal.",
+            "texts": [
+              {
+                "key": "kita",
+                "title": null,
+                "body": "Frau Bauer: Guten Morgen, Herr Said. Mira hat heute Morgen nicht gut gegessen. Geht es ihr gut?\nHerr Said: Ich glaube, sie ist nur ein bisschen müde. Wir waren gestern lange bei Freunden.\nFrau Bauer: Ach so. Übrigens: Nächste Woche machen wir einen Ausflug in den Zoo. Bitte geben Sie Mira am Dienstag etwas zu trinken und eine Jacke mit.\nHerr Said: Kostet der Ausflug etwas?\nFrau Bauer: Nein, die Kita bezahlt den Eintritt."
+              },
+              {
+                "key": "garage",
+                "title": null,
+                "body": "Herr Lange: Autowerkstatt Lange, guten Tag.\nFrau Osman: Guten Tag, hier ist Osman. Ich habe mein Auto gestern zur Reparatur gebracht. Ist es schon fertig?\nHerr Lange: Leider noch nicht. Wir mussten ein Teil bestellen, das kommt erst morgen.\nFrau Osman: Oh, ich brauche das Auto aber am Wochenende.\nHerr Lange: Kein Problem. Sie können es am Freitagnachmittag abholen."
+              },
+              {
+                "key": "heating",
+                "title": null,
+                "body": "Herr Koch: Hallo Frau Ali, ich bin Herr Koch, der Hausmeister. Ich wollte Ihnen sagen, dass morgen die Heizungen kontrolliert werden.\nFrau Ali: Muss ich dafür zu Hause sein?\nHerr Koch: Ja, der Techniker kommt zwischen 9 und 11 Uhr in jede Wohnung.\nFrau Ali: Da bin ich bei der Arbeit. Kann meine Nachbarin ihm die Tür öffnen?\nHerr Koch: Ja, natürlich. Geben Sie ihr einfach den Schlüssel."
+              },
+              {
+                "key": "course",
+                "title": null,
+                "body": "Herr Fischer: Frau Haidari, Sie waren letzte Woche zweimal nicht im Kurs. Ist alles in Ordnung?\nFrau Haidari: Mein Sohn war krank, und ich hatte niemanden, der auf ihn aufpasst.\nHerr Fischer: Das verstehe ich. Bitte bringen Sie mir nächstes Mal eine Bescheinigung vom Arzt mit. Die Hausaufgaben finden Sie im Lernportal.\nFrau Haidari: Gut, das mache ich. Danke!"
+              }
+            ],
+            "items": [
+              {
+                "key": "10",
+                "type": "truefalse",
+                "prompt": "Die Erzieherin spricht mit Herrn Said über einen Ausflug.",
+                "options": [],
+                "text": "kita",
+                "answer": "richtig"
+              },
+              {
+                "key": "11",
+                "type": "choice",
+                "prompt": "Was soll Mira am Dienstag mitbringen?",
+                "options": [
+                  "Geld für den Eintritt.",
+                  "Etwas zu trinken und eine Jacke.",
+                  "Ein Frühstück für alle."
+                ],
+                "text": "kita",
+                "answer": "b"
+              },
+              {
+                "key": "12",
+                "type": "truefalse",
+                "prompt": "Das Auto ist schon repariert.",
+                "options": [],
+                "text": "garage",
+                "answer": "falsch"
+              },
+              {
+                "key": "13",
+                "type": "choice",
+                "prompt": "Wann kann Frau Osman das Auto abholen?",
+                "options": [
+                  "Heute.",
+                  "Morgen früh.",
+                  "Am Freitagnachmittag."
+                ],
+                "text": "garage",
+                "answer": "c"
+              },
+              {
+                "key": "14",
+                "type": "truefalse",
+                "prompt": "Morgen kommt ein Techniker wegen der Heizung.",
+                "options": [],
+                "text": "heating",
+                "answer": "richtig"
+              },
+              {
+                "key": "15",
+                "type": "choice",
+                "prompt": "Was macht Frau Ali?",
+                "options": [
+                  "Sie ruft den Techniker an.",
+                  "Sie bleibt morgen zu Hause.",
+                  "Sie gibt der Nachbarin den Schlüssel."
+                ],
+                "text": "heating",
+                "answer": "c"
+              },
+              {
+                "key": "16",
+                "type": "truefalse",
+                "prompt": "Frau Haidari war krank.",
+                "options": [],
+                "text": "course",
+                "answer": "falsch"
+              },
+              {
+                "key": "17",
+                "type": "choice",
+                "prompt": "Was soll Frau Haidari mitbringen?",
+                "options": [
+                  "Eine Bescheinigung vom Arzt.",
+                  "Ihr Kursbuch.",
+                  "Die Hausaufgaben."
+                ],
+                "text": "course",
+                "answer": "a"
+              }
+            ]
+          },
+          {
+            "key": "teil4-2",
+            "instruction": "Sie hören eine Umfrage im Radio. Welcher Satz passt zu welcher Person? Wählen Sie für die Aufgaben 18 bis 20 einen Satz a bis e. Sie hören den Text einmal.",
+            "texts": [
+              {
+                "key": "survey",
+                "title": null,
+                "body": "Moderator: Heute fragen wir unsere Hörerinnen und Hörer: Sollen die Geschäfte auch am Sonntag geöffnet sein?\nKarin: Ich arbeite selbst in einem Supermarkt. Der Sonntag ist der einzige Tag, an dem ich mit meiner Familie zusammen bin. Die Geschäfte sollen am Sonntag geschlossen bleiben.\nMehmet: Ich arbeite die ganze Woche bis zum Abend. Für mich wäre es praktisch, wenn ich am Sonntag in Ruhe einkaufen könnte.\nSabine: Vielleicht einmal im Monat, für ein Stadtfest oder einen Markt. Aber nicht jeden Sonntag."
+              }
+            ],
+            "items": [
+              {
+                "key": "18",
+                "type": "choice",
+                "prompt": "Karin",
+                "options": [
+                  "Am Sonntag einkaufen wäre für Berufstätige praktisch.",
+                  "Die Geschäfte sollen am Sonntag zu bleiben, damit die Mitarbeiter frei haben.",
+                  "Am Sonntag sollen nur Bäckereien öffnen.",
+                  "Ab und zu ein offener Sonntag ist in Ordnung.",
+                  "Online einkaufen ist besser als im Geschäft."
+                ],
+                "text": "survey",
+                "answer": "b"
+              },
+              {
+                "key": "19",
+                "type": "choice",
+                "prompt": "Mehmet",
+                "options": [
+                  "Am Sonntag einkaufen wäre für Berufstätige praktisch.",
+                  "Die Geschäfte sollen am Sonntag zu bleiben, damit die Mitarbeiter frei haben.",
+                  "Am Sonntag sollen nur Bäckereien öffnen.",
+                  "Ab und zu ein offener Sonntag ist in Ordnung.",
+                  "Online einkaufen ist besser als im Geschäft."
+                ],
+                "text": "survey",
+                "answer": "a"
+              },
+              {
+                "key": "20",
+                "type": "choice",
+                "prompt": "Sabine",
+                "options": [
+                  "Am Sonntag einkaufen wäre für Berufstätige praktisch.",
+                  "Die Geschäfte sollen am Sonntag zu bleiben, damit die Mitarbeiter frei haben.",
+                  "Am Sonntag sollen nur Bäckereien öffnen.",
+                  "Ab und zu ein offener Sonntag ist in Ordnung.",
+                  "Online einkaufen ist besser als im Geschäft."
+                ],
+                "text": "survey",
+                "answer": "d"
+              }
+            ]
           }
+        ],
+        "sets": [
+          [
+            "teil1",
+            "teil2",
+            "teil3",
+            "teil4"
+          ],
+          [
+            "teil1-2",
+            "teil2-2",
+            "teil3-2",
+            "teil4-2"
+          ]
         ]
       }
     ],
@@ -3341,6 +4213,129 @@
                     "answer": "إذن، نسافر يوم الأحد بالقطار إلى البحيرة. إذا أمطرت نذهب إلى المتحف. كل واحد يحضر طعامًا، والتكلفة عشرة يورو على الأكثر."
                   }
                 }
+              },
+              "visit": {
+                "title": "زيارة زميلة في المستشفى",
+                "situation": "زميلة لك في المستشفى بعد عملية. أنت وشريكك تريدان أن تزوراها معًا.",
+                "points": [
+                  "متى؟",
+                  "ماذا نحضر؟",
+                  "كيف نصل؟",
+                  "من يأتي معنا؟",
+                  "كم نبقى؟"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "هل سمعت؟ ماريا في المستشفى بعد عمليتها. هل نزورها معًا؟ متى يناسبك؟",
+                    "answer": "نعم، هذه فكرة جيدة. ما رأيك في يوم الأربعاء بعد العمل؟ عندها لا تكون مواعيد الزيارة قد انتهت."
+                  },
+                  "t2": {
+                    "partner": "الأربعاء مناسب. ماذا نحضر لها؟ كنت أفكر في ورود.",
+                    "answer": "الورود جميلة، لكنها ممنوعة في بعض المستشفيات. الأفضل مجلة وبعض الفواكه."
+                  },
+                  "t3": {
+                    "partner": "صحيح، لم أفكر في ذلك. وكيف نصل إلى المستشفى؟",
+                    "answer": "أقترح أن نذهب بالترام، لأنه لا توجد مواقف تقريبًا عند المستشفى."
+                  },
+                  "t4": {
+                    "partner": "حسنًا. هل نسأل الزملاء الآخرين أيضًا؟",
+                    "answer": "برأيي ليس أشخاصًا كثيرين مرة واحدة. ربما أحمد فقط، فهو يعمل مع ماريا مباشرة."
+                  },
+                  "t5": {
+                    "partner": "فكرة جيدة. كم نبقى؟",
+                    "answer": "ليس طويلًا، ربما نصف ساعة. بعد العملية يتعب الإنسان بسرعة."
+                  },
+                  "t6": {
+                    "partner": "معك حق. من يشتري الفواكه والمجلة؟",
+                    "answer": "أنا، فالسوبرماركت بجانب عملي مباشرة. هل تستطيع أن تخبر أحمد؟"
+                  },
+                  "t7": {
+                    "partner": "نعم، طبعًا. هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
+                    "answer": "إذن، نزور ماريا يوم الأربعاء بعد العمل، نذهب بالترام، أحمد يأتي معنا، أنا أشتري فواكه ومجلة، ونبقى حوالي نصف ساعة."
+                  }
+                }
+              },
+              "study": {
+                "title": "مجموعة دراسة للامتحان",
+                "situation": "امتحان „Deutsch-Test für Zuwanderer“ قريب. أنت وشريكك تريدان أن تؤسسا مجموعة دراسة مع آخرين من الدورة.",
+                "points": [
+                  "متى وكم مرة؟",
+                  "أين؟",
+                  "على ماذا نتدرّب؟",
+                  "من يشارك؟",
+                  "ماذا نحتاج؟"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "الامتحان بعد شهرين فقط. هل نعمل مجموعة دراسة؟ متى يكون عندك وقت؟",
+                    "answer": "نعم، بالتأكيد! عندي وقت يومي الثلاثاء والخميس بعد الدورة. ما رأيك في مرتين في الأسبوع؟"
+                  },
+                  "t2": {
+                    "partner": "مرتان في الأسبوع جيد. لكن أين نلتقي؟ في بيتي الضجيج كثير للأسف.",
+                    "answer": "يمكننا أن نذهب إلى مكتبة المدينة. هناك غرفة للدراسة، وهي مجانية."
+                  },
+                  "t3": {
+                    "partner": "رائع. على ماذا نتدرّب معًا؟",
+                    "answer": "برأيي يجب أن نتدرّب على الكلام قبل كل شيء، لأنك لا تستطيع أن تتدرّب عليه جيدًا وحدك. الرسائل نكتبها في البيت."
+                  },
+                  "t4": {
+                    "partner": "همم، لكن عندي مشاكل في الاستماع أيضًا. هل نتدرّب عليه أيضًا؟",
+                    "answer": "نعم، طبعًا. إذن يوم الخميس نستمع معًا إلى تمارين ثم نتكلم عنها."
+                  },
+                  "t5": {
+                    "partner": "من يشارك أيضًا؟ ما رأيك؟",
+                    "answer": "أقترح أن نسأل سميرة وبافل. بأربعة أشخاص نستطيع أن نتدرّب على المحادثات جيدًا."
+                  },
+                  "t6": {
+                    "partner": "جيد. ماذا يجب أن نحضر؟",
+                    "answer": "كل واحد يحضر كتاب الدورة ودفترًا. وأنا أحضر أيضًا الامتحانات التجريبية من الإنترنت."
+                  },
+                  "t7": {
+                    "partner": "هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
+                    "answer": "إذن، نلتقي يومي الثلاثاء والخميس بعد الدورة في المكتبة. نتدرّب على الكلام والاستماع، نسأل سميرة وبافل، وكل واحد يحضر كتابه."
+                  }
+                }
+              },
+              "yard": {
+                "title": "حفلة مع الجيران",
+                "situation": "في بنايتك تسكن عائلات كثيرة، لكن الناس لا يعرفون بعضهم تقريبًا. أنت وشريكك تريدان تنظيم حفلة في الفناء لكل الجيران.",
+                "points": [
+                  "متى؟",
+                  "الدعوة؟",
+                  "الطعام والمشروبات؟",
+                  "الموسيقى والألعاب؟",
+                  "الترتيب بعد الحفلة؟"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "لا أعرف تقريبًا أي جار في بنايتنا. هل نعمل حفلة في الفناء؟ متى يكون موعد مناسب؟",
+                    "answer": "هذه فكرة رائعة! ما رأيك في يوم سبت في حزيران؟ عندها يكون الطقس جميلًا غالبًا."
+                  },
+                  "t2": {
+                    "partner": "حزيران جيد. كيف ندعو الجيران؟",
+                    "answer": "يمكننا أن نعلّق ورقة في الدرج ونضع دعوة في كل صندوق بريد."
+                  },
+                  "t3": {
+                    "partner": "والطعام؟ هل نشتري كل شيء؟",
+                    "answer": "هذا غالٍ جدًا. أقترح أن تحضر كل عائلة شيئًا. هكذا يكون هناك طعام من بلاد كثيرة."
+                  },
+                  "t4": {
+                    "partner": "جميل. هل نحتاج موسيقى أيضًا؟ أستطيع أن أحضر سماعتي الكبيرة.",
+                    "answer": "نعم، لكن ليس بصوت عالٍ، لأن بعض الجيران كبار في السن. وللأطفال يمكننا أن نعمل ألعابًا."
+                  },
+                  "t5": {
+                    "partner": "فكرة جيدة. ومن يرتّب في النهاية؟",
+                    "answer": "الأفضل كلنا معًا. إذا ساعد كل واحد قليلًا، ننتهي بسرعة."
+                  },
+                  "t6": {
+                    "partner": "هل يجب أن نسأل المؤجر؟",
+                    "answer": "نعم، يجب أن نفعل ذلك بالتأكيد. سأكتب له رسالة إلكترونية غدًا."
+                  },
+                  "t7": {
+                    "partner": "هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
+                    "answer": "إذن، نعمل الحفلة يوم سبت في حزيران. ندعو بأوراق، كل عائلة تحضر طعامًا، هناك موسيقى هادئة وألعاب للأطفال، الجميع يرتّبون معًا، وأنا أسأل المؤجر."
+                  }
+                }
               }
             }
           },
@@ -3591,6 +4586,61 @@
                   "24": "„schicken“: مع Sie تأتي صيغة schicken („Bitte schicken Sie mir …“).",
                   "25": "„Mit freundlichen Grüßen“: بعد freundlichen تأتي دائمًا Grüßen بالنهاية ‎-en."
                 }
+              },
+              "teil1-2": {
+                "title": "لوحة الإرشادات",
+                "instruction": "أنت في متجر كبير وتقرأ لوحة الإرشادات. إلى أي طابق تذهب؟ اختر a أو b أو c.",
+                "items": {
+                  "1": "قِدر الطبخ من „Haushalt“ (أدوات المنزل): وهي في الطابق الرابع.",
+                  "2": "جاكيت لزوجك من „Herrenmode“ (ملابس الرجال): في الطابق الثاني. وهذا ليس a ولا b، إذن: طابق آخر.",
+                  "3": "لعبة لطفلة من „Spielwaren“ (الألعاب): في الطابق الثالث.",
+                  "4": "الخبز والحليب من „Lebensmittel“ (المواد الغذائية): في الطابق السفلي (Untergeschoss).",
+                  "5": "المطعم في الطابق الرابع. وهذا ليس a ولا b، إذن: طابق آخر."
+                }
+              },
+              "teil2-2": {
+                "title": "الإعلانات",
+                "instruction": "اقرأ الأسئلة أولًا، ثم ابحث في الإعلانات من a إلى h. أي إعلان يناسب أي موقف؟ لموقف واحد لا يوجد إعلان مناسب؛ اختر عندها x.",
+                "items": {
+                  "6": "الإعلان a: „Integrationskurs am Vormittag“ (دورة اندماج صباحية). الإعلان b في المساء.",
+                  "7": "الإعلان c: غسالة عمرها ثلاث سنوات، أي مستعملة. الإعلان d يبيع غسالات جديدة.",
+                  "8": "الإعلان e: مدرسة قيادة („Fahrschule“، „Führerschein Klasse B“).",
+                  "9": "لا يوجد إعلان مناسب: المربية في g تعمل في النهار حتى الساعة 3، وليس مساء الجمعة. إذن x.",
+                  "10": "الإعلان f: أثاث مستعمل „zu kleinen Preisen“ (بأسعار قليلة). الإعلان h يبيع مطابخ جديدة."
+                }
+              },
+              "teil3-2": {
+                "title": "أخبار قصيرة",
+                "instruction": "اقرأ الأخبار والإعلانات وأجب عن الأسئلة من 11 إلى 16.",
+                "items": {
+                  "11": "خطأ: الاستشارة فقط للمستأجرين „mit kleinem Einkommen“، أي ذوي الدخل القليل.",
+                  "12": "a: „Bitte bringen Sie Ihren Mietvertrag … mit.“ (أحضروا عقد الإيجار). وتحتاج موعدًا، وهي يوم الأربعاء.",
+                  "13": "خطأ: الحديقة الأولى فقط تجهز في أيار؛ والاثنتان الأخريان في الخريف („im Herbst“).",
+                  "14": "b: „Bis Ende März kann man im Internet Ideen und Wünsche … aufschreiben.“ (يمكن كتابة الأفكار على الإنترنت).",
+                  "15": "صحيح: „Ab April kann man die Ausländerbehörde nur noch mit Termin besuchen.“ (من نيسان فقط بموعد).",
+                  "16": "b: بدون موعد فقط في الحالات المستعجلة، مثلًا إذا انتهت الإقامة خلال أقل من أسبوعين."
+                }
+              },
+              "teil4-2": {
+                "title": "نص أطول",
+                "instruction": "اقرأ الأسئلة من 17 إلى 19 أولًا، ثم ابحث عن المعلومات في النص. هل الجمل صحيحة أم خاطئة؟",
+                "items": {
+                  "17": "صحيح: „Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit“: وقت الهدوء، ويجب أن يكون البيت هادئًا.",
+                  "18": "خطأ: الدراجات توضع في القبو، „nicht in das Treppenhaus“ (وليس في الدرج).",
+                  "19": "خطأ: الشواية الكهربائية فقط مسموحة، „Grillen mit Holzkohle ist verboten“ (الشواء بالفحم ممنوع)."
+                }
+              },
+              "teil5-2": {
+                "title": "رسالة فيها فراغات",
+                "instruction": "اقرأ النص. أي كلمة تناسب الفراغات من 20 إلى 25؟ اختر a أو b أو c.",
+                "items": {
+                  "20": "„in der Zeitung“: الشيء يكون في الجريدة.",
+                  "21": "„sich um eine Stelle bewerben“: التقدّم لوظيفة يكون بالألمانية مع um.",
+                  "22": "„seit vier Jahren“: منذ أربع سنوات، شيء بدأ وما زال مستمرًا.",
+                  "23": "„damit“ (لكي): تدرس في الدورة لهدف: أن تستطيع تقديم امتحان B1.",
+                  "24": "„Außerdem“ (بالإضافة إلى ذلك). بعد weil وobwohl يجب أن يأتي الفعل في آخر الجملة.",
+                  "25": "„würde … freuen“: الصيغة المهذبة „Ich würde mich freuen“ (سأكون سعيدًا)."
+                }
               }
             }
           },
@@ -3640,6 +4690,50 @@
                   "18": "آنا: ابنتها ستحصل على هاتف في سن الثانية عشرة فقط („Ein Handy kann sie mit zwölf bekommen“)، أي لاحقًا.",
                   "19": "توماس: ابنه يستطيع الاتصال به إذا لم يأتِ الباص („Mit dem Handy kann er mich anrufen“). الأهل والأطفال يستطيعون الوصول إلى بعضهم.",
                   "20": "ليلى: „nur ein einfaches, ohne Internet“: هاتف بدون إنترنت مناسب."
+                }
+              },
+              "teil1-2": {
+                "title": "إعلانات",
+                "instruction": "تسمع أربعة إعلانات. لكل إعلان سؤال واحد. اختر a أو b أو c. تسمع كل نص مرة واحدة.",
+                "items": {
+                  "1": "„Bitte schicken Sie uns aber bis Freitag Ihre Bewerbungsunterlagen“: يجب أن يرسل أوراق طلب العمل. أما موعد الخميس فقد أُلغي.",
+                  "2": "„schließt heute … schon um 18 Uhr“: اليوم الساعة 6 مساءً. وفي الساعة 7 يفتح غدًا من جديد.",
+                  "3": "„Bitte bringen Sie das Rezept mit.“: تحضر الوصفة الطبية.",
+                  "4": "„Bitte melden Sie Ihr Kind dafür bis Mittwoch im Sekretariat an“: يسجّلون طفلهم للرعاية بعد المدرسة."
+                }
+              },
+              "teil2-2": {
+                "title": "الراديو",
+                "instruction": "تسمع خمسة مقاطع من الراديو. لكل مقطع سؤال واحد. اختر a أو b أو c. تسمع كل نص مرة واحدة.",
+                "items": {
+                  "5": "„Am Samstag scheint überall die Sonne … bis 25 Grad“: مشمس ودافئ. العواصف يوم الأحد فقط.",
+                  "6": "„Fahrgäste können … die Busse der Linie 30 benutzen“: يركبون الباص 30. الخط 3 لا يعمل في هذه الفترة.",
+                  "7": "„liest eine Autorin Geschichten auf Deutsch und auf Arabisch“ (كاتبة تقرأ قصصًا بالألمانية والعربية). وهي مجانية وللأطفال.",
+                  "8": "المدينة تبحث عن متطوعين „die älteren Menschen beim Einkaufen helfen“: مساعدين لكبار السن.",
+                  "9": "„was man gegen Rückenschmerzen tun kann“: البرنامج عن ألم الظهر."
+                }
+              },
+              "teil3-2": {
+                "title": "محادثات",
+                "instruction": "تسمع أربع محادثات. لكل محادثة سؤالان. هل الجملة صحيحة أم خاطئة، وأي جواب a أو b أو c يناسب؟ تسمع كل محادثة مرة واحدة.",
+                "items": {
+                  "10": "صحيح: المربية تتكلم عن الرحلة: „Nächste Woche machen wir einen Ausflug in den Zoo.“",
+                  "11": "„Bitte geben Sie Mira am Dienstag etwas zu trinken und eine Jacke mit.“ (شيئًا للشرب وجاكيتًا). الروضة تدفع الدخول.",
+                  "12": "خطأ: „Leider noch nicht.“ (للأسف ليس بعد). ما زالت قطعة غيار يجب أن تصل.",
+                  "13": "„Sie können es am Freitagnachmittag abholen.“ (يوم الجمعة بعد الظهر).",
+                  "14": "صحيح: „dass morgen die Heizungen kontrolliert werden“ و„der Techniker kommt“.",
+                  "15": "يجب أن تعمل، لذلك: „Geben Sie ihr einfach den Schlüssel.“ الجارة تفتح الباب.",
+                  "16": "خطأ: ليست هي المريضة، بل ابنها („Mein Sohn war krank“).",
+                  "17": "„Bitte bringen Sie mir nächstes Mal eine Bescheinigung vom Arzt mit.“ (شهادة من الطبيب)."
+                }
+              },
+              "teil4-2": {
+                "title": "استطلاع في الراديو",
+                "instruction": "تسمع استطلاعًا في الراديو. أي جملة تناسب أي شخص؟ اختر للأسئلة من 18 إلى 20 جملة من a إلى e. تسمع النص مرة واحدة.",
+                "items": {
+                  "18": "كارين تعمل بنفسها في سوبرماركت وتريد يوم الأحد مع عائلتها: يجب أن تبقى المحلات مغلقة.",
+                  "19": "محمد يعمل طوال الأسبوع حتى المساء: التسوق يوم الأحد سيكون عمليًا للعاملين.",
+                  "20": "زابينه: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ أحد مفتوح من حين لآخر لا بأس به."
                 }
               }
             }
@@ -4276,6 +5370,129 @@
                     "answer": "So, we go by train to the lake on Sunday. If it rains, we go to the museum. Everyone brings food, and it costs ten euros at most."
                   }
                 }
+              },
+              "visit": {
+                "title": "Visiting a colleague in hospital",
+                "situation": "A colleague of yours is in hospital after an operation. You and your partner want to visit her together.",
+                "points": [
+                  "When?",
+                  "What to bring?",
+                  "How to get there?",
+                  "Who else comes?",
+                  "How long to stay?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Have you heard? Maria is in hospital after her operation. Shall we visit her together? When suits you?",
+                    "answer": "Yes, that is a good idea. How about Wednesday after work? Visiting hours are not over then."
+                  },
+                  "t2": {
+                    "partner": "Wednesday works. What shall we bring her? I was thinking of flowers.",
+                    "answer": "Flowers are nice, but some hospitals do not allow them. Rather a magazine and some fruit."
+                  },
+                  "t3": {
+                    "partner": "True, I had not thought of that. And how do we get to the hospital?",
+                    "answer": "I suggest we take the tram, because there is hardly any parking at the hospital."
+                  },
+                  "t4": {
+                    "partner": "Okay. Shall we ask the other colleagues too?",
+                    "answer": "I think not too many people at once. Maybe just Ahmed, he works directly with Maria."
+                  },
+                  "t5": {
+                    "partner": "Good idea. How long shall we stay?",
+                    "answer": "Not too long, maybe half an hour. After an operation you get tired quickly."
+                  },
+                  "t6": {
+                    "partner": "You are right. Who buys the fruit and the magazine?",
+                    "answer": "I will, the supermarket is right next to my work. Can you tell Ahmed?"
+                  },
+                  "t7": {
+                    "partner": "Yes, of course. Can you finally sum up what we have planned?",
+                    "answer": "So, we visit Maria on Wednesday after work, we take the tram, Ahmed comes along, I buy fruit and a magazine, and we stay about half an hour."
+                  }
+                }
+              },
+              "study": {
+                "title": "A study group for the exam",
+                "situation": "The exam „Deutsch-Test für Zuwanderer“ is coming soon. You and your partner want to start a study group with others from the course.",
+                "points": [
+                  "When and how often?",
+                  "Where?",
+                  "What to practise?",
+                  "Who joins?",
+                  "What do you need?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "The exam is only two months away. Shall we start a study group? When would you have time?",
+                    "answer": "Yes, definitely! I have time on Tuesday and Thursday after the course. How about twice a week?"
+                  },
+                  "t2": {
+                    "partner": "Twice a week is good. But where do we meet? Unfortunately it is too noisy at my place.",
+                    "answer": "We could go to the city library. There is a study room there, and it is free."
+                  },
+                  "t3": {
+                    "partner": "Great. What shall we practise together?",
+                    "answer": "I think we should mainly practise speaking, because you cannot train that well on your own. We can write letters at home."
+                  },
+                  "t4": {
+                    "partner": "Hm, but I also have problems with listening. Can we practise that too?",
+                    "answer": "Yes, of course. Then on Thursday we listen to exercises together and talk about them afterwards."
+                  },
+                  "t5": {
+                    "partner": "Who else should join? What do you think?",
+                    "answer": "I suggest we ask Samira and Pavel. With four people you can practise conversations well."
+                  },
+                  "t6": {
+                    "partner": "Good. What do we need to bring?",
+                    "answer": "Everyone brings their course book and a notebook. I will also bring the practice tests from the internet."
+                  },
+                  "t7": {
+                    "partner": "Can you finally sum up what we have planned?",
+                    "answer": "So, we meet on Tuesdays and Thursdays after the course in the library. We practise speaking and listening, we ask Samira and Pavel, and everyone brings their book."
+                  }
+                }
+              },
+              "yard": {
+                "title": "A party with the neighbours",
+                "situation": "Many families live in your building, but people hardly know each other. You and your partner want to organise a courtyard party for all the neighbours.",
+                "points": [
+                  "When?",
+                  "Invitation?",
+                  "Food and drinks?",
+                  "Music and games?",
+                  "Tidying up?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "I hardly know any neighbours in our building. Shall we have a courtyard party? When would be a good date?",
+                    "answer": "I think that is great! How about a Saturday in June? The weather is usually nice then."
+                  },
+                  "t2": {
+                    "partner": "June is good. How do we invite the neighbours?",
+                    "answer": "We could put up a note in the stairwell and put an invitation in every letterbox."
+                  },
+                  "t3": {
+                    "partner": "And the food? Shall we buy everything?",
+                    "answer": "That is too expensive. I suggest every family brings something. Then there is food from many countries."
+                  },
+                  "t4": {
+                    "partner": "Nice. Do we need music too? I can bring my big speaker.",
+                    "answer": "Yes, but not too loud, because some neighbours are old. For the children we could have games."
+                  },
+                  "t5": {
+                    "partner": "Good idea. And who tidies up at the end?",
+                    "answer": "Best all together. If everyone helps a little, we are done quickly."
+                  },
+                  "t6": {
+                    "partner": "Do we need to ask the landlord?",
+                    "answer": "Yes, we definitely should. I will write him an e-mail tomorrow."
+                  },
+                  "t7": {
+                    "partner": "Can you finally sum up what we have planned?",
+                    "answer": "So, we have the courtyard party on a Saturday in June. We invite people with notes, every family brings food, there is quiet music and games for children, everyone tidies up together, and I ask the landlord."
+                  }
+                }
               }
             }
           },
@@ -4526,6 +5743,61 @@
                   "24": "„schicken“: Sie takes the form schicken („Bitte schicken Sie mir …“).",
                   "25": "„Mit freundlichen Grüßen“: after freundlichen always comes Grüßen, with -en."
                 }
+              },
+              "teil1-2": {
+                "title": "Directory",
+                "instruction": "You are in a department store and read the directory. Which floor do you go to? Choose a, b or c.",
+                "items": {
+                  "1": "A cooking pot belongs to „Haushalt“ (household): that is the 4th floor.",
+                  "2": "A jacket for your husband is „Herrenmode“ (menswear): the 2nd floor. That is not a or b, so: another floor.",
+                  "3": "A game for a child is „Spielwaren“ (toys): the 3rd floor.",
+                  "4": "Bread and milk are „Lebensmittel“ (food): in the Untergeschoss (basement).",
+                  "5": "The restaurant is on the 4th floor. That is not a or b, so: another floor."
+                }
+              },
+              "teil2-2": {
+                "title": "Small ads",
+                "instruction": "First read the questions, then look in the ads a to h. Which ad fits which situation? For one situation none fits; then choose x.",
+                "items": {
+                  "6": "Ad a: „Integrationskurs am Vormittag“. Ad b is in the evening.",
+                  "7": "Ad c: a three-year-old washing machine, so used. Ad d sells new ones.",
+                  "8": "Ad e: a driving school („Fahrschule“, „Führerschein Klasse B“).",
+                  "9": "No ad fits: the childminder in g works in the daytime until 3 pm, not on Friday evening. So x.",
+                  "10": "Ad f: used furniture „zu kleinen Preisen“ (at low prices). Ad h sells new kitchens."
+                }
+              },
+              "teil3-2": {
+                "title": "Short news",
+                "instruction": "Read the news and notices and answer questions 11 to 16.",
+                "items": {
+                  "11": "False: the advice is only for tenants „mit kleinem Einkommen“, on a low income.",
+                  "12": "a: „Bitte bringen Sie Ihren Mietvertrag … mit.“ You do need an appointment, and it is on Wednesday.",
+                  "13": "False: only the first playground is ready in May; the other two follow in autumn („im Herbst“).",
+                  "14": "b: „Bis Ende März kann man im Internet Ideen und Wünsche … aufschreiben.“",
+                  "15": "True: „Ab April kann man die Ausländerbehörde nur noch mit Termin besuchen.“",
+                  "16": "b: without an appointment only in urgent cases, for example when the residence permit runs out within two weeks."
+                }
+              },
+              "teil4-2": {
+                "title": "A longer text",
+                "instruction": "First read questions 17 to 19, then look for the information in the text. Are the sentences true or false?",
+                "items": {
+                  "17": "True: „Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit“: it should be quiet then.",
+                  "18": "False: bicycles go in the cellar, „nicht in das Treppenhaus“ (not in the stairwell).",
+                  "19": "False: only an electric grill is allowed, „Grillen mit Holzkohle ist verboten“."
+                }
+              },
+              "teil5-2": {
+                "title": "Letter with gaps",
+                "instruction": "Read the text. Which word fits in gaps 20 to 25? Choose a, b or c.",
+                "items": {
+                  "20": "„in der Zeitung“: something is in the newspaper.",
+                  "21": "„sich um eine Stelle bewerben“: applying for a job takes um in German.",
+                  "22": "„seit vier Jahren“: something that began four years ago and still goes on.",
+                  "23": "„damit“: so that. She takes the course with a goal: to be able to take the B1 exam.",
+                  "24": "„Außerdem“: also, besides. After weil and obwohl the verb would have to go to the end.",
+                  "25": "„würde … freuen“: the polite form „Ich würde mich freuen“ (I would be glad)."
+                }
               }
             }
           },
@@ -4575,6 +5847,50 @@
                   "18": "Anna: her daughter only gets a phone at twelve („Ein Handy kann sie mit zwölf bekommen“), so later.",
                   "19": "Thomas: his son can call him when the bus does not come („Mit dem Handy kann er mich anrufen“). Parents and children can reach each other.",
                   "20": "Leyla: „nur ein einfaches, ohne Internet“: a phone without internet is fine."
+                }
+              },
+              "teil1-2": {
+                "title": "Announcements",
+                "instruction": "You hear four announcements. Each has one question. Choose a, b or c. You hear each text once.",
+                "items": {
+                  "1": "„Bitte schicken Sie uns aber bis Freitag Ihre Bewerbungsunterlagen“: he should send his application documents. The appointment on Thursday is cancelled.",
+                  "2": "„schließt heute … schon um 18 Uhr“: today at 6 pm. At 7 the shop opens again tomorrow.",
+                  "3": "„Bitte bringen Sie das Rezept mit.“: bring the prescription.",
+                  "4": "„Bitte melden Sie Ihr Kind dafür bis Mittwoch im Sekretariat an“: register their child for the after-school care."
+                }
+              },
+              "teil2-2": {
+                "title": "Radio",
+                "instruction": "You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once.",
+                "items": {
+                  "5": "„Am Samstag scheint überall die Sonne … bis 25 Grad“: sunny and warm. Thunderstorms only come on Sunday.",
+                  "6": "„Fahrgäste können … die Busse der Linie 30 benutzen“: take bus 30. Line 3 does not run then.",
+                  "7": "„liest eine Autorin Geschichten auf Deutsch und auf Arabisch“. It is free and for children.",
+                  "8": "The city is looking for volunteers „die älteren Menschen beim Einkaufen helfen“: helpers for older people.",
+                  "9": "„was man gegen Rückenschmerzen tun kann“: it is about back pain."
+                }
+              },
+              "teil3-2": {
+                "title": "Conversations",
+                "instruction": "You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once.",
+                "items": {
+                  "10": "True: the nursery teacher talks about the trip: „Nächste Woche machen wir einen Ausflug in den Zoo.“",
+                  "11": "„Bitte geben Sie Mira am Dienstag etwas zu trinken und eine Jacke mit.“ The nursery pays the entry.",
+                  "12": "False: „Leider noch nicht.“ A part still has to arrive.",
+                  "13": "„Sie können es am Freitagnachmittag abholen.“",
+                  "14": "True: „dass morgen die Heizungen kontrolliert werden“ and „der Techniker kommt“.",
+                  "15": "She has to work, so: „Geben Sie ihr einfach den Schlüssel.“ The neighbour opens the door.",
+                  "16": "False: not she but her son was ill („Mein Sohn war krank“).",
+                  "17": "„Bitte bringen Sie mir nächstes Mal eine Bescheinigung vom Arzt mit.“"
+                }
+              },
+              "teil4-2": {
+                "title": "A radio survey",
+                "instruction": "You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once.",
+                "items": {
+                  "18": "Karin works in a supermarket herself and wants her free Sunday with her family: shops should stay closed.",
+                  "19": "Mehmet works all week until the evening: shopping on Sunday would be practical for working people.",
+                  "20": "Sabine: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ An open Sunday now and then is fine."
                 }
               }
             }
@@ -5211,6 +6527,129 @@
                     "answer": "Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro."
                   }
                 }
+              },
+              "visit": {
+                "title": "Een collega in het ziekenhuis bezoeken",
+                "situation": "Een collega van je ligt na een operatie in het ziekenhuis. Jij en je partner willen haar samen bezoeken.",
+                "points": [
+                  "Wanneer?",
+                  "Wat meenemen?",
+                  "Hoe ernaartoe?",
+                  "Wie gaat er nog mee?",
+                  "Hoe lang blijven?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Heb je het gehoord? Maria ligt na haar operatie in het ziekenhuis. Zullen we haar samen bezoeken? Wanneer komt het jou uit?",
+                    "answer": "Ja, dat is een goed idee. Hoe zou het zijn met woensdag na het werk? Dan is het bezoekuur nog niet voorbij."
+                  },
+                  "t2": {
+                    "partner": "Woensdag kan. Wat nemen we voor haar mee? Ik dacht aan bloemen.",
+                    "answer": "Bloemen zijn mooi, maar in sommige ziekenhuizen mogen ze niet. Liever een tijdschrift en wat fruit."
+                  },
+                  "t3": {
+                    "partner": "Klopt, daar had ik niet aan gedacht. En hoe komen we bij het ziekenhuis?",
+                    "answer": "Ik stel voor dat we met de tram gaan, want bij het ziekenhuis is bijna geen parkeerplaats."
+                  },
+                  "t4": {
+                    "partner": "Oké. Zullen we de andere collega's ook vragen?",
+                    "answer": "Ik vind: niet te veel mensen tegelijk. Misschien alleen Ahmed nog, hij werkt direct met Maria samen."
+                  },
+                  "t5": {
+                    "partner": "Goed idee. Hoe lang zullen we blijven?",
+                    "answer": "Niet te lang, misschien een half uur. Na een operatie ben je snel moe."
+                  },
+                  "t6": {
+                    "partner": "Daar heb je gelijk in. Wie koopt het fruit en het tijdschrift?",
+                    "answer": "Dat doe ik, de supermarkt is direct naast mijn werk. Kun jij het tegen Ahmed zeggen?"
+                  },
+                  "t7": {
+                    "partner": "Ja, natuurlijk. Kun je tot slot nog even samenvatten wat we gepland hebben?",
+                    "answer": "Dus, we bezoeken Maria woensdag na het werk, we gaan met de tram, Ahmed gaat mee, ik koop fruit en een tijdschrift, en we blijven ongeveer een half uur."
+                  }
+                }
+              },
+              "study": {
+                "title": "Een leergroep voor het examen",
+                "situation": "Binnenkort is het examen „Deutsch-Test für Zuwanderer“. Jij en je partner willen met anderen van de cursus een leergroep beginnen.",
+                "points": [
+                  "Wanneer en hoe vaak?",
+                  "Waar?",
+                  "Wat oefenen?",
+                  "Wie doet er mee?",
+                  "Wat heb je nodig?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Het examen is al over twee maanden. Zullen we een leergroep maken? Wanneer zou jij tijd hebben?",
+                    "answer": "Ja, absoluut! Ik heb dinsdag en donderdag na de cursus tijd. Hoe zou het zijn met twee keer per week?"
+                  },
+                  "t2": {
+                    "partner": "Twee keer per week is goed. Maar waar spreken we af? Bij mij thuis is het helaas te lawaaiig.",
+                    "answer": "We zouden naar de bibliotheek kunnen gaan. Daar is een studieruimte, en die is gratis."
+                  },
+                  "t3": {
+                    "partner": "Super. Wat zullen we samen oefenen?",
+                    "answer": "Ik vind dat we vooral spreken moeten oefenen, omdat je dat alleen niet goed kunt trainen. Brieven kunnen we thuis schrijven."
+                  },
+                  "t4": {
+                    "partner": "Hm, maar ik heb ook problemen met luisteren. Kunnen we dat ook oefenen?",
+                    "answer": "Ja, natuurlijk. Dan luisteren we donderdag samen naar oefeningen en praten we er daarna over."
+                  },
+                  "t5": {
+                    "partner": "Wie moet er nog meedoen? Wat vind jij?",
+                    "answer": "Ik stel voor dat we Samira en Pavel vragen. Met vier mensen kun je goed gesprekken oefenen."
+                  },
+                  "t6": {
+                    "partner": "Goed. Wat moeten we meenemen?",
+                    "answer": "Iedereen neemt zijn cursusboek en een schrift mee. Ik neem ook de oefentoetsen van internet mee."
+                  },
+                  "t7": {
+                    "partner": "Kun je tot slot nog even samenvatten wat we gepland hebben?",
+                    "answer": "Dus, we spreken op dinsdag en donderdag na de cursus af in de bibliotheek. We oefenen spreken en luisteren, we vragen Samira en Pavel, en iedereen neemt zijn boek mee."
+                  }
+                }
+              },
+              "yard": {
+                "title": "Een feest met de buren",
+                "situation": "In je gebouw wonen veel gezinnen, maar je kent elkaar nauwelijks. Jij en je partner willen een feest op de binnenplaats organiseren voor alle buren.",
+                "points": [
+                  "Wanneer?",
+                  "Uitnodiging?",
+                  "Eten en drinken?",
+                  "Muziek en spelletjes?",
+                  "Opruimen?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Ik ken bijna geen buren in ons gebouw. Zullen we een feest op de binnenplaats geven? Wanneer zou een goede datum zijn?",
+                    "answer": "Dat vind ik geweldig! Hoe zou het zijn met een zaterdag in juni? Dan is het weer meestal mooi."
+                  },
+                  "t2": {
+                    "partner": "Juni is goed. Hoe nodigen we de buren uit?",
+                    "answer": "We zouden een briefje in het trappenhuis kunnen ophangen en in elke brievenbus een uitnodiging doen."
+                  },
+                  "t3": {
+                    "partner": "En het eten? Zullen we alles kopen?",
+                    "answer": "Dat is te duur. Ik stel voor dat elk gezin iets meeneemt. Dan is er eten uit veel landen."
+                  },
+                  "t4": {
+                    "partner": "Leuk. Hebben we ook muziek nodig? Ik kan mijn grote speaker meenemen.",
+                    "answer": "Ja, maar niet te hard, want sommige buren zijn al oud. Voor de kinderen zouden we spelletjes kunnen doen."
+                  },
+                  "t5": {
+                    "partner": "Goed idee. En wie ruimt er aan het eind op?",
+                    "answer": "Het beste allemaal samen. Als iedereen een beetje helpt, zijn we snel klaar."
+                  },
+                  "t6": {
+                    "partner": "Moeten we het de verhuurder vragen?",
+                    "answer": "Ja, dat moeten we zeker doen. Ik stuur hem morgen een e-mail."
+                  },
+                  "t7": {
+                    "partner": "Kun je tot slot nog even samenvatten wat we gepland hebben?",
+                    "answer": "Dus, we houden het feest op een zaterdag in juni. We nodigen uit met briefjes, elk gezin neemt eten mee, er is zachte muziek en spelletjes voor kinderen, iedereen ruimt samen op, en ik vraag het de verhuurder."
+                  }
+                }
               }
             }
           },
@@ -5461,6 +6900,61 @@
                   "24": "„schicken“: bij Sie hoort de vorm schicken („Bitte schicken Sie mir …“).",
                   "25": "„Mit freundlichen Grüßen“: na freundlichen komt altijd Grüßen, met -en."
                 }
+              },
+              "teil1-2": {
+                "title": "Wegwijzer",
+                "instruction": "Je bent in een warenhuis en leest de wegwijzer. Naar welke verdieping ga je? Kies a, b of c.",
+                "items": {
+                  "1": "Een kookpan valt onder „Haushalt“: dat is de 4e verdieping.",
+                  "2": "Een jas voor je man is „Herrenmode“: de 2e verdieping. Die staat niet bij a of b, dus: een andere verdieping.",
+                  "3": "Een spel voor een kind is „Spielwaren“: de 3e verdieping.",
+                  "4": "Brood en melk zijn „Lebensmittel“: in het Untergeschoss (de kelderverdieping).",
+                  "5": "Het restaurant is op de 4e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+                }
+              },
+              "teil2-2": {
+                "title": "Advertenties",
+                "instruction": "Lees eerst de vragen en zoek dan in de advertenties a tot h. Welke advertentie past bij welke situatie? Bij één situatie past er geen; kies dan x.",
+                "items": {
+                  "6": "Advertentie a: „Integrationskurs am Vormittag“. Advertentie b is 's avonds.",
+                  "7": "Advertentie c: een wasmachine van drie jaar oud, dus gebruikt. Advertentie d verkoopt nieuwe.",
+                  "8": "Advertentie e: een rijschool („Fahrschule“, „Führerschein Klasse B“).",
+                  "9": "Geen enkele advertentie past: de gastouder in g werkt overdag tot 15 uur, niet op vrijdagavond. Dus x.",
+                  "10": "Advertentie f: gebruikte meubels „zu kleinen Preisen“. Advertentie h verkoopt nieuwe keukens."
+                }
+              },
+              "teil3-2": {
+                "title": "Korte berichten",
+                "instruction": "Lees de berichten en mededelingen en beantwoord de vragen 11 tot 16.",
+                "items": {
+                  "11": "Fout: het advies is alleen voor huurders „mit kleinem Einkommen“, met een laag inkomen.",
+                  "12": "a: „Bitte bringen Sie Ihren Mietvertrag … mit.“ Je hebt wél een afspraak nodig, en het is op woensdag.",
+                  "13": "Fout: alleen de eerste speeltuin is in mei klaar; de andere twee volgen in de herfst („im Herbst“).",
+                  "14": "b: „Bis Ende März kann man im Internet Ideen und Wünsche … aufschreiben.“",
+                  "15": "Goed: „Ab April kann man die Ausländerbehörde nur noch mit Termin besuchen.“",
+                  "16": "b: zonder afspraak alleen in dringende gevallen, bijvoorbeeld als de verblijfsvergunning binnen twee weken afloopt."
+                }
+              },
+              "teil4-2": {
+                "title": "Een langere tekst",
+                "instruction": "Lees eerst de vragen 17 tot 19 en zoek dan de informatie in de tekst. Zijn de zinnen goed of fout?",
+                "items": {
+                  "17": "Goed: „Von 22 bis 6 Uhr und am Sonntag ist Ruhezeit“: dan moet het stil zijn.",
+                  "18": "Fout: fietsen horen in de kelder, „nicht in das Treppenhaus“.",
+                  "19": "Fout: alleen een elektrische grill mag, „Grillen mit Holzkohle ist verboten“."
+                }
+              },
+              "teil5-2": {
+                "title": "Brief met gaten",
+                "instruction": "Lees de tekst. Welk woord past in de gaten 20 tot 25? Kies a, b of c.",
+                "items": {
+                  "20": "„in der Zeitung“: iets staat in de krant.",
+                  "21": "„sich um eine Stelle bewerben“: solliciteren naar een baan gaat in het Duits met um.",
+                  "22": "„seit vier Jahren“: iets dat vier jaar geleden begon en nu nog doorgaat.",
+                  "23": "„damit“: zodat. Ze doet de cursus met een doel: het B1-examen kunnen doen.",
+                  "24": "„Außerdem“: bovendien. Na weil en obwohl zou het werkwoord achteraan moeten staan.",
+                  "25": "„würde … freuen“: de beleefde vorm „Ich würde mich freuen“ (ik zou het fijn vinden)."
+                }
               }
             }
           },
@@ -5510,6 +7004,50 @@
                   "18": "Anna: haar dochter krijgt pas met twaalf een telefoon („Ein Handy kann sie mit zwölf bekommen“), dus later.",
                   "19": "Thomas: zijn zoon kan hem bellen als de bus niet komt („Mit dem Handy kann er mich anrufen“). Ouders en kinderen kunnen elkaar bereiken.",
                   "20": "Leyla: „nur ein einfaches, ohne Internet“: een telefoon zonder internet is goed."
+                }
+              },
+              "teil1-2": {
+                "title": "Berichten en omroepen",
+                "instruction": "Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.",
+                "items": {
+                  "1": "„Bitte schicken Sie uns aber bis Freitag Ihre Bewerbungsunterlagen“: hij moet zijn sollicitatiepapieren sturen. De afspraak op donderdag gaat niet door.",
+                  "2": "„schließt heute … schon um 18 Uhr“: vandaag om 18 uur. Om 7 uur gaat de winkel morgen weer open.",
+                  "3": "„Bitte bringen Sie das Rezept mit.“: het recept meenemen.",
+                  "4": "„Bitte melden Sie Ihr Kind dafür bis Mittwoch im Sekretariat an“: hun kind voor de opvang aanmelden."
+                }
+              },
+              "teil2-2": {
+                "title": "Radio",
+                "instruction": "Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.",
+                "items": {
+                  "5": "„Am Samstag scheint überall die Sonne … bis 25 Grad“: zonnig en warm. Onweer komt pas op zondag.",
+                  "6": "„Fahrgäste können … die Busse der Linie 30 benutzen“: met bus 30. Lijn 3 rijdt dan niet.",
+                  "7": "„liest eine Autorin Geschichten auf Deutsch und auf Arabisch“. Het is gratis en voor kinderen.",
+                  "8": "De stad zoekt vrijwilligers „die älteren Menschen beim Einkaufen helfen“: hulp voor ouderen.",
+                  "9": "„was man gegen Rückenschmerzen tun kann“: het gaat over rugpijn."
+                }
+              },
+              "teil3-2": {
+                "title": "Gesprekken",
+                "instruction": "Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer.",
+                "items": {
+                  "10": "Goed: de leidster vertelt over het uitje: „Nächste Woche machen wir einen Ausflug in den Zoo.“",
+                  "11": "„Bitte geben Sie Mira am Dienstag etwas zu trinken und eine Jacke mit.“ De toegang betaalt de opvang.",
+                  "12": "Fout: „Leider noch nicht.“ Er moet nog een onderdeel komen.",
+                  "13": "„Sie können es am Freitagnachmittag abholen.“",
+                  "14": "Goed: „dass morgen die Heizungen kontrolliert werden“ en „der Techniker kommt“.",
+                  "15": "Ze moet werken, dus: „Geben Sie ihr einfach den Schlüssel.“ De buurvrouw doet open.",
+                  "16": "Fout: niet zij, maar haar zoon was ziek („Mein Sohn war krank“).",
+                  "17": "„Bitte bringen Sie mir nächstes Mal eine Bescheinigung vom Arzt mit.“"
+                }
+              },
+              "teil4-2": {
+                "title": "Een radio-enquête",
+                "instruction": "Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer.",
+                "items": {
+                  "18": "Karin werkt zelf in een supermarkt en wil haar vrije zondag met haar gezin: de winkels moeten dicht blijven.",
+                  "19": "Mehmet werkt de hele week tot 's avonds: op zondag winkelen zou praktisch zijn voor mensen die werken.",
+                  "20": "Sabine: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ Af en toe een open zondag is goed."
                 }
               }
             }

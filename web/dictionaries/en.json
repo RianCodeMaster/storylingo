@@ -517,7 +517,8 @@
     "play": "Play",
     "playing": "Playing …",
     "playedOnce": "Already played: in the exam you hear every text only once.",
-    "transcript": "Read the text"
+    "transcript": "Read the text",
+    "setN": "Set {n}"
   },
   "plan": {
     "title": "My study plan",
