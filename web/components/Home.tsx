@@ -13,6 +13,7 @@ import { siblingsOf, trackOf } from "@/lib/editions";
 import { direction, LANGUAGES } from "@/lib/locales";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { type Enrollment, getEnrollment, LEVELS, type Level, setLevel } from "@/lib/enrollment";
+import { examsOf } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { isTopic, phraseProgress, type PhraseProgress } from "@/lib/phrases";
 import { isLocked, storyLimitReached, tierOf, type Usage, usageToday } from "@/lib/plus";
@@ -485,6 +486,15 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
             <span className="tile-sub">{fill(dict.tiles.count, { done: wordCount.learned, total: wordCount.total })}</span>
           </Link>
         )}
+        {/* Exam training (docs/dtz.md): every exam this edition's language offers, at every level, so whoever
+            prepares for it finds it here without knowing an address. */}
+        {examsOf(edition).map((exam) => (
+          <Link key={exam.id} href={`${home}/exam/${exam.id}`} className="tile">
+            <span className="tile-icon">🎓</span>
+            <strong>{exam.texts[edition.base].name}</strong>
+            <span className="tile-sub">{dict.tiles.exam}</span>
+          </Link>
+        ))}
         {visibleProducts(edition, owned).map((p) => (
           <ProductTile key={p.slug} product={p} owned={owned.has(p.slug)} />
         ))}

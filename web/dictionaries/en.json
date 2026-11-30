@@ -240,7 +240,8 @@
       "one": "{n} to review",
       "other": "{n} to review"
     },
-    "upToDate": "All done ✓"
+    "upToDate": "All done ✓",
+    "exam": "Practise for the exam"
   },
   "waitlist": {
     "email": "your e-mail address",

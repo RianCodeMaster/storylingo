@@ -240,7 +240,8 @@
       "one": "{n} om te herhalen",
       "other": "{n} om te herhalen"
     },
-    "upToDate": "Klaar ✓"
+    "upToDate": "Klaar ✓",
+    "exam": "Oefenen voor het examen"
   },
   "waitlist": {
     "email": "je e-mailadres",
