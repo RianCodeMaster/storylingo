@@ -300,3 +300,109 @@ parts:
             level: B1
             text: "Sollen Kinder in Deutschland auch ihre Muttersprache lernen? Warum?"
             answer: "Ja, das finde ich wichtig, denn so können sie mit ihren Großeltern sprechen und vergessen ihre Kultur nicht."
+
+  # Sprechen Teil 3: plan something together with the other candidate (about six minutes), from a sheet with the
+  # situation and points (the sheet is on the table, so the learner sees it in exam mode too). What counts for B1:
+  # making proposals, reacting, saying no with a reason, asking the partner, and deciding together. The app plays
+  # the partner: per task its lines (`partner`) are written so they fit whatever the learner proposes, and each has
+  # a model answer (`answer`); together they are the model conversation.
+  - key: sprechen-3
+    kind: plan
+    timing: {turn_max: 40}
+    linkers: [weil, denn, deshalb, dass, wenn, obwohl, trotzdem, damit, als]
+    again: Kannst du das bitte noch einmal sagen?
+    # What one does in the conversation, in this order on the screen; phrases belong to one of them.
+    functions: [propose, agree, disagree, ask, decide]
+    phrases:
+      - {key: propose1, function: propose, text: "Wie wäre es mit …? / Wie wäre es, wenn wir …?"}
+      - {key: propose2, function: propose, text: "Ich schlage vor, dass wir …"}
+      - {key: propose3, function: propose, text: "Wir könnten …"}
+      - {key: agree1, function: agree, text: "Gute Idee! / Einverstanden. / Das finde ich gut."}
+      - {key: agree2, function: agree, text: "Ja, das passt mir."}
+      - {key: disagree1, function: disagree, text: "Das finde ich nicht so gut, weil …"}
+      - {key: disagree2, function: disagree, text: "Lieber …, denn …"}
+      - {key: ask1, function: ask, text: "Was meinst du? / Hast du eine Idee?"}
+      - {key: ask2, function: ask, text: "Passt dir das?"}
+      - {key: decide1, function: decide, text: "Also, machen wir es so: …"}
+    tasks:
+      - key: party
+        situation: >-
+          Ihre Kursleiterin hört nächsten Monat auf. Sie und Ihr Partner / Ihre Partnerin möchten eine kleine
+          Abschiedsfeier für sie organisieren.
+        points: ["Wann?", "Wo?", "Essen und Getränke?", "Geschenk?", "Wer macht was?"]
+        turns:
+          - key: t1
+            partner: Unsere Kursleiterin hört bald auf. Wollen wir eine kleine Feier für sie machen? Wann passt es dir am besten?
+            answer: Ja, gute Idee! Wie wäre es mit Donnerstag nach dem Unterricht? Da haben alle Zeit.
+          - key: t2
+            partner: Das geht bei mir. Und wo wollen wir feiern? Ich schlage den Kursraum vor. Was meinst du?
+            answer: Das finde ich gut, denn der Kursraum kostet nichts und alle sind schon da.
+          - key: t3
+            partner: Prima. Was machen wir mit dem Essen und den Getränken?
+            answer: Wir könnten alle etwas mitbringen. Ich mache zum Beispiel einen Salat, und jemand bringt Saft und Wasser.
+          - key: t4
+            partner: Gute Idee. Brauchen wir auch ein Geschenk? Hast du eine Idee?
+            answer: Ja, ich schlage vor, dass wir ihr ein Buch schenken, weil sie gern liest.
+          - key: t5
+            partner: Hm, ich weiß nicht, ob ihr das gefällt. Hast du noch eine andere Idee?
+            answer: Dann lieber Blumen und eine Karte. Alle schreiben etwas Nettes auf die Karte.
+          - key: t6
+            partner: Ja, das ist schön. Wer macht was? Ich kann einen Kuchen backen.
+            answer: Super. Dann kaufe ich die Blumen und die Karte. Passt dir das?
+          - key: t7
+            partner: Ja, klar. Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?
+            answer: Also, wir feiern am Donnerstag im Kursraum. Alle bringen etwas zu essen mit, ich kaufe Blumen und eine Karte, und du backst einen Kuchen.
+      - key: move
+        situation: >-
+          Ein Freund aus Ihrem Deutschkurs zieht in eine neue Wohnung. Sie und Ihr Partner / Ihre Partnerin möchten
+          ihm beim Umzug helfen.
+        points: ["Wann?", "Wie viele Helfer?", "Auto oder Transporter?", "Essen?", "Wer macht was?"]
+        turns:
+          - key: t1
+            partner: Karim zieht nächste Woche um. Wollen wir ihm zusammen helfen? Wann hast du Zeit?
+            answer: Ja, natürlich. Am Samstag habe ich frei. Wie wäre es mit Samstagmorgen?
+          - key: t2
+            partner: Samstag ist gut, aber am Morgen kann ich erst ab zehn Uhr. Ist das okay für dich?
+            answer: Ja, zehn Uhr ist auch okay. Dann fangen wir um zehn an.
+          - key: t3
+            partner: Wie viele Leute brauchen wir? Was meinst du?
+            answer: Ich glaube, wir brauchen mindestens vier Leute, denn er hat viele schwere Möbel.
+          - key: t4
+            partner: Und wie transportieren wir die Möbel? Mit meinem Auto?
+            answer: Das Auto ist zu klein, deshalb sollten wir einen Transporter mieten. Das ist nicht so teuer, wenn wir ihn teilen.
+          - key: t5
+            partner: Gute Idee. Was machen wir mit dem Essen? Umziehen macht hungrig.
+            answer: Wir könnten am Mittag Pizza bestellen. Das ist einfach, und alle mögen Pizza.
+          - key: t6
+            partner: Einverstanden. Wer macht was? Ich kann den Transporter abholen.
+            answer: Super. Dann frage ich noch zwei Freunde aus dem Kurs, ob sie helfen können.
+          - key: t7
+            partner: Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?
+            answer: Also, wir helfen Karim am Samstag um zehn Uhr. Wir sind vier Leute, du holst den Transporter, ich frage die Freunde, und mittags bestellen wir Pizza.
+      - key: trip
+        situation: >-
+          Sie möchten mit Ihrem Deutschkurs am Wochenende einen Ausflug machen. Planen Sie den Ausflug zusammen mit
+          Ihrem Partner / Ihrer Partnerin.
+        points: ["Wohin?", "Wann?", "Wie fahren?", "Essen?", "Kosten?"]
+        turns:
+          - key: t1
+            partner: Wollen wir mit dem Kurs einen Ausflug machen? Wohin könnten wir fahren?
+            answer: Ja, gern! Wie wäre es mit einem Ausflug an einen See? Da können wir spazieren gehen und picknicken.
+          - key: t2
+            partner: Hm, und wenn das Wetter schlecht ist? Dann ist das nicht so schön.
+            answer: Das stimmt. Wenn es regnet, könnten wir stattdessen ins Museum gehen.
+          - key: t3
+            partner: Gute Idee. Wann wollen wir fahren? Am Samstag oder am Sonntag?
+            answer: Lieber am Sonntag, denn am Samstag arbeiten viele aus dem Kurs.
+          - key: t4
+            partner: Okay. Und wie fahren wir? Mit dem Auto?
+            answer: Nicht alle haben ein Auto, deshalb fahren wir besser mit dem Zug. Mit einem Gruppenticket ist das auch billiger.
+          - key: t5
+            partner: Und was machen wir mit dem Essen?
+            answer: Jeder bringt etwas für das Picknick mit. Dann müssen wir nicht ins Restaurant gehen.
+          - key: t6
+            partner: Wie viel darf der Ausflug kosten? Manche haben nicht so viel Geld.
+            answer: Ich finde, nicht mehr als zehn Euro pro Person. Das ist für alle okay.
+          - key: t7
+            partner: Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?
+            answer: Also, wir fahren am Sonntag mit dem Zug an den See. Wenn es regnet, gehen wir ins Museum. Jeder bringt Essen mit, und es kostet höchstens zehn Euro.

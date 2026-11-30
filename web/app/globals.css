@@ -1491,3 +1491,24 @@ button.secondary:hover { border-color: var(--primary); }
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* Exam part "plan together" (components/PlanTalk.tsx, PlanExam.tsx): the sheet and the conversation. */
+.exam-sheet {
+  border-style: dashed;
+}
+.exam-points {
+  margin: 8px 0;
+  padding-inline-start: 20px;
+}
+.exam-points li {
+  margin: 4px 0;
+  font-weight: 700;
+}
+.exam-partner > p:first-child,
+.exam-you > p:first-child {
+  font-weight: 700;
+  margin: 0;
+}
+.exam-you > p:first-child {
+  color: var(--primary);
+}

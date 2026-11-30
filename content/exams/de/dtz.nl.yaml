@@ -154,3 +154,109 @@ parts:
           q5:
             question: "Moeten kinderen in Duitsland ook hun moedertaal leren? Waarom?"
             answer: "Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet."
+  sprechen-3:
+    title: "Spreken – deel 3: samen iets plannen"
+    intro: >-
+      In het examen plan je met je medekandidaat iets, zoals een feestje of een uitje, ongeveer zes minuten. Er ligt
+      een blad met de situatie en de punten. Voor B1 telt: voorstellen doen, reageren, iets afwijzen met een reden,
+      de ander iets vragen en samen beslissen. Hier is de app je partner.
+    toolbox: Je zinnen om samen te plannen
+    sheet: Het blad op tafel
+    partner: Partner
+    you: Jij
+    functions:
+      propose: Een voorstel doen
+      agree: Ja zeggen
+      disagree: Nee zeggen, met een reden
+      ask: De ander iets vragen
+      decide: Samen beslissen
+    phrases:
+      propose1: Hoe zou het zijn met …? / Hoe zou het zijn als we …?
+      propose2: Ik stel voor dat we …
+      propose3: We zouden … kunnen
+      agree1: Goed idee! / Akkoord. / Dat vind ik goed.
+      agree2: Ja, dat komt me goed uit.
+      disagree1: Dat vind ik niet zo goed, omdat …
+      disagree2: Liever …, want …
+      ask1: Wat vind jij? / Heb jij een idee?
+      ask2: Komt dat jou uit?
+      decide1: "Dus, zo doen we het: …"
+    tasks:
+      party:
+        title: Een afscheidsfeestje
+        situation: Je cursusleidster stopt volgende maand. Jij en je partner willen een klein afscheidsfeestje voor haar organiseren.
+        points: ["Wanneer?", "Waar?", "Eten en drinken?", "Cadeau?", "Wie doet wat?"]
+        turns:
+          t1:
+            partner: Onze cursusleidster stopt binnenkort. Zullen we een klein feestje voor haar geven? Wanneer komt het jou het best uit?
+            answer: Ja, goed idee! Hoe zou het zijn met donderdag na de les? Dan heeft iedereen tijd.
+          t2:
+            partner: Dat kan bij mij. En waar willen we het vieren? Ik stel het cursuslokaal voor. Wat vind jij?
+            answer: Dat vind ik goed, want het lokaal kost niets en iedereen is er al.
+          t3:
+            partner: Prima. Wat doen we met het eten en drinken?
+            answer: We zouden allemaal iets kunnen meenemen. Ik maak bijvoorbeeld een salade, en iemand neemt sap en water mee.
+          t4:
+            partner: Goed idee. Hebben we ook een cadeau nodig? Heb jij een idee?
+            answer: Ja, ik stel voor dat we haar een boek geven, omdat ze graag leest.
+          t5:
+            partner: Hm, ik weet niet of ze dat leuk vindt. Heb je nog een ander idee?
+            answer: Dan liever bloemen en een kaart. Iedereen schrijft iets aardigs op de kaart.
+          t6:
+            partner: Ja, dat is mooi. Wie doet wat? Ik kan een taart bakken.
+            answer: Super. Dan koop ik de bloemen en de kaart. Komt dat jou uit?
+          t7:
+            partner: Ja, natuurlijk. Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we vieren het donderdag in het cursuslokaal. Iedereen neemt iets te eten mee, ik koop bloemen en een kaart, en jij bakt een taart.
+      move:
+        title: Helpen met verhuizen
+        situation: Een vriend van je Duitse cursus verhuist naar een nieuwe woning. Jij en je partner willen hem helpen met verhuizen.
+        points: ["Wanneer?", "Hoeveel helpers?", "Auto of bestelbus?", "Eten?", "Wie doet wat?"]
+        turns:
+          t1:
+            partner: Karim verhuist volgende week. Zullen we hem samen helpen? Wanneer heb jij tijd?
+            answer: Ja, natuurlijk. Zaterdag ben ik vrij. Hoe zou het zijn met zaterdagochtend?
+          t2:
+            partner: Zaterdag is goed, maar 's ochtends kan ik pas vanaf tien uur. Is dat goed voor jou?
+            answer: Ja, tien uur is ook goed. Dan beginnen we om tien uur.
+          t3:
+            partner: Hoeveel mensen hebben we nodig? Wat vind jij?
+            answer: Ik denk dat we minstens vier mensen nodig hebben, want hij heeft veel zware meubels.
+          t4:
+            partner: En hoe vervoeren we de meubels? Met mijn auto?
+            answer: De auto is te klein, daarom moeten we een bestelbus huren. Dat is niet zo duur als we hem delen.
+          t5:
+            partner: Goed idee. Wat doen we met het eten? Verhuizen maakt hongerig.
+            answer: We zouden 's middags pizza kunnen bestellen. Dat is makkelijk, en iedereen houdt van pizza.
+          t6:
+            partner: Akkoord. Wie doet wat? Ik kan de bestelbus ophalen.
+            answer: Super. Dan vraag ik nog twee vrienden van de cursus of ze kunnen helpen.
+          t7:
+            partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we helpen Karim zaterdag om tien uur. We zijn met z'n vieren, jij haalt de bestelbus, ik vraag de vrienden, en 's middags bestellen we pizza.
+      trip:
+        title: Een uitje met de cursus
+        situation: Je wilt met je Duitse cursus in het weekend een uitje maken. Plan het uitje samen met je partner.
+        points: ["Waarheen?", "Wanneer?", "Hoe reizen?", "Eten?", "Kosten?"]
+        turns:
+          t1:
+            partner: Zullen we met de cursus een uitje maken? Waar zouden we heen kunnen?
+            answer: Ja, graag! Hoe zou het zijn met een uitje naar een meer? Daar kunnen we wandelen en picknicken.
+          t2:
+            partner: Hm, en als het weer slecht is? Dan is dat niet zo leuk.
+            answer: Dat klopt. Als het regent, zouden we in plaats daarvan naar het museum kunnen gaan.
+          t3:
+            partner: Goed idee. Wanneer willen we gaan? Op zaterdag of op zondag?
+            answer: Liever op zondag, want op zaterdag werken veel mensen van de cursus.
+          t4:
+            partner: Oké. En hoe reizen we? Met de auto?
+            answer: Niet iedereen heeft een auto, daarom gaan we beter met de trein. Met een groepskaartje is dat ook goedkoper.
+          t5:
+            partner: En wat doen we met het eten?
+            answer: Iedereen neemt iets mee voor de picknick. Dan hoeven we niet naar een restaurant.
+          t6:
+            partner: Hoeveel mag het uitje kosten? Sommigen hebben niet zo veel geld.
+            answer: Ik vind niet meer dan tien euro per persoon. Dat is voor iedereen goed.
+          t7:
+            partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro.

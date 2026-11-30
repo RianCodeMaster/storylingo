@@ -52,7 +52,24 @@ export interface PhotoPart {
   phrases: { key: string; step: string; text: string }[];
   topics: Topic[];
 }
-export type Part = SelfIntroPart | PhotoPart;
+/** A planning task (DTZ Sprechen Teil 3): the sheet, and per turn what the partner (the app) says and a model answer. */
+export interface PlanTask {
+  key: string;
+  situation: string;
+  points: string[];
+  turns: { key: string; partner: string; answer: string }[];
+}
+export interface PlanPart {
+  key: string;
+  kind: "plan";
+  timing: { turn_max: number }; // seconds per answer in exam mode
+  linkers: string[];
+  again: string; // how to ask the partner to say it again
+  functions: string[]; // propose, agree, disagree …
+  phrases: { key: string; step: string; text: string }[]; // step: the function the phrase belongs to
+  tasks: PlanTask[];
+}
+export type Part = SelfIntroPart | PhotoPart | PlanPart;
 
 export interface SelfIntroTexts {
   title: string;
@@ -75,7 +92,21 @@ export interface PhotoTexts {
     { title: string; lines: Record<string, string>; questions: Record<string, { question: string; answer: string }> }
   >;
 }
-export type PartTexts = SelfIntroTexts | PhotoTexts;
+export interface PlanTexts {
+  title: string;
+  intro: string;
+  toolbox: string;
+  sheet: string;
+  partner: string;
+  you: string;
+  functions: Record<string, string>;
+  phrases: Record<string, string>;
+  tasks: Record<
+    string,
+    { title: string; situation: string; points: string[]; turns: Record<string, { partner: string; answer: string }> }
+  >;
+}
+export type PartTexts = SelfIntroTexts | PhotoTexts | PlanTexts;
 export interface ExamTexts {
   name: string;
   intro: string;

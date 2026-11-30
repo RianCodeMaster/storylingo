@@ -117,6 +117,11 @@ betekent dat:
 - **Examenstand (Teil 2):** alleen de foto en de stem van de examinator, klok met minimum (1:00, stop op 2:30),
   opname, daarna één A2- en één B1-vraag (mening, reden). Na afloop: opnames terugluisteren, wat de browser verstond,
   welke B1-woorden (weil, denn, deshalb …) vielen, zelfcontrole op het raamwerk, dan pas het voorbeeld.
+- **Teil 3 (samen plannen):** 3 opdrachten (afscheidsfeest, verhuizing, uitje). Zinnen per functie (voorstellen, ja,
+  nee met reden, vragen, beslissen), het blad op tafel, voorbeeldgesprek met stem en betekenis, eigen zinnen oefenen,
+  en een examenstand waarin de app de partner speelt (7 beurten; zijn zinnen passen bij elk voorstel).
+- **Nog te bouwen voor een compleet DTZ:** Teil 1b (vervolgvragen), Schreiben (brief met 4 punten), Hören (4 delen),
+  Lesen (5 delen), proefexamen met tijd, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 
 ## 4. Voorgestelde bouwvolgorde
 

@@ -739,6 +739,230 @@
             ]
           }
         ]
+      },
+      {
+        "key": "sprechen-3",
+        "kind": "plan",
+        "timing": {
+          "turn_max": 40
+        },
+        "linkers": [
+          "weil",
+          "denn",
+          "deshalb",
+          "dass",
+          "wenn",
+          "obwohl",
+          "trotzdem",
+          "damit",
+          "als"
+        ],
+        "again": "Kannst du das bitte noch einmal sagen?",
+        "functions": [
+          "propose",
+          "agree",
+          "disagree",
+          "ask",
+          "decide"
+        ],
+        "phrases": [
+          {
+            "key": "propose1",
+            "step": "propose",
+            "text": "Wie wäre es mit …? / Wie wäre es, wenn wir …?"
+          },
+          {
+            "key": "propose2",
+            "step": "propose",
+            "text": "Ich schlage vor, dass wir …"
+          },
+          {
+            "key": "propose3",
+            "step": "propose",
+            "text": "Wir könnten …"
+          },
+          {
+            "key": "agree1",
+            "step": "agree",
+            "text": "Gute Idee! / Einverstanden. / Das finde ich gut."
+          },
+          {
+            "key": "agree2",
+            "step": "agree",
+            "text": "Ja, das passt mir."
+          },
+          {
+            "key": "disagree1",
+            "step": "disagree",
+            "text": "Das finde ich nicht so gut, weil …"
+          },
+          {
+            "key": "disagree2",
+            "step": "disagree",
+            "text": "Lieber …, denn …"
+          },
+          {
+            "key": "ask1",
+            "step": "ask",
+            "text": "Was meinst du? / Hast du eine Idee?"
+          },
+          {
+            "key": "ask2",
+            "step": "ask",
+            "text": "Passt dir das?"
+          },
+          {
+            "key": "decide1",
+            "step": "decide",
+            "text": "Also, machen wir es so: …"
+          }
+        ],
+        "tasks": [
+          {
+            "key": "party",
+            "situation": "Ihre Kursleiterin hört nächsten Monat auf. Sie und Ihr Partner / Ihre Partnerin möchten eine kleine Abschiedsfeier für sie organisieren.",
+            "points": [
+              "Wann?",
+              "Wo?",
+              "Essen und Getränke?",
+              "Geschenk?",
+              "Wer macht was?"
+            ],
+            "turns": [
+              {
+                "key": "t1",
+                "partner": "Unsere Kursleiterin hört bald auf. Wollen wir eine kleine Feier für sie machen? Wann passt es dir am besten?",
+                "answer": "Ja, gute Idee! Wie wäre es mit Donnerstag nach dem Unterricht? Da haben alle Zeit."
+              },
+              {
+                "key": "t2",
+                "partner": "Das geht bei mir. Und wo wollen wir feiern? Ich schlage den Kursraum vor. Was meinst du?",
+                "answer": "Das finde ich gut, denn der Kursraum kostet nichts und alle sind schon da."
+              },
+              {
+                "key": "t3",
+                "partner": "Prima. Was machen wir mit dem Essen und den Getränken?",
+                "answer": "Wir könnten alle etwas mitbringen. Ich mache zum Beispiel einen Salat, und jemand bringt Saft und Wasser."
+              },
+              {
+                "key": "t4",
+                "partner": "Gute Idee. Brauchen wir auch ein Geschenk? Hast du eine Idee?",
+                "answer": "Ja, ich schlage vor, dass wir ihr ein Buch schenken, weil sie gern liest."
+              },
+              {
+                "key": "t5",
+                "partner": "Hm, ich weiß nicht, ob ihr das gefällt. Hast du noch eine andere Idee?",
+                "answer": "Dann lieber Blumen und eine Karte. Alle schreiben etwas Nettes auf die Karte."
+              },
+              {
+                "key": "t6",
+                "partner": "Ja, das ist schön. Wer macht was? Ich kann einen Kuchen backen.",
+                "answer": "Super. Dann kaufe ich die Blumen und die Karte. Passt dir das?"
+              },
+              {
+                "key": "t7",
+                "partner": "Ja, klar. Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?",
+                "answer": "Also, wir feiern am Donnerstag im Kursraum. Alle bringen etwas zu essen mit, ich kaufe Blumen und eine Karte, und du backst einen Kuchen."
+              }
+            ]
+          },
+          {
+            "key": "move",
+            "situation": "Ein Freund aus Ihrem Deutschkurs zieht in eine neue Wohnung. Sie und Ihr Partner / Ihre Partnerin möchten ihm beim Umzug helfen.",
+            "points": [
+              "Wann?",
+              "Wie viele Helfer?",
+              "Auto oder Transporter?",
+              "Essen?",
+              "Wer macht was?"
+            ],
+            "turns": [
+              {
+                "key": "t1",
+                "partner": "Karim zieht nächste Woche um. Wollen wir ihm zusammen helfen? Wann hast du Zeit?",
+                "answer": "Ja, natürlich. Am Samstag habe ich frei. Wie wäre es mit Samstagmorgen?"
+              },
+              {
+                "key": "t2",
+                "partner": "Samstag ist gut, aber am Morgen kann ich erst ab zehn Uhr. Ist das okay für dich?",
+                "answer": "Ja, zehn Uhr ist auch okay. Dann fangen wir um zehn an."
+              },
+              {
+                "key": "t3",
+                "partner": "Wie viele Leute brauchen wir? Was meinst du?",
+                "answer": "Ich glaube, wir brauchen mindestens vier Leute, denn er hat viele schwere Möbel."
+              },
+              {
+                "key": "t4",
+                "partner": "Und wie transportieren wir die Möbel? Mit meinem Auto?",
+                "answer": "Das Auto ist zu klein, deshalb sollten wir einen Transporter mieten. Das ist nicht so teuer, wenn wir ihn teilen."
+              },
+              {
+                "key": "t5",
+                "partner": "Gute Idee. Was machen wir mit dem Essen? Umziehen macht hungrig.",
+                "answer": "Wir könnten am Mittag Pizza bestellen. Das ist einfach, und alle mögen Pizza."
+              },
+              {
+                "key": "t6",
+                "partner": "Einverstanden. Wer macht was? Ich kann den Transporter abholen.",
+                "answer": "Super. Dann frage ich noch zwei Freunde aus dem Kurs, ob sie helfen können."
+              },
+              {
+                "key": "t7",
+                "partner": "Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?",
+                "answer": "Also, wir helfen Karim am Samstag um zehn Uhr. Wir sind vier Leute, du holst den Transporter, ich frage die Freunde, und mittags bestellen wir Pizza."
+              }
+            ]
+          },
+          {
+            "key": "trip",
+            "situation": "Sie möchten mit Ihrem Deutschkurs am Wochenende einen Ausflug machen. Planen Sie den Ausflug zusammen mit Ihrem Partner / Ihrer Partnerin.",
+            "points": [
+              "Wohin?",
+              "Wann?",
+              "Wie fahren?",
+              "Essen?",
+              "Kosten?"
+            ],
+            "turns": [
+              {
+                "key": "t1",
+                "partner": "Wollen wir mit dem Kurs einen Ausflug machen? Wohin könnten wir fahren?",
+                "answer": "Ja, gern! Wie wäre es mit einem Ausflug an einen See? Da können wir spazieren gehen und picknicken."
+              },
+              {
+                "key": "t2",
+                "partner": "Hm, und wenn das Wetter schlecht ist? Dann ist das nicht so schön.",
+                "answer": "Das stimmt. Wenn es regnet, könnten wir stattdessen ins Museum gehen."
+              },
+              {
+                "key": "t3",
+                "partner": "Gute Idee. Wann wollen wir fahren? Am Samstag oder am Sonntag?",
+                "answer": "Lieber am Sonntag, denn am Samstag arbeiten viele aus dem Kurs."
+              },
+              {
+                "key": "t4",
+                "partner": "Okay. Und wie fahren wir? Mit dem Auto?",
+                "answer": "Nicht alle haben ein Auto, deshalb fahren wir besser mit dem Zug. Mit einem Gruppenticket ist das auch billiger."
+              },
+              {
+                "key": "t5",
+                "partner": "Und was machen wir mit dem Essen?",
+                "answer": "Jeder bringt etwas für das Picknick mit. Dann müssen wir nicht ins Restaurant gehen."
+              },
+              {
+                "key": "t6",
+                "partner": "Wie viel darf der Ausflug kosten? Manche haben nicht so viel Geld.",
+                "answer": "Ich finde, nicht mehr als zehn Euro pro Person. Das ist für alle okay."
+              },
+              {
+                "key": "t7",
+                "partner": "Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?",
+                "answer": "Also, wir fahren am Sonntag mit dem Zug an den See. Wenn es regnet, gehen wir ins Museum. Jeder bringt Essen mit, und es kostet höchstens zehn Euro."
+              }
+            ]
+          }
+        ]
       }
     ],
     "texts": {
@@ -1012,6 +1236,158 @@
                   "q5": {
                     "question": "هل يجب أن يتعلم الأطفال في ألمانيا لغتهم الأم أيضًا؟ لماذا؟",
                     "answer": "نعم، أرى ذلك مهمًا، لأنهم هكذا يستطيعون التكلم مع أجدادهم ولا ينسون ثقافتهم."
+                  }
+                }
+              }
+            }
+          },
+          "sprechen-3": {
+            "title": "الشفهي – الجزء 3: خطّطا لشيء معًا",
+            "intro": "في الامتحان تخطّط مع زميلك في الامتحان لشيء ما، مثل حفلة أو رحلة، لمدة ست دقائق تقريبًا. على الطاولة ورقة فيها الموقف والنقاط. المهم لمستوى B1: أن تقترح، وتردّ، وترفض مع ذكر السبب، وتسأل الآخر، وتقرّرا معًا. هنا التطبيق هو شريكك.",
+            "toolbox": "جملك للتخطيط معًا",
+            "sheet": "الورقة على الطاولة",
+            "partner": "الشريك",
+            "you": "أنت",
+            "functions": {
+              "propose": "تقديم اقتراح",
+              "agree": "الموافقة",
+              "disagree": "الرفض مع ذكر السبب",
+              "ask": "سؤال الآخر",
+              "decide": "القرار معًا"
+            },
+            "phrases": {
+              "propose1": "ما رأيك في …؟ / ما رأيك لو …؟",
+              "propose2": "أقترح أن …",
+              "propose3": "يمكننا أن …",
+              "agree1": "فكرة جيدة! / موافق. / هذا جيد برأيي.",
+              "agree2": "نعم، هذا يناسبني.",
+              "disagree1": "لا أرى ذلك جيدًا، لأن …",
+              "disagree2": "الأفضل …، لأن …",
+              "ask1": "ما رأيك؟ / هل عندك فكرة؟",
+              "ask2": "هل يناسبك ذلك؟",
+              "decide1": "إذن، لنفعل ذلك هكذا: …"
+            },
+            "tasks": {
+              "party": {
+                "title": "حفلة وداع",
+                "situation": "معلّمتك في الدورة ستتوقف عن العمل الشهر القادم. أنت وشريكك تريدان تنظيم حفلة وداع صغيرة لها.",
+                "points": [
+                  "متى؟",
+                  "أين؟",
+                  "الطعام والمشروبات؟",
+                  "هدية؟",
+                  "من يفعل ماذا؟"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "معلّمتنا ستتوقف قريبًا. هل نقيم لها حفلة صغيرة؟ متى يناسبك أكثر؟",
+                    "answer": "نعم، فكرة جيدة! ما رأيك في يوم الخميس بعد الدرس؟ عندها يكون عند الجميع وقت."
+                  },
+                  "t2": {
+                    "partner": "هذا يناسبني. وأين نحتفل؟ أقترح صف الدورة. ما رأيك؟",
+                    "answer": "هذا جيد برأيي، لأن الصف لا يكلّف شيئًا والجميع موجودون هناك أصلًا."
+                  },
+                  "t3": {
+                    "partner": "ممتاز. ماذا نفعل بخصوص الطعام والمشروبات؟",
+                    "answer": "يمكن أن يحضر كل واحد شيئًا. أنا مثلًا أحضّر سلطة، وشخص آخر يحضر عصيرًا وماء."
+                  },
+                  "t4": {
+                    "partner": "فكرة جيدة. هل نحتاج هدية أيضًا؟ هل عندك فكرة؟",
+                    "answer": "نعم، أقترح أن نهديها كتابًا، لأنها تحب القراءة."
+                  },
+                  "t5": {
+                    "partner": "همم، لا أعرف إن كان ذلك سيعجبها. هل عندك فكرة أخرى؟",
+                    "answer": "إذن الأفضل ورود وبطاقة. كل واحد يكتب شيئًا لطيفًا على البطاقة."
+                  },
+                  "t6": {
+                    "partner": "نعم، هذا جميل. من يفعل ماذا؟ أستطيع أن أخبز كعكة.",
+                    "answer": "رائع. إذن أنا أشتري الورود والبطاقة. هل يناسبك ذلك؟"
+                  },
+                  "t7": {
+                    "partner": "نعم، طبعًا. هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
+                    "answer": "إذن، نحتفل يوم الخميس في صف الدورة. كل واحد يحضر شيئًا للأكل، أنا أشتري ورودًا وبطاقة، وأنت تخبز كعكة."
+                  }
+                }
+              },
+              "move": {
+                "title": "المساعدة في الانتقال",
+                "situation": "صديق من دورة الألمانية ينتقل إلى شقة جديدة. أنت وشريكك تريدان مساعدته في الانتقال.",
+                "points": [
+                  "متى؟",
+                  "كم مساعدًا؟",
+                  "سيارة أم شاحنة صغيرة؟",
+                  "الطعام؟",
+                  "من يفعل ماذا؟"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "كريم ينتقل الأسبوع القادم. هل نساعده معًا؟ متى عندك وقت؟",
+                    "answer": "نعم، طبعًا. يوم السبت أنا متفرّغ. ما رأيك في صباح السبت؟"
+                  },
+                  "t2": {
+                    "partner": "السبت جيد، لكني في الصباح لا أستطيع إلا من الساعة العاشرة. هل يناسبك ذلك؟",
+                    "answer": "نعم، الساعة العاشرة مناسبة أيضًا. إذن نبدأ في العاشرة."
+                  },
+                  "t3": {
+                    "partner": "كم شخصًا نحتاج؟ ما رأيك؟",
+                    "answer": "أظن أننا نحتاج أربعة أشخاص على الأقل، لأن عنده أثاثًا ثقيلًا كثيرًا."
+                  },
+                  "t4": {
+                    "partner": "وكيف ننقل الأثاث؟ بسيارتي؟",
+                    "answer": "السيارة صغيرة جدًا، لذلك يجب أن نستأجر شاحنة صغيرة. هذا ليس غاليًا إذا تقاسمنا الثمن."
+                  },
+                  "t5": {
+                    "partner": "فكرة جيدة. ماذا نفعل بخصوص الطعام؟ الانتقال يجعلنا جائعين.",
+                    "answer": "يمكننا أن نطلب بيتزا في الظهر. هذا سهل، والجميع يحبون البيتزا."
+                  },
+                  "t6": {
+                    "partner": "موافق. من يفعل ماذا؟ أستطيع أن أحضر الشاحنة.",
+                    "answer": "رائع. إذن أسأل صديقين آخرين من الدورة إن كانا يستطيعان المساعدة."
+                  },
+                  "t7": {
+                    "partner": "هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
+                    "answer": "إذن، نساعد كريم يوم السبت في العاشرة. نحن أربعة أشخاص، أنت تحضر الشاحنة، أنا أسأل الأصدقاء، وفي الظهر نطلب بيتزا."
+                  }
+                }
+              },
+              "trip": {
+                "title": "رحلة مع الدورة",
+                "situation": "تريد أن تقوم برحلة مع دورة الألمانية في عطلة نهاية الأسبوع. خطّط للرحلة مع شريكك.",
+                "points": [
+                  "إلى أين؟",
+                  "متى؟",
+                  "كيف نسافر؟",
+                  "الطعام؟",
+                  "التكلفة؟"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "هل نقوم برحلة مع الدورة؟ إلى أين يمكن أن نذهب؟",
+                    "answer": "نعم، بكل سرور! ما رأيك في رحلة إلى بحيرة؟ هناك يمكننا أن نتمشّى ونقوم بنزهة."
+                  },
+                  "t2": {
+                    "partner": "همم، وإذا كان الطقس سيئًا؟ عندها لا يكون ذلك جميلًا.",
+                    "answer": "هذا صحيح. إذا أمطرت، يمكننا أن نذهب إلى المتحف بدلًا من ذلك."
+                  },
+                  "t3": {
+                    "partner": "فكرة جيدة. متى نذهب؟ يوم السبت أم يوم الأحد؟",
+                    "answer": "الأفضل يوم الأحد، لأن كثيرين من الدورة يعملون يوم السبت."
+                  },
+                  "t4": {
+                    "partner": "حسنًا. وكيف نسافر؟ بالسيارة؟",
+                    "answer": "ليس عند الجميع سيارة، لذلك الأفضل أن نسافر بالقطار. وبتذكرة جماعية يكون ذلك أرخص أيضًا."
+                  },
+                  "t5": {
+                    "partner": "وماذا نفعل بخصوص الطعام؟",
+                    "answer": "كل واحد يحضر شيئًا للنزهة. عندها لا نحتاج أن نذهب إلى مطعم."
+                  },
+                  "t6": {
+                    "partner": "كم يمكن أن تكلّف الرحلة؟ بعض الناس ليس عندهم مال كثير.",
+                    "answer": "برأيي ليس أكثر من عشرة يورو للشخص. هذا مناسب للجميع."
+                  },
+                  "t7": {
+                    "partner": "هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
+                    "answer": "إذن، نسافر يوم الأحد بالقطار إلى البحيرة. إذا أمطرت نذهب إلى المتحف. كل واحد يحضر طعامًا، والتكلفة عشرة يورو على الأكثر."
                   }
                 }
               }
@@ -1293,6 +1669,158 @@
                 }
               }
             }
+          },
+          "sprechen-3": {
+            "title": "Speaking – part 3: plan something together",
+            "intro": "In the exam you plan something with the other candidate, such as a party or a trip, for about six minutes. A sheet with the situation and the points lies on the table. What counts for B1: making proposals, reacting, saying no with a reason, asking the other person and deciding together. Here the app is your partner.",
+            "toolbox": "Your phrases for planning together",
+            "sheet": "The sheet on the table",
+            "partner": "Partner",
+            "you": "You",
+            "functions": {
+              "propose": "Making a proposal",
+              "agree": "Saying yes",
+              "disagree": "Saying no, with a reason",
+              "ask": "Asking the other person",
+              "decide": "Deciding together"
+            },
+            "phrases": {
+              "propose1": "How about …? / How about if we …?",
+              "propose2": "I suggest that we …",
+              "propose3": "We could …",
+              "agree1": "Good idea! / Agreed. / I think that is good.",
+              "agree2": "Yes, that suits me.",
+              "disagree1": "I do not think that is so good, because …",
+              "disagree2": "Rather …, because …",
+              "ask1": "What do you think? / Do you have an idea?",
+              "ask2": "Does that suit you?",
+              "decide1": "So, let us do it like this: …"
+            },
+            "tasks": {
+              "party": {
+                "title": "A goodbye party",
+                "situation": "Your course teacher is leaving next month. You and your partner want to organise a small goodbye party for her.",
+                "points": [
+                  "When?",
+                  "Where?",
+                  "Food and drinks?",
+                  "Present?",
+                  "Who does what?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Our course teacher is leaving soon. Shall we have a small party for her? When suits you best?",
+                    "answer": "Yes, good idea! How about Thursday after class? Everyone has time then."
+                  },
+                  "t2": {
+                    "partner": "That works for me. And where shall we celebrate? I suggest the classroom. What do you think?",
+                    "answer": "I think that is good, because the classroom costs nothing and everyone is already there."
+                  },
+                  "t3": {
+                    "partner": "Great. What do we do about food and drinks?",
+                    "answer": "We could all bring something. For example I make a salad, and someone brings juice and water."
+                  },
+                  "t4": {
+                    "partner": "Good idea. Do we need a present too? Do you have an idea?",
+                    "answer": "Yes, I suggest that we give her a book, because she likes reading."
+                  },
+                  "t5": {
+                    "partner": "Hm, I do not know if she would like that. Do you have another idea?",
+                    "answer": "Then rather flowers and a card. Everyone writes something nice on the card."
+                  },
+                  "t6": {
+                    "partner": "Yes, that is nice. Who does what? I can bake a cake.",
+                    "answer": "Great. Then I buy the flowers and the card. Does that suit you?"
+                  },
+                  "t7": {
+                    "partner": "Yes, of course. Can you finally sum up what we have planned?",
+                    "answer": "So, we celebrate on Thursday in the classroom. Everyone brings something to eat, I buy flowers and a card, and you bake a cake."
+                  }
+                }
+              },
+              "move": {
+                "title": "Helping with a move",
+                "situation": "A friend from your German course is moving to a new flat. You and your partner want to help him move.",
+                "points": [
+                  "When?",
+                  "How many helpers?",
+                  "Car or van?",
+                  "Food?",
+                  "Who does what?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Karim is moving next week. Shall we help him together? When do you have time?",
+                    "answer": "Yes, of course. I am free on Saturday. How about Saturday morning?"
+                  },
+                  "t2": {
+                    "partner": "Saturday is good, but in the morning I can only start at ten. Is that okay for you?",
+                    "answer": "Yes, ten is fine too. Then we start at ten."
+                  },
+                  "t3": {
+                    "partner": "How many people do we need? What do you think?",
+                    "answer": "I think we need at least four people, because he has a lot of heavy furniture."
+                  },
+                  "t4": {
+                    "partner": "And how do we move the furniture? With my car?",
+                    "answer": "The car is too small, so we should rent a van. That is not so expensive if we share it."
+                  },
+                  "t5": {
+                    "partner": "Good idea. What do we do about food? Moving makes you hungry.",
+                    "answer": "We could order pizza at lunchtime. That is easy, and everyone likes pizza."
+                  },
+                  "t6": {
+                    "partner": "Agreed. Who does what? I can pick up the van.",
+                    "answer": "Great. Then I ask two more friends from the course if they can help."
+                  },
+                  "t7": {
+                    "partner": "Can you finally sum up what we have planned?",
+                    "answer": "So, we help Karim on Saturday at ten. We are four people, you pick up the van, I ask the friends, and at lunchtime we order pizza."
+                  }
+                }
+              },
+              "trip": {
+                "title": "A trip with the course",
+                "situation": "You want to go on a trip with your German course at the weekend. Plan the trip together with your partner.",
+                "points": [
+                  "Where to?",
+                  "When?",
+                  "How to travel?",
+                  "Food?",
+                  "Costs?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Shall we go on a trip with the course? Where could we go?",
+                    "answer": "Yes, I would love to! How about a trip to a lake? We can go for a walk and have a picnic there."
+                  },
+                  "t2": {
+                    "partner": "Hm, and if the weather is bad? Then that is not so nice.",
+                    "answer": "That is true. If it rains, we could go to the museum instead."
+                  },
+                  "t3": {
+                    "partner": "Good idea. When shall we go? On Saturday or on Sunday?",
+                    "answer": "Rather on Sunday, because many people from the course work on Saturday."
+                  },
+                  "t4": {
+                    "partner": "Okay. And how do we travel? By car?",
+                    "answer": "Not everyone has a car, so we had better go by train. With a group ticket it is cheaper too."
+                  },
+                  "t5": {
+                    "partner": "And what do we do about food?",
+                    "answer": "Everyone brings something for the picnic. Then we do not have to go to a restaurant."
+                  },
+                  "t6": {
+                    "partner": "How much may the trip cost? Some people do not have much money.",
+                    "answer": "I think not more than ten euros per person. That is fine for everyone."
+                  },
+                  "t7": {
+                    "partner": "Can you finally sum up what we have planned?",
+                    "answer": "So, we go by train to the lake on Sunday. If it rains, we go to the museum. Everyone brings food, and it costs ten euros at most."
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -1566,6 +2094,158 @@
                   "q5": {
                     "question": "Moeten kinderen in Duitsland ook hun moedertaal leren? Waarom?",
                     "answer": "Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet."
+                  }
+                }
+              }
+            }
+          },
+          "sprechen-3": {
+            "title": "Spreken – deel 3: samen iets plannen",
+            "intro": "In het examen plan je met je medekandidaat iets, zoals een feestje of een uitje, ongeveer zes minuten. Er ligt een blad met de situatie en de punten. Voor B1 telt: voorstellen doen, reageren, iets afwijzen met een reden, de ander iets vragen en samen beslissen. Hier is de app je partner.",
+            "toolbox": "Je zinnen om samen te plannen",
+            "sheet": "Het blad op tafel",
+            "partner": "Partner",
+            "you": "Jij",
+            "functions": {
+              "propose": "Een voorstel doen",
+              "agree": "Ja zeggen",
+              "disagree": "Nee zeggen, met een reden",
+              "ask": "De ander iets vragen",
+              "decide": "Samen beslissen"
+            },
+            "phrases": {
+              "propose1": "Hoe zou het zijn met …? / Hoe zou het zijn als we …?",
+              "propose2": "Ik stel voor dat we …",
+              "propose3": "We zouden … kunnen",
+              "agree1": "Goed idee! / Akkoord. / Dat vind ik goed.",
+              "agree2": "Ja, dat komt me goed uit.",
+              "disagree1": "Dat vind ik niet zo goed, omdat …",
+              "disagree2": "Liever …, want …",
+              "ask1": "Wat vind jij? / Heb jij een idee?",
+              "ask2": "Komt dat jou uit?",
+              "decide1": "Dus, zo doen we het: …"
+            },
+            "tasks": {
+              "party": {
+                "title": "Een afscheidsfeestje",
+                "situation": "Je cursusleidster stopt volgende maand. Jij en je partner willen een klein afscheidsfeestje voor haar organiseren.",
+                "points": [
+                  "Wanneer?",
+                  "Waar?",
+                  "Eten en drinken?",
+                  "Cadeau?",
+                  "Wie doet wat?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Onze cursusleidster stopt binnenkort. Zullen we een klein feestje voor haar geven? Wanneer komt het jou het best uit?",
+                    "answer": "Ja, goed idee! Hoe zou het zijn met donderdag na de les? Dan heeft iedereen tijd."
+                  },
+                  "t2": {
+                    "partner": "Dat kan bij mij. En waar willen we het vieren? Ik stel het cursuslokaal voor. Wat vind jij?",
+                    "answer": "Dat vind ik goed, want het lokaal kost niets en iedereen is er al."
+                  },
+                  "t3": {
+                    "partner": "Prima. Wat doen we met het eten en drinken?",
+                    "answer": "We zouden allemaal iets kunnen meenemen. Ik maak bijvoorbeeld een salade, en iemand neemt sap en water mee."
+                  },
+                  "t4": {
+                    "partner": "Goed idee. Hebben we ook een cadeau nodig? Heb jij een idee?",
+                    "answer": "Ja, ik stel voor dat we haar een boek geven, omdat ze graag leest."
+                  },
+                  "t5": {
+                    "partner": "Hm, ik weet niet of ze dat leuk vindt. Heb je nog een ander idee?",
+                    "answer": "Dan liever bloemen en een kaart. Iedereen schrijft iets aardigs op de kaart."
+                  },
+                  "t6": {
+                    "partner": "Ja, dat is mooi. Wie doet wat? Ik kan een taart bakken.",
+                    "answer": "Super. Dan koop ik de bloemen en de kaart. Komt dat jou uit?"
+                  },
+                  "t7": {
+                    "partner": "Ja, natuurlijk. Kun je tot slot nog even samenvatten wat we gepland hebben?",
+                    "answer": "Dus, we vieren het donderdag in het cursuslokaal. Iedereen neemt iets te eten mee, ik koop bloemen en een kaart, en jij bakt een taart."
+                  }
+                }
+              },
+              "move": {
+                "title": "Helpen met verhuizen",
+                "situation": "Een vriend van je Duitse cursus verhuist naar een nieuwe woning. Jij en je partner willen hem helpen met verhuizen.",
+                "points": [
+                  "Wanneer?",
+                  "Hoeveel helpers?",
+                  "Auto of bestelbus?",
+                  "Eten?",
+                  "Wie doet wat?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Karim verhuist volgende week. Zullen we hem samen helpen? Wanneer heb jij tijd?",
+                    "answer": "Ja, natuurlijk. Zaterdag ben ik vrij. Hoe zou het zijn met zaterdagochtend?"
+                  },
+                  "t2": {
+                    "partner": "Zaterdag is goed, maar 's ochtends kan ik pas vanaf tien uur. Is dat goed voor jou?",
+                    "answer": "Ja, tien uur is ook goed. Dan beginnen we om tien uur."
+                  },
+                  "t3": {
+                    "partner": "Hoeveel mensen hebben we nodig? Wat vind jij?",
+                    "answer": "Ik denk dat we minstens vier mensen nodig hebben, want hij heeft veel zware meubels."
+                  },
+                  "t4": {
+                    "partner": "En hoe vervoeren we de meubels? Met mijn auto?",
+                    "answer": "De auto is te klein, daarom moeten we een bestelbus huren. Dat is niet zo duur als we hem delen."
+                  },
+                  "t5": {
+                    "partner": "Goed idee. Wat doen we met het eten? Verhuizen maakt hongerig.",
+                    "answer": "We zouden 's middags pizza kunnen bestellen. Dat is makkelijk, en iedereen houdt van pizza."
+                  },
+                  "t6": {
+                    "partner": "Akkoord. Wie doet wat? Ik kan de bestelbus ophalen.",
+                    "answer": "Super. Dan vraag ik nog twee vrienden van de cursus of ze kunnen helpen."
+                  },
+                  "t7": {
+                    "partner": "Kun je tot slot nog even samenvatten wat we gepland hebben?",
+                    "answer": "Dus, we helpen Karim zaterdag om tien uur. We zijn met z'n vieren, jij haalt de bestelbus, ik vraag de vrienden, en 's middags bestellen we pizza."
+                  }
+                }
+              },
+              "trip": {
+                "title": "Een uitje met de cursus",
+                "situation": "Je wilt met je Duitse cursus in het weekend een uitje maken. Plan het uitje samen met je partner.",
+                "points": [
+                  "Waarheen?",
+                  "Wanneer?",
+                  "Hoe reizen?",
+                  "Eten?",
+                  "Kosten?"
+                ],
+                "turns": {
+                  "t1": {
+                    "partner": "Zullen we met de cursus een uitje maken? Waar zouden we heen kunnen?",
+                    "answer": "Ja, graag! Hoe zou het zijn met een uitje naar een meer? Daar kunnen we wandelen en picknicken."
+                  },
+                  "t2": {
+                    "partner": "Hm, en als het weer slecht is? Dan is dat niet zo leuk.",
+                    "answer": "Dat klopt. Als het regent, zouden we in plaats daarvan naar het museum kunnen gaan."
+                  },
+                  "t3": {
+                    "partner": "Goed idee. Wanneer willen we gaan? Op zaterdag of op zondag?",
+                    "answer": "Liever op zondag, want op zaterdag werken veel mensen van de cursus."
+                  },
+                  "t4": {
+                    "partner": "Oké. En hoe reizen we? Met de auto?",
+                    "answer": "Niet iedereen heeft een auto, daarom gaan we beter met de trein. Met een groepskaartje is dat ook goedkoper."
+                  },
+                  "t5": {
+                    "partner": "En wat doen we met het eten?",
+                    "answer": "Iedereen neemt iets mee voor de picknick. Dan hoeven we niet naar een restaurant."
+                  },
+                  "t6": {
+                    "partner": "Hoeveel mag het uitje kosten? Sommigen hebben niet zo veel geld.",
+                    "answer": "Ik vind niet meer dan tien euro per persoon. Dat is voor iedereen goed."
+                  },
+                  "t7": {
+                    "partner": "Kun je tot slot nog even samenvatten wat we gepland hebben?",
+                    "answer": "Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro."
                   }
                 }
               }

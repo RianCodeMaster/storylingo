@@ -466,6 +466,16 @@
       "Je browser luistert mee om te laten zien welke woorden hij verstond. Dat werkt het best in Chrome of Edge (op een iPhone: Safari). Firefox kan het niet; dan krijg je alleen je opname.",
       "Het is een ruwe indruk, geen cijfer. Een accent wordt minder goed verstaan dan een Duitse stem, en de computer mist soms woorden die je wel goed zei.",
       "Twijfel je? Luister je opname terug en druk bij het voorbeeld op 🔊: zo hoort het echt te klinken."
-    ]
+    ],
+    "chooseTask": "Kies een opdracht",
+    "showConversation": "Bekijk het voorbeeldgesprek",
+    "hearConversation": "Gesprek beluisteren",
+    "practiseMine": "Mijn zinnen oefenen",
+    "otherTask": "Andere opdracht",
+    "yourTurn": "Jouw beurt",
+    "partnerSpeaks": "Je partner praat …",
+    "turnN": "Beurt {n} van {total}",
+    "planHint": "Zoals in het examen: het blad ligt op tafel en je partner begint. Na elke beurt van je partner antwoord jij, en druk je op Klaar. Je opname blijft op je apparaat.",
+    "planDone": "Goed gedaan! Oefen nu de examenstand, of kies een andere opdracht."
   }
 }

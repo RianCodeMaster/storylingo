@@ -466,6 +466,16 @@
       "Your browser listens along to show which words it understood. This works best in Chrome or Edge (on an iPhone: Safari). Firefox cannot do it; then you only get your recording.",
       "It is a rough impression, not a grade. An accent is understood less well than a German voice, and the computer sometimes misses words you said correctly.",
       "Not sure? Listen to your recording and tap 🔊 at the model answer: that is how it really should sound."
-    ]
+    ],
+    "chooseTask": "Choose a task",
+    "showConversation": "Show the model conversation",
+    "hearConversation": "Hear the conversation",
+    "practiseMine": "Practise my lines",
+    "otherTask": "Other task",
+    "yourTurn": "Your turn",
+    "partnerSpeaks": "Your partner is talking …",
+    "turnN": "Turn {n} of {total}",
+    "planHint": "Like the exam: the sheet lies on the table and your partner starts. After each turn of your partner you answer, then tap Done. Your recording stays on your device.",
+    "planDone": "Well done! Now try exam mode, or choose another task."
   }
 }

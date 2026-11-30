@@ -12,6 +12,9 @@ Part kinds (each has its own screen in the app):
                a model answer in that frame and the examiner's questions with model answers (DTZ Sprechen Teil 2).
                The photo is web/public/exams/<exam>/<topic>.webp, made from the topic's `picture` (`exams.py
                pictures`, with the local generator).
+  plan         plan something together (DTZ Sprechen Teil 3): phrases per function (propose, agree, disagree …) and
+               per task a sheet (situation, points) and turns: what the partner says (the app plays the partner,
+               written to fit whatever the learner proposes) and a model answer. The turns are the model conversation.
 """
 import json
 import re
@@ -19,7 +22,7 @@ from functools import cache
 from pathlib import Path
 from typing import Annotated, Literal, Union
 
-from pydantic import BaseModel, Field as Alias, model_validator
+from pydantic import AliasChoices, BaseModel, Field as Alias, model_validator
 
 import yamlio
 
@@ -76,7 +79,7 @@ class SelfIntro(BaseModel):
 
 class Phrase(BaseModel):
     key: str
-    step: str
+    step: str = Alias(validation_alias=AliasChoices("step", "function"))  # a photo's step, a plan's function
     text: str
 
 
@@ -132,7 +135,42 @@ class Photo(BaseModel):
         return self
 
 
-Part = Annotated[Union[SelfIntro, Photo], Alias(discriminator="kind")]
+class Turn(BaseModel):
+    key: str
+    partner: str  # what the partner (the app) says
+    answer: str  # a model answer of the learner
+
+
+class Task(BaseModel):
+    key: str
+    situation: str  # the sheet: what to plan
+    points: list[str]  # and the points to agree on
+    turns: list[Turn]
+
+
+class PlanTiming(BaseModel):
+    turn_max: int  # seconds per answer in exam mode
+
+
+class Plan(BaseModel):
+    key: str
+    kind: Literal["plan"]
+    timing: PlanTiming
+    linkers: list[str] = []
+    again: str  # how to ask the partner to say it again
+    functions: list[str]
+    phrases: list[Phrase] = []
+    tasks: list[Task]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        for phrase in self.phrases:
+            if phrase.step not in self.functions:
+                raise ValueError(f"{self.key}/{phrase.key}: function {phrase.step} is not one of {self.functions}")
+        return self
+
+
+Part = Annotated[Union[SelfIntro, Photo, Plan], Alias(discriminator="kind")]
 
 
 class Exam(BaseModel):
@@ -184,8 +222,10 @@ def gaps(exam: Exam, base: str) -> list[str]:
         where = f"{exam.id} [{base}] {part.key}"
         if isinstance(part, SelfIntro):
             problems += _self_intro_gaps(part, p, where, fix)
-        else:
+        elif isinstance(part, Photo):
             problems += _photo_gaps(part, p, where, fix)
+        else:
+            problems += _plan_gaps(part, p, where, fix)
     return problems
 
 
@@ -222,6 +262,24 @@ def _photo_gaps(part: Photo, p: dict, where: str, fix: str) -> list[str]:
         problems += [f"{at}: no meaning for line {line.key} {fix}" for line in topic.lines if not meanings.get(line.key)]
         problems += [f"{at}: no meaning for question {q.key} {fix}" for q in topic.questions
                      if not ((questions.get(q.key) or {}).get("question") and (questions.get(q.key) or {}).get("answer"))]
+    return problems
+
+
+def _plan_gaps(part: Plan, p: dict, where: str, fix: str) -> list[str]:
+    problems = [f"{where}: missing {k} {fix}" for k in ("title", "intro", "toolbox", "sheet", "partner", "you")
+                if not p.get(k)]
+    functions, phrases = p.get("functions") or {}, p.get("phrases") or {}
+    problems += [f"{where}: no name for function {f} {fix}" for f in part.functions if not functions.get(f)]
+    problems += [f"{where}: no meaning for phrase {ph.key} {fix}" for ph in part.phrases if not phrases.get(ph.key)]
+    for task in part.tasks:
+        tt = (p.get("tasks") or {}).get(task.key) or {}
+        at = f"{where} {task.key}"
+        problems += [f"{at}: missing {k} {fix}" for k in ("title", "situation") if not tt.get(k)]
+        if len(tt.get("points") or []) != len(task.points):
+            problems.append(f"{at}: points need one meaning each, in the same order {fix}")
+        turns = tt.get("turns") or {}
+        problems += [f"{at}: no meaning for turn {t.key} {fix}" for t in task.turns
+                     if not ((turns.get(t.key) or {}).get("partner") and (turns.get(t.key) or {}).get("answer"))]
     return problems
 
 

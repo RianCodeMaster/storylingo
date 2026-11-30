@@ -154,3 +154,109 @@ parts:
           q5:
             question: "Should children in Germany also learn their mother tongue? Why?"
             answer: "Yes, I think that is important, because then they can talk to their grandparents and do not forget their culture."
+  sprechen-3:
+    title: "Speaking – part 3: plan something together"
+    intro: >-
+      In the exam you plan something with the other candidate, such as a party or a trip, for about six minutes. A
+      sheet with the situation and the points lies on the table. What counts for B1: making proposals, reacting,
+      saying no with a reason, asking the other person and deciding together. Here the app is your partner.
+    toolbox: Your phrases for planning together
+    sheet: The sheet on the table
+    partner: Partner
+    you: You
+    functions:
+      propose: Making a proposal
+      agree: Saying yes
+      disagree: Saying no, with a reason
+      ask: Asking the other person
+      decide: Deciding together
+    phrases:
+      propose1: How about …? / How about if we …?
+      propose2: I suggest that we …
+      propose3: We could …
+      agree1: Good idea! / Agreed. / I think that is good.
+      agree2: Yes, that suits me.
+      disagree1: I do not think that is so good, because …
+      disagree2: Rather …, because …
+      ask1: What do you think? / Do you have an idea?
+      ask2: Does that suit you?
+      decide1: "So, let us do it like this: …"
+    tasks:
+      party:
+        title: A goodbye party
+        situation: Your course teacher is leaving next month. You and your partner want to organise a small goodbye party for her.
+        points: ["When?", "Where?", "Food and drinks?", "Present?", "Who does what?"]
+        turns:
+          t1:
+            partner: Our course teacher is leaving soon. Shall we have a small party for her? When suits you best?
+            answer: Yes, good idea! How about Thursday after class? Everyone has time then.
+          t2:
+            partner: That works for me. And where shall we celebrate? I suggest the classroom. What do you think?
+            answer: I think that is good, because the classroom costs nothing and everyone is already there.
+          t3:
+            partner: Great. What do we do about food and drinks?
+            answer: We could all bring something. For example I make a salad, and someone brings juice and water.
+          t4:
+            partner: Good idea. Do we need a present too? Do you have an idea?
+            answer: Yes, I suggest that we give her a book, because she likes reading.
+          t5:
+            partner: Hm, I do not know if she would like that. Do you have another idea?
+            answer: Then rather flowers and a card. Everyone writes something nice on the card.
+          t6:
+            partner: Yes, that is nice. Who does what? I can bake a cake.
+            answer: Great. Then I buy the flowers and the card. Does that suit you?
+          t7:
+            partner: Yes, of course. Can you finally sum up what we have planned?
+            answer: So, we celebrate on Thursday in the classroom. Everyone brings something to eat, I buy flowers and a card, and you bake a cake.
+      move:
+        title: Helping with a move
+        situation: A friend from your German course is moving to a new flat. You and your partner want to help him move.
+        points: ["When?", "How many helpers?", "Car or van?", "Food?", "Who does what?"]
+        turns:
+          t1:
+            partner: Karim is moving next week. Shall we help him together? When do you have time?
+            answer: Yes, of course. I am free on Saturday. How about Saturday morning?
+          t2:
+            partner: Saturday is good, but in the morning I can only start at ten. Is that okay for you?
+            answer: Yes, ten is fine too. Then we start at ten.
+          t3:
+            partner: How many people do we need? What do you think?
+            answer: I think we need at least four people, because he has a lot of heavy furniture.
+          t4:
+            partner: And how do we move the furniture? With my car?
+            answer: The car is too small, so we should rent a van. That is not so expensive if we share it.
+          t5:
+            partner: Good idea. What do we do about food? Moving makes you hungry.
+            answer: We could order pizza at lunchtime. That is easy, and everyone likes pizza.
+          t6:
+            partner: Agreed. Who does what? I can pick up the van.
+            answer: Great. Then I ask two more friends from the course if they can help.
+          t7:
+            partner: Can you finally sum up what we have planned?
+            answer: So, we help Karim on Saturday at ten. We are four people, you pick up the van, I ask the friends, and at lunchtime we order pizza.
+      trip:
+        title: A trip with the course
+        situation: You want to go on a trip with your German course at the weekend. Plan the trip together with your partner.
+        points: ["Where to?", "When?", "How to travel?", "Food?", "Costs?"]
+        turns:
+          t1:
+            partner: Shall we go on a trip with the course? Where could we go?
+            answer: Yes, I would love to! How about a trip to a lake? We can go for a walk and have a picnic there.
+          t2:
+            partner: Hm, and if the weather is bad? Then that is not so nice.
+            answer: That is true. If it rains, we could go to the museum instead.
+          t3:
+            partner: Good idea. When shall we go? On Saturday or on Sunday?
+            answer: Rather on Sunday, because many people from the course work on Saturday.
+          t4:
+            partner: Okay. And how do we travel? By car?
+            answer: Not everyone has a car, so we had better go by train. With a group ticket it is cheaper too.
+          t5:
+            partner: And what do we do about food?
+            answer: Everyone brings something for the picnic. Then we do not have to go to a restaurant.
+          t6:
+            partner: How much may the trip cost? Some people do not have much money.
+            answer: I think not more than ten euros per person. That is fine for everyone.
+          t7:
+            partner: Can you finally sum up what we have planned?
+            answer: So, we go by train to the lake on Sunday. If it rains, we go to the museum. Everyone brings food, and it costs ten euros at most.
