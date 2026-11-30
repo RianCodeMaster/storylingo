@@ -1,22 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EXAMS } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { examProducts, ownedProducts } from "@/lib/products";
+import { ProductTile } from "./ProductTile";
 import PhotoTalk from "./PhotoTalk";
 import SelfIntro from "./SelfIntro";
 import TopBar from "./TopBar";
+import { Waitlist } from "./Waitlist";
 
 /**
  * An exam's training (docs/dtz.md): its name and intro, then one part at a time (chosen at the top), each kind with
  * its own screen: introducing yourself (SelfIntro) and talking about a photo (PhotoTalk). A screen of the app, not a
- * page for search results.
+ * page for search results. Below, what is offered for this exam (content/products, exams:): a waitlist while it is
+ * coming, the product once it is for sale.
  */
 export default function ExamPage({ examId }: { examId: string }) {
   const { edition } = useI18n();
   const exam = EXAMS[examId];
   const texts = exam?.texts[edition.base];
   const [open, setOpen] = useState(exam?.parts[0]?.key);
+  const [owned, setOwned] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    ownedProducts().then(setOwned, () => {});
+  }, []);
   if (!exam || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
   const part = exam.parts.find((p) => p.key === open) ?? exam.parts[0];
   // A part's title is "Speaking – part 2: describe a photo …"; the tab shows what comes after the colon.
@@ -36,6 +44,15 @@ export default function ExamPage({ examId }: { examId: string }) {
         <SelfIntro key={part.key} exam={exam} part={part} />
       ) : (
         <PhotoTalk key={part.key} exam={exam} part={part} />
+      )}
+      {examProducts(edition, exam.id, owned).map((p) =>
+        p.status === "coming" && !owned.has(p.slug) ? (
+          <Waitlist key={p.slug} product={p} />
+        ) : (
+          <nav key={p.slug} className="tiles">
+            <ProductTile product={p} owned={owned.has(p.slug)} />
+          </nav>
+        ),
       )}
     </main>
   );

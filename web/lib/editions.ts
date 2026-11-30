@@ -30,6 +30,7 @@ export interface Edition {
   color: string;
   stories: { tags: string[]; levels: string[] };
   tracks: Track[];
+  moved: Record<string, string>; // old address inside the edition -> where it lives now (proxy.ts)
 }
 
 export const trackOf = (edition: Edition, slug: string | null | undefined) =>

@@ -63,6 +63,7 @@ class Product(BaseModel):
     kind: Kind
     editions: list[str]                           # where it is offered
     tracks: list[str] = []                        # tracks (of those editions) whose welcome shows it
+    exams: list[str] = []                         # exams (content/exams) whose training page shows it
     visibility: Literal["everyone", "owners"] = "everyone"   # owners: invisible until someone has it
     prices: list[Price] = []                      # one or more: e.g. per month and per year
     tags: list[str] = []                          # kind stories: the stories that belong to it
@@ -87,6 +88,10 @@ class Product(BaseModel):
         tracks = {t.slug for e in self.editions for t in known[e].tracks}
         if missing := set(self.tracks) - tracks:
             raise ValueError(f"tracks {sorted(missing)} are not tracks of {self.editions}")
+        import exams  # noqa: PLC0415  (only for this check)
+
+        if missing := set(self.exams) - set(exams.all_exams()):
+            raise ValueError(f"exams {sorted(missing)} do not exist (content/exams)")
         if self.status == "live" and not self.prices:
             raise ValueError("a live product needs a price")
         if self.kind == "membership":

@@ -6,10 +6,11 @@
     "editions": [
       "almanya"
     ],
-    "tracks": [
-      "b1-examen"
+    "tracks": [],
+    "exams": [
+      "dtz"
     ],
-    "visibility": "everyone",
+    "visibility": "owners",
     "prices": [
       {
         "amount": 1900,
@@ -39,6 +40,7 @@
       "german"
     ],
     "tracks": [],
+    "exams": [],
     "visibility": "everyone",
     "prices": [
       {
@@ -119,6 +121,7 @@
       "spanish"
     ],
     "tracks": [],
+    "exams": [],
     "visibility": "everyone",
     "prices": [
       {
@@ -197,6 +200,7 @@
       "hollanda"
     ],
     "tracks": [],
+    "exams": [],
     "visibility": "everyone",
     "prices": [
       {

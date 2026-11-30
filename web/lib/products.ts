@@ -30,6 +30,7 @@ export interface Product {
   kind: "stories" | "membership" | "phrases" | "exam";
   editions: string[];
   tracks: string[];
+  exams: string[]; // exams whose training page shows it
   visibility: "everyone" | "owners";
   prices: Price[];
   tags: string[];
@@ -57,6 +58,15 @@ export function visibleProducts(edition: Edition, owned: Set<string>): Product[]
 /** The products a track's welcome shows (the exam ad's page shows the exam training). */
 export const trackProducts = (edition: Edition, track: string, owned: Set<string>) =>
   visibleProducts(edition, owned).filter((p) => p.tracks.includes(track));
+
+/** The products an exam's training page shows (its waitlist or its offer), whatever their visibility elsewhere. */
+export const examProducts = (edition: Edition, exam: string, owned: Set<string>) =>
+  Object.values(PRODUCTS).filter(
+    (p) =>
+      p.editions.includes(edition.slug) &&
+      p.exams.includes(exam) &&
+      (owned.has(p.slug) || p.status !== "draft" || showsEverything()),
+  );
 
 /** What this learner has now: active purchases that have not run out. */
 export async function ownedProducts(): Promise<Set<string>> {

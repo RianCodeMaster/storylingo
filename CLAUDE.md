@@ -80,7 +80,7 @@ and `storylingo.py check` must end with "complete and in sync"; every problem it
   - Another voice (e.g. ElevenLabs): edit `voice:` in the language file → `media` per story.
   - New edition (niche): copy a file in `content/editions/`, change slug, languages, texts, color, tags → `sync` →
     `check` (it reports missing stories or translations for that pair).
-  - New track (one way in per niche, `/almanya/b1-examen`): add it under `tracks:` in the edition file → `sync`
+  - New track (one way in per niche, `/almanya/werken`; a removed one goes under `moved:`): add it under `tracks:` in the edition file → `sync`
     (docs/campagnes.md). `storylingo.py funnel` shows visitors → started → finished → back per track and campaign.
   - New product: copy a file in `content/products/` → its content (kind `stories`: stories with its own tag) →
     `sync` → `check` (docs/producten.md). The database lets only owners read a product's stories (policy on

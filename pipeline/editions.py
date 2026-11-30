@@ -67,6 +67,9 @@ class Edition(BaseModel):
     stories: Selection
     domain: str | None = None
     tracks: list[Track] = []
+    # Old addresses inside the edition that now live elsewhere, e.g. a removed track: {b1-examen: exam/dtz}. Links in
+    # published videos and search results keep working (proxy.ts sends them on, permanently).
+    moved: dict[str, str] = {}
 
     @field_validator("slug")
     @classmethod
@@ -95,6 +98,8 @@ class Edition(BaseModel):
         slugs = [t.slug for t in self.tracks]
         if len(slugs) != len(set(slugs)):
             raise ValueError(f"two tracks share a slug: {slugs}")
+        if clash := set(self.moved) & set(slugs):
+            raise ValueError(f"moved {sorted(clash)} are still tracks: an address cannot be both")
         for t in self.tracks:
             if t.level and t.level not in self.stories.levels:
                 raise ValueError(f"track '{t.slug}' starts at {t.level}, which the edition does not offer")

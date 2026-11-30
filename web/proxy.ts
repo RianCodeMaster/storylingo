@@ -36,6 +36,7 @@ function guessed(url: URL): NextResponse {
  *   they want to learn. Its language depends on the browser, so no cache may share it between visitors.
  * - /nl/story/123 (old links) becomes /duits/story/123.
  * - /v/<code>: a short address shown in a video, see videoCode().
+ * - an address an edition has moved (`moved` in content/editions, e.g. a removed track): on to where it lives now.
  * - any page of an edition: that edition is remembered as the visitor's last (EDITION_COOKIE).
  */
 export function proxy(request: NextRequest) {
@@ -53,6 +54,11 @@ export function proxy(request: NextRequest) {
     return response;
   }
   if (open(first)) {
+    const moved = EDITIONS[first].moved?.[rest.join("/")];
+    if (moved) {
+      request.nextUrl.pathname = `/${first}/${moved}`;
+      return NextResponse.redirect(request.nextUrl, 308);
+    }
     if (request.cookies.get(EDITION_COOKIE)?.value === first) return;
     const response = NextResponse.next();
     response.cookies.set(EDITION_COOKIE, first, {
@@ -76,7 +82,8 @@ const PLATFORM_SUFFIX = /-(tt|yt|fb|ig)$/;
 /** One line of lib/video-codes.json: which edition (and track) the video is for, and what it showed. */
 interface VideoGoal {
   edition: string; // the edition the video was made for (almanya, duits, spaans, …)
-  track?: string; // a way into that edition, such as "b1-examen"
+  track?: string; // a way into that edition, such as "werken"
+  page?: string; // a page of that edition to open instead of its start, such as "exam/dtz"
   story?: string; // a story video: that story's slug
   start?: string; // "phrases": a phrase video
   topic?: string; // with start phrases: the topic it was about (health, work, …)
@@ -96,7 +103,8 @@ function videoCode(request: NextRequest, code: string | undefined) {
   const goals = VIDEO_GOALS as Record<string, VideoGoal>;
   const goal: Partial<VideoGoal> = (valid && (goals[clean] ?? goals[clean.replace(PLATFORM_SUFFIX, "")])) || {};
   const edition = open(goal.edition) ? goal.edition : guessEdition(request);
-  url.pathname = goal.track && goal.edition === edition ? `/${edition}/${goal.track}` : `/${edition}`;
+  const inside = goal.edition === edition ? (goal.page ?? goal.track) : undefined;
+  url.pathname = inside ? `/${edition}/${inside}` : `/${edition}`;
   if (valid) {
     url.searchParams.set("utm_source", "video");
     url.searchParams.set("utm_campaign", clean);
