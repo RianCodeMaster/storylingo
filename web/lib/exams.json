@@ -963,6 +963,266 @@
             ]
           }
         ]
+      },
+      {
+        "key": "schreiben",
+        "kind": "letter",
+        "timing": {
+          "minutes": 30
+        },
+        "words": 70,
+        "linkers": [
+          "weil",
+          "denn",
+          "deshalb",
+          "dass",
+          "wenn",
+          "obwohl",
+          "trotzdem",
+          "damit",
+          "aber"
+        ],
+        "keys": [
+          "ä",
+          "ö",
+          "ü",
+          "ß",
+          "Ä",
+          "Ö",
+          "Ü"
+        ],
+        "openings": [
+          "Sehr geehrte",
+          "Sehr geehrter",
+          "Liebe",
+          "Lieber",
+          "Hallo"
+        ],
+        "closings": [
+          "Mit freundlichen Grüßen",
+          "Viele Grüße",
+          "Liebe Grüße",
+          "Herzliche Grüße"
+        ],
+        "informal": [
+          "du",
+          "dir",
+          "dich",
+          "dein",
+          "deine",
+          "deinen",
+          "deinem",
+          "deiner"
+        ],
+        "functions": [
+          "open",
+          "reason",
+          "request",
+          "close"
+        ],
+        "phrases": [
+          {
+            "key": "open1",
+            "step": "open",
+            "text": "Sehr geehrte Frau … / Sehr geehrter Herr …"
+          },
+          {
+            "key": "open2",
+            "step": "open",
+            "text": "Liebe … / Lieber … / Hallo …"
+          },
+          {
+            "key": "reason1",
+            "step": "reason",
+            "text": "Ich schreibe Ihnen, weil …"
+          },
+          {
+            "key": "reason2",
+            "step": "reason",
+            "text": "Leider kann ich nicht …, weil …"
+          },
+          {
+            "key": "reason3",
+            "step": "reason",
+            "text": "Vielen Dank für …"
+          },
+          {
+            "key": "request1",
+            "step": "request",
+            "text": "Könnten Sie bitte …?"
+          },
+          {
+            "key": "request2",
+            "step": "request",
+            "text": "Ich möchte Sie bitten, …"
+          },
+          {
+            "key": "request3",
+            "step": "request",
+            "text": "Wir könnten … / Hast du … Zeit?"
+          },
+          {
+            "key": "close1",
+            "step": "close",
+            "text": "Ich freue mich auf Ihre Antwort. / Vielen Dank im Voraus."
+          },
+          {
+            "key": "close2",
+            "step": "close",
+            "text": "Mit freundlichen Grüßen / Viele Grüße"
+          }
+        ],
+        "tasks": [
+          {
+            "key": "birthday",
+            "register": "informal",
+            "situation": "Ihre Freundin Sara hat Sie zu ihrer Geburtstagsfeier am Samstag eingeladen. Sie können aber nicht kommen. Schreiben Sie Sara eine E-Mail.",
+            "points": [
+              "Dank für die Einladung",
+              "Grund, warum Sie nicht kommen können",
+              "Glückwünsche",
+              "Vorschlag für ein Treffen"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Liebe Sara,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "vielen Dank für deine Einladung zu deiner Geburtstagsfeier. Ich habe mich sehr gefreut."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Leider kann ich am Samstag nicht kommen, weil meine Schwester an diesem Tag heiratet."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Ich wünsche dir alles Gute zum Geburtstag und viel Spaß bei der Feier!"
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Hast du nächste Woche Zeit? Wir könnten zusammen ins Café gehen, dann bringe ich dir auch dein Geschenk mit."
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Viele Grüße"
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Amina"
+              }
+            ]
+          },
+          {
+            "key": "heating",
+            "register": "formal",
+            "situation": "In Ihrer Wohnung funktioniert die Heizung nicht. Schreiben Sie eine E-Mail an Ihren Vermieter, Herrn Weber.",
+            "points": [
+              "Grund für Ihr Schreiben",
+              "Seit wann gibt es das Problem?",
+              "Warum ist es dringend?",
+              "Wann sind Sie zu Hause?"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Sehr geehrter Herr Weber,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "ich schreibe Ihnen, weil die Heizung in meiner Wohnung nicht funktioniert."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Seit Montag bleiben alle Heizkörper kalt."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Das ist dringend, denn es ist sehr kalt in der Wohnung und meine kleine Tochter ist schon erkältet."
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Könnten Sie bitte schnell einen Handwerker schicken? Ich bin jeden Tag ab 14 Uhr zu Hause."
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Vielen Dank im Voraus."
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Mit freundlichen Grüßen"
+              },
+              {
+                "key": "l8",
+                "point": 0,
+                "text": "Ahmad Hassan"
+              }
+            ]
+          },
+          {
+            "key": "school",
+            "register": "formal",
+            "situation": "Ihr Sohn Yusuf ist krank und kann diese Woche nicht in die Schule gehen. Schreiben Sie eine E-Mail an seine Klassenlehrerin, Frau Schneider.",
+            "points": [
+              "Grund für Ihr Schreiben",
+              "Wie lange fehlt Ihr Sohn?",
+              "Hausaufgaben",
+              "Bitte um ein Gespräch"
+            ],
+            "letter": [
+              {
+                "key": "l1",
+                "point": 0,
+                "text": "Sehr geehrte Frau Schneider,"
+              },
+              {
+                "key": "l2",
+                "point": 1,
+                "text": "leider muss ich Ihnen mitteilen, dass mein Sohn Yusuf krank ist. Er hat hohes Fieber."
+              },
+              {
+                "key": "l3",
+                "point": 2,
+                "text": "Der Arzt sagt, dass er bis Freitag zu Hause bleiben muss."
+              },
+              {
+                "key": "l4",
+                "point": 3,
+                "text": "Können Sie mir bitte schreiben, welche Hausaufgaben er machen soll? Dann kann er zu Hause lernen."
+              },
+              {
+                "key": "l5",
+                "point": 4,
+                "text": "Außerdem möchte ich gern mit Ihnen über seine Noten sprechen. Wann hätten Sie nächste Woche Zeit für ein Gespräch?"
+              },
+              {
+                "key": "l6",
+                "point": 0,
+                "text": "Mit freundlichen Grüßen"
+              },
+              {
+                "key": "l7",
+                "point": 0,
+                "text": "Leila Haddad"
+              }
+            ]
+          }
+        ]
       }
     ],
     "texts": {
@@ -1389,6 +1649,99 @@
                     "partner": "هل يمكنك في النهاية أن تلخّص ما خططنا له؟",
                     "answer": "إذن، نسافر يوم الأحد بالقطار إلى البحيرة. إذا أمطرت نذهب إلى المتحف. كل واحد يحضر طعامًا، والتكلفة عشرة يورو على الأكثر."
                   }
+                }
+              }
+            }
+          },
+          "schreiben": {
+            "title": "الكتابة: رسالة إلكترونية قصيرة",
+            "intro": "في الامتحان تكتب في حوالي 30 دقيقة رسالة إلكترونية قصيرة، رسمية أو شخصية. في الورقة أربع نقاط، ويجب أن تكتب عنها كلها. لمستوى B1 يهمّ أيضًا الشكل الصحيح (التحية والختام وSie أو du)، وأن تربط جملك بكلمات مثل weil وdenn وdeshalb.",
+            "toolbox": "لبنات رسالتك",
+            "sheet": "المهمة",
+            "tips": [
+              "بعد التحية تأتي فاصلة، والسطر التالي يبدأ بحرف صغير.",
+              "في الرسالة الرسمية تكتب Sie وIhnen وIhr دائمًا بحرف كبير. وفي الرسالة الشخصية تكتب du وdir وdein.",
+              "اكتب عن النقاط بترتيب الورقة، كل نقطة في جملة أو جملتين."
+            ],
+            "register": {
+              "formal": "رسمية (Sie)",
+              "informal": "شخصية (du)"
+            },
+            "functions": {
+              "open": "التحية",
+              "reason": "سبب الكتابة",
+              "request": "الطلب أو الاقتراح",
+              "close": "الختام"
+            },
+            "phrases": {
+              "open1": "السيدة … المحترمة / السيد … المحترم (رسمي)",
+              "open2": "عزيزتي … / عزيزي … / مرحبًا … (شخصي)",
+              "reason1": "أكتب لك لأن …",
+              "reason2": "للأسف لا أستطيع …، لأن …",
+              "reason3": "شكرًا جزيلًا على …",
+              "request1": "هل يمكنك من فضلك …؟",
+              "request2": "أودّ أن أطلب منك أن …",
+              "request3": "يمكننا أن … / هل عندك وقت …؟",
+              "close1": "أنتظر ردّك. / شكرًا مقدّمًا.",
+              "close2": "مع أطيب التحيات (رسمي) / تحياتي (شخصي)"
+            },
+            "tasks": {
+              "birthday": {
+                "title": "الاعتذار عن حفلة عيد ميلاد",
+                "situation": "صديقتك سارة دعتك إلى حفلة عيد ميلادها يوم السبت. لكنك لا تستطيع الحضور. اكتب لسارة رسالة إلكترونية.",
+                "points": [
+                  "الشكر على الدعوة",
+                  "سبب عدم الحضور",
+                  "التهنئة",
+                  "اقتراح للقاء"
+                ],
+                "letter": {
+                  "l1": "عزيزتي سارة،",
+                  "l2": "شكرًا جزيلًا على دعوتك إلى حفلة عيد ميلادك. فرحت بها كثيرًا.",
+                  "l3": "للأسف لا أستطيع الحضور يوم السبت، لأن أختي تتزوج في ذلك اليوم.",
+                  "l4": "أتمنى لك عيد ميلاد سعيدًا ووقتًا ممتعًا في الحفلة!",
+                  "l5": "هل عندك وقت الأسبوع القادم؟ يمكننا أن نذهب معًا إلى مقهى، وعندها أحضر لك هديتك أيضًا.",
+                  "l6": "تحياتي",
+                  "l7": "أمينة"
+                }
+              },
+              "heating": {
+                "title": "التدفئة معطّلة",
+                "situation": "التدفئة في شقتك لا تعمل. اكتب رسالة إلكترونية إلى مالك الشقة، السيد فيبر.",
+                "points": [
+                  "سبب الكتابة",
+                  "منذ متى توجد المشكلة؟",
+                  "لماذا الأمر مستعجل؟",
+                  "متى تكون في البيت؟"
+                ],
+                "letter": {
+                  "l1": "السيد فيبر المحترم،",
+                  "l2": "أكتب لك لأن التدفئة في شقتي لا تعمل.",
+                  "l3": "منذ يوم الاثنين كل المدافئ باردة.",
+                  "l4": "الأمر مستعجل، لأن الشقة باردة جدًا وابنتي الصغيرة مصابة بالزكام.",
+                  "l5": "هل يمكنك من فضلك أن ترسل فنيًا بسرعة؟ أنا في البيت كل يوم من الساعة الثانية ظهرًا.",
+                  "l6": "شكرًا مقدّمًا.",
+                  "l7": "مع أطيب التحيات",
+                  "l8": "أحمد حسن"
+                }
+              },
+              "school": {
+                "title": "طفلك مريض",
+                "situation": "ابنك يوسف مريض ولا يستطيع الذهاب إلى المدرسة هذا الأسبوع. اكتب رسالة إلكترونية إلى معلّمة صفّه، السيدة شنايدر.",
+                "points": [
+                  "سبب الكتابة",
+                  "كم يومًا سيغيب ابنك؟",
+                  "الواجبات",
+                  "طلب موعد للحديث"
+                ],
+                "letter": {
+                  "l1": "السيدة شنايدر المحترمة،",
+                  "l2": "للأسف يجب أن أخبرك أن ابني يوسف مريض. عنده حرارة مرتفعة.",
+                  "l3": "يقول الطبيب إنه يجب أن يبقى في البيت حتى يوم الجمعة.",
+                  "l4": "هل يمكنك من فضلك أن تكتبي لي ما الواجبات التي يجب أن يقوم بها؟ عندها يستطيع أن يتعلم في البيت.",
+                  "l5": "كما أودّ أن أتحدث معك عن علاماته. متى يكون عندك وقت للحديث الأسبوع القادم؟",
+                  "l6": "مع أطيب التحيات",
+                  "l7": "ليلى حداد"
                 }
               }
             }
@@ -1821,6 +2174,99 @@
                 }
               }
             }
+          },
+          "schreiben": {
+            "title": "Writing: a short e-mail",
+            "intro": "In the exam you write a short e-mail, formal or personal, in about 30 minutes. The sheet has four points: all of them must be in it. For B1 the right form also counts (greeting, ending, Sie or du), and linking your sentences with weil, denn or deshalb.",
+            "toolbox": "Your building blocks for an e-mail",
+            "sheet": "The task",
+            "tips": [
+              "After the greeting comes a comma, and the next line starts with a small letter.",
+              "Formally you write Sie, Ihnen and Ihr, always with a capital letter. Personally you write du, dir and dein.",
+              "Answer the points in the order of the sheet, each in a sentence or two."
+            ],
+            "register": {
+              "formal": "Formal (Sie)",
+              "informal": "Personal (du)"
+            },
+            "functions": {
+              "open": "Greeting",
+              "reason": "Why you are writing",
+              "request": "Asking or suggesting",
+              "close": "Ending"
+            },
+            "phrases": {
+              "open1": "Dear Ms … / Dear Mr … (formal)",
+              "open2": "Dear … / Hi … (personal)",
+              "reason1": "I am writing to you because …",
+              "reason2": "Unfortunately I cannot …, because …",
+              "reason3": "Thank you very much for …",
+              "request1": "Could you please …?",
+              "request2": "I would like to ask you to …",
+              "request3": "We could … / Do you have time …?",
+              "close1": "I look forward to your reply. / Thank you in advance.",
+              "close2": "Kind regards (formal) / Best wishes (personal)"
+            },
+            "tasks": {
+              "birthday": {
+                "title": "Saying no to a birthday party",
+                "situation": "Your friend Sara has invited you to her birthday party on Saturday. But you cannot come. Write Sara an e-mail.",
+                "points": [
+                  "Thanks for the invitation",
+                  "Why you cannot come",
+                  "Birthday wishes",
+                  "A suggestion to meet"
+                ],
+                "letter": {
+                  "l1": "Dear Sara,",
+                  "l2": "thank you very much for your invitation to your birthday party. I was very happy about it.",
+                  "l3": "Unfortunately I cannot come on Saturday, because my sister is getting married that day.",
+                  "l4": "I wish you a happy birthday and lots of fun at the party!",
+                  "l5": "Do you have time next week? We could go to a café together, then I will also bring your present.",
+                  "l6": "Best wishes",
+                  "l7": "Amina"
+                }
+              },
+              "heating": {
+                "title": "The heating is broken",
+                "situation": "The heating in your flat is not working. Write an e-mail to your landlord, Mr Weber.",
+                "points": [
+                  "Why you are writing",
+                  "Since when has there been a problem?",
+                  "Why is it urgent?",
+                  "When are you at home?"
+                ],
+                "letter": {
+                  "l1": "Dear Mr Weber,",
+                  "l2": "I am writing to you because the heating in my flat is not working.",
+                  "l3": "Since Monday all the radiators have stayed cold.",
+                  "l4": "It is urgent, because it is very cold in the flat and my little daughter already has a cold.",
+                  "l5": "Could you please send a technician soon? I am at home every day from 2 pm.",
+                  "l6": "Thank you in advance.",
+                  "l7": "Kind regards",
+                  "l8": "Ahmad Hassan"
+                }
+              },
+              "school": {
+                "title": "Your child is ill",
+                "situation": "Your son Yusuf is ill and cannot go to school this week. Write an e-mail to his class teacher, Ms Schneider.",
+                "points": [
+                  "Why you are writing",
+                  "How long will your son be away?",
+                  "Homework",
+                  "Asking for a meeting"
+                ],
+                "letter": {
+                  "l1": "Dear Ms Schneider,",
+                  "l2": "unfortunately I have to let you know that my son Yusuf is ill. He has a high fever.",
+                  "l3": "The doctor says that he has to stay at home until Friday.",
+                  "l4": "Could you please tell me which homework he should do? Then he can study at home.",
+                  "l5": "I would also like to talk to you about his marks. When would you have time for a meeting next week?",
+                  "l6": "Kind regards",
+                  "l7": "Leila Haddad"
+                }
+              }
+            }
           }
         }
       },
@@ -2247,6 +2693,99 @@
                     "partner": "Kun je tot slot nog even samenvatten wat we gepland hebben?",
                     "answer": "Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro."
                   }
+                }
+              }
+            }
+          },
+          "schreiben": {
+            "title": "Schrijven: een korte e-mail",
+            "intro": "In het examen schrijf je in ongeveer 30 minuten een korte e-mail, formeel of persoonlijk. Op het blad staan vier punten: die moeten er allemaal in. Voor B1 telt ook de juiste vorm (aanhef, afsluiting, Sie of du) en dat je zinnen verbindt met weil, denn of deshalb.",
+            "toolbox": "Je bouwstenen voor een e-mail",
+            "sheet": "De opdracht",
+            "tips": [
+              "Na de aanhef komt een komma, en de volgende regel begint met een kleine letter.",
+              "Formeel schrijf je Sie, Ihnen en Ihr, altijd met een hoofdletter. Persoonlijk schrijf je du, dir en dein.",
+              "Behandel de punten in de volgorde van het blad, elk in een eigen zin of twee."
+            ],
+            "register": {
+              "formal": "Formeel (Sie)",
+              "informal": "Persoonlijk (du)"
+            },
+            "functions": {
+              "open": "Aanhef",
+              "reason": "Waarom je schrijft",
+              "request": "Iets vragen of voorstellen",
+              "close": "Afsluiten"
+            },
+            "phrases": {
+              "open1": "Geachte mevrouw … / Geachte heer … (formeel)",
+              "open2": "Lieve … / Hoi … (persoonlijk)",
+              "reason1": "Ik schrijf u, omdat …",
+              "reason2": "Helaas kan ik niet …, omdat …",
+              "reason3": "Hartelijk dank voor …",
+              "request1": "Zou u alstublieft …?",
+              "request2": "Ik wil u vragen om …",
+              "request3": "We zouden … kunnen / Heb jij … tijd?",
+              "close1": "Ik kijk uit naar uw antwoord. / Alvast hartelijk dank.",
+              "close2": "Met vriendelijke groet (formeel) / Groetjes (persoonlijk)"
+            },
+            "tasks": {
+              "birthday": {
+                "title": "Afzeggen voor een verjaardag",
+                "situation": "Je vriendin Sara heeft je uitgenodigd voor haar verjaardagsfeest op zaterdag. Maar je kunt niet komen. Schrijf Sara een e-mail.",
+                "points": [
+                  "Bedanken voor de uitnodiging",
+                  "Waarom je niet kunt komen",
+                  "Feliciteren",
+                  "Een voorstel om af te spreken"
+                ],
+                "letter": {
+                  "l1": "Lieve Sara,",
+                  "l2": "hartelijk dank voor je uitnodiging voor je verjaardagsfeest. Ik was er heel blij mee.",
+                  "l3": "Helaas kan ik zaterdag niet komen, omdat mijn zus die dag trouwt.",
+                  "l4": "Ik wens je een fijne verjaardag en veel plezier op het feest!",
+                  "l5": "Heb je volgende week tijd? We zouden samen naar een café kunnen gaan, dan neem ik ook je cadeau mee.",
+                  "l6": "Groetjes",
+                  "l7": "Amina"
+                }
+              },
+              "heating": {
+                "title": "De verwarming is kapot",
+                "situation": "In je woning werkt de verwarming niet. Schrijf een e-mail aan je verhuurder, meneer Weber.",
+                "points": [
+                  "Waarom je schrijft",
+                  "Sinds wanneer is er een probleem?",
+                  "Waarom is het dringend?",
+                  "Wanneer ben je thuis?"
+                ],
+                "letter": {
+                  "l1": "Geachte heer Weber,",
+                  "l2": "ik schrijf u, omdat de verwarming in mijn woning niet werkt.",
+                  "l3": "Sinds maandag blijven alle radiatoren koud.",
+                  "l4": "Het is dringend, want het is erg koud in de woning en mijn dochtertje is al verkouden.",
+                  "l5": "Zou u alstublieft snel een monteur kunnen sturen? Ik ben elke dag vanaf 14 uur thuis.",
+                  "l6": "Alvast hartelijk dank.",
+                  "l7": "Met vriendelijke groet",
+                  "l8": "Ahmad Hassan"
+                }
+              },
+              "school": {
+                "title": "Je kind is ziek",
+                "situation": "Je zoon Yusuf is ziek en kan deze week niet naar school. Schrijf een e-mail aan zijn juf, mevrouw Schneider.",
+                "points": [
+                  "Waarom je schrijft",
+                  "Hoe lang is je zoon afwezig?",
+                  "Huiswerk",
+                  "Vragen om een gesprek"
+                ],
+                "letter": {
+                  "l1": "Geachte mevrouw Schneider,",
+                  "l2": "helaas moet ik u laten weten dat mijn zoon Yusuf ziek is. Hij heeft hoge koorts.",
+                  "l3": "De dokter zegt dat hij tot vrijdag thuis moet blijven.",
+                  "l4": "Kunt u mij alstublieft laten weten welk huiswerk hij moet maken? Dan kan hij thuis leren.",
+                  "l5": "Verder wil ik graag met u over zijn cijfers praten. Wanneer heeft u volgende week tijd voor een gesprek?",
+                  "l6": "Met vriendelijke groet",
+                  "l7": "Leila Haddad"
                 }
               }
             }

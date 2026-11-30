@@ -69,7 +69,29 @@ export interface PlanPart {
   phrases: { key: string; step: string; text: string }[]; // step: the function the phrase belongs to
   tasks: PlanTask[];
 }
-export type Part = SelfIntroPart | PhotoPart | PlanPart;
+/** A writing task (DTZ Schreiben): the sheet, and a model letter whose lines say which point (1–4; 0: frame) they answer. */
+export interface LetterTask {
+  key: string;
+  register: "formal" | "informal";
+  situation: string;
+  points: string[];
+  letter: { key: string; point: number; text: string }[];
+}
+export interface LetterPart {
+  key: string;
+  kind: "letter";
+  timing: { minutes: number };
+  words: number; // a guideline for the length
+  linkers: string[];
+  keys: string[]; // letters to type with buttons (ä, ö …)
+  openings: string[];
+  closings: string[];
+  informal: string[]; // words a formal letter must not use
+  functions: string[];
+  phrases: { key: string; step: string; text: string }[];
+  tasks: LetterTask[];
+}
+export type Part = SelfIntroPart | PhotoPart | PlanPart | LetterPart;
 
 export interface SelfIntroTexts {
   title: string;
@@ -106,7 +128,38 @@ export interface PlanTexts {
     { title: string; situation: string; points: string[]; turns: Record<string, { partner: string; answer: string }> }
   >;
 }
-export type PartTexts = SelfIntroTexts | PhotoTexts | PlanTexts;
+export interface LetterTexts {
+  title: string;
+  intro: string;
+  toolbox: string;
+  sheet: string;
+  tips: string[];
+  register: Record<string, string>;
+  functions: Record<string, string>;
+  phrases: Record<string, string>;
+  tasks: Record<string, { title: string; situation: string; points: string[]; letter: Record<string, string> }>;
+}
+export type PartTexts = SelfIntroTexts | PhotoTexts | PlanTexts | LetterTexts;
+
+/** The words of a text, lower case, for the letter checks. */
+const tokens = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/**
+ * What a computer can check in a learner's letter: a greeting at the start, an ending, the length, no du in a formal
+ * letter, and which linkers (weil, denn …) it uses. Whether the four points are answered the learner checks.
+ */
+export function checkLetter(part: LetterPart, task: LetterTask, text: string) {
+  const first = text.trim().split(/\r?\n/)[0]?.trim().toLowerCase() ?? "";
+  const lower = text.toLowerCase();
+  const words = tokens(text);
+  return {
+    opening: part.openings.some((o) => first.startsWith(o.toLowerCase())),
+    closing: part.closings.some((c) => lower.includes(c.toLowerCase())),
+    words: words.length,
+    informal: task.register === "formal" ? part.informal.filter((w) => words.includes(w.toLowerCase())) : [],
+    linkers: part.linkers.filter((l) => words.includes(l.toLowerCase())),
+  };
+}
 export interface ExamTexts {
   name: string;
   intro: string;
@@ -187,6 +240,23 @@ export function compose(exam: Exam, part: SelfIntroPart, base: string, answers: 
 
 /** Where a photo part's picture is served (made by `py exams.py pictures` into web/public/exams/). */
 export const photoUrl = (exam: Exam, topic: Topic) => `/exams/${exam.id}/${topic.key}.webp`;
+
+// A letter being written stays on this device too (per exam, part and task), so leaving the page loses nothing.
+const draftKey = (exam: string, part: string, task: string) => `qissio.exam.${exam}.${part}.${task}`;
+
+export function loadDraft(exam: string, part: string, task: string): string {
+  try {
+    return localStorage.getItem(draftKey(exam, part, task)) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveDraft(exam: string, part: string, task: string, text: string) {
+  try {
+    localStorage.setItem(draftKey(exam, part, task), text);
+  } catch {}
+}
 
 // The answers stay on this device only (they are personal: name, family, birthplace), per exam and part.
 const storeKey = (exam: string, part: string) => `qissio.exam.${exam}.${part}`;

@@ -260,3 +260,72 @@ parts:
           t7:
             partner: Can you finally sum up what we have planned?
             answer: So, we go by train to the lake on Sunday. If it rains, we go to the museum. Everyone brings food, and it costs ten euros at most.
+  schreiben:
+    title: "Writing: a short e-mail"
+    intro: >-
+      In the exam you write a short e-mail, formal or personal, in about 30 minutes. The sheet has four points: all
+      of them must be in it. For B1 the right form also counts (greeting, ending, Sie or du), and linking your
+      sentences with weil, denn or deshalb.
+    toolbox: Your building blocks for an e-mail
+    sheet: The task
+    tips:
+      - After the greeting comes a comma, and the next line starts with a small letter.
+      - Formally you write Sie, Ihnen and Ihr, always with a capital letter. Personally you write du, dir and dein.
+      - Answer the points in the order of the sheet, each in a sentence or two.
+    register:
+      formal: Formal (Sie)
+      informal: Personal (du)
+    functions:
+      open: Greeting
+      reason: Why you are writing
+      request: Asking or suggesting
+      close: Ending
+    phrases:
+      open1: Dear Ms … / Dear Mr … (formal)
+      open2: Dear … / Hi … (personal)
+      reason1: I am writing to you because …
+      reason2: Unfortunately I cannot …, because …
+      reason3: Thank you very much for …
+      request1: Could you please …?
+      request2: I would like to ask you to …
+      request3: We could … / Do you have time …?
+      close1: I look forward to your reply. / Thank you in advance.
+      close2: Kind regards (formal) / Best wishes (personal)
+    tasks:
+      birthday:
+        title: Saying no to a birthday party
+        situation: Your friend Sara has invited you to her birthday party on Saturday. But you cannot come. Write Sara an e-mail.
+        points: ["Thanks for the invitation", "Why you cannot come", "Birthday wishes", "A suggestion to meet"]
+        letter:
+          l1: Dear Sara,
+          l2: thank you very much for your invitation to your birthday party. I was very happy about it.
+          l3: Unfortunately I cannot come on Saturday, because my sister is getting married that day.
+          l4: I wish you a happy birthday and lots of fun at the party!
+          l5: Do you have time next week? We could go to a café together, then I will also bring your present.
+          l6: Best wishes
+          l7: Amina
+      heating:
+        title: The heating is broken
+        situation: The heating in your flat is not working. Write an e-mail to your landlord, Mr Weber.
+        points: ["Why you are writing", "Since when has there been a problem?", "Why is it urgent?", "When are you at home?"]
+        letter:
+          l1: Dear Mr Weber,
+          l2: I am writing to you because the heating in my flat is not working.
+          l3: Since Monday all the radiators have stayed cold.
+          l4: It is urgent, because it is very cold in the flat and my little daughter already has a cold.
+          l5: Could you please send a technician soon? I am at home every day from 2 pm.
+          l6: Thank you in advance.
+          l7: Kind regards
+          l8: Ahmad Hassan
+      school:
+        title: Your child is ill
+        situation: Your son Yusuf is ill and cannot go to school this week. Write an e-mail to his class teacher, Ms Schneider.
+        points: ["Why you are writing", "How long will your son be away?", "Homework", "Asking for a meeting"]
+        letter:
+          l1: Dear Ms Schneider,
+          l2: unfortunately I have to let you know that my son Yusuf is ill. He has a high fever.
+          l3: The doctor says that he has to stay at home until Friday.
+          l4: Could you please tell me which homework he should do? Then he can study at home.
+          l5: I would also like to talk to you about his marks. When would you have time for a meeting next week?
+          l6: Kind regards
+          l7: Leila Haddad

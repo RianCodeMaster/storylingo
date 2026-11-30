@@ -15,6 +15,9 @@ Part kinds (each has its own screen in the app):
   plan         plan something together (DTZ Sprechen Teil 3): phrases per function (propose, agree, disagree …) and
                per task a sheet (situation, points) and turns: what the partner says (the app plays the partner,
                written to fit whatever the learner proposes) and a model answer. The turns are the model conversation.
+  letter       write a short e-mail (DTZ Schreiben): building blocks per function and per task a sheet (situation,
+               four points) and a model letter whose lines say which point they answer. Exam mode checks what a
+               computer can (greeting, ending, length, Sie/du, linkers); the learner checks the points.
 """
 import json
 import re
@@ -170,7 +173,50 @@ class Plan(BaseModel):
         return self
 
 
-Part = Annotated[Union[SelfIntro, Photo, Plan], Alias(discriminator="kind")]
+class LetterLine(BaseModel):
+    key: str
+    point: int  # which point of the sheet it answers (0: greeting, ending, name)
+    text: str
+
+
+class LetterTask(BaseModel):
+    key: str
+    register_: Literal["formal", "informal"] = Alias(alias="register")  # (register is a pydantic name)
+    situation: str
+    points: list[str]
+    letter: list[LetterLine]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        answered = {line.point for line in self.letter}
+        for line in self.letter:
+            if not 0 <= line.point <= len(self.points):
+                raise ValueError(f"{self.key}/{line.key}: point {line.point} is not on the sheet")
+        if missing := set(range(1, len(self.points) + 1)) - answered:
+            raise ValueError(f"{self.key}: the model letter does not answer point(s) {sorted(missing)}")
+        return self
+
+
+class LetterTiming(BaseModel):
+    minutes: int
+
+
+class Letter(BaseModel):
+    key: str
+    kind: Literal["letter"]
+    timing: LetterTiming
+    words: int  # a guideline for the length
+    linkers: list[str] = []
+    keys: list[str] = []  # letters to type with buttons (ä, ö …)
+    openings: list[str]
+    closings: list[str]
+    informal: list[str] = []  # words a formal letter must not use (du, dir …)
+    functions: list[str]
+    phrases: list[Phrase] = []
+    tasks: list[LetterTask]
+
+
+Part = Annotated[Union[SelfIntro, Photo, Plan, Letter], Alias(discriminator="kind")]
 
 
 class Exam(BaseModel):
@@ -224,8 +270,10 @@ def gaps(exam: Exam, base: str) -> list[str]:
             problems += _self_intro_gaps(part, p, where, fix)
         elif isinstance(part, Photo):
             problems += _photo_gaps(part, p, where, fix)
-        else:
+        elif isinstance(part, Plan):
             problems += _plan_gaps(part, p, where, fix)
+        else:
+            problems += _letter_gaps(part, p, where, fix)
     return problems
 
 
@@ -280,6 +328,24 @@ def _plan_gaps(part: Plan, p: dict, where: str, fix: str) -> list[str]:
         turns = tt.get("turns") or {}
         problems += [f"{at}: no meaning for turn {t.key} {fix}" for t in task.turns
                      if not ((turns.get(t.key) or {}).get("partner") and (turns.get(t.key) or {}).get("answer"))]
+    return problems
+
+
+def _letter_gaps(part: Letter, p: dict, where: str, fix: str) -> list[str]:
+    problems = [f"{where}: missing {k} {fix}" for k in ("title", "intro", "toolbox", "sheet", "tips") if not p.get(k)]
+    register = p.get("register") or {}
+    problems += [f"{where}: no name for register {r} {fix}" for r in ("formal", "informal") if not register.get(r)]
+    functions, phrases = p.get("functions") or {}, p.get("phrases") or {}
+    problems += [f"{where}: no name for function {f} {fix}" for f in part.functions if not functions.get(f)]
+    problems += [f"{where}: no meaning for phrase {ph.key} {fix}" for ph in part.phrases if not phrases.get(ph.key)]
+    for task in part.tasks:
+        tt = (p.get("tasks") or {}).get(task.key) or {}
+        at = f"{where} {task.key}"
+        problems += [f"{at}: missing {k} {fix}" for k in ("title", "situation") if not tt.get(k)]
+        if len(tt.get("points") or []) != len(task.points):
+            problems.append(f"{at}: points need one meaning each, in the same order {fix}")
+        lines = tt.get("letter") or {}
+        problems += [f"{at}: no meaning for line {line.key} {fix}" for line in task.letter if not lines.get(line.key)]
     return problems
 
 

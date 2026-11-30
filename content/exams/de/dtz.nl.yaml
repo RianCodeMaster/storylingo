@@ -260,3 +260,72 @@ parts:
           t7:
             partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
             answer: Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro.
+  schreiben:
+    title: "Schrijven: een korte e-mail"
+    intro: >-
+      In het examen schrijf je in ongeveer 30 minuten een korte e-mail, formeel of persoonlijk. Op het blad staan
+      vier punten: die moeten er allemaal in. Voor B1 telt ook de juiste vorm (aanhef, afsluiting, Sie of du) en dat
+      je zinnen verbindt met weil, denn of deshalb.
+    toolbox: Je bouwstenen voor een e-mail
+    sheet: De opdracht
+    tips:
+      - Na de aanhef komt een komma, en de volgende regel begint met een kleine letter.
+      - Formeel schrijf je Sie, Ihnen en Ihr, altijd met een hoofdletter. Persoonlijk schrijf je du, dir en dein.
+      - Behandel de punten in de volgorde van het blad, elk in een eigen zin of twee.
+    register:
+      formal: Formeel (Sie)
+      informal: Persoonlijk (du)
+    functions:
+      open: Aanhef
+      reason: Waarom je schrijft
+      request: Iets vragen of voorstellen
+      close: Afsluiten
+    phrases:
+      open1: Geachte mevrouw … / Geachte heer … (formeel)
+      open2: Lieve … / Hoi … (persoonlijk)
+      reason1: Ik schrijf u, omdat …
+      reason2: Helaas kan ik niet …, omdat …
+      reason3: Hartelijk dank voor …
+      request1: Zou u alstublieft …?
+      request2: Ik wil u vragen om …
+      request3: We zouden … kunnen / Heb jij … tijd?
+      close1: Ik kijk uit naar uw antwoord. / Alvast hartelijk dank.
+      close2: Met vriendelijke groet (formeel) / Groetjes (persoonlijk)
+    tasks:
+      birthday:
+        title: Afzeggen voor een verjaardag
+        situation: Je vriendin Sara heeft je uitgenodigd voor haar verjaardagsfeest op zaterdag. Maar je kunt niet komen. Schrijf Sara een e-mail.
+        points: ["Bedanken voor de uitnodiging", "Waarom je niet kunt komen", "Feliciteren", "Een voorstel om af te spreken"]
+        letter:
+          l1: Lieve Sara,
+          l2: hartelijk dank voor je uitnodiging voor je verjaardagsfeest. Ik was er heel blij mee.
+          l3: Helaas kan ik zaterdag niet komen, omdat mijn zus die dag trouwt.
+          l4: Ik wens je een fijne verjaardag en veel plezier op het feest!
+          l5: Heb je volgende week tijd? We zouden samen naar een café kunnen gaan, dan neem ik ook je cadeau mee.
+          l6: Groetjes
+          l7: Amina
+      heating:
+        title: De verwarming is kapot
+        situation: In je woning werkt de verwarming niet. Schrijf een e-mail aan je verhuurder, meneer Weber.
+        points: ["Waarom je schrijft", "Sinds wanneer is er een probleem?", "Waarom is het dringend?", "Wanneer ben je thuis?"]
+        letter:
+          l1: Geachte heer Weber,
+          l2: ik schrijf u, omdat de verwarming in mijn woning niet werkt.
+          l3: Sinds maandag blijven alle radiatoren koud.
+          l4: Het is dringend, want het is erg koud in de woning en mijn dochtertje is al verkouden.
+          l5: Zou u alstublieft snel een monteur kunnen sturen? Ik ben elke dag vanaf 14 uur thuis.
+          l6: Alvast hartelijk dank.
+          l7: Met vriendelijke groet
+          l8: Ahmad Hassan
+      school:
+        title: Je kind is ziek
+        situation: Je zoon Yusuf is ziek en kan deze week niet naar school. Schrijf een e-mail aan zijn juf, mevrouw Schneider.
+        points: ["Waarom je schrijft", "Hoe lang is je zoon afwezig?", "Huiswerk", "Vragen om een gesprek"]
+        letter:
+          l1: Geachte mevrouw Schneider,
+          l2: helaas moet ik u laten weten dat mijn zoon Yusuf ziek is. Hij heeft hoge koorts.
+          l3: De dokter zegt dat hij tot vrijdag thuis moet blijven.
+          l4: Kunt u mij alstublieft laten weten welk huiswerk hij moet maken? Dan kan hij thuis leren.
+          l5: Verder wil ik graag met u over zijn cijfers praten. Wanneer heeft u volgende week tijd voor een gesprek?
+          l6: Met vriendelijke groet
+          l7: Leila Haddad

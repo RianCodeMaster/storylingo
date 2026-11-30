@@ -120,7 +120,8 @@ and `storylingo.py check` must end with "complete and in sync"; every problem it
   topic a photo, model answer and examiner questions; photos are `web/public/exams/<exam>/<topic>.webp`, made free
   with the local generator by `.venv/Scripts/python exams.py pictures` (write the model answer to what the photo
   really shows). Kind `plan` (Teil 3): phrases per function and tasks with partner lines + model answers; the app
-  plays the partner. Exam modes share `components/takes.tsx` (recording, clock, B1 words, self-check). Own tasks in the
+  plays the partner. Kind `letter` (Schreiben): building blocks, model letter per point, writing with checks
+  (`lib/exam.ts checkLetter`). Exam modes share `components/takes.tsx` (recording, clock, B1 words, self-check). Own tasks in the
   exam's format, never official texts.
 - **Audio is MP3** (64 kbit/s, `media.mp3`), part of every recording's fingerprint (`fingerprint.AUDIO_FORMAT`).
 - **Levels:** a story's targets must be in `content/curriculum/<lang>.yaml` at its level or below, with the same

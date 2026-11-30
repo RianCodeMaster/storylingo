@@ -120,7 +120,11 @@ betekent dat:
 - **Teil 3 (samen plannen):** 3 opdrachten (afscheidsfeest, verhuizing, uitje). Zinnen per functie (voorstellen, ja,
   nee met reden, vragen, beslissen), het blad op tafel, voorbeeldgesprek met stem en betekenis, eigen zinnen oefenen,
   en een examenstand waarin de app de partner speelt (7 beurten; zijn zinnen passen bij elk voorstel).
-- **Nog te bouwen voor een compleet DTZ:** Teil 1b (vervolgvragen), Schreiben (brief met 4 punten), Hören (4 delen),
+- **Schreiben:** 3 opdrachten (verjaardag afzeggen, verwarming kapot, kind ziek). Bouwstenen per functie + tips,
+  voorbeeldbrief met per zin het punt dat hij beantwoordt, en een schrijfstand met ä/ö/ü/ß-knoppen, klok (30 min),
+  woordenteller en concept op het apparaat. Nakijken: aanhef, groet, lengte, geen du in een formele brief, verbindingswoorden;
+  de vier punten controleert de leerling zelf.
+- **Nog te bouwen voor een compleet DTZ:** Teil 1b (vervolgvragen), Hören (4 delen),
   Lesen (5 delen), proefexamen met tijd, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 
 ## 4. Voorgestelde bouwvolgorde

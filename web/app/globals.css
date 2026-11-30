@@ -1512,3 +1512,46 @@ button.secondary:hover { border-color: var(--primary); }
 .exam-you > p:first-child {
   color: var(--primary);
 }
+
+/* Exam part "write an e-mail" (components/LetterTalk.tsx, LetterExam.tsx). */
+.exam-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.exam-keys button {
+  min-width: 40px;
+  padding: 6px 10px;
+  font-size: 1.05rem;
+}
+.exam-write {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  resize: vertical;
+}
+.exam-letter {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.exam-point {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--bg);
+}
+.exam-tips {
+  margin: 4px 0;
+  padding-inline-start: 18px;
+}

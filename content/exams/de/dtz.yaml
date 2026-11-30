@@ -406,3 +406,88 @@ parts:
           - key: t7
             partner: Kannst du zum Schluss noch einmal zusammenfassen, was wir geplant haben?
             answer: Also, wir fahren am Sonntag mit dem Zug an den See. Wenn es regnet, gehen wir ins Museum. Jeder bringt Essen mit, und es kostet höchstens zehn Euro.
+
+  # Schreiben: a short e-mail (formal or personal) that answers the four points of the task sheet, about 30 minutes.
+  # What counts for B1: all four points, the right form (greeting, ending, Sie or du) and sentences that are linked
+  # (weil, denn, deshalb …). The learner learns building blocks per function, reads a model letter whose sentences
+  # show which point they answer, and writes their own in exam mode; the app checks what a computer can check
+  # (greeting, ending, length, Sie/du, linkers) and the learner checks the four points themselves.
+  - key: schreiben
+    kind: letter
+    timing: {minutes: 30}
+    words: 70  # a guideline for the length, not an exam rule
+    linkers: [weil, denn, deshalb, dass, wenn, obwohl, trotzdem, damit, aber]
+    # Letters a learner's keyboard may not have, as buttons above the text field.
+    keys: [ä, ö, ü, ß, Ä, Ö, Ü]
+    # How a letter opens and ends; a formal one must not use du (the informal words).
+    openings: [Sehr geehrte, Sehr geehrter, Liebe, Lieber, Hallo]
+    closings: [Mit freundlichen Grüßen, Viele Grüße, Liebe Grüße, Herzliche Grüße]
+    informal: [du, dir, dich, dein, deine, deinen, deinem, deiner]
+    functions: [open, reason, request, close]
+    phrases:
+      - {key: open1, function: open, text: "Sehr geehrte Frau … / Sehr geehrter Herr …"}
+      - {key: open2, function: open, text: "Liebe … / Lieber … / Hallo …"}
+      - {key: reason1, function: reason, text: "Ich schreibe Ihnen, weil …"}
+      - {key: reason2, function: reason, text: "Leider kann ich nicht …, weil …"}
+      - {key: reason3, function: reason, text: "Vielen Dank für …"}
+      - {key: request1, function: request, text: "Könnten Sie bitte …?"}
+      - {key: request2, function: request, text: "Ich möchte Sie bitten, …"}
+      - {key: request3, function: request, text: "Wir könnten … / Hast du … Zeit?"}
+      - {key: close1, function: close, text: "Ich freue mich auf Ihre Antwort. / Vielen Dank im Voraus."}
+      - {key: close2, function: close, text: "Mit freundlichen Grüßen / Viele Grüße"}
+    tasks:
+      - key: birthday
+        register: informal
+        situation: >-
+          Ihre Freundin Sara hat Sie zu ihrer Geburtstagsfeier am Samstag eingeladen. Sie können aber nicht kommen.
+          Schreiben Sie Sara eine E-Mail.
+        points:
+          - Dank für die Einladung
+          - Grund, warum Sie nicht kommen können
+          - Glückwünsche
+          - Vorschlag für ein Treffen
+        # point: which point of the sheet the sentence answers (0: greeting, ending, name).
+        letter:
+          - {key: l1, point: 0, text: "Liebe Sara,"}
+          - {key: l2, point: 1, text: "vielen Dank für deine Einladung zu deiner Geburtstagsfeier. Ich habe mich sehr gefreut."}
+          - {key: l3, point: 2, text: "Leider kann ich am Samstag nicht kommen, weil meine Schwester an diesem Tag heiratet."}
+          - {key: l4, point: 3, text: "Ich wünsche dir alles Gute zum Geburtstag und viel Spaß bei der Feier!"}
+          - {key: l5, point: 4, text: "Hast du nächste Woche Zeit? Wir könnten zusammen ins Café gehen, dann bringe ich dir auch dein Geschenk mit."}
+          - {key: l6, point: 0, text: "Viele Grüße"}
+          - {key: l7, point: 0, text: "Amina"}
+      - key: heating
+        register: formal
+        situation: >-
+          In Ihrer Wohnung funktioniert die Heizung nicht. Schreiben Sie eine E-Mail an Ihren Vermieter, Herrn Weber.
+        points:
+          - Grund für Ihr Schreiben
+          - Seit wann gibt es das Problem?
+          - Warum ist es dringend?
+          - Wann sind Sie zu Hause?
+        letter:
+          - {key: l1, point: 0, text: "Sehr geehrter Herr Weber,"}
+          - {key: l2, point: 1, text: "ich schreibe Ihnen, weil die Heizung in meiner Wohnung nicht funktioniert."}
+          - {key: l3, point: 2, text: "Seit Montag bleiben alle Heizkörper kalt."}
+          - {key: l4, point: 3, text: "Das ist dringend, denn es ist sehr kalt in der Wohnung und meine kleine Tochter ist schon erkältet."}
+          - {key: l5, point: 4, text: "Könnten Sie bitte schnell einen Handwerker schicken? Ich bin jeden Tag ab 14 Uhr zu Hause."}
+          - {key: l6, point: 0, text: "Vielen Dank im Voraus."}
+          - {key: l7, point: 0, text: "Mit freundlichen Grüßen"}
+          - {key: l8, point: 0, text: "Ahmad Hassan"}
+      - key: school
+        register: formal
+        situation: >-
+          Ihr Sohn Yusuf ist krank und kann diese Woche nicht in die Schule gehen. Schreiben Sie eine E-Mail an seine
+          Klassenlehrerin, Frau Schneider.
+        points:
+          - Grund für Ihr Schreiben
+          - Wie lange fehlt Ihr Sohn?
+          - Hausaufgaben
+          - Bitte um ein Gespräch
+        letter:
+          - {key: l1, point: 0, text: "Sehr geehrte Frau Schneider,"}
+          - {key: l2, point: 1, text: "leider muss ich Ihnen mitteilen, dass mein Sohn Yusuf krank ist. Er hat hohes Fieber."}
+          - {key: l3, point: 2, text: "Der Arzt sagt, dass er bis Freitag zu Hause bleiben muss."}
+          - {key: l4, point: 3, text: "Können Sie mir bitte schreiben, welche Hausaufgaben er machen soll? Dann kann er zu Hause lernen."}
+          - {key: l5, point: 4, text: "Außerdem möchte ich gern mit Ihnen über seine Noten sprechen. Wann hätten Sie nächste Woche Zeit für ein Gespräch?"}
+          - {key: l6, point: 0, text: "Mit freundlichen Grüßen"}
+          - {key: l7, point: 0, text: "Leila Haddad"}
