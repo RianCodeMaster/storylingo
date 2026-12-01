@@ -7,7 +7,9 @@ import {
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { scriptLines, speakScript, stopSpeaking } from "@/lib/speech";
+import HowItWorks from "./HowItWorks";
 import { clock } from "./takes";
+import ActionBar from "./ActionBar";
 
 type Mode = { kind: "list" } | { kind: "section"; section: ReadingSection } | { kind: "mock" };
 
@@ -24,8 +26,8 @@ export function ReadingList({ exam, part }: { exam: Exam; part: ReadingPart }) {
   const sets = setsOf(part);
   return (
     <>
-      <p className="muted">{T.intro}</p>
-      <nav className="tiles">
+      <HowItWorks intro={T.intro} />
+      <nav className="tiles exam-tasks">
         {sets.map((group, i) => (
           <Link key={i} href={examHref(home, exam.id, part.key, `set-${i + 1}`)} className="tile">
             <span className="tile-icon">{part.kind === "listening" ? "🎧" : "📄"}</span>
@@ -156,8 +158,10 @@ function ReadingSet({
             <h3>
               {fill(dict.exam.sectionN, { n: number })}: {S?.title}
             </h3>
-            <p className="story-text" dir="ltr">{section.instruction}</p>
-            <p className="small muted">{S?.instruction}</p>
+            <details className="exam-instruction">
+              <summary className="story-text" dir="ltr">{section.instruction}</summary>
+              <p className="small muted">{S?.instruction}</p>
+            </details>
             {section.texts.map((t) => (
               <div key={t.key}>
                 {listening ? (
@@ -193,17 +197,17 @@ function ReadingSet({
         );
       })}
 
-      {!checked ? (
-        <>
-          {open > 0 && <p className="small muted">{fill(dict.exam.open, { n: open })}</p>}
-          <button className="primary" onClick={() => { setChecked(true); window.scrollTo(0, 0); }}>
-            {dict.exam.checkAnswers} <span className="arrow">→</span>
+      {!checked && open > 0 && <p className="small muted">{fill(dict.exam.open, { n: open })}</p>}
+      <ActionBar>
+        <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.otherSection}</button>
+        {!checked ? (
+          <button type="button" className="primary action-main" onClick={() => { setChecked(true); window.scrollTo(0, 0); }}>
+            {dict.exam.checkAnswers}
           </button>
-        </>
-      ) : (
-        <button className="primary" onClick={again}>🔁 {dict.exam.tryAgain}</button>
-      )}
-      <button onClick={onBack}>← {dict.exam.otherSection}</button>
+        ) : (
+          <button type="button" className="primary action-main" onClick={again}>🔁 {dict.exam.tryAgain}</button>
+        )}
+      </ActionBar>
     </>
   );
 }

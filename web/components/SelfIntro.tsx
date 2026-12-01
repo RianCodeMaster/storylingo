@@ -7,8 +7,11 @@ import {
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak, stopSpeaking } from "@/lib/speech";
+import ActionBar from "./ActionBar";
+import HowItWorks from "./HowItWorks";
 import SelfIntroExam from "./SelfIntroExam";
 import Shadowing from "./Shadowing";
+import Steps from "./Steps";
 
 type Step = "form" | "text" | "practise" | "exam" | "done";
 
@@ -23,7 +26,6 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
   const T = exam.texts[edition.base].parts[part.key] as SelfIntroTexts;
   const [answers, setAnswers] = useState<Answers>({});
   const [step, setStep] = useState<Step>("form");
-  const [tried, setTried] = useState(false); // asked to go on with fields still empty: show which
 
   // Saved answers come from this device only, so they are read after the first render.
   useEffect(() => {
@@ -48,8 +50,7 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
   }
 
   function toText() {
-    setTried(true);
-    if (empty.length) return;
+    if (empty.length) return; // the steps wait on empty required questions, so this is only a safeguard
     saveAnswers(exam.id, part.key, answers);
     setStep("text");
   }
@@ -74,65 +75,71 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
     return <SelfIntroExam exam={exam} part={part} lines={lines} followups={followups} onBack={() => setStep("text")} />;
   }
 
+  // The form as steps (docs/ux.md): one question per screen; Next waits while a required one is empty.
+  if (step === "form") {
+    const fields = part.fields.filter((f) => asked(f, answers));
+    const steps = fields.map((f, i) => (
+      <div key={f.key} className="card exam-form">
+        <FieldInput
+          field={f}
+          label={T.fields[f.key]?.label ?? f.key}
+          help={T.fields[f.key]?.help}
+          names={T.options[f.key] ?? {}}
+          value={answers[f.key]}
+          invalid={false}
+          onChange={(v) => set(f.key, v)}
+        />
+        {i === 0 && <p className="small muted">🔒 {dict.exam.private}</p>}
+      </div>
+    ));
+    return (
+      <>
+        <HowItWorks intro={T.intro}>
+          <p className="small muted">{T.keywords}</p>
+          <p className="exam-keywords" dir="ltr">{part.keywords.join(" · ")}</p>
+        </HowItWorks>
+        <Steps
+          steps={steps}
+          doneLabel={dict.exam.makeText}
+          onDone={toText}
+          canNext={(i) => !fields[i] || fields[i].optional || !empty.includes(fields[i].key)}
+        />
+      </>
+    );
+  }
+
   return (
     <>
-      <p className="muted">{T.intro}</p>
-      {/* The sheet the examiner puts on the table: the learner sees the same keywords in the exam. */}
+      {step === "done" && <p className="card nudge">🎉 {dict.exam.done}</p>}
+      {/* The sheet the examiner puts on the table: the same keywords as in the exam. */}
+      <p className="exam-keywords small" dir="ltr">{part.keywords.join(" · ")}</p>
       <div className="card">
-        <p className="small muted">{T.keywords}</p>
-        <p className="exam-keywords" dir="ltr">
-          {part.keywords.join(" · ")}
-        </p>
+        <strong>{dict.exam.yourText}</strong>
+        {lines.map((l) => (
+          <div key={l.key} className="exam-line">
+            <p className="story-text" dir="ltr">{l.text}</p>
+            <p className="small muted">{l.meaning}</p>
+          </div>
+        ))}
+        <p className="small muted">{fill(dict.exam.minute, { n: lines.length })}</p>
       </div>
-
-      {step === "form" && (
-        <div className="card exam-form">
-          {part.fields.filter((f) => asked(f, answers)).map((f) => (
-            <FieldInput
-              key={f.key}
-              field={f}
-              label={T.fields[f.key]?.label ?? f.key}
-              help={T.fields[f.key]?.help}
-              names={T.options[f.key] ?? {}}
-              value={answers[f.key]}
-              invalid={tried && empty.includes(f.key)}
-              onChange={(v) => set(f.key, v)}
-            />
-          ))}
-          {tried && empty.length > 0 && <p className="small error">{dict.exam.required}</p>}
-          <p className="small muted">🔒 {dict.exam.private}</p>
-          <button className="primary" onClick={toText}>
-            {dict.exam.makeText} <span className="arrow">→</span>
+      <div className="row">
+        <button onClick={() => hearAll()}>🔊 {dict.exam.hearAll}</button>
+        <button onClick={() => setStep("form")}>✏️ {dict.exam.edit}</button>
+      </div>
+      <ActionBar>
+        {/* Once the text comes out fluently: without it, and with the examiner's questions. */}
+        {part.followups.length > 0 && part.timing ? (
+          <button type="button" className="wizard-back" onClick={() => setStep("exam")}>
+            🎓 {dict.exam.examMode}
           </button>
-        </div>
-      )}
-
-      {(step === "text" || step === "done") && (
-        <>
-          {step === "done" && <p className="card nudge">🎉 {dict.exam.done}</p>}
-          <div className="card">
-            <strong>{dict.exam.yourText}</strong>
-            {lines.map((l) => (
-              <div key={l.key} className="exam-line">
-                <p className="story-text" dir="ltr">{l.text}</p>
-                <p className="small muted">{l.meaning}</p>
-              </div>
-            ))}
-            <p className="small muted">{fill(dict.exam.minute, { n: lines.length })}</p>
-          </div>
-          <button className="primary" onClick={() => setStep("practise")}>
-            🎤 {dict.exam.practise} <span className="arrow">→</span>
-          </button>
-          {/* Once the text comes out fluently: without it, and with the examiner's questions. */}
-          {part.followups.length > 0 && part.timing && (
-            <button onClick={() => setStep("exam")}>🎓 {dict.exam.examMode}</button>
-          )}
-          <div className="row">
-            <button onClick={() => hearAll()}>🔊 {dict.exam.hearAll}</button>
-            <button onClick={() => setStep("form")}>✏️ {dict.exam.edit}</button>
-          </div>
-        </>
-      )}
+        ) : (
+          <span />
+        )}
+        <button type="button" className="primary action-main" onClick={() => setStep("practise")}>
+          🎤 {dict.exam.practise}
+        </button>
+      </ActionBar>
     </>
   );
 }

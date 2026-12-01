@@ -534,7 +534,8 @@
     "learnSub": "With meanings, practise sentence by sentence",
     "examModeSub": "Like the exam: no text, against the clock",
     "setTitle": "Set {n}",
-    "frameShort": "Your frame"
+    "frameShort": "Your frame",
+    "howItWorks": "How does this work?"
   },
   "plan": {
     "title": "My study plan",

@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { type Exam, examHref, type LetterPart, type LetterTask, type LetterTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
-import LetterExam, { LetterSheet, ModelLetter } from "./LetterExam";
+import LetterExam, { LetterSheet } from "./LetterExam";
+import HowItWorks from "./HowItWorks";
 import ModeChoice from "./ModeChoice";
+import Steps from "./Steps";
 
 type Step = "start" | "write" | "model";
 
@@ -21,11 +23,8 @@ export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
   const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
   return (
     <>
-      <p className="muted">{T.intro}</p>
-      <details className="card">
-        <summary>
-          <strong>{T.toolbox}</strong>
-        </summary>
+      <HowItWorks intro={T.intro}>
+        <strong>{T.toolbox}</strong>
         {part.functions.map((f) => (
           <div key={f} className="exam-step">
             <p className="small">{T.functions[f]}</p>
@@ -45,9 +44,9 @@ export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
             ))}
           </ul>
         </div>
-      </details>
+      </HowItWorks>
       <h2>{dict.exam.chooseTask}</h2>
-      <nav className="tiles">
+      <nav className="tiles exam-tasks">
         {part.tasks.map((t) => (
           <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
             <span className="tile-icon">✉️</span>
@@ -61,7 +60,7 @@ export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
 }
 
 export function LetterItem({ exam, part, task }: { exam: Exam; part: LetterPart; task: LetterTask }) {
-  const { dict, edition, home } = useI18n();
+  const { dict, edition, home, fill } = useI18n();
   const router = useRouter();
   const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
   const [step, setStep] = useState<Step>("start");
@@ -70,18 +69,40 @@ export function LetterItem({ exam, part, task }: { exam: Exam; part: LetterPart;
   if (step === "write") {
     return <LetterExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={back} />;
   }
+
+  // The model letter in steps (docs/ux.md): one point of the sheet per screen, with the sentences that answer it
+  // (the greeting with the first point, the ending with the last); then writing it yourself.
+  if (step === "model") {
+    const TT = T.tasks[task.key];
+    const firstAnswer = task.letter.findIndex((l) => l.point > 0);
+    const lastAnswer = task.letter.length - 1 - [...task.letter].reverse().findIndex((l) => l.point > 0);
+    const steps = task.points.map((point, i) => {
+      const n = i + 1;
+      const lines = task.letter.filter((l, j) =>
+        l.point === n || (n === 1 && l.point === 0 && j < firstAnswer) || (n === task.points.length && l.point === 0 && j > lastAnswer));
+      return (
+        <div key={n} className="card">
+          <span className="exam-point">{fill(dict.exam.pointN, { n })}</span>
+          <p className="story-text" dir="ltr">{point}</p>
+          <p className="small muted">{TT?.points[i]}</p>
+          <div className="exam-letter-lines">
+            {lines.map((l) => (
+              <div key={l.key} className="exam-line">
+                <p className="story-text" dir="ltr" lang={exam.target}>{l.text}</p>
+                <p className="small muted">{TT?.letter[l.key]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    });
+    return <Steps steps={steps} doneLabel={`✍️ ${dict.exam.write}`} onDone={() => setStep("write")} />;
+  }
+
   return (
     <>
       <LetterSheet texts={T} task={task} />
-      {step === "start" && <ModeChoice onExam={() => setStep("write")} onLearn={() => setStep("model")} />}
-      {step === "model" && (
-        <>
-          <ModelLetter exam={exam} texts={T} task={task} />
-          <button className="primary" onClick={() => setStep("write")}>
-            ✍️ {dict.exam.write} <span className="arrow">→</span>
-          </button>
-        </>
-      )}
+      <ModeChoice onExam={() => setStep("write")} onLearn={() => setStep("model")} />
     </>
   );
 }

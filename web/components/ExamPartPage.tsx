@@ -1,6 +1,6 @@
 "use client";
 
-import { EXAMS, examHref, shortTitle } from "@/lib/exam";
+import { EXAMS, examHref, partName } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { LetterList } from "./LetterTalk";
 import { PhotoList } from "./PhotoTalk";
@@ -20,8 +20,12 @@ export default function ExamPartPage({ examId, partKey }: { examId: string; part
   const texts = exam?.texts[edition.base];
   if (!exam || !part || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
   return (
-    <main>
-      <TopBar title={shortTitle(texts.parts[part.key]?.title, part.key)} back={examHref(home, exam.id)} />
+    <main className="exam-list">
+      <TopBar
+        title={partName(texts, part.key)}
+        back={examHref(home, exam.id)}
+        plan={exam.plan ? `${examHref(home, exam.id)}/plan` : undefined}
+      />
       {part.kind === "self-intro" ? (
         <SelfIntro exam={exam} part={part} />
       ) : part.kind === "photo" ? (

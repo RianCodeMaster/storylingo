@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { speak } from "@/lib/speech";
 import SpeechNote from "./SpeechNote";
 import { Clock, clock, Linkers, SelfCheck, Spoken, type Take, TakeBack, useTakes } from "./takes";
+import ActionBar from "./ActionBar";
 
 type Phase = "ready" | "talk" | "question" | "result";
 
@@ -102,10 +103,10 @@ export default function SelfIntroExam({
             { key: "fluent", label: dict.exam.checkFluent },
           ]}
         />
-        <div className="row">
-          <button className="primary" onClick={() => void start()}>🔁 {dict.exam.tryAgain}</button>
-          <button onClick={onBack}>{dict.exam.yourText}</button>
-        </div>
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.yourText}</button>
+          <button type="button" className="primary action-main" onClick={() => void start()}>🔁 {dict.exam.tryAgain}</button>
+        </ActionBar>
       </>
     );
   }
@@ -140,14 +141,16 @@ export default function SelfIntroExam({
         </div>
       )}
       {phase === "ready" && (
-        <button className="primary" onClick={() => void start()}>
-          {dict.exam.start} <span className="arrow">→</span>
-        </button>
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.yourText}</button>
+          <button type="button" className="primary action-main" onClick={() => void start()}>{dict.exam.start} →</button>
+        </ActionBar>
       )}
       {talking && listening && (
-        <button className="primary" onClick={finish}>
-          ✓ {dict.exam.finished}
-        </button>
+        <ActionBar>
+          <span />
+          <button type="button" className="primary action-main" onClick={finish}>✓ {dict.exam.finished}</button>
+        </ActionBar>
       )}
       {current && part.again && (
         <div className="card">
@@ -156,7 +159,6 @@ export default function SelfIntroExam({
           <p className="story-text" dir="ltr">{part.again}</p>
         </div>
       )}
-      {phase === "ready" && <button onClick={onBack}>{dict.exam.yourText}</button>}
     </>
   );
 }

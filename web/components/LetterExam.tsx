@@ -6,6 +6,7 @@ import {
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { clock, SelfCheck } from "./takes";
+import ActionBar from "./ActionBar";
 
 /**
  * Writing in exam mode (DTZ Schreiben, docs/dtz.md): the sheet, a text field with buttons for ä, ö, ü, ß (not on
@@ -69,11 +70,6 @@ export default function LetterExam({
     const example = (list: string[]) => (task.register === "formal" ? list[0] : list[list.length - 1]);
     return (
       <>
-        <LetterSheet texts={texts} task={task} />
-        <div className="card">
-          <strong>{dict.exam.yourLetter}</strong>
-          <p className="exam-letter" dir="ltr">{text}</p>
-        </div>
         <div className="card">
           <strong>{dict.exam.autoChecks}</strong>
           <Check ok={result.opening} good={dict.exam.hasOpening} bad={fill(dict.exam.noOpening, { example: example(part.openings) })} />
@@ -100,14 +96,15 @@ export default function LetterExam({
           </p>
         </div>
         <SelfCheck items={task.points.map((p, i) => ({ key: String(i), label: `${i + 1}. ${T?.points[i] ?? p}` }))} />
-        <ModelLetter exam={exam} texts={texts} task={task} />
-        <button className="primary" onClick={() => setChecked(false)}>
-          ✍️ {dict.exam.editAgain}
-        </button>
-        <div className="row">
-          <button onClick={onModel}>{dict.exam.showLetter}</button>
-          <button onClick={onBack}>{dict.exam.otherTask}</button>
+        <div className="card">
+          <strong>{dict.exam.yourLetter}</strong>
+          <p className="exam-letter" dir="ltr">{text}</p>
         </div>
+        <ModelLetter exam={exam} texts={texts} task={task} />
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={onModel}>{dict.exam.showLetter}</button>
+          <button type="button" className="primary action-main" onClick={() => setChecked(false)}>✍️ {dict.exam.editAgain}</button>
+        </ActionBar>
       </>
     );
   }
@@ -141,10 +138,12 @@ export default function LetterExam({
           {fill(dict.exam.timeUsed, { time: clock(seconds), total })}
         </span>
       </p>
-      <button className="primary" disabled={!text.trim()} onClick={() => setChecked(true)}>
-        {dict.exam.checkLetter} <span className="arrow">→</span>
-      </button>
-      <button onClick={onBack}>{dict.exam.otherTask}</button>
+      <ActionBar>
+        <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.otherTask}</button>
+        <button type="button" className="primary action-main" disabled={!text.trim()} onClick={() => setChecked(true)}>
+          {dict.exam.checkLetter} →
+        </button>
+      </ActionBar>
     </>
   );
 }

@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { speak } from "@/lib/speech";
 import SpeechNote from "./SpeechNote";
 import { Clock, clock, Linkers, SelfCheck, Spoken, type Take, TakeBack, useTakes } from "./takes";
+import ActionBar from "./ActionBar";
 
 type Phase = "ready" | "talk" | "question" | "result";
 type Question = Topic["questions"][number];
@@ -107,13 +108,10 @@ export default function PhotoExam({
           ]}
         />
 
-        <button className="primary" onClick={onModel}>
-          {dict.exam.showModel} <span className="arrow">→</span>
-        </button>
-        <div className="row">
-          <button onClick={() => void start()}>🔁 {dict.exam.tryAgain}</button>
-          <button onClick={onBack}>{dict.exam.otherPhoto}</button>
-        </div>
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={() => void start()}>🔁 {dict.exam.tryAgain}</button>
+          <button type="button" className="primary action-main" onClick={onModel}>{dict.exam.showModel}</button>
+        </ActionBar>
       </>
     );
   }
@@ -156,14 +154,16 @@ export default function PhotoExam({
       </div>
 
       {phase === "ready" && (
-        <button className="primary" onClick={() => void start()}>
-          {dict.exam.start} <span className="arrow">→</span>
-        </button>
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.otherPhoto}</button>
+          <button type="button" className="primary action-main" onClick={() => void start()}>{dict.exam.start} →</button>
+        </ActionBar>
       )}
       {talking && listening && (
-        <button className="primary" onClick={finish}>
-          ✓ {dict.exam.finished}
-        </button>
+        <ActionBar>
+          <span />
+          <button type="button" className="primary action-main" onClick={finish}>✓ {dict.exam.finished}</button>
+        </ActionBar>
       )}
       {current && (
         <div className="card">
@@ -172,7 +172,6 @@ export default function PhotoExam({
           <p className="story-text" dir="ltr">{part.again}</p>
         </div>
       )}
-      {phase === "ready" && <button onClick={onBack}>{dict.exam.otherPhoto}</button>}
     </>
   );
 }

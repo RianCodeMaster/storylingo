@@ -1,0 +1,47 @@
+# UX van de examentraining: eisen en uitvoerlijst
+
+Aanleiding (1 dec): "De pagina's bevatten te veel. Zoals een normale moderne app: één ding per scherm, doorklikken met
+Verder, handige knoppen om terug te gaan of naar je studieplan." Vooral op een telefoon.
+
+## Wat goede mobiele UX zegt (onderzoek)
+
+- **Eén hoofdactie per scherm.** Elk scherm ondersteunt één handeling die ertoe doet; de hoofdknop valt op (kleur),
+  andere knoppen zijn rustig. Elk extra element maakt een scherm zwaarder.
+- **Progressive disclosure.** Toon alleen wat deze stap nodig heeft; details op het volgende scherm of achter een tik.
+  Maar verstop de hoofdroute nooit.
+- **Duimzone.** Zo'n 75% van de aanrakingen gaat met de duim; de hoofdknop hoort onderaan, liefst vast (sticky).
+- **Taal-apps (Duolingo-achtig).** Eén oefening per scherm, voortgang bovenaan, één grote knop "Verder" onderaan.
+
+## Eisen
+
+1. **Eén doel per scherm.** Elk scherm beantwoordt één vraag ("welk onderdeel?", "welke foto?", "examen of leren?")
+   of toont één stukje inhoud (één voorbeeldstap, één vraag, één beurt).
+2. **Vaste actiebalk onderaan** met precies één hoofdknop (bijv. "Verder", "Start", "Nakijken"); hooguit één rustige
+   tweede knop. Altijd op dezelfde plek, binnen bereik van de duim.
+3. **Lange inhoud wordt stappen.** Met een voortgangsbalk bovenaan ("stap 2 van 5") en Verder/Terug. Nooit meer dan
+   ongeveer één telefoonscherm per stap.
+4. **Uitleg kort.** Hooguit één zin op het scherm; de volledige uitleg en hulpmiddelen (raamwerk, zinnen) achter
+   "ⓘ Hoe werkt dit?" of een ingeklapt blok.
+5. **Vaste navigatie.** Bovenbalk: links terug (één niveau omhoog), rechts 📅 naar je studieplan, op elke examenpagina.
+6. **Korte titels en grote tikvlakken.** Tegels in twee kolommen op een telefoon, titels van 1–3 woorden, tikvlakken
+   minstens ±44 px.
+7. **Rustige typografie.** Duits groot; vertaling klein en grijs eronder.
+8. **Formulieren: één vraag per scherm** (voorstellen), met Verder; antwoorden blijven bewaard.
+9. **Resultaten eerst samengevat** (tijd, score, B1-woorden) met de vervolgknoppen; details per vraag daaronder.
+10. **Consistent.** Dezelfde onderdelen (bovenbalk, actiebalk, stappen, keuzekaarten) op alle onderdelen, in alle
+    talen (ook rechts-naar-links).
+11. **Niets kapot.** Oefenexamenen, nazeggen, opslaan, studieplan en de adressen blijven werken; elke stap getest.
+
+## Uitvoerlijst
+
+1. Basisonderdelen: `ActionBar` (vaste balk onderaan), `Steps` (stappen met voortgang en Verder/Terug), plan-knop
+   in `TopBar`.
+2. DTZ-overzicht: één regel intro, compacte plankaart, tegels in twee kolommen met korte titels (`short` per onderdeel
+   in de teksten).
+3. Onderdeelpagina's: één zin + "ⓘ Hoe werkt dit?" (uitleg en raamwerk/zinnen ingeklapt), dan de keuze.
+4. Leren met het voorbeeld in stappen: foto (beschrijven → ervaring en land → vragen één per scherm → oefenen),
+   plannen (één beurt per scherm → oefenen), brief (voorbeeld per punt → schrijven).
+5. Jezelf voorstellen: formulier als stappen, één vraag per scherm; je tekst daarna, met de actiebalk.
+6. Lezen en luisteren: instructie ingeklapt, "Nakijken" in de actiebalk.
+7. Resultaten van de oefenexamens: samenvatting bovenaan, knoppen in de actiebalk.
+8. Alles nalopen als gebruiker op telefoonformaat (nl en ar), console schoon, elke route werkt.

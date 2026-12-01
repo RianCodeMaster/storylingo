@@ -3585,11 +3585,13 @@
     "texts": {
       "ar": {
         "name": "امتحان DTZ (A2–B1)",
+        "tagline": "تدرّب على كل جزء من الامتحان، خطوة بخطوة.",
         "intro": "التحضير لامتحان اللغة الألمانية للمهاجرين، على طريقتنا. الامتحان الشفهي هو الأهم، لأن شهادة B1 تحتاج إلى B1 في الشفهي.",
         "and": " و",
         "parts": {
           "sprechen-1": {
             "title": "الشفهي – الجزء 1: قدّم نفسك",
+            "short": "قدّم نفسك",
             "intro": "في الامتحان تقدّم نفسك لمدة دقيقة تقريبًا، مستعينًا بكلمات على ورقة. املأ معلوماتك مرة واحدة، فنكتب لك نصًا شخصيًا بمستوى B1. ثم تتدرّب عليه جملةً جملة حتى تقوله بطلاقة.",
             "keywords": "الكلمات على ورقة الامتحان",
             "fields": {
@@ -3755,6 +3757,7 @@
           },
           "sprechen-2": {
             "title": "الشفهي – الجزء 2: صِف الصورة واحكِ تجربتك",
+            "short": "صِف الصورة",
             "intro": "يعطيك الممتحِن صورة. تصف ما تراه، ثم تحكي تجربتك مع الموضوع، وتقارن بين بلدك وألمانيا، لمدة دقيقة إلى دقيقتين. بعد ذلك يسألك بعض الأسئلة. تعلّم هذا الإطار مرة واحدة، فهو يصلح لكل صورة. النص النموذجي مثال فقط: غيّر التجربة لتناسب حياتك.",
             "task": "ماذا ترى في الصورة؟ احكِ من فضلك.",
             "frame": "إطارك لكل صورة",
@@ -4066,6 +4069,7 @@
           },
           "sprechen-3": {
             "title": "الشفهي – الجزء 3: خطّطا لشيء معًا",
+            "short": "خطّطا معًا",
             "intro": "في الامتحان تخطّط مع زميلك في الامتحان لشيء ما، مثل حفلة أو رحلة، لمدة ست دقائق تقريبًا. على الطاولة ورقة فيها الموقف والنقاط. المهم لمستوى B1: أن تقترح، وتردّ، وترفض مع ذكر السبب، وتسأل الآخر، وتقرّرا معًا. هنا التطبيق هو شريكك.",
             "toolbox": "جملك للتخطيط معًا",
             "sheet": "الورقة على الطاولة",
@@ -4341,6 +4345,7 @@
           },
           "schreiben": {
             "title": "الكتابة: رسالة إلكترونية قصيرة",
+            "short": "اكتب رسالة",
             "intro": "في الامتحان تكتب في حوالي 30 دقيقة رسالة إلكترونية قصيرة، رسمية أو شخصية. في الورقة أربع نقاط، ويجب أن تكتب عنها كلها. لمستوى B1 يهمّ أيضًا الشكل الصحيح (التحية والختام وSie أو du)، وأن تربط جملك بكلمات مثل weil وdenn وdeshalb.",
             "toolbox": "لبنات رسالتك",
             "sheet": "المهمة",
@@ -4530,6 +4535,7 @@
           },
           "lesen": {
             "title": "القراءة: خمسة أنواع من النصوص",
+            "short": "القراءة",
             "intro": "في الامتحان تقرأ في 45 دقيقة خمسة أنواع من النصوص فيها 25 سؤالًا: لوحة إرشادات، إعلانات، أخبار قصيرة، نشرة دواء، ورسالة فيها فراغات. لا تحتاج أن تفهم كل كلمة: ابحث عن الجملة التي تخص السؤال. بعد التصحيح ترى عند كل سؤال لماذا هذا هو الجواب.",
             "sections": {
               "teil1": {
@@ -4646,6 +4652,7 @@
           },
           "hoeren": {
             "title": "الاستماع: إعلانات وراديو ومحادثات",
+            "short": "الاستماع",
             "intro": "في الامتحان تسمع في حوالي 25 دقيقة إعلانات ومقاطع من الراديو ومحادثات واستطلاعًا، فيها 20 سؤالًا، وتسمع كل شيء مرة واحدة فقط. لذلك اقرأ السؤال أولًا ثم استمع وأنت تبحث عن الجواب. هنا يقرأ صوت المتصفح النصوص؛ وفي الامتحان التجريبي يُشغَّل كل مقطع مرة واحدة فقط. بعد التصحيح ترى النص ولماذا الجواب صحيح.",
             "sections": {
               "teil1": {
@@ -4742,11 +4749,13 @@
       },
       "en": {
         "name": "DTZ exam (A2–B1)",
+        "tagline": "Practise every part of the exam, step by step.",
         "intro": "Prepare for the German test for immigrants, our way. The speaking part decides, because a B1 certificate needs B1 in speaking.",
         "and": " and ",
         "parts": {
           "sprechen-1": {
             "title": "Speaking – part 1: introduce yourself",
+            "short": "Introduce yourself",
             "intro": "In the exam you introduce yourself for about a minute, using keywords on a sheet. Fill in your details once and we write a personal B1 text. Then you practise it sentence by sentence until it comes out fluently.",
             "keywords": "The keywords on the exam sheet",
             "fields": {
@@ -4912,6 +4921,7 @@
           },
           "sprechen-2": {
             "title": "Speaking – part 2: describe a photo and tell your experience",
+            "short": "Describe a photo",
             "intro": "The examiner gives you a photo. You describe what you see, tell your own experience with the topic and compare your country with Germany, for one to two minutes. Then you answer a few questions. Learn this frame once: it fits every photo. The model answer is an example: change the experience to fit your own life.",
             "task": "What do you see in the photo? Please tell me.",
             "frame": "Your frame for every photo",
@@ -5223,6 +5233,7 @@
           },
           "sprechen-3": {
             "title": "Speaking – part 3: plan something together",
+            "short": "Plan together",
             "intro": "In the exam you plan something with the other candidate, such as a party or a trip, for about six minutes. A sheet with the situation and the points lies on the table. What counts for B1: making proposals, reacting, saying no with a reason, asking the other person and deciding together. Here the app is your partner.",
             "toolbox": "Your phrases for planning together",
             "sheet": "The sheet on the table",
@@ -5498,6 +5509,7 @@
           },
           "schreiben": {
             "title": "Writing: a short e-mail",
+            "short": "Write an e-mail",
             "intro": "In the exam you write a short e-mail, formal or personal, in about 30 minutes. The sheet has four points: all of them must be in it. For B1 the right form also counts (greeting, ending, Sie or du), and linking your sentences with weil, denn or deshalb.",
             "toolbox": "Your building blocks for an e-mail",
             "sheet": "The task",
@@ -5687,6 +5699,7 @@
           },
           "lesen": {
             "title": "Reading: five kinds of text",
+            "short": "Reading",
             "intro": "In the exam you read five kinds of text with 25 questions in 45 minutes: a directory, small ads, short news, a leaflet and a letter with gaps. You do not need to understand every word: look for the sentence that belongs to the question. After checking you see for every question why that is the answer.",
             "sections": {
               "teil1": {
@@ -5803,6 +5816,7 @@
           },
           "hoeren": {
             "title": "Listening: announcements, radio and conversations",
+            "short": "Listening",
             "intro": "In the exam you hear announcements, radio pieces, conversations and a survey in about 25 minutes, with 20 questions in all, and you hear everything only once. So read the question first and then listen for the answer. Here your browser's voice reads the texts; in the mock exam each piece plays only once. After checking you see the text and why the answer is right.",
             "sections": {
               "teil1": {
@@ -5899,11 +5913,13 @@
       },
       "nl": {
         "name": "DTZ-examen (A2–B1)",
+        "tagline": "Oefen elk deel van het examen, stap voor stap.",
         "intro": "Voorbereiden op het Duitse examen voor nieuwkomers, op onze manier. Het mondelinge deel beslist, want een B1-diploma vraagt B1 voor spreken.",
         "and": " en ",
         "parts": {
           "sprechen-1": {
             "title": "Spreken – deel 1: jezelf voorstellen",
+            "short": "Jezelf voorstellen",
             "intro": "In het examen stel je jezelf ongeveer een minuut voor, met trefwoorden op een blad. Vul één keer je gegevens in, dan maken we een persoonlijke B1-tekst. Die oefen je zin voor zin tot hij er vloeiend uitkomt.",
             "keywords": "De trefwoorden op het examenblad",
             "fields": {
@@ -6069,6 +6085,7 @@
           },
           "sprechen-2": {
             "title": "Spreken – deel 2: foto beschrijven en je ervaring vertellen",
+            "short": "Foto beschrijven",
             "intro": "De examinator geeft je een foto. Je beschrijft wat je ziet, vertelt je eigen ervaring met het onderwerp en vergelijkt je land met Duitsland, één tot twee minuten. Daarna stelt hij een paar vragen. Leer dit raamwerk één keer: het past bij elke foto. De voorbeeldtekst is een voorbeeld: maak de ervaring passend bij je eigen leven.",
             "task": "Wat zie je op de foto? Vertel eens.",
             "frame": "Je raamwerk voor elke foto",
@@ -6380,6 +6397,7 @@
           },
           "sprechen-3": {
             "title": "Spreken – deel 3: samen iets plannen",
+            "short": "Samen plannen",
             "intro": "In het examen plan je met je medekandidaat iets, zoals een feestje of een uitje, ongeveer zes minuten. Er ligt een blad met de situatie en de punten. Voor B1 telt: voorstellen doen, reageren, iets afwijzen met een reden, de ander iets vragen en samen beslissen. Hier is de app je partner.",
             "toolbox": "Je zinnen om samen te plannen",
             "sheet": "Het blad op tafel",
@@ -6655,6 +6673,7 @@
           },
           "schreiben": {
             "title": "Schrijven: een korte e-mail",
+            "short": "E-mail schrijven",
             "intro": "In het examen schrijf je in ongeveer 30 minuten een korte e-mail, formeel of persoonlijk. Op het blad staan vier punten: die moeten er allemaal in. Voor B1 telt ook de juiste vorm (aanhef, afsluiting, Sie of du) en dat je zinnen verbindt met weil, denn of deshalb.",
             "toolbox": "Je bouwstenen voor een e-mail",
             "sheet": "De opdracht",
@@ -6844,6 +6863,7 @@
           },
           "lesen": {
             "title": "Lezen: vijf soorten teksten",
+            "short": "Lezen",
             "intro": "In het examen lees je in 45 minuten vijf soorten teksten met samen 25 vragen: een wegwijzer, advertenties, korte berichten, een bijsluiter en een brief met gaten. Je hoeft niet elk woord te begrijpen: zoek de zin die bij de vraag hoort. Na het nakijken zie je bij elke vraag waarom dit het antwoord is.",
             "sections": {
               "teil1": {
@@ -6960,7 +6980,8 @@
           },
           "hoeren": {
             "title": "Luisteren: berichten, radio en gesprekken",
-            "intro": "In het examen hoor je in ongeveer 25 minuten berichten, radiofragmenten, gesprekken en een enquête, met samen 20 vragen, en je hoort alles maar één keer. Lees daarom eerst de vraag en luister dan gericht naar het antwoord. Hier leest de stem van je browser de teksten voor; in het proefexamen kun je elk fragment maar één keer afspelen. Na het nakijken zie je de tekst en waarom het antwoord klopt.",
+            "short": "Luisteren",
+            "intro": "In het examen hoor je in ongeveer 25 minuten berichten, radiofragmenten, gesprekken en een enquête, met samen 20 vragen, en je hoort alles maar één keer. Lees daarom eerst de vraag en luister dan gericht naar het antwoord. Hier leest de stem van je browser de teksten voor; in het oefenexamen kun je elk fragment maar één keer afspelen. Na het nakijken zie je de tekst en waarom het antwoord klopt.",
             "sections": {
               "teil1": {
                 "title": "Berichten en omroepen",

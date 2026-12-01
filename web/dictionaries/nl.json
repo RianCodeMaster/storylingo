@@ -439,7 +439,7 @@
     "practiseAnswers": "Antwoorden oefenen",
     "otherPhoto": "Andere foto",
     "photoDone": "Goed gedaan! Probeer nu dezelfde foto zonder te kijken, en daarna een andere foto.",
-    "examMode": "Examenstand",
+    "examMode": "Oefenexamen",
     "examModeHint": "Zoals in het echte examen: alleen de foto, geen tekst. Je praat 1 à 2 minuten, daarna stelt de examinator twee vragen. Je opname blijft op je apparaat.",
     "start": "Start",
     "talkNow": "Praat over de foto",
@@ -476,7 +476,7 @@
     "partnerSpeaks": "Je partner praat …",
     "turnN": "Beurt {n} van {total}",
     "planHint": "Zoals in het examen: het blad ligt op tafel en je partner begint. Na elke beurt van je partner antwoord jij, en druk je op Klaar. Je opname blijft op je apparaat.",
-    "planDone": "Goed gedaan! Oefen nu de examenstand, of kies een andere opdracht.",
+    "planDone": "Goed gedaan! Doe nu het oefenexamen, of kies een andere opdracht.",
     "write": "Schrijf je e-mail",
     "writeHere": "Schrijf hier je e-mail …",
     "wordCount": "{n} woorden (richtlijn: ongeveer {guide})",
@@ -505,7 +505,7 @@
     "chooseSection": "Oefen één deel",
     "sectionN": "Deel {n}",
     "itemCount": "{n} vragen",
-    "mockReading": "Proefexamen lezen ({minutes} min)",
+    "mockReading": "Oefenexamen lezen ({minutes} min)",
     "checkAnswers": "Nakijken",
     "score": "{right} van {total} goed",
     "scoreGuide": "Richtlijn: vanaf {a2} goed ongeveer A2, vanaf {b1} goed ongeveer B1. In het examen telt lezen samen met luisteren.",
@@ -513,7 +513,7 @@
     "rightAnswer": "Juist antwoord: {answer}",
     "otherSection": "Ander deel",
     "timeLeft": "{time} over",
-    "mockListening": "Proefexamen luisteren ({minutes} min)",
+    "mockListening": "Oefenexamen luisteren ({minutes} min)",
     "play": "Afspelen",
     "playing": "Speelt af …",
     "playedOnce": "Al afgespeeld: in het examen hoor je elke tekst maar één keer.",
@@ -534,7 +534,8 @@
     "learnSub": "Met betekenis, zin voor zin oefenen",
     "examModeSub": "Zoals in het examen: zonder tekst, met de klok",
     "setTitle": "Set {n}",
-    "frameShort": "Je raamwerk"
+    "frameShort": "Je raamwerk",
+    "howItWorks": "Hoe werkt dit?"
   },
   "plan": {
     "title": "Mijn studieplan",
@@ -565,11 +566,11 @@
       },
       "train": {
         "name": "Examentraining",
-        "text": "Je basis staat. Nu twee examendelen per week, in de examenstand: zonder tekst en met de klok."
+        "text": "Je basis staat. Nu twee examendelen per week als oefenexamen: zonder tekst en met de klok."
       },
       "final": {
         "name": "De laatste weken",
-        "text": "Elke week alle delen in de examenstand en de proefexamens lezen en luisteren. De basis houd je bij met herhalen."
+        "text": "Elke week alle delen als oefenexamen, ook lezen en luisteren. De basis houd je bij met herhalen."
       }
     },
     "open": "bekijk je week"

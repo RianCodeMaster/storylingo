@@ -5,10 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { type Exam, examHref, type PlanPart, type PlanTask, type PlanTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
-import { speak, stopSpeaking } from "@/lib/speech";
+import { stopSpeaking } from "@/lib/speech";
+import HowItWorks from "./HowItWorks";
+import ActionBar from "./ActionBar";
 import ModeChoice from "./ModeChoice";
 import PlanExam, { Sheet } from "./PlanExam";
 import Shadowing from "./Shadowing";
+import Steps from "./Steps";
 import { Spoken } from "./takes";
 
 type Step = "start" | "exam" | "model" | "practise" | "done";
@@ -24,10 +27,11 @@ export function PlanList({ exam, part }: { exam: Exam; part: PlanPart }) {
   const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
   return (
     <>
-      <p className="muted">{T.intro}</p>
-      <Toolbox part={part} texts={T} />
+      <HowItWorks intro={T.intro}>
+        <Toolbox part={part} texts={T} />
+      </HowItWorks>
       <h2>{dict.exam.chooseTask}</h2>
-      <nav className="tiles">
+      <nav className="tiles exam-tasks">
         {part.tasks.map((t) => (
           <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
             <span className="tile-icon">🗓️</span>
@@ -42,10 +46,8 @@ export function PlanList({ exam, part }: { exam: Exam; part: PlanPart }) {
 /** The phrases per function: the same for every task, so worth learning first. */
 function Toolbox({ part, texts }: { part: PlanPart; texts: PlanTexts }) {
   return (
-    <details className="card">
-      <summary>
-        <strong>{texts.toolbox}</strong>
-      </summary>
+    <>
+      <strong>{texts.toolbox}</strong>
       {part.functions.map((f) => (
         <div key={f} className="exam-step">
           <p className="small">{texts.functions[f]}</p>
@@ -57,12 +59,12 @@ function Toolbox({ part, texts }: { part: PlanPart; texts: PlanTexts }) {
           ))}
         </div>
       ))}
-    </details>
+    </>
   );
 }
 
 export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; task: PlanTask }) {
-  const { edition, home } = useI18n();
+  const { dict, edition, home } = useI18n();
   const router = useRouter();
   const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
   const [step, setStep] = useState<Step>("start");
@@ -83,69 +85,50 @@ export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; tas
     return <PlanExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={back} />;
   }
 
-  return (
-    <>
-      <Sheet exam={exam} texts={T} task={task} />
-      {step === "start" && <ModeChoice onExam={() => setStep("exam")} onLearn={() => setStep("model")} />}
-      {(step === "model" || step === "done") && (
-        <Conversation
-          exam={exam}
-          texts={T}
-          task={task}
-          done={step === "done"}
-          onPractise={() => setStep("practise")}
-          onExam={() => setStep("exam")}
-        />
-      )}
-    </>
-  );
-}
+  // Learning with the model in steps (docs/ux.md): the sheet, then one turn per screen (what the partner says, what
+  // you answer), then practising your own lines.
+  if (step === "model") {
+    const TT = T.tasks[task.key];
+    const steps = [
+      <Sheet key="sheet" exam={exam} texts={T} task={task} />,
+      ...task.turns.map((t) => (
+        <div key={t.key} className="card">
+          <div className="exam-line exam-partner">
+            <p className="small">{T.partner}</p>
+            <Spoken text={t.partner} language={exam.target} />
+            <p className="small muted">{TT?.turns[t.key]?.partner}</p>
+          </div>
+          <div className="exam-line exam-you">
+            <p className="small">{T.you}</p>
+            <Spoken text={t.answer} language={exam.target} />
+            <p className="small muted">{TT?.turns[t.key]?.answer}</p>
+          </div>
+        </div>
+      )),
+    ];
+    return <Steps steps={steps} doneLabel={`🎤 ${dict.exam.practiseMine}`} onDone={() => setStep("practise")} onStep={stopSpeaking} />;
+  }
 
-/** The model conversation: the partner's lines and the learner's, each with its meaning and voice. */
-function Conversation({
-  exam, texts, task, done, onPractise, onExam,
-}: {
-  exam: Exam;
-  texts: PlanTexts;
-  task: PlanTask;
-  done: boolean;
-  onPractise: () => void;
-  onExam: () => void;
-}) {
-  const { dict } = useI18n();
-  const T = texts.tasks[task.key];
-  const lines = task.turns.flatMap((t) => [t.partner, t.answer]);
-
-  function hearAll(i = 0) {
-    if (i >= lines.length) return;
-    speak(lines[i], exam.target, "story", () => hearAll(i + 1));
+  if (step === "done") {
+    return (
+      <>
+        <p className="card nudge">🎉 {dict.exam.planDone}</p>
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={back}>
+            {dict.exam.otherTask}
+          </button>
+          <button type="button" className="primary action-main" onClick={() => setStep("exam")}>
+            🎓 {dict.exam.examMode}
+          </button>
+        </ActionBar>
+      </>
+    );
   }
 
   return (
     <>
-      {done && <p className="card nudge">🎉 {dict.exam.planDone}</p>}
-      <div className="card">
-        <strong>{dict.exam.showConversation}</strong>
-        {task.turns.map((t) => (
-          <div key={t.key}>
-            <div className="exam-line exam-partner">
-              <p className="small">{texts.partner}</p>
-              <Spoken text={t.partner} language={exam.target} />
-              <p className="small muted">{T?.turns[t.key]?.partner}</p>
-            </div>
-            <div className="exam-line exam-you">
-              <p className="small">{texts.you}</p>
-              <Spoken text={t.answer} language={exam.target} />
-              <p className="small muted">{T?.turns[t.key]?.answer}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <button className="primary" onClick={onPractise}>
-        🎤 {dict.exam.practiseMine} <span className="arrow">→</span>
-      </button>
-      <button onClick={() => hearAll()}>🔊 {dict.exam.hearConversation}</button>
-      <button onClick={onExam}>🎓 {dict.exam.examMode}</button>
+      <Sheet exam={exam} texts={T} task={task} />
+      <ModeChoice onExam={() => setStep("exam")} onLearn={() => setStep("model")} />
     </>
   );
 }

@@ -21,7 +21,8 @@ export default function ExamItemPage({ examId, partKey, itemKey }: { examId: str
   const texts = exam?.texts[edition.base];
   if (!exam || !part || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
   const back = examHref(home, exam.id, part.key);
-  const bar = (title: string) => <TopBar title={title} back={back} />;
+  const plan = exam.plan ? `${examHref(home, exam.id)}/plan` : undefined;
+  const bar = (title: string) => <TopBar title={title} back={back} plan={plan} />;
 
   switch (part.kind) {
     case "photo": {

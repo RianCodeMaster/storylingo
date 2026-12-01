@@ -215,6 +215,7 @@ export function checkLetter(part: LetterPart, task: LetterTask, text: string) {
 }
 export interface ExamTexts {
   name: string;
+  tagline?: string; // one short line for the exam's home (docs/ux.md); intro is the longer explanation
   intro: string;
   and: string;
   parts: Record<string, PartTexts>;
@@ -393,5 +394,11 @@ export const examHref = (home: string, exam: string, part?: string, item?: strin
 export function shortTitle(title: string | undefined, key: string): string {
   const short = title?.split(":").at(-1)?.trim() || key;
   return short.charAt(0).toLocaleUpperCase() + short.slice(1); // "jezelf voorstellen" → "Jezelf voorstellen"
+}
+
+/** A part's name on tiles and in the bar: its `short` name (1–3 words), else what its title says after the colon. */
+export function partName(texts: ExamTexts | undefined, key: string): string {
+  const t = texts?.parts[key] as { short?: string; title?: string } | undefined;
+  return t?.short || shortTitle(t?.title, key);
 }
 

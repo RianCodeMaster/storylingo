@@ -114,17 +114,17 @@ betekent dat:
 - **Teil 2 (foto):** 3 foto's (markt, dokter, school). Eerst het raamwerk, dan per foto: zelf proberen, voorbeeld
   met betekenis, zin voor zin oefenen, vragen van de examinator met voorbeeldantwoord. Nog niet: Plus-slot (gratis
   = eerste foto), meer foto's, Teil 1b (vervolgvragen bij je voorstelling).
-- **Examenstand (Teil 2):** alleen de foto en de stem van de examinator, klok met minimum (1:00, stop op 2:30),
+- **Oefenexamen (Teil 2):** alleen de foto en de stem van de examinator, klok met minimum (1:00, stop op 2:30),
   opname, daarna één A2- en één B1-vraag (mening, reden). Na afloop: opnames terugluisteren, wat de browser verstond,
   welke B1-woorden (weil, denn, deshalb …) vielen, zelfcontrole op het raamwerk, dan pas het voorbeeld.
 - **Teil 3 (samen plannen):** 3 opdrachten (afscheidsfeest, verhuizing, uitje). Zinnen per functie (voorstellen, ja,
   nee met reden, vragen, beslissen), het blad op tafel, voorbeeldgesprek met stem en betekenis, eigen zinnen oefenen,
-  en een examenstand waarin de app de partner speelt (7 beurten; zijn zinnen passen bij elk voorstel).
+  en een oefenexamen waarin de app de partner speelt (7 beurten; zijn zinnen passen bij elk voorstel).
 - **Schreiben:** 3 opdrachten (verjaardag afzeggen, verwarming kapot, kind ziek). Bouwstenen per functie + tips,
   voorbeeldbrief met per zin het punt dat hij beantwoordt, en een schrijfstand met ä/ö/ü/ß-knoppen, klok (30 min),
   woordenteller en concept op het apparaat. Nakijken: aanhef, groet, lengte, geen du in een formele brief, verbindingswoorden;
   de vier punten controleert de leerling zelf.
-- **Teil 1b + examenstand Teil 1:** zonder tekst, alleen de trefwoorden; daarna één A2- en één B1-vervolgvraag.
+- **Teil 1b + oefenexamen Teil 1:** zonder tekst, alleen de trefwoorden; daarna één A2- en één B1-vervolgvraag.
   Voorbeeldantwoorden met de eigen gegevens van de leerling ({city}, {german_since}, {hobby}).
 - **Lesen:** één complete set in het examenformaat (5 delen, 25 vragen, eigen teksten). Per deel oefenen of als
   proefexamen met klok (45 min); na het nakijken per vraag het juiste antwoord en waarom (welke zin het verraadt).
@@ -143,7 +143,7 @@ betekent dat:
   Stand: 8 foto's, 6 planopdrachten, 8 brieven, 2 lees-sets, 2 luistersets. Volgende: B1-verhalen, meer sets.
 - **Herinrichting (1 dec, "één ding per pagina"):** `/exam/<exam>` = overzicht (plankaart + tegels per vaardigheid),
   `/exam/<exam>/plan` = studieplan, `/exam/<exam>/<part>` = onderdeel (korte uitleg, hulpmiddelen ingeklapt, keuze),
-  `/exam/<exam>/<part>/<item>` = één foto/opdracht/brief/set met twee keuzes (Examenstand / Leren met het voorbeeld).
+  `/exam/<exam>/<part>/<item>` = één foto/opdracht/brief/set met twee keuzes (Oefenexamen / Leren met het voorbeeld).
   Terug gaat steeds één niveau omhoog (TopBar `back`). Helpers: `skillOf`, `itemsOf`, `examHref` in lib/exam.ts.
 - **Koers (30 nov):** genoeg voor nu; maandelijks uitbreiden tot een grote oefenbank. Daarna dezelfde training
   als generieke "B1-training" voor Nederlands, Engels en Spaans: zelfde onderdelen (content/exams/<taal>/b1.yaml),

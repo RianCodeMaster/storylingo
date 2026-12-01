@@ -1,11 +1,13 @@
 # The DTZ exam (content/exams/de/dtz.yaml) as a Dutch speaker sees it around the German: names, help, meanings.
 # Keys follow dtz.yaml; {field} in a meaning is the learner's answer (an option's label here, or the typed text).
 name: DTZ-examen (A2–B1)
+tagline: "Oefen elk deel van het examen, stap voor stap."
 intro: Voorbereiden op het Duitse examen voor nieuwkomers, op onze manier. Het mondelinge deel beslist, want een B1-diploma vraagt B1 voor spreken.
 and: " en "  # how a list ends: the last two joined with this (spaces included)
 parts:
   sprechen-1:
     title: "Spreken – deel 1: jezelf voorstellen"
+    short: "Jezelf voorstellen"
     intro: In het examen stel je jezelf ongeveer een minuut voor, met trefwoorden op een blad. Vul één keer je gegevens in, dan maken we een persoonlijke B1-tekst. Die oefen je zin voor zin tot hij er vloeiend uitkomt.
     keywords: De trefwoorden op het examenblad
     fields:
@@ -69,6 +71,7 @@ parts:
         answer: "In Duitsland is alles heel goed georganiseerd, maar je hebt voor alles een afspraak nodig. In mijn land is het leven spontaner."
   sprechen-2:
     title: "Spreken – deel 2: foto beschrijven en je ervaring vertellen"
+    short: "Foto beschrijven"
     intro: >-
       De examinator geeft je een foto. Je beschrijft wat je ziet, vertelt je eigen ervaring met het onderwerp en
       vergelijkt je land met Duitsland, één tot twee minuten. Daarna stelt hij een paar vragen. Leer dit raamwerk één
@@ -265,6 +268,7 @@ parts:
           q5: {question: "Wat vind je beter: vrije tijd in de stad of in de natuur?", answer: "Ik ben liever in de natuur, want daar is het rustig en de lucht is schoon. Maar in de winter ga ik graag naar een museum."}
   sprechen-3:
     title: "Spreken – deel 3: samen iets plannen"
+    short: "Samen plannen"
     intro: >-
       In het examen plan je met je medekandidaat iets, zoals een feestje of een uitje, ongeveer zes minuten. Er ligt
       een blad met de situatie en de punten. Voor B1 telt: voorstellen doen, reageren, iets afwijzen met een reden,
@@ -407,6 +411,7 @@ parts:
           t7: {partner: "Kun je tot slot nog even samenvatten wat we gepland hebben?", answer: "Dus, we houden het feest op een zaterdag in juni. We nodigen uit met briefjes, elk gezin neemt eten mee, er is zachte muziek en spelletjes voor kinderen, iedereen ruimt samen op, en ik vraag het de verhuurder."}
   schreiben:
     title: "Schrijven: een korte e-mail"
+    short: "E-mail schrijven"
     intro: >-
       In het examen schrijf je in ongeveer 30 minuten een korte e-mail, formeel of persoonlijk. Op het blad staan
       vier punten: die moeten er allemaal in. Voor B1 telt ook de juiste vorm (aanhef, afsluiting, Sie of du) en dat
@@ -537,6 +542,7 @@ parts:
           l7: "Nour"
   lesen:
     title: "Lezen: vijf soorten teksten"
+    short: "Lezen"
     intro: >-
       In het examen lees je in 45 minuten vijf soorten teksten met samen 25 vragen: een wegwijzer, advertenties,
       korte berichten, een bijsluiter en een brief met gaten. Je hoeft niet elk woord te begrijpen: zoek de zin die
@@ -634,10 +640,11 @@ parts:
           "25": "„würde … freuen“: de beleefde vorm „Ich würde mich freuen“ (ik zou het fijn vinden)."
   hoeren:
     title: "Luisteren: berichten, radio en gesprekken"
+    short: "Luisteren"
     intro: >-
       In het examen hoor je in ongeveer 25 minuten berichten, radiofragmenten, gesprekken en een enquête, met samen
       20 vragen, en je hoort alles maar één keer. Lees daarom eerst de vraag en luister dan gericht naar het antwoord.
-      Hier leest de stem van je browser de teksten voor; in het proefexamen kun je elk fragment maar één keer
+      Hier leest de stem van je browser de teksten voor; in het oefenexamen kun je elk fragment maar één keer
       afspelen. Na het nakijken zie je de tekst en waarom het antwoord klopt.
     sections:
       teil1:

@@ -1,11 +1,13 @@
 # The DTZ exam (content/exams/de/dtz.yaml) as an English speaker sees it around the German: names, help, meanings.
 # Keys follow dtz.yaml; {field} in a meaning is the learner's answer (an option's label here, or the typed text).
 name: DTZ exam (A2–B1)
+tagline: "Practise every part of the exam, step by step."
 intro: Prepare for the German test for immigrants, our way. The speaking part decides, because a B1 certificate needs B1 in speaking.
 and: " and "  # how a list ends: the last two joined with this (spaces included)
 parts:
   sprechen-1:
     title: "Speaking – part 1: introduce yourself"
+    short: "Introduce yourself"
     intro: In the exam you introduce yourself for about a minute, using keywords on a sheet. Fill in your details once and we write a personal B1 text. Then you practise it sentence by sentence until it comes out fluently.
     keywords: The keywords on the exam sheet
     fields:
@@ -69,6 +71,7 @@ parts:
         answer: "In Germany everything is very well organised, but you need an appointment for everything. In my home country life is more spontaneous."
   sprechen-2:
     title: "Speaking – part 2: describe a photo and tell your experience"
+    short: "Describe a photo"
     intro: >-
       The examiner gives you a photo. You describe what you see, tell your own experience with the topic and compare
       your country with Germany, for one to two minutes. Then you answer a few questions. Learn this frame once: it
@@ -265,6 +268,7 @@ parts:
           q5: {question: "What do you prefer: free time in the city or in nature?", answer: "I prefer being in nature, because it is quiet there and the air is clean. But in winter I like going to a museum."}
   sprechen-3:
     title: "Speaking – part 3: plan something together"
+    short: "Plan together"
     intro: >-
       In the exam you plan something with the other candidate, such as a party or a trip, for about six minutes. A
       sheet with the situation and the points lies on the table. What counts for B1: making proposals, reacting,
@@ -407,6 +411,7 @@ parts:
           t7: {partner: "Can you finally sum up what we have planned?", answer: "So, we have the courtyard party on a Saturday in June. We invite people with notes, every family brings food, there is quiet music and games for children, everyone tidies up together, and I ask the landlord."}
   schreiben:
     title: "Writing: a short e-mail"
+    short: "Write an e-mail"
     intro: >-
       In the exam you write a short e-mail, formal or personal, in about 30 minutes. The sheet has four points: all
       of them must be in it. For B1 the right form also counts (greeting, ending, Sie or du), and linking your
@@ -537,6 +542,7 @@ parts:
           l7: "Nour"
   lesen:
     title: "Reading: five kinds of text"
+    short: "Reading"
     intro: >-
       In the exam you read five kinds of text with 25 questions in 45 minutes: a directory, small ads, short news, a
       leaflet and a letter with gaps. You do not need to understand every word: look for the sentence that belongs
@@ -634,6 +640,7 @@ parts:
           "25": "„würde … freuen“: the polite form „Ich würde mich freuen“ (I would be glad)."
   hoeren:
     title: "Listening: announcements, radio and conversations"
+    short: "Listening"
     intro: >-
       In the exam you hear announcements, radio pieces, conversations and a survey in about 25 minutes, with 20
       questions in all, and you hear everything only once. So read the question first and then listen for the answer.
