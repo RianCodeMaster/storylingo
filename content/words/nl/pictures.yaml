@@ -1,0 +1,8 @@
+# One picture for a story core word that several stories share (pipeline/words.py pictures). A word has one picture
+# in the app, but every story describes its own; the prompt here wins, so the stories stop overwriting each other.
+# English, one simple picture of the word. A changed prompt makes the picture again: storylingo.py media <story>.
+de brief: a thick white envelope lying on a doormat
+de buurman: a friendly man standing by a garden fence next to a house
+de taart: a round cream cake with strawberries on top, on a plate, side view
+de telefoon: a single smartphone, plain background
+de vis: a single fish on a plate

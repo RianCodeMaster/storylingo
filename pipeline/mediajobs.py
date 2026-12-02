@@ -2,6 +2,7 @@
 import db
 import fingerprint
 import languages
+import words
 from content import StoryDoc
 
 
@@ -34,7 +35,9 @@ def media_jobs(doc: StoryDoc) -> list[dict]:
                      "want": fingerprint.picture(scene.image_prompt), "prompt": scene.image_prompt,
                      "path": f"stories/{doc.slug}/{scene.key}", "link": ("scenes", "image_asset_id", row["id"])})
     # A picture per core word. Words are shared between stories, so they live under words/<language>/.
-    prompts = {w.lemma: w.image_prompt for w in story.core_words}
+    # A word several stories share takes its one picture from content/words/<language>/pictures.yaml.
+    shared = words.pictures(language)
+    prompts = {w.lemma: shared.get(w.lemma, w.image_prompt) for w in story.core_words}
     for lexeme_id, lemma, have in db.core_word_plan(doc.slug):
         if lemma in prompts:
             jobs.append({"what": "picture", "label": f"word {lemma}: picture", "have": have,

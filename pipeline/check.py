@@ -160,6 +160,21 @@ def media_gaps(doc) -> list[str]:
             f"  (fix: storylingo.py media {doc.slug})"]
 
 
+def picture_conflicts(stories) -> list[str]:
+    """Core words that several stories describe differently, without one shared picture in pictures.yaml."""
+    seen: dict[tuple[str, str], dict[str, list[str]]] = {}
+    for doc in stories:
+        for w in doc.story.core_words:
+            seen.setdefault((doc.brief.language, w.lemma), {}).setdefault(w.image_prompt, []).append(doc.slug)
+    problems = []
+    for (language, lemma), prompts in sorted(seen.items()):
+        if len(prompts) > 1 and lemma not in words.pictures(language):
+            slugs = ", ".join(s for ss in prompts.values() for s in ss)
+            problems.append(f"{language} {lemma}: one picture, described differently in {slugs}  "
+                            f"(fix: one prompt for it in content/words/{language}/pictures.yaml)")
+    return problems
+
+
 def edition_gaps(stories) -> list[str]:
     problems = []
     if not editions.WEB_FILE.exists() or editions.WEB_FILE.read_text(encoding="utf-8") != editions.web_json():
@@ -241,7 +256,7 @@ def check(base: str | None = None) -> bool:
         drift += [f"{slug}: in the database but not in content/ (put the folder back, or remove it by hand)"
                   for slug in db.stories_not_in({doc.slug for doc in stories})]
     areas["database"] = drift + [f"[{b}] {p}" for b in bases for p in db.base_gaps(b)]
-    areas["media"] = [p for doc in stories for p in media_gaps(doc)]
+    areas["media"] = picture_conflicts(stories) + [p for doc in stories for p in media_gaps(doc)]
     areas["phrases"] = phrase_problems(bases)
     areas["words"] = word_problems(bases)
 

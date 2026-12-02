@@ -69,8 +69,9 @@ voice:
   teacher: jessica
   # eleven_v3 acts; stability 0.0 ("creative") lets it act the most.
   settings: {model: eleven_v3, stability: 0.0}
-  # Single words and phrases: no acting needed, so Flash (half the credits per character).
-  words: {model: eleven_flash_v2_5, stability: 0.5, tag: ""}
+  # Single words and phrases: v3 too. Flash (half the credits) gave loose words an English accent: a word alone
+  # gives a fast model too little to go on. stability 0.5 = natural, no acting.
+  words: {model: eleven_v3, stability: 0.5, tag: ""}
   styles:
     # v3 takes stage directions as audio tags (in English, for every language): each sentence's emotion becomes one.
     neutral:   {}

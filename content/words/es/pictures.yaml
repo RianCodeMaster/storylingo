@@ -1,0 +1,4 @@
+# One picture for a story core word that several stories share (pipeline/words.py pictures). A word has one picture
+# in the app, but every story describes its own; the prompt here wins, so the stories stop overwriting each other.
+# English, one simple picture of the word. A changed prompt makes the picture again: storylingo.py media <story>.
+el gato: a small cat sitting on a sofa

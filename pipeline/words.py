@@ -2,6 +2,7 @@
 
     content/words/<language>/<level>.yaml   the words of one level, most useful first, each with an example sentence
     content/words/<language>/<base>.yaml    their meanings (and the example's translation) for learners with that base
+    content/words/<language>/pictures.yaml  one picture for a story core word that several stories share
 
 It works like the phrases section (phrases.py): every edition with that target language shows the same words. In the
 database a word is a lexeme of kind 'word' (so it gets audio, meanings and spaced repetition like any word) plus a row
@@ -79,6 +80,15 @@ def languages_with_words() -> list[str]:
 def meanings(language: str, base: str) -> dict[str, Meaning]:
     p = WORDS / language / f"{base}.yaml"
     return {k: Meaning.model_validate(v) for k, v in (yamlio.load(p) or {}).items()} if p.exists() else {}
+
+
+def pictures(language: str) -> dict[str, str]:
+    """
+    The one picture of a core word that several stories share (lemma -> English prompt). A word has one picture in the
+    app, but each story describes its own: without this file the last story made wins and the others go out of date.
+    """
+    p = WORDS / language / "pictures.yaml"
+    return {str(k): str(v) for k, v in (yamlio.load(p) or {}).items()} if p.exists() else {}
 
 
 def write_meanings(language: str, base: str, found: dict[str, Meaning]) -> None:

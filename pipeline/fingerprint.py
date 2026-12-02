@@ -27,16 +27,24 @@ def _said(texts: list[str], voice: dict) -> list:
     return ["said", said] if said != texts else []
 
 
+def _for(kind: str, voice: dict) -> dict:
+    """
+    The part of the voice a recording of this kind depends on. `words` (the settings for single words and phrases)
+    only touches words: changing it must not remake every story and question.
+    """
+    return voice if kind == "word" else {k: v for k, v in voice.items() if k != "words"}
+
+
 def narration(scene: Scene, voice: dict) -> str:
     """A scene's audio: its sentences with their emotions, spoken by this voice."""
     lines = [line.model_dump() for line in scene.voice]
     said = _said([line["text"] for line in lines] or [scene.text], voice)
-    return _hash("narration", scene.text, lines, voice, AUDIO_FORMAT, *said)
+    return _hash("narration", scene.text, lines, _for("narration", voice), AUDIO_FORMAT, *said)
 
 
 def spoken(text: str, kind: str, voice: dict) -> str:
     """A question or a single word, spoken by this voice."""
-    return _hash(kind, text, voice, AUDIO_FORMAT, *_said([text], voice))
+    return _hash(kind, text, _for(kind, voice), AUDIO_FORMAT, *_said([text], voice))
 
 
 def picture(prompt: str) -> str:

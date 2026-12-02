@@ -1,0 +1,6 @@
+# One picture for a story core word that several stories share (pipeline/words.py pictures). A word has one picture
+# in the app, but every story describes its own; the prompt here wins, so the stories stop overwriting each other.
+# English, one simple picture of the word. A changed prompt makes the picture again: storylingo.py media <story>.
+die Banane: a bunch of yellow bananas
+der Supermarkt: a small supermarket building with shopping carts outside
+die Tastatur: a simple computer keyboard seen from above, plain background
