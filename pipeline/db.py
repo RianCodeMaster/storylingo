@@ -308,6 +308,36 @@ def purchases(product: str | None = None) -> list[tuple]:
         return cur.fetchall()
 
 
+PARTNER_CODE = "p-%"  # partner links are video codes that start with p- (docs/partners.md)
+
+
+def partner_funnel() -> list[tuple]:
+    """Per partner code and edition: came, started, finished a story, opened Plus, paid (the view `funnel`)."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """select campaign, edition, visitors, started, finished_a_story, saw_product, paid
+               from funnel where campaign like %s order by campaign, edition""",
+            (PARTNER_CODE,),
+        )
+        return cur.fetchall()
+
+
+def partner_sales() -> list[tuple]:
+    """Every Stripe purchase by a learner who first came through a partner link (in the edition of that visit).
+    A subscription is one row however often it renews (the webhook updates it), so its date is the first payment."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """select v.campaign, p.created_at, p.product, p.status, p.amount, p.currency, p.valid_until,
+                      p.stripe_subscription is not null
+               from visits v
+               join purchases p on p.user_id = v.user_id and p.edition = v.edition and p.source = 'stripe'
+               where v.campaign like %s and p.status <> 'refunded'
+               order by v.campaign, p.created_at""",
+            (PARTNER_CODE,),
+        )
+        return cur.fetchall()
+
+
 def sync_pairs(pairs: dict[tuple[str, str], str]) -> list[str]:
     """Make language_pairs follow the editions: a pair without an edition goes back to planned."""
     changes = []

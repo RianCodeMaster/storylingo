@@ -26,6 +26,8 @@
     python storylingo.py funnel [edition]                      per track and campaign: came, started, finished a story,
                                                                back after a week, on a waitlist, opened Plus, went to
                                                                pay, paid (docs/campagnes.md)
+    python storylingo.py partners [YYYY-MM]                    per partner link (p-…): who came and paid, and what
+                                                               each partner earns that month (docs/partners.md)
     python storylingo.py phrases <language> <level>            DeepSeek drafts the level's phrases (up to 200) in content/phrases/
     python storylingo.py localize-phrases <language> <base>    their meanings for one base language
     python storylingo.py redo-core-words [language]            mark the core words' recordings out of date (after a
@@ -240,6 +242,39 @@ def funnel(edition: str | None) -> None:
         print(f"{ed:10} {track or '-':12} {campaign or '-':16} " + " ".join(cells))
 
 
+PARTNER_SHARE = 0.30  # what a partner earns of a customer's first payment (docs/partners.md); the owner decides
+
+
+def partners(month: str | None) -> None:
+    """Per partner link (docs/partners.md): who came and paid, and what the partner earns for the month given
+    (YYYY-MM; default this month): their share of the first payments made in it."""
+    from datetime import date
+
+    month = month or date.today().strftime("%Y-%m")
+    rows = db.partner_funnel()
+    if not rows:
+        print("Nobody came through a partner link yet.")
+        return
+    print(f"{'partner':16} {'edition':10} " + " ".join(f"{h:>8}" for h in ("came", "started", "finished", "plus", "paid")))
+    for code, edition, *counts in rows:
+        print(f"{code:16} {edition:10} " + " ".join(f"{n:>8}" for n in counts))
+
+    owed: dict[tuple[str, str], int] = {}
+    print(f"\nSales (first payment; a subscription stays one line while it renews). Share {PARTNER_SHARE:.0%}:")
+    for code, when, product, status, amount, currency, until, subscription in db.partner_sales():
+        share = round((amount or 0) * PARTNER_SHARE) if f"{when:%Y-%m}" == month else 0
+        if share:
+            owed[(code, currency)] = owed.get((code, currency), 0) + share
+        print(f"  {code:16} {when:%Y-%m-%d}  {product:14} {'subscription' if subscription else 'one-off':12} "
+              f"{status:9} {(amount or 0) / 100:>7.2f} {currency or ''}"
+              + (f"  until {until:%Y-%m-%d}" if until else "") + (f"  -> {share / 100:.2f}" if share else ""))
+    print(f"\nTo pay out for {month}:")
+    for (code, currency), cents in sorted(owed.items()):
+        print(f"  {code:16} {cents / 100:.2f} {currency}")
+    if not owed:
+        print("  nothing")
+
+
 def simplify(slug: str) -> None:
     """Easier words for a story whose words are above its level. Scene and question keys stay where the scene or
     question stays, so learners keep their history."""
@@ -285,7 +320,7 @@ def make_feedback(language: str) -> None:
 def main(argv: list[str]) -> None:
     command = argv[0] if argv else None
     arg = argv[1] if len(argv) > 1 else None
-    no_arg = ("list", "sync", "check", "media-export", "media-import", "funnel", "purchases", "learners", "stripe",
+    no_arg = ("list", "sync", "check", "media-export", "media-import", "funnel", "partners", "purchases", "learners", "stripe",
               "redo-core-words")
     if command not in no_arg and not arg:
         raise SystemExit(__doc__)
@@ -420,6 +455,8 @@ def main(argv: list[str]) -> None:
         print("\n".join(changes) if changes else "Stripe is up to date.")
     elif command == "funnel":
         funnel(arg)
+    elif command == "partners":
+        partners(arg)
     elif command == "learners":
         learners(arg == "all")
     elif command == "list":

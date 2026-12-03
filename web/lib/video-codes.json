@@ -61,5 +61,7 @@
   "dtz17":{"edition":"almanya","page":"exam/dtz"},
   "dtz18":{"edition":"almanya","page":"exam/dtz"},
   "dtz19":{"edition":"almanya","page":"exam/dtz"},
-  "dtz20":{"edition":"almanya","page":"exam/dtz"}
+  "dtz20":{"edition":"almanya","page":"exam/dtz"},
+  "dm-dtz":{"edition":"almanya","page":"exam/dtz"},
+  "dm-ig":{"edition":"almanya"}
 }
