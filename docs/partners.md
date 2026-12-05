@@ -1,41 +1,66 @@
 # Partners: docenten en scholen die leerlingen sturen
 
-Een docent die zegt "oefen dit thuis" wordt geloofd; een onbekende video niet. Daarom krijgt elke partner (een
-docent, een school, een cursus voor inburgering of een Integrationskurs) een eigen link. Wie via die link binnenkomt
-en later betaalt, telt voor die partner, en de partner krijgt een deel van de eerste betaling.
+Een docent die zegt "oefen dit thuis" wordt geloofd; een onbekende video niet. Daarom kan elke docent, school of
+cursus (inburgering, Integrationskurs) partner worden. Wie via een partner begint en later betaalt, levert die
+partner **30% van elke betaling** op, zonder btw, **zolang de leerling betaalt**. Een partner verdient dus elke
+maand opnieuw: dat maakt het de moeite waard om al zijn leerlingen aan te melden.
 
-## Een partnerlink maken
+## Voor de partner
 
-Een partnerlink is een gewone videocode (docs/campagnes.md) die begint met `p-`:
+- **qissio.com/partners**: de uitleg (waarom, hoe het werkt, rekenvoorbeeld, wat de leerling krijgt, vragen). In
+  het Nederlands, Engels en Arabisch (`partners` in `web/dictionaries`), te wisselen bovenaan (`?lang=`).
+- **/partners/join**: aanmelden in twee stappen. Eerst e-mailadres plus code (dezelfde inlog als leerlingen,
+  docs/accounts.md, geen wachtwoord), dan naam, eigen link (`p-…`) en de editie van zijn leerlingen. De link werkt
+  meteen.
+- **/partners/dashboard**: zijn link met kopieerknop, WhatsApp-knop en QR-code (om te downloaden voor in de les),
+  het aantal leerlingen, leerlingen toevoegen met hun e-mailadres, verdiensten per maand en zijn uitbetaalgegevens.
+- **/partners/terms**: de partnervoorwaarden (`partners` in `web/legal/texts.ts`).
 
-    qissio.com/v/p-ahmad
+## Wanneer een leerling bij een partner hoort
 
-Zet in `web/lib/video-codes.json` een regel voor welke editie de partner lesgeeft, en push (de link werkt pas na
-een nieuwe build):
+Een leerling hoort bij één partner, de eerste, en nooit bij zichzelf:
 
-    "p-ahmad": {"edition": "espana"}                       Spaans voor Arabischsprekenden
-    "p-school-utrecht": {"edition": "hollanda"}           Nederlands voor Arabischsprekenden (inburgering)
-    "p-kurs-berlin": {"edition": "almanya", "page": "exam/dtz"}   Duits, meteen de DTZ-oefenpagina
+1. **Via de link** (`qissio.com/v/p-ahmad`): het bezoek krijgt de code als campagne (docs/campagnes.md) en een
+   trigger op `visits` maakt hem leerling van die partner. Partnercodes staan in de database, niet in
+   `video-codes.json`: `web/proxy.ts` vraagt de editie op met `partner_edition()`, dus een nieuwe partner hoeft
+   niet te wachten op een deploy. Wie de app al eerder in die browser opende, telt alleen als hij nog geen campagne
+   had.
+2. **Via e-mail**: de partner voert adressen in. Zodra een account dat adres krijgt (de leerling bewaart zijn
+   voortgang en bevestigt de code), maakt een trigger op `auth.users` hem leerling van die partner. Bestaat er al
+   een account met dat adres, dan meteen. We sturen zelf (nog) geen uitnodiging: de partner deelt zijn link.
 
-Kies een code die de partner zelf graag noemt (zijn naam of die van de school), alleen kleine letters, cijfers en
-streepjes, hooguit 30 tekens. Een partner met leerlingen in twee talen krijgt twee codes (`p-ahmad-es`, `p-ahmad-nl`).
+De commissie telt vanaf `joined_at`: betalingen van daarvoor tellen niet.
 
-## Wat er telt
+## Wat een partner ziet
 
-- **De eerste aanraking**: wie via de link van de partner voor het eerst in die editie komt, blijft bij die partner
-  horen, ook als hij later direct naar qissio.com gaat. Wie de app al eerder in die browser opende, telt niet (dat
-  is de prijs van geen tracker en geen cookiebanner: zie docs/campagnes.md).
-- **Per apparaat**: logt de leerling later op een ander apparaat in, dan blijft zijn eerste bezoek gewoon staan.
-- **Een betaling via Stripe** in die editie. Een cadeau of een product dat met de hand gegeven is, telt niet.
+Van leerlingen die hij zelf met hun adres toevoegde: dat adres, of ze begonnen zijn en wanneer ze het laatst actief
+waren. Van leerlingen die alleen via de link kwamen: een aantal. Wie wat betaalt nooit, alleen bedragen per maand.
+Alles loopt via databasefuncties (`supabase/migrations/20261203120000_partners.sql`); een partner kan de tabellen
+niet zelf beschrijven en ziet alleen zijn eigen gegevens. De privacyverklaring zegt dit ook.
 
-## Uitbetalen
+## Geld
 
-    python pipeline/storylingo.py partners 2026-12 --cloud
+- **Elke betaling** komt in `payments`: een losse aankoop (checkout) en elke betaalde factuur van een abonnement,
+  dus ook elke verlenging (`invoice.paid`, `web/app/api/stripe/webhook/route.ts`). **In Stripe moet het event
+  `invoice.paid` aanstaan voor de webhook.**
+- **Het deel**: `partner_share()` in de migratie (0,30), over `amount_excl_tax`. Staat Stripe Tax uit, dan is dat
+  hetzelfde als het hele bedrag.
+- **Uit te betalen** is een betaling 30 dagen na het betalen (tijd voor een terugbetaling), en alleen bij een
+  partner die je hebt goedgekeurd. Zo meldt niemand zichzelf aan voor 30% korting op zijn eigen abonnement.
 
-geeft per partner wie er kwam, begon, een verhaal uitlas, Plus opende en betaalde; daaronder elke verkoop en wat
-elke partner voor die maand krijgt. Dat is `PARTNER_SHARE` (in `pipeline/storylingo.py`, nu 30%) van de **eerste
-betaling**: een maandabonnement telt één keer, niet elke maand dat het doorloopt (Stripe houdt een abonnement als één
-regel bij). Het bedrag is inclusief btw. Uitbetalen gaat voorlopig met de hand, eens per maand.
+Elke maand:
 
-Nog te beslissen door de eigenaar: het percentage, of een partner ook meeverdient aan verlengingen, en vanaf welk
-bedrag er uitbetaald wordt.
+    python pipeline/storylingo.py partners 2026-12 --cloud          wie, hoeveel leerlingen, wat te betalen
+    python pipeline/storylingo.py partner-approve p-ahmad --cloud   na de eerste keer kijken: mag uitbetaald worden
+    python pipeline/storylingo.py partner-paid p-ahmad 2026-12 31.50 --cloud   je hebt hem betaald (bank/PayPal)
+    python pipeline/storylingo.py payment-refunded in_… --cloud     een terugbetaling: telt niet meer mee
+
+Uitbetalen doe je zelf (bankoverschrijving of PayPal, de gegevens staan in het overzicht). Later kan Stripe Connect
+dit automatisch doen.
+
+## Een vaste link met een eigen regel
+
+Wil je een partnerlink naar een bepaalde pagina laten gaan (bijvoorbeeld meteen de DTZ-oefenpagina), zet dan een
+regel in `web/lib/video-codes.json`; die gaat voor de database:
+
+    "p-kurs-berlin": {"edition": "almanya", "page": "exam/dtz"}

@@ -574,5 +574,156 @@
       }
     },
     "open": "see your week"
+  },
+  "partners": {
+    "metaTitle": "Partner program for teachers and language schools – Qissio",
+    "metaDescription": "Recommend Qissio to your students and earn 30% of every payment, every month for as long as they stay. Free, with your own link and QR code.",
+    "badge": "For teachers, language schools and courses",
+    "h1": "Your students practise at home. You earn from it every month.",
+    "sub": "Qissio is an app with short, funny stories for learning a language: listening, answering out loud, reviewing words. Recommend it to your students and get 30% of everything they pay, every month, for as long as they stay.",
+    "cta": "Become a partner, free",
+    "loginLink": "Already a partner? Go to your overview",
+    "whyTitle": "Why teachers recommend Qissio",
+    "why": [
+      {
+        "icon": "⏱️",
+        "title": "Practice between lessons",
+        "text": "Five minutes a day: listening, answering out loud and reviewing words just before they are forgotten. What you teach in class sticks."
+      },
+      {
+        "icon": "🗣️",
+        "title": "Explained in their own language",
+        "text": "Arabic, Dutch or English as the language of the app, with German, Dutch or Spanish to learn. Beginners can follow from day one."
+      },
+      {
+        "icon": "🎓",
+        "title": "Daily life and the exam",
+        "text": "Stories about the town hall, the doctor, work and housing, and for German, practice questions in the format of the DTZ."
+      },
+      {
+        "icon": "🚪",
+        "title": "Starting is effortless",
+        "text": "Your student opens your link and starts. No sign-up, no form: we only ask for an e-mail address when they want to keep their progress."
+      }
+    ],
+    "howTitle": "How it works",
+    "steps": [
+      "Sign up with your e-mail address and choose your own link, for example qissio.com/v/p-ahmad.",
+      "Share your link or QR code in class, in your class WhatsApp group or on your website. Or add students by their e-mail address.",
+      "Every student who starts through you is yours. If they take Plus, you get 30% of every payment, for as long as they pay.",
+      "Your overview shows who started and what you earn. We pay out every month, by bank transfer or PayPal."
+    ],
+    "earnTitle": "What you earn",
+    "earnLine": "Plus costs {price} a month. You get 30% of the amount without VAT: about {share} per student, per month. Not once, but every month for as long as your student stays.",
+    "calcLabel": "Students with Plus",
+    "calcMonth": "a month",
+    "calcYear": "a year",
+    "calcNote": "An example with the monthly plan. A yearly plan earns you 30% of the yearly price at once.",
+    "studentTitle": "What your student gets",
+    "student": [
+      "Free: a number of stories, useful phrases and words per level, with no time limit.",
+      "With Plus: every story, phrase, word and exercise, at every level.",
+      "Every story with pictures and voices, and a teacher who says whether the answer is right."
+    ],
+    "faqTitle": "Questions",
+    "faq": [
+      {
+        "q": "Does it cost me anything?",
+        "a": "No. Becoming a partner is free and there is no commitment. You can stop at any time."
+      },
+      {
+        "q": "When is a student mine?",
+        "a": "When they first open Qissio through your link or QR code, or when they save their progress with an e-mail address you added. A student belongs to one partner: the first."
+      },
+      {
+        "q": "How long do I get my share?",
+        "a": "For as long as your student pays. Every renewal, monthly or yearly, earns you 30% again. If they stop, your share stops too."
+      },
+      {
+        "q": "When am I paid?",
+        "a": "Once a month, for payments at least 30 days old: that is how long a student can ask for a refund. The first time we briefly check that everything is right."
+      },
+      {
+        "q": "What do I see of my students?",
+        "a": "Of students you added by e-mail: whether they started and when they last practised. Students who only came through your link you see as a number. You never see who pays what: only amounts and dates."
+      },
+      {
+        "q": "Do I need to do anything about taxes?",
+        "a": "What you earn is income for you. If you have a business, you send us an invoice; otherwise you declare it yourself. Ask an accountant if in doubt."
+      },
+      {
+        "q": "Does my own account count?",
+        "a": "No. Your own account is never your own student."
+      }
+    ],
+    "termsLink": "Partner terms",
+    "join": {
+      "title": "Become a partner",
+      "intro": "First your e-mail address: you will use it to log in to your overview. You get a 6-digit code, no password.",
+      "email": "E-mail address",
+      "sendCode": "Send code",
+      "code": "Code from the e-mail",
+      "verify": "Confirm",
+      "codeSent": "We sent a code to {email}.",
+      "detailsTitle": "Your link",
+      "name": "Your name or your school's",
+      "slug": "Your link",
+      "slugFree": "Available",
+      "slugTaken": "Already taken, choose another",
+      "edition": "What do your students learn?",
+      "agree": "I agree to the {terms}.",
+      "submit": "Create my link",
+      "error": "That did not work. Please try again."
+    },
+    "dash": {
+      "title": "Your partner overview",
+      "hello": "Hello {name}",
+      "linkTitle": "Your link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "whatsapp": "Share on WhatsApp",
+      "shareText": "Practise at home with Qissio: short stories, listening and answering out loud. Start for free: {link}",
+      "qr": "QR code for class",
+      "download": "Download QR code",
+      "stats": {
+        "students": "Students",
+        "waiting": "Invited, not started yet",
+        "month": "Earned this month",
+        "total": "Earned in total"
+      },
+      "studentsTitle": "Your students",
+      "add": "Add students by e-mail address",
+      "addHelp": "One address per line, or separated by commas. As soon as a student saves their progress with that address, they are yours.",
+      "addButton": "Add",
+      "added": "{n} added",
+      "viaLink": "{n} through your link or QR code",
+      "joined": "Started {date}",
+      "waitingOne": "Not started yet",
+      "active": "Last active {date}",
+      "remove": "Remove",
+      "noStudents": "No students yet. Share your link or add a few above.",
+      "monthsTitle": "Earnings per month",
+      "monthCols": {
+        "month": "Month",
+        "payments": "Payments",
+        "earned": "Earned",
+        "payable": "Payable",
+        "paid": "Paid out"
+      },
+      "noMonths": "No payments yet. As soon as a student of yours takes Plus, you will see it here.",
+      "payoutTitle": "Payout",
+      "payoutHelp": "Where we send your share. Only you and Qissio see this.",
+      "method": "How",
+      "iban": "Bank account (IBAN)",
+      "paypal": "PayPal",
+      "holder": "Account holder",
+      "details": "IBAN or PayPal address",
+      "save": "Save",
+      "saved": "Saved",
+      "pendingApproval": "Your link already works. Before the first payout we briefly check that everything is right.",
+      "logout": "Log out",
+      "notPartner": "This account is not a partner yet.",
+      "toJoin": "Become a partner"
+    }
   }
 }

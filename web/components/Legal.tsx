@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { COMPANY, LEGAL_UPDATED } from "@/legal/company";
-import { LEGAL } from "@/legal/texts";
+import { LEGAL, type Which } from "@/legal/texts";
 import { fill } from "@/lib/site";
 
 /** **bold** inside a line; everything else is plain text (no HTML from the texts reaches the page). */
@@ -11,10 +11,10 @@ function inline(line: string): ReactNode[] {
 }
 
 /**
- * The terms or the privacy policy in the edition's base language (web/legal/texts.ts), with the company details from
+ * The terms, the privacy policy or the partner terms in the edition's base language (web/legal/texts.ts), with the company details from
  * web/legal/company.ts. Server-rendered: a plain page anyone can read and link to, also before using the app.
  */
-export function Legal({ base, which }: { base: string; which: "terms" | "privacy" }) {
+export function Legal({ base, which }: { base: string; which: Which }) {
   const texts = LEGAL[base] ?? LEGAL.en;
   const values = { ...COMPANY, updated: LEGAL_UPDATED };
   // No VAT number filled in: leave that part of the sentence out instead of showing an empty one.
@@ -49,4 +49,4 @@ export function Legal({ base, which }: { base: string; which: "terms" | "privacy
   );
 }
 
-export const legalTitle = (base: string, which: "terms" | "privacy") => (LEGAL[base] ?? LEGAL.en).titles[which];
+export const legalTitle = (base: string, which: Which) => (LEGAL[base] ?? LEGAL.en).titles[which];

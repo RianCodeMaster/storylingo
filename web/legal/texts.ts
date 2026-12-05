@@ -4,10 +4,12 @@
  * A first version written for Qissio; have it read by a lawyer before relying on it (docs/stripe.md).
  */
 
-type Texts = { terms: string; privacy: string; titles: { terms: string; privacy: string }; updated: string };
+type Which = "terms" | "privacy" | "partners";
+type Texts = Record<Which, string> & { titles: Record<Which, string>; updated: string };
+export type { Which };
 
 const nl: Texts = {
-  titles: { terms: "Algemene voorwaarden", privacy: "Privacyverklaring" },
+  titles: { terms: "Algemene voorwaarden", privacy: "Privacyverklaring", partners: "Partnervoorwaarden" },
   updated: "Bijgewerkt op {updated}",
   terms: `## Wie we zijn
 Qissio is een app om talen te leren met korte verhalen. Qissio wordt aangeboden door {name}, {address}, ingeschreven bij de KvK onder nummer {kvk}, btw-nummer {vat}. Je bereikt ons via {email}.
@@ -46,6 +48,8 @@ We verzamelen zo weinig mogelijk: wat nodig is om je te laten leren en, als je b
 - **Met een account:** daarnaast je e-mailadres, en of je tips per e-mail wilt ontvangen (alleen als je dat zelf aanvinkt).
 - **Als je betaalt:** wat je gekocht hebt, voor welke periode, en dat je hebt ingestemd met het direct starten van Plus. Je betaalgegevens (zoals je kaartnummer) gaan rechtstreeks naar Stripe; die zien wij niet.
 - **Als je je op een wachtlijst zet:** je e-mailadres en voor welk product.
+- **Als je via een docent of school kwam (een partner):** bij welke partner je hoort. Kwam je via zijn link, dan ziet de partner je alleen als aantal. Voegde de partner zelf je e-mailadres toe, dan ziet hij of je begonnen bent en wanneer je het laatst oefende. Wat je doet en wat je betaalt, ziet een partner nooit.
+- **Als je zelf partner bent:** je naam, je link, je leerlingen zoals hierboven, wat je verdient en je uitbetaalgegevens (IBAN of PayPal).
 
 ## Waarvoor
 Om de app te laten werken en je voortgang te bewaren (uitvoering van onze overeenkomst met jou), om betalingen en facturen te regelen (overeenkomst en wettelijke plicht: facturen bewaren we 7 jaar), om te zien welke campagnes en pagina's werken en de app te verbeteren (gerechtvaardigd belang; alleen per groep, niet om jou te volgen), en om je tips te sturen als je daarvoor gekozen hebt (toestemming, die je altijd kunt intrekken in je account).
@@ -69,10 +73,37 @@ Je mag je gegevens inzien, laten verbeteren of verwijderen, bezwaar maken, je to
 
 ## Kinderen
 Qissio is bedoeld voor mensen van 16 jaar en ouder. Ben je jonger, vraag dan je ouder of verzorger om toestemming.`,
+  partners: `## Wat dit is
+Deze voorwaarden gelden voor het partnerprogramma van Qissio, van {name} ({address}, KvK {kvk}). Je bent partner zodra je je hebt aangemeld op qissio.com/partners. Partner worden is gratis.
+
+## Je link en je leerlingen
+- Je krijgt een eigen link (qissio.com/v/p-…) en een QR-code.
+- Een leerling hoort bij jou als hij Qissio voor het eerst opent via jouw link, of als hij zijn voortgang bewaart met een e-mailadres dat jij hebt toegevoegd. Een leerling hoort bij één partner: de eerste. Je eigen account telt nooit.
+- Voeg alleen e-mailadressen toe van mensen die je echt lesgeeft of begeleidt, en die weten dat je Qissio aanraadt. Stuur geen spam en doe je niet voor als Qissio.
+
+## Wat je verdient
+- **30% van elke betaling** van jouw leerlingen, gerekend over het bedrag zonder btw, zolang zij betalen: elke maand bij een maandabonnement, elk jaar bij een jaarabonnement.
+- Alleen betalingen vanaf het moment dat de leerling bij jou hoort. Terugbetaalde bedragen tellen niet.
+
+## Uitbetaling
+- Eens per maand, voor betalingen die minstens 30 dagen oud zijn, naar de bankrekening of het PayPal-adres in je overzicht.
+- Voor de eerste uitbetaling bekijken we je aanmelding. Bij misbruik, zoals jezelf of verzonnen accounts als leerling aanmelden, houden we de uitbetaling in.
+- Belasting over wat je verdient regel je zelf. Heb je een bedrijf, stuur ons dan een factuur.
+
+## Wat je ziet
+Je ziet hoeveel leerlingen via jou begonnen. Van leerlingen die je zelf met hun e-mailadres toevoegde, zie je of ze begonnen zijn en wanneer ze het laatst oefenden. Wie wat betaalt, zie je nooit. Gebruik wat je ziet alleen om je leerlingen te begeleiden.
+
+## Veranderen en stoppen
+- Je kunt altijd stoppen: mail {email}. Wat je tot dan verdiende, betalen we nog uit.
+- Als we het programma of het percentage veranderen, laten we dat minstens 30 dagen van tevoren weten. Wat je al verdiende, blijft staan.
+- Bij misbruik kunnen we het partnerschap meteen beëindigen.
+
+## Recht
+Op deze voorwaarden is Nederlands recht van toepassing. Vragen of klachten: {email}.`
 };
 
 const en: Texts = {
-  titles: { terms: "Terms of service", privacy: "Privacy policy" },
+  titles: { terms: "Terms of service", privacy: "Privacy policy", partners: "Partner terms" },
   updated: "Updated on {updated}",
   terms: `## Who we are
 Qissio is an app for learning languages with short stories. Qissio is offered by {name}, {address}, registered with the Dutch Chamber of Commerce (KvK) under number {kvk}, VAT number {vat}. You can reach us at {email}.
@@ -111,6 +142,8 @@ We collect as little as possible: what is needed for you to learn and, if you pa
 - **With an account:** also your e-mail address, and whether you want tips by e-mail (only if you tick it yourself).
 - **If you pay:** what you bought, for which period, and that you agreed to Plus starting at once. Your payment details (such as your card number) go straight to Stripe; we never see them.
 - **If you join a waitlist:** your e-mail address and for which product.
+- **If you came through a teacher or school (a partner):** which partner you belong to. If you came through their link, the partner only sees you as a number. If the partner added your e-mail address themselves, they see whether you started and when you last practised. A partner never sees what you do or what you pay.
+- **If you are a partner yourself:** your name, your link, your students as above, what you earn and your payout details (IBAN or PayPal).
 
 ## What for
 To run the app and keep your progress (performing our agreement with you), to handle payments and invoices (agreement and legal duty: invoices are kept for 7 years), to see which campaigns and pages work and to improve the app (legitimate interest; only in groups, not to follow you), and to send you tips if you chose to (consent, which you can withdraw at any time in your account).
@@ -134,10 +167,37 @@ You may see, correct or delete your data, object, withdraw your consent and get 
 
 ## Children
 Qissio is meant for people aged 16 and over. If you are younger, ask your parent or guardian for permission.`,
+  partners: `## What this is
+These terms apply to the Qissio partner program, run by {name} ({address}, Chamber of Commerce {kvk}). You are a partner once you have signed up at qissio.com/partners. Becoming a partner is free.
+
+## Your link and your students
+- You get your own link (qissio.com/v/p-…) and a QR code.
+- A student is yours when they first open Qissio through your link, or when they save their progress with an e-mail address you added. A student belongs to one partner: the first. Your own account never counts.
+- Only add e-mail addresses of people you really teach or coach, and who know you recommend Qissio. Do not send spam and do not pretend to be Qissio.
+
+## What you earn
+- **30% of every payment** your students make, counted on the amount without VAT, for as long as they pay: every month for a monthly plan, every year for a yearly plan.
+- Only payments from the moment the student became yours. Refunded amounts do not count.
+
+## Payout
+- Once a month, for payments at least 30 days old, to the bank account or PayPal address in your overview.
+- Before the first payout we review your sign-up. In case of abuse, such as signing up yourself or made-up accounts as students, we withhold the payout.
+- You take care of taxes on what you earn yourself. If you have a business, send us an invoice.
+
+## What you see
+You see how many students started through you. Of students you added by e-mail, you see whether they started and when they last practised. You never see who pays what. Use what you see only to guide your students.
+
+## Changes and stopping
+- You can stop at any time: e-mail {email}. What you earned until then, we still pay out.
+- If we change the program or the percentage, we tell you at least 30 days in advance. What you already earned stays.
+- In case of abuse we can end the partnership at once.
+
+## Law
+Dutch law applies to these terms. Questions or complaints: {email}.`
 };
 
 const ar: Texts = {
-  titles: { terms: "الشروط والأحكام", privacy: "سياسة الخصوصية" },
+  titles: { terms: "الشروط والأحكام", privacy: "سياسة الخصوصية", partners: "شروط الشراكة" },
   updated: "آخر تحديث: {updated}",
   terms: `## من نحن
 Qissio تطبيق لتعلّم اللغات بالقصص القصيرة. تقدّمه {name}، {address}، المسجّلة في الغرفة التجارية الهولندية (KvK) برقم {kvk}، الرقم الضريبي {vat}. يمكنك مراسلتنا على {email}.
@@ -176,6 +236,8 @@ Qissio تطبيق لتعلّم اللغات بالقصص القصيرة. تقد�
 - **مع حساب:** إضافةً إلى ذلك بريدك الإلكتروني، وهل تريد نصائح بالبريد (فقط إن اخترت ذلك بنفسك).
 - **إن دفعت:** ما اشتريته ولأي فترة، وأنك وافقت على بدء Plus فورًا. بيانات الدفع (مثل رقم بطاقتك) تذهب مباشرة إلى Stripe ولا نراها.
 - **إن سجّلت في قائمة انتظار:** بريدك الإلكتروني والمنتج.
+- **إن جئت عن طريق معلم أو مدرسة (شريك):** الشريك الذي تنتمي إليه. إن جئت عن طريق رابطه، فلا يراك الشريك إلا كعدد. وإن أضاف الشريك بريدك بنفسه، فيرى هل بدأت ومتى تدربت آخر مرة. لا يرى الشريك أبدًا ما تفعله أو ما تدفعه.
+- **إن كنت أنت شريكًا:** اسمك ورابطك وطلابك كما سبق، وما تربحه، وبيانات الدفع لك (IBAN أو PayPal).
 
 ## لأي غرض
 لتشغيل التطبيق وحفظ تقدّمك (تنفيذ اتفاقنا معك)، ولإدارة المدفوعات والفواتير (الاتفاق والالتزام القانوني: نحتفظ بالفواتير 7 سنوات)، ولمعرفة أي الحملات والصفحات تنجح وتحسين التطبيق (مصلحة مشروعة؛ على مستوى المجموعات فقط، لا لتتبّعك)، ولإرسال النصائح إن اخترت ذلك (موافقة يمكنك سحبها في أي وقت من حسابك).
@@ -199,6 +261,33 @@ Qissio تطبيق لتعلّم اللغات بالقصص القصيرة. تقد�
 
 ## الأطفال
 Qissio موجّه لمن هم في السادسة عشرة فما فوق. إن كنت أصغر، فاطلب إذن والدك أو وليّ أمرك.`,
+  partners: `## ما هذا
+تنطبق هذه الشروط على برنامج الشركاء في Qissio، الذي تديره {name} ({address}، رقم السجل التجاري {kvk}). تصبح شريكًا بمجرد تسجيلك على qissio.com/partners. الشراكة مجانية.
+
+## رابطك وطلابك
+- تحصل على رابط خاص بك (qissio.com/v/p-…) ورمز QR.
+- يُحسب الطالب لك إذا فتح Qissio لأول مرة عن طريق رابطك، أو إذا حفظ تقدّمه ببريد إلكتروني أضفته أنت. الطالب يُحسب لشريك واحد فقط: الأول. حسابك الشخصي لا يُحسب أبدًا.
+- لا تضف إلا عناوين بريد أشخاص تدرّسهم أو ترافقهم فعلًا ويعرفون أنك تنصح بـ Qissio. لا ترسل رسائل مزعجة ولا تنتحل صفة Qissio.
+
+## ما تربحه
+- **30% من كل دفعة** يدفعها طلابك، محسوبة على المبلغ بدون ضريبة، طالما يدفعون: كل شهر في الاشتراك الشهري، وكل سنة في الاشتراك السنوي.
+- فقط الدفعات من اللحظة التي أصبح فيها الطالب لك. المبالغ المستردة لا تُحسب.
+
+## الدفع لك
+- مرة في الشهر، عن الدفعات التي مضى عليها 30 يومًا على الأقل، إلى الحساب البنكي أو عنوان PayPal في لوحتك.
+- قبل الدفعة الأولى نراجع تسجيلك. في حالة سوء الاستخدام، مثل تسجيل نفسك أو حسابات وهمية كطلاب، نوقف الدفع.
+- أنت مسؤول عن الضرائب على ما تربحه. إن كان لديك عمل تجاري، أرسل لنا فاتورة.
+
+## ما تراه
+ترى عدد الطلاب الذين بدأوا عن طريقك. ومن الطلاب الذين أضفتهم ببريدهم، ترى هل بدأوا ومتى تدربوا آخر مرة. لا ترى أبدًا من دفع ماذا. استخدم ما تراه فقط لمرافقة طلابك.
+
+## التغيير والتوقف
+- يمكنك التوقف في أي وقت: راسلنا على {email}. ما ربحته حتى ذلك الحين ندفعه لك.
+- إذا غيّرنا البرنامج أو النسبة، نخبرك قبل 30 يومًا على الأقل. ما ربحته يبقى لك.
+- في حالة سوء الاستخدام يمكننا إنهاء الشراكة فورًا.
+
+## القانون
+يسري القانون الهولندي على هذه الشروط. للأسئلة أو الشكاوى: {email}.`
 };
 
 export const LEGAL: Record<string, Texts> = { nl, en, ar };

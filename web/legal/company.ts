@@ -12,4 +12,4 @@ export const COMPANY = {
 };
 
 /** The date shown at the top of both texts; change it whenever a text changes. */
-export const LEGAL_UPDATED = "2026-11-14";
+export const LEGAL_UPDATED = "2026-12-03";

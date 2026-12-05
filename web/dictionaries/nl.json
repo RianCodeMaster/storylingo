@@ -574,5 +574,156 @@
       }
     },
     "open": "bekijk je week"
+  },
+  "partners": {
+    "metaTitle": "Partnerprogramma voor docenten en taalscholen – Qissio",
+    "metaDescription": "Raad Qissio aan je leerlingen aan en verdien 30% van elke betaling, elke maand zolang ze blijven. Gratis, met je eigen link en QR-code.",
+    "badge": "Voor docenten, taalscholen en cursussen",
+    "h1": "Je leerlingen oefenen thuis. Jij verdient er elke maand aan.",
+    "sub": "Qissio is een app met korte, grappige verhalen om een taal te leren: luisteren, hardop antwoorden, woorden herhalen. Raad hem aan je leerlingen aan en krijg 30% van alles wat ze betalen, elke maand, zolang ze blijven.",
+    "cta": "Word partner, gratis",
+    "loginLink": "Al partner? Naar je overzicht",
+    "whyTitle": "Waarom docenten Qissio aanraden",
+    "why": [
+      {
+        "icon": "⏱️",
+        "title": "Oefenen tussen de lessen",
+        "text": "Vijf minuten per dag: luisteren, hardop antwoorden en woorden herhalen op het moment dat ze bijna vergeten zijn. Wat jij in de les uitlegt, blijft hangen."
+      },
+      {
+        "icon": "🗣️",
+        "title": "Uitleg in hun eigen taal",
+        "text": "Arabisch, Nederlands of Engels als uitleg, met Duits, Nederlands of Spaans als doel. Ook beginners komen meteen mee."
+      },
+      {
+        "icon": "🎓",
+        "title": "Gericht op het dagelijks leven en het examen",
+        "text": "Verhalen over het Bürgeramt, de dokter, werk en wonen, en voor Duits oefenvragen in de vorm van het DTZ."
+      },
+      {
+        "icon": "🚪",
+        "title": "Beginnen zonder gedoe",
+        "text": "Je leerling opent je link en begint. Geen registratie, geen formulier: om een e-mailadres vragen we pas als hij zijn voortgang wil bewaren."
+      }
+    ],
+    "howTitle": "Zo werkt het",
+    "steps": [
+      "Meld je aan met je e-mailadres en kies je eigen link, bijvoorbeeld qissio.com/v/p-ahmad.",
+      "Deel je link of QR-code in de les, in de WhatsApp-groep van je klas of op je website. Of voeg leerlingen toe met hun e-mailadres.",
+      "Elke leerling die via jou begint, hoort bij jou. Neemt hij Plus, dan krijg je 30% van elke betaling, zolang hij betaalt.",
+      "In je overzicht zie je wie er begonnen is en wat je verdient. We betalen elke maand uit, per bank of PayPal."
+    ],
+    "earnTitle": "Wat je verdient",
+    "earnLine": "Plus kost {price} per maand. Jij krijgt 30% van het bedrag zonder btw: ongeveer {share} per leerling, per maand. Niet één keer, maar elke maand zolang je leerling blijft.",
+    "calcLabel": "Leerlingen met Plus",
+    "calcMonth": "per maand",
+    "calcYear": "per jaar",
+    "calcNote": "Een rekenvoorbeeld met het maandabonnement. Een jaarabonnement levert je in één keer 30% van het jaarbedrag op.",
+    "studentTitle": "Wat je leerling krijgt",
+    "student": [
+      "Gratis: per niveau een aantal verhalen, handige zinnen en woorden, zonder tijdslimiet.",
+      "Met Plus: alle verhalen, zinnen, woorden en oefeningen, op elk niveau.",
+      "Elk verhaal met plaatjes en stemmen, en een leraar die zegt of het antwoord klopt."
+    ],
+    "faqTitle": "Vragen",
+    "faq": [
+      {
+        "q": "Kost het mij iets?",
+        "a": "Nee. Partner worden is gratis en je zit nergens aan vast. Stoppen kan altijd."
+      },
+      {
+        "q": "Wanneer hoort een leerling bij mij?",
+        "a": "Als hij Qissio voor het eerst opent via jouw link of QR-code, of als hij zijn voortgang bewaart met een e-mailadres dat jij hebt toegevoegd. Een leerling hoort bij één partner: de eerste."
+      },
+      {
+        "q": "Hoe lang krijg ik mijn deel?",
+        "a": "Zolang je leerling betaalt. Elke verlenging, elke maand of elk jaar, levert je opnieuw 30% op. Stopt hij, dan stopt ook jouw deel."
+      },
+      {
+        "q": "Wanneer word ik uitbetaald?",
+        "a": "Eens per maand, voor betalingen die minstens 30 dagen oud zijn: zo lang kan een leerling zijn geld terugvragen. De eerste keer kijken we even of alles klopt."
+      },
+      {
+        "q": "Wat zie ik van mijn leerlingen?",
+        "a": "Van leerlingen die je zelf met hun e-mailadres toevoegde: of ze begonnen zijn en wanneer ze het laatst oefenden. Wie alleen via je link kwam, zie je als aantal. Wie wat betaalt, zie je nooit: alleen bedragen en data."
+      },
+      {
+        "q": "Moet ik iets regelen voor de belasting?",
+        "a": "Wat je verdient is inkomen voor jou. Heb je een bedrijf, dan stuur je ons een factuur; anders geef je het zelf op. Vraag bij twijfel een boekhouder."
+      },
+      {
+        "q": "Telt mijn eigen account mee?",
+        "a": "Nee. Je eigen account is nooit je eigen leerling."
+      }
+    ],
+    "termsLink": "Partnervoorwaarden",
+    "join": {
+      "title": "Partner worden",
+      "intro": "Eerst je e-mailadres: daarmee log je later in op je overzicht. Je krijgt een code van 6 cijfers, geen wachtwoord.",
+      "email": "E-mailadres",
+      "sendCode": "Stuur code",
+      "code": "Code uit de e-mail",
+      "verify": "Bevestigen",
+      "codeSent": "We stuurden een code naar {email}.",
+      "detailsTitle": "Jouw link",
+      "name": "Jouw naam of die van je school",
+      "slug": "Je link",
+      "slugFree": "Vrij",
+      "slugTaken": "Al in gebruik, kies een andere",
+      "edition": "Wat leren je leerlingen?",
+      "agree": "Ik ga akkoord met de {terms}.",
+      "submit": "Maak mijn link",
+      "error": "Dat lukte niet. Probeer het opnieuw."
+    },
+    "dash": {
+      "title": "Je partneroverzicht",
+      "hello": "Hallo {name}",
+      "linkTitle": "Je link",
+      "copy": "Kopieer",
+      "copied": "Gekopieerd",
+      "whatsapp": "Deel via WhatsApp",
+      "shareText": "Oefen thuis met Qissio: korte verhalen, luisteren en hardop antwoorden. Gratis beginnen: {link}",
+      "qr": "QR-code voor in de les",
+      "download": "Download QR-code",
+      "stats": {
+        "students": "Leerlingen",
+        "waiting": "Uitgenodigd, nog niet begonnen",
+        "month": "Verdiend deze maand",
+        "total": "Verdiend in totaal"
+      },
+      "studentsTitle": "Je leerlingen",
+      "add": "Leerlingen toevoegen met hun e-mailadres",
+      "addHelp": "Eén adres per regel, of gescheiden door komma's. Zodra een leerling zijn voortgang bewaart met dat adres, hoort hij bij jou.",
+      "addButton": "Toevoegen",
+      "added": "{n} toegevoegd",
+      "viaLink": "{n} via je link of QR-code",
+      "joined": "Begonnen {date}",
+      "waitingOne": "Nog niet begonnen",
+      "active": "Laatst actief {date}",
+      "remove": "Verwijder",
+      "noStudents": "Nog geen leerlingen. Deel je link of voeg er hierboven een paar toe.",
+      "monthsTitle": "Verdiensten per maand",
+      "monthCols": {
+        "month": "Maand",
+        "payments": "Betalingen",
+        "earned": "Verdiend",
+        "payable": "Uit te betalen",
+        "paid": "Uitbetaald"
+      },
+      "noMonths": "Nog geen betalingen. Zodra een leerling van jou Plus neemt, zie je het hier.",
+      "payoutTitle": "Uitbetaling",
+      "payoutHelp": "Waar we je deel naartoe sturen. Alleen jij en Qissio zien dit.",
+      "method": "Hoe",
+      "iban": "Bankrekening (IBAN)",
+      "paypal": "PayPal",
+      "holder": "Naam rekeninghouder",
+      "details": "IBAN of PayPal-adres",
+      "save": "Opslaan",
+      "saved": "Opgeslagen",
+      "pendingApproval": "Je link werkt al. Voor de eerste uitbetaling kijken we nog even of alles klopt.",
+      "logout": "Uitloggen",
+      "notPartner": "Dit account is nog geen partner.",
+      "toJoin": "Word partner"
+    }
   }
 }

@@ -39,7 +39,7 @@ function guessed(url: URL): NextResponse {
  * - an address an edition has moved (`moved` in content/editions, e.g. a removed track): on to where it lives now.
  * - any page of an edition: that edition is remembered as the visitor's last (EDITION_COOKIE).
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const [, first, ...rest] = request.nextUrl.pathname.split("/");
   if (first === "v") return videoCode(request, rest[0]);
   if (!first) {
@@ -95,13 +95,14 @@ interface VideoGoal {
  * one language pair. A code without a line (or a malformed one) goes, like qissio.com itself, to the edition in the
  * visitor's own language; a code that at least looks like one is still counted as its campaign.
  */
-function videoCode(request: NextRequest, code: string | undefined) {
+async function videoCode(request: NextRequest, code: string | undefined) {
   const url = request.nextUrl.clone();
   url.search = "";
   const clean = (code ?? "").trim().toLowerCase();
   const valid = VIDEO_CODE.test(clean);
   const goals = VIDEO_GOALS as Record<string, VideoGoal>;
-  const goal: Partial<VideoGoal> = (valid && (goals[clean] ?? goals[clean.replace(PLATFORM_SUFFIX, "")])) || {};
+  const goal: Partial<VideoGoal> =
+    (valid && (goals[clean] ?? goals[clean.replace(PLATFORM_SUFFIX, "")] ?? (await partnerGoal(clean)))) || {};
   const edition = open(goal.edition) ? goal.edition : guessEdition(request);
   const inside = goal.edition === edition ? (goal.page ?? goal.track) : undefined;
   url.pathname = inside ? `/${edition}/${inside}` : `/${edition}`;
@@ -116,6 +117,29 @@ function videoCode(request: NextRequest, code: string | undefined) {
   // Without a line the edition was guessed (per visitor); with one it is fixed. Temporary either way, so a code can
   // later point somewhere else without browsers holding on to the old answer.
   return goal.edition ? NextResponse.redirect(url, 307) : guessed(url);
+}
+
+/**
+ * A partner's link (docs/partners.md): partners sign up themselves, so their codes are not in video-codes.json but in
+ * the database, with the edition their students learn. Asked with the publishable key, like any visitor could.
+ */
+async function partnerGoal(code: string): Promise<Partial<VideoGoal> | null> {
+  if (!code.startsWith("p-")) return null;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_LOCAL_URL || "http://127.0.0.1:54321";
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!key) return null;
+  try {
+    const response = await fetch(`${base}/rest/v1/rpc/partner_edition`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_code: code }),
+      signal: AbortSignal.timeout(2000),
+    });
+    const edition = response.ok ? ((await response.json()) as string | null) : null;
+    return edition ? { edition } : null;
+  } catch {
+    return null; // the link still works: it goes to the visitor's own language and still counts as the partner's
+  }
 }
 
 export const config = {

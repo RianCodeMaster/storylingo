@@ -308,34 +308,60 @@ def purchases(product: str | None = None) -> list[tuple]:
         return cur.fetchall()
 
 
-PARTNER_CODE = "p-%"  # partner links are video codes that start with p- (docs/partners.md)
-
-
-def partner_funnel() -> list[tuple]:
-    """Per partner code and edition: came, started, finished a story, opened Plus, paid (the view `funnel`)."""
+def partners_overview() -> list[tuple]:
+    """Per partner (docs/partners.md): code, name, edition, address, students joined and still invited, whether their
+    payouts are approved and payout details are filled in."""
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
-            """select campaign, edition, visitors, started, finished_a_story, saw_product, paid
-               from funnel where campaign like %s order by campaign, edition""",
-            (PARTNER_CODE,),
-        )
+            """select pa.code, pa.name, pa.edition, u.email,
+                      count(s.id) filter (where s.user_id is not null),
+                      count(s.id) filter (where s.user_id is null),
+                      pa.payouts_approved_at is not null, pa.payout_method, pa.payout_details, pa.payout_name
+               from partners pa join auth.users u on u.id = pa.user_id
+               left join partner_students s on s.partner_id = pa.id
+               group by pa.id, u.email order by pa.created_at""")
         return cur.fetchall()
 
 
-def partner_sales() -> list[tuple]:
-    """Every Stripe purchase by a learner who first came through a partner link (in the edition of that visit).
-    A subscription is one row however often it renews (the webhook updates it), so its date is the first payment."""
+def partner_months(month: str) -> list[tuple]:
+    """Per partner and currency for one month (YYYY-MM): payments, earned, payable now, already paid out."""
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
-            """select v.campaign, p.created_at, p.product, p.status, p.amount, p.currency, p.valid_until,
-                      p.stripe_subscription is not null
-               from visits v
-               join purchases p on p.user_id = v.user_id and p.edition = v.edition and p.source = 'stripe'
-               where v.campaign like %s and p.status <> 'refunded'
-               order by v.campaign, p.created_at""",
-            (PARTNER_CODE,),
-        )
+            """select pa.code, e.currency, count(*), sum(e.share), sum(e.share) filter (where e.payable),
+                      coalesce(max(o.amount), 0), pa.payouts_approved_at is not null
+               from partner_earnings e join partners pa on pa.id = e.partner_id
+               left join partner_payouts o on o.partner_id = pa.id and o.currency = e.currency
+                                         and o.month = to_date(%(m)s, 'YYYY-MM')
+               where to_char(e.paid_at, 'YYYY-MM') = %(m)s
+               group by pa.code, e.currency, pa.payouts_approved_at order by pa.code""",
+            {"m": month})
         return cur.fetchall()
+
+
+def partner_approve(code: str) -> int:
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("update partners set payouts_approved_at = coalesce(payouts_approved_at, now()) where code = %s",
+                    (code,))
+        return cur.rowcount
+
+
+def partner_paid(code: str, month: str, cents: int, note: str | None) -> int:
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """insert into partner_payouts (partner_id, month, amount, note)
+               select id, to_date(%s, 'YYYY-MM'), %s, %s from partners where code = %s
+               on conflict (partner_id, month, currency) do update set amount = excluded.amount, note = excluded.note,
+                                                                       paid_at = now()""",
+            (month, cents, note, code))
+        return cur.rowcount
+
+
+def payment_refunded(stripe_id: str) -> int:
+    """A refunded payment (Stripe invoice in_… or checkout session cs_…) no longer earns a partner anything."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("update payments set refunded = true where stripe_invoice = %(i)s or stripe_session = %(i)s",
+                    {"i": stripe_id})
+        return cur.rowcount
 
 
 def sync_pairs(pairs: dict[tuple[str, str], str]) -> list[str]:

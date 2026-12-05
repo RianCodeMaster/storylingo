@@ -10,7 +10,11 @@ import { siteUrl } from "@/lib/site";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = siteUrl();
   // The landing page first: where everyone starts who has not chosen their languages yet.
-  const pages: MetadataRoute.Sitemap = [{ url: `${site}/`, changeFrequency: "weekly", priority: 1 }];
+  const pages: MetadataRoute.Sitemap = [
+    { url: `${site}/`, changeFrequency: "weekly", priority: 1 },
+    // The partner program for teachers and schools (docs/partners.md), in each of its languages.
+    ...["nl", "en", "ar"].map((lang) => ({ url: `${site}/partners?lang=${lang}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+  ];
   for (const edition of publicEditions()) {
     const at = (path: string) => `${site}/${edition.slug}${path}`;
     pages.push({ url: at(""), changeFrequency: "weekly", priority: 1 });

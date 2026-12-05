@@ -1757,3 +1757,58 @@ button.secondary:hover { border-color: var(--primary); }
   padding-top: 6px;
   border-top: 1px dashed var(--border);
 }
+
+/* Partner pages (app/(hub)/partners, docs/partners.md): the landing page's look, with forms and an overview. */
+.partners a { color: var(--primary); }
+.partners .cta { color: var(--bg); }
+.partner-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.partner-top .brand { color: inherit; text-decoration: none; }
+.partner-langs { display: flex; gap: 12px; }
+.partner-langs a { color: var(--muted); text-decoration: none; }
+.partner-langs a[aria-current] { color: var(--text); font-weight: 700; }
+.partner-badge { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.partner-why { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.partner-why h3 { font-size: 1rem; }
+.partner-why-icon { font-size: 1.6rem; }
+.partner-calc label { display: flex; flex-direction: column; gap: 6px; }
+.partner-calc-n { font-size: 1.4rem; }
+.partner-calc input[type="range"] { width: 100%; accent-color: var(--primary); }
+.partner-calc-sum strong { font-size: 2rem; color: var(--primary); }
+.partner-fields { display: flex; flex-direction: column; gap: 12px; }
+.partner-fields label { display: flex; flex-direction: column; gap: 4px; }
+.partner-fields input:not([type="checkbox"]), .partner-fields select, .partner-fields textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+.partner-fields input:focus, .partner-fields select:focus, .partner-fields textarea:focus { outline: none; border-color: var(--primary); }
+.partner-fields label.partner-agree { flex-direction: row; gap: 8px; align-items: flex-start; font-size: 0.9rem; }
+.partner-agree input { margin-top: 3px; }
+.partner-slug { display: flex; align-items: center; gap: 4px; }
+.partner-slug input { flex: 1; min-width: 0; }
+.partners .ok { color: var(--primary); }
+.partners .bad { color: var(--wrong); }
+.partner-link-url { font-size: 1.3rem; font-weight: 800; word-break: break-all; }
+.partner-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.partner-actions .cta { font-size: 1rem; padding: 12px; }
+.cta.cta-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.partners .cta.cta-secondary { color: var(--text); }
+.partner-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.partner-qr img { border-radius: 12px; background: #fff; }
+.partner-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.partner-stat { gap: 2px; padding: 14px; }
+.partner-stat strong { font-size: 1.4rem; }
+.partner-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.partner-list li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; border-top: 1px solid var(--border); padding-top: 8px; }
+.partner-list li > span:first-child { font-weight: 600; }
+.partner-months { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.partner-months th, .partner-months td { text-align: start; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+.partner-months th { color: var(--muted); font-weight: 600; }
+.partner-legal h2 { font-size: 1.1rem; margin-top: 8px; }
+.partner-legal p, .partner-legal li { line-height: 1.6; color: var(--muted); }
+.partner-legal ul { padding-inline-start: 20px; }
+@media (max-width: 520px) { .partner-why, .partner-actions { grid-template-columns: 1fr; } }
+.legal-top { max-width: 640px; margin: 0 auto; padding: 24px 16px 0; }

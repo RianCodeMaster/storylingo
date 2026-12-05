@@ -26,8 +26,11 @@
     python storylingo.py funnel [edition]                      per track and campaign: came, started, finished a story,
                                                                back after a week, on a waitlist, opened Plus, went to
                                                                pay, paid (docs/campagnes.md)
-    python storylingo.py partners [YYYY-MM]                    per partner link (p-…): who came and paid, and what
-                                                               each partner earns that month (docs/partners.md)
+    python storylingo.py partners [YYYY-MM]                    the partners, their students, and per partner what
+                                                               they earned that month and what to pay (docs/partners.md)
+    python storylingo.py partner-approve <code>                payouts for this partner from now on
+    python storylingo.py partner-paid <code> <YYYY-MM> <euros> [note]   you paid them out for that month
+    python storylingo.py payment-refunded <in_…|cs_…>          a refunded payment earns no partner anything
     python storylingo.py phrases <language> <level>            DeepSeek drafts the level's phrases (up to 200) in content/phrases/
     python storylingo.py localize-phrases <language> <base>    their meanings for one base language
     python storylingo.py redo-core-words [language]            mark the core words' recordings out of date (after a
@@ -242,36 +245,29 @@ def funnel(edition: str | None) -> None:
         print(f"{ed:10} {track or '-':12} {campaign or '-':16} " + " ".join(cells))
 
 
-PARTNER_SHARE = 0.30  # what a partner earns of a customer's first payment (docs/partners.md); the owner decides
-
-
 def partners(month: str | None) -> None:
-    """Per partner link (docs/partners.md): who came and paid, and what the partner earns for the month given
-    (YYYY-MM; default this month): their share of the first payments made in it."""
+    """The partner program (docs/partners.md): every partner with their students, then per partner what they earned
+    in the month given (YYYY-MM, default this month), what of it is payable now (30 days after each payment) and
+    what was already paid out. The share itself is in the database (partner_share())."""
     from datetime import date
 
     month = month or date.today().strftime("%Y-%m")
-    rows = db.partner_funnel()
+    rows = db.partners_overview()
     if not rows:
-        print("Nobody came through a partner link yet.")
+        print("No partners yet.")
         return
-    print(f"{'partner':16} {'edition':10} " + " ".join(f"{h:>8}" for h in ("came", "started", "finished", "plus", "paid")))
-    for code, edition, *counts in rows:
-        print(f"{code:16} {edition:10} " + " ".join(f"{n:>8}" for n in counts))
-
-    owed: dict[tuple[str, str], int] = {}
-    print(f"\nSales (first payment; a subscription stays one line while it renews). Share {PARTNER_SHARE:.0%}:")
-    for code, when, product, status, amount, currency, until, subscription in db.partner_sales():
-        share = round((amount or 0) * PARTNER_SHARE) if f"{when:%Y-%m}" == month else 0
-        if share:
-            owed[(code, currency)] = owed.get((code, currency), 0) + share
-        print(f"  {code:16} {when:%Y-%m-%d}  {product:14} {'subscription' if subscription else 'one-off':12} "
-              f"{status:9} {(amount or 0) / 100:>7.2f} {currency or ''}"
-              + (f"  until {until:%Y-%m-%d}" if until else "") + (f"  -> {share / 100:.2f}" if share else ""))
-    print(f"\nTo pay out for {month}:")
-    for (code, currency), cents in sorted(owed.items()):
-        print(f"  {code:16} {cents / 100:.2f} {currency}")
-    if not owed:
+    for code, name, edition, email, joined, invited, approved, method, details, holder in rows:
+        payout = f"{method}: {details} ({holder})" if details else "no payout details"
+        print(f"{code:20} {name[:24]:24} {edition:9} {email:32} {joined:>3} students, {invited:>3} invited  "
+              f"{'approved' if approved else 'NOT approved'}  {payout}")
+    print(f"\n{month}: payments, earned, payable now, paid out")
+    months = db.partner_months(month)
+    for code, currency, n, earned, payable, paid, approved in months:
+        todo = (payable or 0) - paid
+        print(f"  {code:20} {n:>3}  {earned / 100:>8.2f}  {(payable or 0) / 100:>8.2f}  {paid / 100:>8.2f} {currency}"
+              + (f"  -> pay {todo / 100:.2f}" if todo > 0 and approved else "")
+              + ("  (approve first: partner-approve)" if todo > 0 and not approved else ""))
+    if not months:
         print("  nothing")
 
 
@@ -457,6 +453,15 @@ def main(argv: list[str]) -> None:
         funnel(arg)
     elif command == "partners":
         partners(arg)
+    elif command == "partner-approve":
+        print("approved" if db.partner_approve(arg) else f"no partner {arg}")
+    elif command == "partner-paid":
+        if len(argv) < 4:
+            raise SystemExit(__doc__)
+        cents = round(float(argv[3].replace(",", ".")) * 100)
+        print("recorded" if db.partner_paid(arg, argv[2], cents, " ".join(argv[4:]) or None) else f"no partner {arg}")
+    elif command == "payment-refunded":
+        print("marked" if db.payment_refunded(arg) else f"no payment {arg}")
     elif command == "learners":
         learners(arg == "all")
     elif command == "list":
