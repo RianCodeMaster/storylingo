@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbLd, Crumbs, JsonLd } from "@/components/Library";
+import { RecordArrival } from "@/components/RecordArrival";
 import {
   appHref,
   dtzAlternates,
@@ -106,6 +107,7 @@ export default async function DtzPart({ params }: PageProps<"/[edition]/dtz/[par
         }}
       />
       <JsonLd data={breadcrumbLd(site, trail)} />
+      <RecordArrival edition={edition.slug} base={edition.base} />
       <Crumbs trail={trail} />
 
       <h1>

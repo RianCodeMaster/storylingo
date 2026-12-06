@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbLd, Crumbs, JsonLd } from "@/components/Library";
+import { RecordArrival } from "@/components/RecordArrival";
 import { appHref, dtzAlternates, dtzHome, dtzPage, partHref, PractiseButton, publicParts } from "@/components/DtzPages";
 import { PART_SLUGS } from "@/lib/dtz-seo";
 import { partName } from "@/lib/exam";
@@ -40,6 +41,7 @@ export default async function DtzHub() {
         }}
       />
       <JsonLd data={breadcrumbLd(site, trail)} />
+      <RecordArrival edition={edition.slug} base={edition.base} />
       <Crumbs trail={trail} />
 
       <h1>{seo.hub.h1}</h1>
