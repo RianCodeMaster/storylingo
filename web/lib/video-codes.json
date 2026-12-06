@@ -63,5 +63,8 @@
   "dtz19":{"edition":"almanya","page":"exam/dtz"},
   "dtz20":{"edition":"almanya","page":"exam/dtz"},
   "dm-dtz":{"edition":"almanya","page":"exam/dtz"},
+  "docent":{"edition":"almanya","page":"exam/dtz"},
+  "groep":{"edition":"almanya","page":"exam/dtz"},
+  "lehrer":{"edition":"almanya","page":"exam/dtz"},
   "dm-ig":{"edition":"almanya"}
 }

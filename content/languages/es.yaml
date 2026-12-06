@@ -71,7 +71,9 @@ voice:
   settings: {model: eleven_v3, stability: 0.0}
   # Single words and phrases: v3 too. Flash (half the credits) gave loose words an English accent: a word alone
   # gives a fast model too little to go on. stability 0.5 = natural, no acting.
-  words: {model: eleven_v3, stability: 0.5, tag: ""}
+  # voice_id: a native voice from Spain (Voice Library, chosen 2026-12-06) for every word and phrase; questions and
+  # the teacher's reactions stay with the teacher.
+  words: {model: eleven_v3, stability: 0.5, tag: "", voice_id: Bjo910sM1tlOHJqsdAWP}
   styles:
     # v3 takes stage directions as audio tags (in English, for every language): each sentence's emotion becomes one.
     neutral:   {}

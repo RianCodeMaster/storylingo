@@ -191,6 +191,18 @@ def phrase_plan(language: str) -> list[tuple[str, str, str | None]]:
         return [(str(r[0]), r[1], r[2]) for r in cur.fetchall()]
 
 
+def word_plan(language: str) -> list[tuple[str, str, str | None]]:
+    """Every word of the word trainer (content/words): (lexeme id, text, fingerprint of its audio or None)."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """select l.id, l.text, a.fingerprint from words w join lexemes l on l.id = w.lexeme_id
+               left join assets a on a.id = l.audio_asset_id
+               where l.language_code = %s order by w.level, w.position""",
+            (language,),
+        )
+        return [(str(r[0]), r[1], r[2]) for r in cur.fetchall()]
+
+
 def sync_editions(editions: dict) -> list[str]:
     """Make the editions table match content/editions. One removed from the files becomes a draft (learners may be
     enrolled in it, so its row stays)."""

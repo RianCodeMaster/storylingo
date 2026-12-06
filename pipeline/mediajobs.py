@@ -7,14 +7,21 @@ from content import StoryDoc
 
 
 def phrase_jobs(language: str) -> list[dict]:
-    """The recording of every phrase. Like a single word (same kind, same place), so a phrase that is also a story's
-    glossary word has one recording, not two."""
+    """The recording of every phrase and every word of the word trainer. Like a single word (same kind, same place),
+    so a phrase or trainer word that is also a story's glossary word has one recording, not two. Without a recording
+    the app falls back on the browser's voice, which often reads the word with an English or Dutch accent."""
     voice = languages.voice(language)
-    return [
-        {"what": "word", "label": f"phrase {text}", "have": have, "want": fingerprint.spoken(text, "word", voice),
-         "text": text, "path": f"words/{language}/{lexeme_id}", "link": ("lexemes", "audio_asset_id", lexeme_id)}
-        for lexeme_id, text, have in db.phrase_plan(language)
-    ]
+    seen: set[str] = set()
+    jobs = []
+    for what, plan in (("phrase", db.phrase_plan(language)), ("word", db.word_plan(language))):
+        for lexeme_id, text, have in plan:
+            if lexeme_id in seen:
+                continue
+            seen.add(lexeme_id)
+            jobs.append({"what": "word", "label": f"{what} {text}", "have": have,
+                         "want": fingerprint.spoken(text, "word", voice), "text": text,
+                         "path": f"words/{language}/{lexeme_id}", "link": ("lexemes", "audio_asset_id", lexeme_id)})
+    return jobs
 
 
 def media_jobs(doc: StoryDoc) -> list[dict]:
