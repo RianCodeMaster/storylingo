@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { DTZ_SEO } from "@/lib/dtz-seo";
+import { examsOf } from "@/lib/exam";
 import { legalTitle } from "@/components/Legal";
 import type { PublicCard } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
@@ -73,6 +75,9 @@ export function LevelLinks({ edition, dict }: { edition: Edition; dict: Dictiona
         ))}
       </div>
       <Link href={`/${edition.slug}/read`}>{dict.seo.allStories} →</Link>
+      {examsOf(edition).some((e) => e.id === "dtz") && DTZ_SEO[edition.base] && (
+        <Link href={`/${edition.slug}/dtz`}>{DTZ_SEO[edition.base].overview} →</Link>
+      )}
       <span className="muted small">
         <Link href={`/${edition.slug}/terms`}>{legalTitle(edition.base, "terms")}</Link>
         {" · "}

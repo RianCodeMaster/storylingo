@@ -1812,3 +1812,18 @@ button.secondary:hover { border-color: var(--primary); }
 .partner-legal ul { padding-inline-start: 20px; }
 @media (max-width: 520px) { .partner-why, .partner-actions { grid-template-columns: 1fr; } }
 .legal-top { max-width: 640px; margin: 0 auto; padding: 24px 16px 0; }
+
+/* Public DTZ pages (app/[edition]/dtz, docs/seo-zoekwoorden.md): the German search words first, then the base language. */
+.dtz h1 { display: flex; flex-direction: column; gap: 4px; }
+.dtz-sub { font-size: 1rem; font-weight: 600; color: var(--muted); }
+.dtz-parts, .dtz-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.dtz-part, .dtz-item { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+.dtz-part:hover, .dtz-item:hover { border-color: var(--primary); }
+.dtz-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.dtz-group { display: flex; flex-direction: column; gap: 8px; }
+.dtz-group h3 { font-size: 1rem; }
+.dtz-keywords { font-weight: 700; font-size: 1.05rem; }
+.dtz-task { font-weight: 700; font-size: 1.1rem; }
+.dtz-letter { display: flex; flex-direction: column; gap: 8px; line-height: 1.6; text-align: left; }
+.dtz .read-words { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.dtz .card ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }

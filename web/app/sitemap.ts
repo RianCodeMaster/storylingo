@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { publicEditions, publicStories, storyLanguages } from "@/lib/catalog";
+import { ITEM_SLUGS, PART_SLUGS } from "@/lib/dtz-seo";
+import { examsOf } from "@/lib/exam";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -20,6 +22,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pages.push({ url: at(""), changeFrequency: "weekly", priority: 1 });
     for (const track of edition.tracks) pages.push({ url: at(`/${track.slug}`), changeFrequency: "monthly", priority: 0.9 });
     pages.push({ url: at("/read"), changeFrequency: "weekly", priority: 0.8 });
+    // The public DTZ pages (app/[edition]/dtz): the overview, each part and each photo, planning task and letter.
+    if (examsOf(edition).some((e) => e.id === "dtz")) {
+      pages.push({ url: at("/dtz"), changeFrequency: "weekly", priority: 0.9 });
+      for (const [part, { slug }] of Object.entries(PART_SLUGS)) {
+        pages.push({ url: at(`/dtz/${slug}`), changeFrequency: "monthly", priority: 0.8 });
+        for (const item of Object.values(ITEM_SLUGS[part] ?? {})) {
+          pages.push({ url: at(`/dtz/${slug}/${item.slug}`), changeFrequency: "monthly", priority: 0.7 });
+        }
+      }
+    }
     for (const level of edition.stories.levels) {
       pages.push({ url: at(`/level/${level.toLowerCase()}`), changeFrequency: "weekly", priority: 0.7 });
     }

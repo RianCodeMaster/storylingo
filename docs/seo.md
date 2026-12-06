@@ -18,6 +18,7 @@ zijn dat ruim 90 verhaalpagina's, en elk nieuw verhaal komt er vanzelf bij.
 | `/<editie>/read` | alle verhalen per niveau | "Duitse verhalen met vertaling" |
 | `/<editie>/level/a1` … | wat het niveau betekent, en zijn verhalen | "Duits A1 verhalen" |
 | `/<editie>/read/<slug>` | één verhaal: samenvatting, woorden, alle scènes met vertaling | de titel, het onderwerp |
+| `/<editie>/dtz`, `/dtz/<onderdeel>`, `/dtz/<onderdeel>/<item>` | de DTZ: elk onderdeel, elke foto, elk planningsgesprek en elke voorbeeldbrief, met vertaling en een knop naar de oefening | "dtz bildbeschreibung", "dtz brief schreiben", "امتحان dtz b1" (docs/seo-zoekwoorden.md) |
 | `/sitemap.xml`, `/robots.txt` | de lijst voor zoekmachines | — |
 
 Een **gratis** verhaal laat de hele tekst zien, met de vertaling eronder. Dat is echte inhoud waarop Google kan
