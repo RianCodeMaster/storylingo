@@ -48,6 +48,7 @@ export interface LandingTexts {
     faqTitle: string;
     faq: { q: string; a: string }[];
     editionsTitle: string;
+    teachersLink: string;
   };
   pillars: { words: string; speak: string; review: string };
   why: string;
@@ -231,6 +232,10 @@ export function Landing(props: {
             <strong>{e.name}</strong> <span className="muted small">{e.tagline}</span>
           </a>
         ))}
+        {/* Teachers and schools: the partner program, in the page's current language. */}
+        <a className="landing-partners small muted" href={`/partners?lang=${base}`}>
+          {L.t.teachersLink} {L.dir === "rtl" ? "←" : "→"}
+        </a>
       </footer>
     </main>
   );
