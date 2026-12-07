@@ -34,7 +34,8 @@ function guessed(url: URL): NextResponse {
  * - qissio.com itself: someone who used an edition before goes straight back to it (keeping campaign parameters);
  *   everyone else gets the landing page (app/(hub)/page.tsx), where they choose the language they speak and the one
  *   they want to learn. Its language depends on the browser, so no cache may share it between visitors.
- * - /nl/story/123 (old links) becomes /duits/story/123.
+ * - /nl/story/123 (old links) becomes /duits/story/123. A bare language code without an edition (/fr, /no: guessed
+ *   addresses, or left over from the domain's earlier life) goes to qissio.com itself instead of a 404.
  * - /v/<code>: a short address shown in a video, see videoCode().
  * - an address an edition has moved (`moved` in content/editions, e.g. a removed track): on to where it lives now.
  * - any page of an edition: that edition is remembered as the visitor's last (EDITION_COOKIE).
@@ -67,7 +68,11 @@ export async function proxy(request: NextRequest) {
     return response;
   }
   const edition = EDITION_FOR[first];
-  if (!edition) return;
+  if (!edition) {
+    if (!/^[a-z]{2}$/.test(first) || rest.some(Boolean)) return;
+    request.nextUrl.pathname = "/";
+    return NextResponse.redirect(request.nextUrl);
+  }
   request.nextUrl.pathname = ["", edition, ...rest].join("/");
   return NextResponse.redirect(request.nextUrl);
 }
