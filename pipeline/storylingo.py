@@ -254,8 +254,8 @@ def funnel(edition: str | None) -> None:
         cells = [f"{came:>8}"] + [f"{n:>4} {round(100 * n / came):>2}%" if came else f"{n:>8}" for n in counts[1:]]
         print(f"{ed:10} {track or '-':12} {campaign or '-':16} " + " ".join(cells))
     if parts:
-        print("
-Exam parts opened, per campaign (learners):")
+        print()
+        print("Exam parts opened, per campaign (learners):")
         for ed, campaign, exam, part, n in parts:
             print(f"  {ed:10} {campaign or '-':16} {exam:6} {part:28} {n:>4}")
 
