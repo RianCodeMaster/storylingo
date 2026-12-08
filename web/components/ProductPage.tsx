@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { StoryRows } from "@/components/Stories";
 import TopBar from "@/components/TopBar";
+import { forgetOwned } from "@/components/ExamAccess";
 import { Waitlist } from "@/components/Waitlist";
 import { currentAccount } from "@/lib/account";
 import { recordProductSeen } from "@/lib/attribution";
 import { startCheckout } from "@/lib/checkout";
 import { useI18n } from "@/lib/i18n";
-import { formatPrice, ownedProducts, perksOf, type Price, PRODUCTS, visibleProducts } from "@/lib/products";
+import { examHref } from "@/lib/exam";
+import { formatPrice, offeredHere, ownedProducts, perksOf, type Price, PRODUCTS } from "@/lib/products";
 import { finishedStories, listStories } from "@/lib/story";
 import { ensureLearner } from "@/lib/supabase";
 import type { StoryCard } from "@/lib/types";
@@ -55,6 +57,7 @@ export function ProductPage({ slug }: { slug: string }) {
           mine = await ownedProducts();
         }
         setNote(mine.has(slug) ? null : dict.pay.slow);
+        forgetOwned(); // the exam training asks again, so what was just bought is open there at once
         if (mine.has(slug)) setWelcome(true);
       }
       setOwned(mine);
@@ -91,7 +94,7 @@ export function ProductPage({ slug }: { slug: string }) {
   if (error) return <main><p className="card">{fill(dict.common.error, { error })}</p></main>;
   if (!owned) return <main><p className="muted">{note ?? dict.common.loading}</p></main>;
   // Not offered here, or not for this learner (a draft, an owners-only product they do not have).
-  if (!product || !text || !visibleProducts(edition, owned).some((p) => p.slug === slug)) {
+  if (!product || !text || !offeredHere(edition, owned, slug)) {
     return (
       <main>
         <TopBar title="" />
@@ -124,6 +127,10 @@ export function ProductPage({ slug }: { slug: string }) {
         product.kind === "membership" ? (
           <Link className="cta" href={home}>
             {dict.nav.home} <span className="arrow">→</span>
+          </Link>
+        ) : product.kind === "exam" && product.exams[0] ? (
+          <Link className="cta" href={examHref(home, product.exams[0])}>
+            {dict.product.toTraining} <span className="arrow">→</span>
           </Link>
         ) : product.kind !== "stories" ? (
           // A kind the app cannot show yet (exam, phrases): bought or given ahead of its content.
@@ -167,13 +174,14 @@ export function ProductPage({ slug }: { slug: string }) {
             <>
               <label className="check">
                 <input type="checkbox" checked={waiver} onChange={(e) => setWaiver(e.target.checked)} />
-                {dict.pay.waiver}
+                {/* Paid once (an exam pack) is not "Plus starting": its own words, with its own name. */}
+                {choice?.interval ? dict.pay.waiver : fill(dict.pay.waiverOnce, { product: text.title })}
               </label>
               <button className="cta" disabled={busy || !choice} onClick={() => void pay()}>
                 {busy ? dict.pay.busy : dict.pay.buy} {!busy && <span className="arrow">→</span>}
               </button>
               <p className="muted small">
-                {dict.pay.secure} {dict.pay.agree} <Link href={`${home}/terms`}>{dict.pay.terms}</Link>{" "}
+                {choice?.interval ? dict.pay.secure : dict.pay.secureOnce} {dict.pay.agree} <Link href={`${home}/terms`}>{dict.pay.terms}</Link>{" "}
                 {dict.pay.and} <Link href={`${home}/privacy`}>{dict.pay.privacy}</Link>.
               </p>
             </>

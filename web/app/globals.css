@@ -1829,3 +1829,9 @@ button.secondary:hover { border-color: var(--primary); }
 .dtz-letter { display: flex; flex-direction: column; gap: 8px; line-height: 1.6; text-align: left; }
 .dtz .read-words { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .dtz .card ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/* The paid part of an exam training (components/ExamAccess.tsx): a lock on a task, and the offer in its place. */
+.exam-lock { font-size: 0.85em; margin-inline-start: 4px; }
+.exam-offer { display: flex; flex-direction: column; gap: 10px; text-align: center; align-items: center; }
+.exam-offer .cta { align-self: stretch; }
+.dtz-pack { margin-top: -4px; }

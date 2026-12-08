@@ -3,24 +3,58 @@
 # status:     draft (only you) / coming (a waitlist: who wants it leaves an e-mail) / live (for sale)
 # kind:       what the app does with it. stories: the published stories with one of `tags`, only for owners.
 #             membership: Plus, everything of its target languages; `free` says what is free without it (plus-de.yaml)
-#             phrases, exam: planned (draft or coming only, until the app can show them)
+#             exam: the whole training of its `exams`; `free_items` says how much of every part is free without it
+#             phrases: planned (draft or coming only, until the app can show them)
 # editions:   where it is offered; tracks: whose welcome shows it as well; exams: whose training page shows it
 # visibility: everyone (a tile for all, locked with its price) / owners (invisible until someone has it)
 # prices:     one or more: amount in cents; interval month or year for a subscription, none for paid once
-# texts:      per base language of its editions: title, one or two lines, an icon
-# After editing: storylingo.py sync, then storylingo.py check.
+# texts:      per base language of its editions: title, one or two lines, an icon, perks
+# After editing: storylingo.py sync, then storylingo.py check (and storylingo.py stripe for a new price).
 
 slug: dtz-training
-status: coming
+status: live
 kind: exam
-editions: [almanya]
+# Every edition that learns German offers the DTZ training, so every one of them sells it (in its own language).
+editions: [almanya, duits, german]
 exams: [dtz]
-# Only on the exam training page (its waitlist), not as a second exam tile on the start screen.
+# Offered inside the exam training (a locked task) and on its own page, not as a second exam tile on the start screen.
 visibility: owners
+# Free without it: introducing yourself (Sprechen Teil 1) whole, and of every other part the first photo, task,
+# letter or set. Enough to see that it works; the rest is the reason to pay (docs/dtz.md).
+free_items: 1
 prices:
   - {amount: 1900, currency: eur}
 texts:
   ar:
     icon: 🎓
-    title: تدريب امتحان DTZ
-    text: تمارين بشكل الامتحان، الاستماع والقراءة وكتابة رسالة والمحادثة. اترك بريدك الإلكتروني وسنخبرك أولًا.
+    title: باقة امتحان DTZ
+    text: "كل تمارين امتحان DTZ بصوتك، حتى يوم امتحانك. تدفع مرة واحدة، والباقة لك للأبد."
+    perks:
+      - "كل صور وصف الصورة (Sprechen Teil 2)، مع نموذج إجابة وترجمة"
+      - "كل مهام التخطيط معًا (Sprechen Teil 3)، والتطبيق شريكك في الحوار"
+      - "كل الرسائل (Schreiben) مع التصحيح: التحية، الختام، الطول وكلمات الربط"
+      - "كل مجموعات القراءة والاستماع، بشكل الامتحان ومع الساعة"
+      - "امتحانات تجريبية لكل جزء، ثم تسمع تسجيلك وترى ما ينقصك"
+      - "دفعة واحدة، بدون اشتراك: لا شيء يتجدّد تلقائيًا"
+  nl:
+    icon: 🎓
+    title: DTZ-pakket
+    text: "Alle oefeningen voor het DTZ-examen, met je eigen stem, tot de dag van je examen. Eén keer betalen, en het is voorgoed van jou."
+    perks:
+      - "Alle foto's om te beschrijven (Sprechen Teil 2), met voorbeeldantwoord en vertaling"
+      - "Alle planningsgesprekken (Sprechen Teil 3), met de app als gesprekspartner"
+      - "Alle brieven (Schreiben) met nakijken: aanhef, groet, lengte en verbindingswoorden"
+      - "Alle lees- en luistersets, in de vorm van het examen en met klok"
+      - "Een oefenexamen bij elk onderdeel, daarna luister je je opname terug en zie je wat er nog mist"
+      - "Eén keer betalen, geen abonnement: er wordt niets automatisch verlengd"
+  en:
+    icon: 🎓
+    title: DTZ exam pack
+    text: "Every exercise for the DTZ exam, with your own voice, right up to your exam day. Pay once and it's yours for good."
+    perks:
+      - "Every photo to describe (Sprechen Teil 2), with a model answer and translation"
+      - "Every planning task (Sprechen Teil 3), with the app as your conversation partner"
+      - "Every letter (Schreiben) with checking: greeting, closing, length and linking words"
+      - "Every reading and listening set, in the exam format and with a clock"
+      - "A practice exam for every part, then you play back your recording and see what is missing"
+      - "Pay once, no subscription: nothing renews automatically"

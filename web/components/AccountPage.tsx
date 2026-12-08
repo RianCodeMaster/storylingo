@@ -29,6 +29,14 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  */
 export function AccountPage() {
   const { lang, dict, fill, edition, home } = useI18n();
+  // Came here on the way to paying (?next=/almanya/p/dtz-training): say so, instead of "save your progress".
+  const [buying, setBuying] = useState<string | null>(null);
+  useEffect(() => {
+    const next = new URLSearchParams(window.location.search).get("next") ?? "";
+    const slug = next.startsWith(`${home}/p/`) ? next.slice(`${home}/p/`.length) : "";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value (the address), unknown during server render
+    setBuying(PRODUCTS[slug]?.texts[edition.base]?.title ?? null);
+  }, [home, edition.base]);
   const [account, setAccount] = useState<Account | null>(null);
   const [owned, setOwned] = useState<Set<string>>(new Set());
   const [marketing, setMarketingState] = useState(false);
@@ -161,11 +169,11 @@ export function AccountPage() {
 
   return (
     <main>
-      <TopBar title={dict.account.saveTitle} />
+      <TopBar title={buying ?? dict.account.saveTitle} />
       <section className="card account">
         {!codeFor ? (
           <form onSubmit={askCode}>
-            <p>{dict.account.saveWhy}</p>
+            <p>{buying ? fill(dict.product.onTheWay, { product: buying }) : dict.account.saveWhy}</p>
             <input
               type="email"
               dir="ltr"

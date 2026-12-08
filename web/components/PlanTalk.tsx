@@ -13,6 +13,7 @@ import PlanExam, { Sheet } from "./PlanExam";
 import Shadowing from "./Shadowing";
 import Steps from "./Steps";
 import { Spoken } from "./takes";
+import { LockMark, useExamAccess } from "./ExamAccess";
 
 type Step = "start" | "exam" | "model" | "practise" | "done";
 
@@ -25,6 +26,7 @@ type Step = "start" | "exam" | "model" | "practise" | "done";
 export function PlanList({ exam, part }: { exam: Exam; part: PlanPart }) {
   const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
+  const access = useExamAccess(exam.id);
   return (
     <>
       <HowItWorks intro={T.intro}>
@@ -32,10 +34,10 @@ export function PlanList({ exam, part }: { exam: Exam; part: PlanPart }) {
       </HowItWorks>
       <h2>{dict.exam.chooseTask}</h2>
       <nav className="tiles exam-tasks">
-        {part.tasks.map((t) => (
+        {part.tasks.map((t, i) => (
           <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
             <span className="tile-icon">🗓️</span>
-            <strong>{T.tasks[t.key]?.title ?? t.key}</strong>
+            <strong>{T.tasks[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></strong>
           </Link>
         ))}
       </nav>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbLd, Crumbs, JsonLd } from "@/components/Library";
 import { RecordArrival } from "@/components/RecordArrival";
-import { appHref, dtzAlternates, dtzHome, dtzPage, partHref, PractiseButton, publicParts } from "@/components/DtzPages";
+import { appHref, dtzAlternates, dtzHome, dtzPage, packPrice, partHref, PractiseButton, publicParts } from "@/components/DtzPages";
 import { PART_SLUGS } from "@/lib/dtz-seo";
 import { partName } from "@/lib/exam";
 import { siteUrl } from "@/lib/site";
@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DtzHub() {
   const { edition, exam, texts, seo, dir } = await dtzPage();
+  const pack = packPrice(edition);
   const site = siteUrl();
   const trail = [
     { name: edition.name, href: `/${edition.slug}` },
@@ -47,6 +48,7 @@ export default async function DtzHub() {
       <h1>{seo.hub.h1}</h1>
       <p className="read-summary">{seo.hub.lead}</p>
       <PractiseButton href={appHref(edition)} label={seo.start} sub={seo.practiseSub} />
+      {pack && <p className="muted small dtz-pack">{seo.packLine.replace("{price}", pack.price)}</p>}
 
       <section>
         <h2 className="section-title">{seo.hub.parts}</h2>

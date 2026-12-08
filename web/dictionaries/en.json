@@ -259,7 +259,14 @@
     "buy": "Buy for {price}",
     "payingSoon": "Paying in the app is coming soon. Leave your e-mail and you will be the first to know.",
     "contents": "In this pack",
-    "empty": "The content is on its way."
+    "empty": "The content is on its way.",
+    "locked": "Part of the DTZ exam pack",
+    "examIn": "Your exam is in {days} days.",
+    "examToday": "Your exam is today. Good luck!",
+    "lockedLine": "This task is in the pack. The first task of every part stays free.",
+    "seeOffer": "See the pack",
+    "toTraining": "Go to the training",
+    "onTheWay": "One more step to your {product}: your e-mail, then you pay."
   },
   "account": {
     "title": "Your account",
@@ -350,7 +357,9 @@
     "agree": "By paying you agree to the",
     "terms": "terms",
     "privacy": "privacy policy",
-    "and": "and the"
+    "and": "and the",
+    "waiverOnce": "I want {product} to open right away and understand that I give up my 14-day right of withdrawal.",
+    "secureOnce": "You pay securely through Stripe, with card, PayPal, iDEAL and more. Pay once: no subscription, nothing renews."
   },
   "language": {
     "title": "Which language do you want the app in?",

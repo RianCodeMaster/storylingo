@@ -6,6 +6,7 @@ import { DTZ_SEO, ITEM_SLUGS, PART_SLUGS } from "@/lib/dtz-seo";
 import { EXAMS, examsOf, partName, type Exam, type Part } from "@/lib/exam";
 import type { Edition } from "@/lib/editions";
 import { direction } from "@/lib/locales";
+import { examOffer, formatPrice } from "@/lib/products";
 
 /**
  * Shared by the public DTZ pages (app/[edition]/dtz): what a page needs to know, the links between the pages and the
@@ -85,4 +86,11 @@ export function PartLinks({ edition, exam, current }: { edition: Edition; exam: 
       <Link href={dtzHome(edition)}>{seo.overview} →</Link>
     </nav>
   );
+}
+
+/** The price of the whole DTZ training in this edition ("19,00 €"), or null while it is not for sale. */
+export function packPrice(edition: Edition): { price: string; free: number } | null {
+  const offer = examOffer(edition, EXAM_ID);
+  const price = offer?.prices[0];
+  return offer && price ? { price: formatPrice(price, edition.base), free: offer.free_items } : null;
 }

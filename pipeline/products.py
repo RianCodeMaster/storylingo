@@ -22,9 +22,10 @@ WEB_FILE = ROOT / "web" / "lib" / "products.json"
 Status = Literal["draft", "coming", "live"]
 # What the app can do with a product. stories: published stories with one of the product's tags, only for owners.
 # membership (Plus): everything of its target languages without limits; without it the `free` limits apply.
-# phrases and exam are planned: such a product can be draft or coming (a waitlist), not yet live.
+# exam: the full training of its `exams`; without it (or the membership of the exam's language) only the first
+# `free_items` of every part are open. phrases is planned: such a product can be draft or coming, not yet live.
 Kind = Literal["stories", "membership", "phrases", "exam"]
-BUILT: set[str] = {"stories", "membership"}
+BUILT: set[str] = {"stories", "membership", "exam"}
 
 
 class Price(BaseModel):
@@ -68,6 +69,8 @@ class Product(BaseModel):
     prices: list[Price] = []                      # one or more: e.g. per month and per year
     tags: list[str] = []                          # kind stories: the stories that belong to it
     free: Free | None = None                      # kind membership: what is free without it
+    free_items: int = 1                           # kind exam: per part the first items (photos, tasks, sets) that
+                                                  # are free; a part without items (introducing yourself) always is
     texts: dict[str, Text]                        # per base language of its editions
 
     @field_validator("slug")
@@ -101,6 +104,8 @@ class Product(BaseModel):
             missing = [e.slug for e in known.values() if e.target in self.targets() and e.slug not in self.editions]
             if missing:
                 raise ValueError(f"a membership covers whole target languages: add editions {missing}")
+        if self.kind == "exam" and not self.exams:
+            raise ValueError("kind exam needs `exams`: the training it opens")
         if self.status == "live" and self.kind not in BUILT:
             raise ValueError(f"kind '{self.kind}' is not built yet: it can be draft or coming, not live")
         if self.kind == "stories" and not self.tags:

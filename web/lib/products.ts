@@ -35,6 +35,7 @@ export interface Product {
   prices: Price[];
   tags: string[];
   free: Limits | null;
+  free_items: number; // kind exam: per part the first items that are free without it
   texts: Record<string, { title: string; text: string; icon: string; perks: string[] }>;
   /** A membership: how much its target language has now, counted by sync from the content (null otherwise). */
   counts: { stories: number; phrases: number; words: number; levels: string } | null;
@@ -105,3 +106,27 @@ export function perksOf(product: Product, lang: string): string[] {
 export function formatPrice(price: Price, lang: string): string {
   return new Intl.NumberFormat(lang, { style: "currency", currency: price.currency.toUpperCase() }).format(price.amount / 100);
 }
+
+/**
+ * An exam's paid training (kind exam, docs/dtz.md): the product for sale in this edition that opens the whole of
+ * `exam`, or null when there is none (then nothing of the exam is locked).
+ */
+export const examOffer = (edition: Edition, exam: string): Product | null =>
+  Object.values(PRODUCTS).find(
+    (p) => p.kind === "exam" && p.status === "live" && p.prices.length > 0 && p.exams.includes(exam) && p.editions.includes(edition.slug),
+  ) ?? null;
+
+/** Whether this learner has the whole training of an exam: an exam product that opens it, or Plus of its language. */
+export function examOpen(edition: Edition, exam: string, owned: Set<string>): boolean {
+  const plus = plusOf(edition);
+  if (plus && owned.has(plus.slug)) return true;
+  return Object.values(PRODUCTS).some((p) => p.kind === "exam" && p.exams.includes(exam) && owned.has(p.slug));
+}
+
+/**
+ * Whether a product's own page is for this learner: what the start screen shows (visibleProducts), and an exam
+ * training for sale, which is offered from inside the exam rather than as a tile.
+ */
+export const offeredHere = (edition: Edition, owned: Set<string>, slug: string) =>
+  visibleProducts(edition, owned).some((p) => p.slug === slug) ||
+  Object.values(PRODUCTS).some((p) => p.slug === slug && p.kind === "exam" && p.status === "live" && p.editions.includes(edition.slug));

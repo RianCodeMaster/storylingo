@@ -60,6 +60,8 @@ export interface DtzSeoTexts {
   /** The button for reading, listening and the overview, where "out loud" does not fit. */
   start: string;
   practiseSub: string;
+  packLine: string; // the overview: what is free, and what the whole training costs ({price})
+  packSub: string; // under the button of a task that is in the pack ({price})
   plan: string;
   planSub: string;
   overview: string;
@@ -129,7 +131,9 @@ const ar: DtzSeoTexts = {
   },
   practise: "تدرّب على هذا بصوتك",
   start: "ابدأ التدريب",
-  practiseSub: "مجانًا ومن دون حساب",
+  practiseSub: "ابدأ مجانًا ومن دون حساب",
+  packLine: "أول مهمة من كل جزء مجانية. كل التمارين: {price} مرة واحدة، بدون اشتراك.",
+  packSub: "ضمن باقة DTZ: {price} مرة واحدة",
   plan: "خطة دراسة حسب موعد امتحانك",
   planSub: "قل لنا متى امتحانك، فنقول لك ماذا تتدرّب كل أسبوع",
   overview: "امتحان DTZ: كل الأجزاء",
@@ -184,7 +188,9 @@ const en: DtzSeoTexts = {
   },
   practise: "Practise this out loud",
   start: "Start practising",
-  practiseSub: "Free, no account needed",
+  practiseSub: "Start free, no account needed",
+  packLine: "The first task of every part is free. Every exercise: {price} once, no subscription.",
+  packSub: "In the DTZ pack: {price} once",
   plan: "A study plan for your exam date",
   planSub: "Tell us when your exam is, and we tell you what to practise each week",
   overview: "DTZ exam: every part",
@@ -239,7 +245,9 @@ const nl: DtzSeoTexts = {
   },
   practise: "Oefen dit hardop",
   start: "Begin met oefenen",
-  practiseSub: "Gratis, zonder account",
+  practiseSub: "Gratis beginnen, zonder account",
+  packLine: "De eerste opdracht van elk onderdeel is gratis. Alle oefeningen: {price} eenmalig, geen abonnement.",
+  packSub: "In het DTZ-pakket: {price} eenmalig",
   plan: "Een studieplan voor je examendatum",
   planSub: "Zeg wanneer je examen is, dan zeggen wij wat je elke week oefent",
   overview: "DTZ-examen: alle onderdelen",

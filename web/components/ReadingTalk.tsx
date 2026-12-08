@@ -10,6 +10,7 @@ import { scriptLines, speakScript, stopSpeaking } from "@/lib/speech";
 import HowItWorks from "./HowItWorks";
 import { clock } from "./takes";
 import ActionBar from "./ActionBar";
+import { LockMark, useExamAccess } from "./ExamAccess";
 
 type Mode = { kind: "list" } | { kind: "section"; section: ReadingSection } | { kind: "mock" };
 
@@ -24,6 +25,7 @@ export function ReadingList({ exam, part }: { exam: Exam; part: ReadingPart }) {
   const { dict, edition, home, fill } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as ReadingTexts;
   const sets = setsOf(part);
+  const access = useExamAccess(exam.id);
   return (
     <>
       <HowItWorks intro={T.intro} />
@@ -31,7 +33,7 @@ export function ReadingList({ exam, part }: { exam: Exam; part: ReadingPart }) {
         {sets.map((group, i) => (
           <Link key={i} href={examHref(home, exam.id, part.key, `set-${i + 1}`)} className="tile">
             <span className="tile-icon">{part.kind === "listening" ? "🎧" : "📄"}</span>
-            <strong>{fill(dict.exam.setTitle, { n: i + 1 })}</strong>
+            <strong>{fill(dict.exam.setTitle, { n: i + 1 })} <LockMark shown={access.locked(i)} /></strong>
             <span className="tile-sub">
               {fill(dict.exam.itemCount, { n: group.reduce((n, s) => n + s.items.length, 0) })} · {part.timing.minutes} min
             </span>

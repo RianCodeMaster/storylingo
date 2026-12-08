@@ -1,10 +1,12 @@
 {
   "dtz-training": {
     "slug": "dtz-training",
-    "status": "coming",
+    "status": "live",
     "kind": "exam",
     "editions": [
-      "almanya"
+      "almanya",
+      "duits",
+      "german"
     ],
     "tracks": [],
     "exams": [
@@ -20,12 +22,46 @@
     ],
     "tags": [],
     "free": null,
+    "free_items": 1,
     "texts": {
       "ar": {
-        "title": "تدريب امتحان DTZ",
-        "text": "تمارين بشكل الامتحان، الاستماع والقراءة وكتابة رسالة والمحادثة. اترك بريدك الإلكتروني وسنخبرك أولًا.",
+        "title": "باقة امتحان DTZ",
+        "text": "كل تمارين امتحان DTZ بصوتك، حتى يوم امتحانك. تدفع مرة واحدة، والباقة لك للأبد.",
         "icon": "🎓",
-        "perks": []
+        "perks": [
+          "كل صور وصف الصورة (Sprechen Teil 2)، مع نموذج إجابة وترجمة",
+          "كل مهام التخطيط معًا (Sprechen Teil 3)، والتطبيق شريكك في الحوار",
+          "كل الرسائل (Schreiben) مع التصحيح: التحية، الختام، الطول وكلمات الربط",
+          "كل مجموعات القراءة والاستماع، بشكل الامتحان ومع الساعة",
+          "امتحانات تجريبية لكل جزء، ثم تسمع تسجيلك وترى ما ينقصك",
+          "دفعة واحدة، بدون اشتراك: لا شيء يتجدّد تلقائيًا"
+        ]
+      },
+      "nl": {
+        "title": "DTZ-pakket",
+        "text": "Alle oefeningen voor het DTZ-examen, met je eigen stem, tot de dag van je examen. Eén keer betalen, en het is voorgoed van jou.",
+        "icon": "🎓",
+        "perks": [
+          "Alle foto's om te beschrijven (Sprechen Teil 2), met voorbeeldantwoord en vertaling",
+          "Alle planningsgesprekken (Sprechen Teil 3), met de app als gesprekspartner",
+          "Alle brieven (Schreiben) met nakijken: aanhef, groet, lengte en verbindingswoorden",
+          "Alle lees- en luistersets, in de vorm van het examen en met klok",
+          "Een oefenexamen bij elk onderdeel, daarna luister je je opname terug en zie je wat er nog mist",
+          "Eén keer betalen, geen abonnement: er wordt niets automatisch verlengd"
+        ]
+      },
+      "en": {
+        "title": "DTZ exam pack",
+        "text": "Every exercise for the DTZ exam, with your own voice, right up to your exam day. Pay once and it's yours for good.",
+        "icon": "🎓",
+        "perks": [
+          "Every photo to describe (Sprechen Teil 2), with a model answer and translation",
+          "Every planning task (Sprechen Teil 3), with the app as your conversation partner",
+          "Every letter (Schreiben) with checking: greeting, closing, length and linking words",
+          "Every reading and listening set, in the exam format and with a clock",
+          "A practice exam for every part, then you play back your recording and see what is missing",
+          "Pay once, no subscription: nothing renews automatically"
+        ]
       }
     },
     "counts": null
@@ -63,6 +99,7 @@
       "words_per_level": 50,
       "words_per_topic": 5
     },
+    "free_items": 1,
     "texts": {
       "ar": {
         "title": "Qissio Plus",
@@ -73,6 +110,7 @@
           "قصص بقدر ما تريد كل يوم، بلا حد يومي",
           "كل الجمل للحياة اليومية، {phrases} جملة حتى الآن: عند الطبيب، في العمل، في المتجر، وتزداد باستمرار",
           "مدرّب الكلمات: {words} كلمة حتى الآن، لكل كلمة جملة مثال، والقائمة تكبر باستمرار",
+          "تدريب امتحان DTZ كاملًا: كل الصور والحوارات والرسائل والامتحانات التجريبية",
           "تعلّم بإيقاعك: ربع ساعة أو المساء كله",
           "اشتراك واحد للغة كلها، بأي لغة تستخدم التطبيق"
         ]
@@ -86,6 +124,7 @@
           "Zoveel verhalen per dag als je wilt, zonder daglimiet",
           "Alle zinnen voor het echte leven, nu al {phrases}: bij de dokter, op je werk, in de winkel, en er komen er steeds meer bij",
           "Een woordentrainer met nu al {words} woorden, elk met een voorbeeldzin, en de lijst groeit steeds verder",
+          "De hele DTZ-examentraining: alle foto's, gesprekken, brieven en oefenexamens",
           "Leer in je eigen tempo: een kwartier of de hele avond",
           "Eén abonnement voor de hele taal, in welke taal je de app ook gebruikt"
         ]
@@ -99,6 +138,7 @@
           "As many stories a day as you like, no daily limit",
           "Every phrase for real life, already {phrases}: at the doctor, at work, in the shop, and the list keeps growing",
           "A word trainer with already {words} words, each with an example sentence, and the list keeps growing",
+          "The full DTZ exam training: every photo, conversation, letter and practice exam",
           "Learn at your own pace: fifteen minutes or the whole evening",
           "One subscription for the whole language, whatever language you use the app in"
         ]
@@ -144,6 +184,7 @@
       "words_per_level": 50,
       "words_per_topic": 5
     },
+    "free_items": 1,
     "texts": {
       "ar": {
         "title": "Qissio Plus",
@@ -223,6 +264,7 @@
       "words_per_level": 50,
       "words_per_topic": 5
     },
+    "free_items": 1,
     "texts": {
       "ar": {
         "title": "Qissio Plus",

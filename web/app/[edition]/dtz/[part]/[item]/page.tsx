@@ -9,13 +9,14 @@ import {
   dtzHome,
   dtzPage,
   itemHref,
+  packPrice,
   PartLinks,
   partHref,
   PractiseButton,
   Said,
 } from "@/components/DtzPages";
 import { ITEM_SLUGS, PART_SLUGS, itemBySlug, partBySlug } from "@/lib/dtz-seo";
-import { photoUrl, type LetterTexts, type PhotoTexts, type PlanTexts } from "@/lib/exam";
+import { itemsOf, photoUrl, type LetterTexts, type PhotoTexts, type PlanTexts } from "@/lib/exam";
 import { fill, siteUrl } from "@/lib/site";
 
 /**
@@ -70,7 +71,16 @@ export default async function DtzItem({ params }: PageProps<"/[edition]/dtz/[par
     { name: PART_SLUGS[part.key].de, href: partHref(edition, part.key) },
     { name: de, href: itemHref(edition, part.key, key) },
   ];
-  const practise = <PractiseButton href={appHref(edition, part.key, key)} label={seo.practise} sub={seo.practiseSub} />;
+  // A task past the free ones is in the DTZ pack: its button says so, with the price (components/ExamAccess.tsx).
+  const pack = packPrice(edition);
+  const paid = pack && itemsOf(part).indexOf(key) >= pack.free;
+  const practise = (
+    <PractiseButton
+      href={appHref(edition, part.key, key)}
+      label={seo.practise}
+      sub={paid ? seo.packSub.replace("{price}", pack.price) : seo.practiseSub}
+    />
+  );
   const others = Object.entries(ITEM_SLUGS[part.key]).filter(([k]) => k !== key);
   const more = part.kind === "photo" ? seo.more.photo : part.kind === "plan" ? seo.more.plan : seo.more.letter;
   const t = texts.parts[part.key];

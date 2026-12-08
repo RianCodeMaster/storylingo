@@ -27,7 +27,7 @@ Daarna: `storylingo.py sync` en `storylingo.py check`. Online pas na een push (d
 |---|---|---|
 | `stories` | de gepubliceerde verhalen met een van de `tags`, alleen voor wie het product heeft | ja |
 | `phrases` | een extra zinnenpakket | nog niet: kan `draft` of `coming` zijn |
-| `exam` | examentraining in examenvorm | nog niet: kan `draft` of `coming` zijn |
+| `exam` | de hele training van zijn `exams`; zonder het product zijn per onderdeel de eerste `free_items` opdrachten open (Teil 1, zonder opdrachten, altijd). Plus van de taal opent het ook | ja (dtz-training, € 19 eenmalig) |
 
 Een **verhalenpakket** maken: schrijf briefs met een eigen tag (bijvoorbeeld `tags: [dtz]`), genereer, lees, maak
 media en publiceer zoals altijd. Zet die tag in het product. `sync` koppelt de verhalen aan het product; vanaf dan

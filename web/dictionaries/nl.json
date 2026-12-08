@@ -259,7 +259,14 @@
     "buy": "Koop voor {price}",
     "payingSoon": "Betalen in de app komt binnenkort. Laat je e-mail achter, dan hoor je het als eerste.",
     "contents": "In dit pakket",
-    "empty": "De inhoud komt eraan."
+    "empty": "De inhoud komt eraan.",
+    "locked": "Hoort bij het DTZ-pakket",
+    "examIn": "Je examen is over {days} dagen.",
+    "examToday": "Je examen is vandaag. Succes!",
+    "lockedLine": "Deze opdracht zit in het pakket. De eerste opdracht van elk onderdeel blijft gratis.",
+    "seeOffer": "Bekijk het pakket",
+    "toTraining": "Naar de training",
+    "onTheWay": "Nog één stap naar je {product}: je e-mailadres, dan betaal je."
   },
   "account": {
     "title": "Je account",
@@ -350,7 +357,9 @@
     "agree": "Door te betalen ga je akkoord met de",
     "terms": "voorwaarden",
     "privacy": "privacyverklaring",
-    "and": "en de"
+    "and": "en de",
+    "waiverOnce": "Ik wil dat {product} meteen opengaat en weet dat ik daarmee afzie van mijn bedenktijd van 14 dagen.",
+    "secureOnce": "Je betaalt veilig via Stripe, met iDEAL, kaart, PayPal en meer. Eén keer betalen: geen abonnement, er wordt niets verlengd."
   },
   "language": {
     "title": "In welke taal wil je de app?",

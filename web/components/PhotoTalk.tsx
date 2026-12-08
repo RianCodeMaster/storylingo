@@ -13,6 +13,7 @@ import PhotoExam from "./PhotoExam";
 import Shadowing from "./Shadowing";
 import Steps from "./Steps";
 import { Spoken } from "./takes";
+import { LockMark, useExamAccess } from "./ExamAccess";
 
 type Step = "start" | "exam" | "model" | "practise" | "answers" | "done";
 
@@ -25,6 +26,7 @@ type Step = "start" | "exam" | "model" | "practise" | "answers" | "done";
 export function PhotoList({ exam, part }: { exam: Exam; part: PhotoPart }) {
   const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PhotoTexts;
+  const access = useExamAccess(exam.id);
   return (
     <>
       <HowItWorks intro={T.intro}>
@@ -32,11 +34,11 @@ export function PhotoList({ exam, part }: { exam: Exam; part: PhotoPart }) {
       </HowItWorks>
       <h2>{dict.exam.photos}</h2>
       <div className="exam-photos">
-        {part.topics.map((t) => (
+        {part.topics.map((t, i) => (
           <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="card exam-photo-tile">
             {/* eslint-disable-next-line @next/next/no-img-element -- a small static picture from public/ */}
             <img src={photoUrl(exam, t)} alt="" loading="lazy" />
-            <span>{T.topics[t.key]?.title ?? t.key}</span>
+            <span>{T.topics[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></span>
           </Link>
         ))}
       </div>

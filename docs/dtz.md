@@ -103,6 +103,12 @@ betekent dat:
 
 ### Gratis en Plus
 
+**Gebouwd (8 dec 2026):** het DTZ-pakket (`content/products/dtz-training.yaml`, € 19 eenmalig, voorgoed) in almanya,
+duits en german; Plus van het Duits opent het ook. Gratis: Teil 1 helemaal en van elk ander onderdeel de eerste
+opdracht of set (`free_items: 1`). Een betaalde opdracht toont een slotje in de lijst en op zijn plek het aanbod, met
+"je examen is over N dagen" als het studieplan de datum kent (`components/ExamAccess.tsx`). Het slot zit in de app:
+de opdrachten staan ook op de openbare DTZ-pagina's; verkocht wordt het oefenen zelf.
+
 - **Gratis**: Teil 1 (mijn voorstelling) volledig, plus van Teil 2, Teil 3 en Schreiben steeds de eerste opdracht.
   Daarmee laat je zien dat het werkt.
 - **Plus**: alle foto's, planningsgesprekken, brieven, Hören/Lesen-sets en het proefexamen. Wie examen doet, heeft

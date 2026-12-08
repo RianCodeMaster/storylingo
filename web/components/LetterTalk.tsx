@@ -9,6 +9,7 @@ import LetterExam, { LetterSheet } from "./LetterExam";
 import HowItWorks from "./HowItWorks";
 import ModeChoice from "./ModeChoice";
 import Steps from "./Steps";
+import { LockMark, useExamAccess } from "./ExamAccess";
 
 type Step = "start" | "write" | "model";
 
@@ -21,6 +22,7 @@ type Step = "start" | "write" | "model";
 export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
   const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
+  const access = useExamAccess(exam.id);
   return (
     <>
       <HowItWorks intro={T.intro}>
@@ -47,10 +49,10 @@ export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
       </HowItWorks>
       <h2>{dict.exam.chooseTask}</h2>
       <nav className="tiles exam-tasks">
-        {part.tasks.map((t) => (
+        {part.tasks.map((t, i) => (
           <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
             <span className="tile-icon">✉️</span>
-            <strong>{T.tasks[t.key]?.title ?? t.key}</strong>
+            <strong>{T.tasks[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></strong>
             <span className="tile-sub">{T.register[t.register]}</span>
           </Link>
         ))}
