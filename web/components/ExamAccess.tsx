@@ -16,10 +16,17 @@ import { ensureLearner } from "@/lib/supabase";
 
 // What this learner owns, shared by the lists and items of one page. Asked again after a minute, so someone who
 // just bought the pack and comes back to the training finds it open.
-let owned: { at: number; mine: Promise<Set<string>> } | null = null;
+// null in `mine` means "could not tell": no answer within a few seconds (a bad connection). Then nothing is locked:
+// better that someone practises a paid task once than that a buyer stares at "loading" forever.
+const PATIENCE_MS = 8_000;
+let owned: { at: number; mine: Promise<Set<string> | null> } | null = null;
 function ownedOnce(base: string) {
   if (!owned || Date.now() - owned.at > 60_000) {
-    owned = { at: Date.now(), mine: ensureLearner(base).then(() => ownedProducts()).catch(() => new Set<string>()) };
+    const asked = ensureLearner(base)
+      .then(() => ownedProducts())
+      .catch(() => new Set<string>()); // an answer that failed: treated as owning nothing
+    const late = new Promise<null>((resolve) => setTimeout(() => resolve(null), PATIENCE_MS));
+    owned = { at: Date.now(), mine: Promise.race([asked, late]) };
   }
   return owned.mine;
 }
@@ -44,7 +51,7 @@ export function useExamAccess(exam: string): ExamAccess {
   useEffect(() => {
     if (!offer) return;
     let live = true;
-    void ownedOnce(edition.base).then((mine) => live && setOpen(examOpen(edition, exam, mine)));
+    void ownedOnce(edition.base).then((mine) => live && setOpen(!mine || examOpen(edition, exam, mine)));
     return () => {
       live = false;
     };
