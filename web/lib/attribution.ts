@@ -75,3 +75,15 @@ export async function joinWaitlist(userId: string, edition: string, track: strin
     .upsert({ user_id: userId, edition, track, product, email: email.trim() }, { onConflict: "user_id,edition,product" });
   if (error) throw error;
 }
+
+/**
+ * Exam practice (supabase/migrations/20261208120000_exam_starts.sql): this learner opened a part of an exam, or one
+ * of its items. The training keeps their work in this browser; only this moment goes to the database, so the funnel
+ * can count who practised. The first time per part only.
+ */
+export async function recordExamStart(userId: string, edition: string, exam: string, part: string): Promise<void> {
+  const { error } = await supabase()
+    .from("exam_starts")
+    .upsert({ user_id: userId, edition, exam, part }, { onConflict: "user_id,edition,exam,part", ignoreDuplicates: true });
+  if (error) console.warn("exam start not recorded", error.message);
+}

@@ -6,6 +6,7 @@ import { LetterList } from "./LetterTalk";
 import { PhotoList } from "./PhotoTalk";
 import { PlanList } from "./PlanTalk";
 import { ReadingList } from "./ReadingTalk";
+import { RecordExamStart } from "./RecordExamStart";
 import SelfIntro from "./SelfIntro";
 import TopBar from "./TopBar";
 
@@ -21,6 +22,7 @@ export default function ExamPartPage({ examId, partKey }: { examId: string; part
   if (!exam || !part || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
   return (
     <main className="exam-list">
+      <RecordExamStart exam={exam.id} part={part.key} />
       <TopBar
         title={partName(texts, part.key)}
         back={examHref(home, exam.id)}

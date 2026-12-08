@@ -25,7 +25,7 @@
     python storylingo.py learners [all]                        the learners with an account (all: anonymous ones too)
     python storylingo.py funnel [edition]                      per track and campaign: came, started, finished a story,
                                                                back after a week, on a waitlist, opened Plus, went to
-                                                               pay, paid (docs/campagnes.md)
+                                                               pay, paid, opened an exam part (docs/campagnes.md)
     python storylingo.py partners [YYYY-MM]                    the partners, their students, and per partner what
                                                                they earned that month and what to pay (docs/partners.md)
     python storylingo.py partner-approve <code>                payouts for this partner from now on
@@ -229,20 +229,35 @@ def funnel(edition: str | None) -> None:
     with db.connect() as conn, conn.cursor() as cur:
         cur.execute(
             "select edition, track, campaign, visitors, started, finished_a_story, back_after_a_week, waitlist, "
-            "saw_product, went_to_pay, paid "
+            "saw_product, went_to_pay, paid, practised_exam "
             "from funnel where %(e)s::text is null or edition = %(e)s order by edition, visitors desc",
             {"e": edition},
         )
         rows = cur.fetchall()
+        # Which exam parts the visitors of each campaign opened (exam_starts): what an exam ad actually leads to.
+        cur.execute(
+            "select v.edition, coalesce(v.campaign, '') as campaign, x.exam, x.part, count(*) "
+            "from exam_starts x join visits v on v.user_id = x.user_id and v.edition = x.edition "
+            "where %(e)s::text is null or v.edition = %(e)s "
+            "group by 1, 2, 3, 4 order by 1, 2, 5 desc",
+            {"e": edition},
+        )
+        parts = cur.fetchall()
     if not rows:
         print("No visits yet.")
         return
-    head = ("edition", "track", "campaign", "came", "started", "finished", "week+", "waitlist", "plus", "to pay", "paid")
+    head = ("edition", "track", "campaign", "came", "started", "finished", "week+", "waitlist", "plus", "to pay", "paid",
+            "exam")
     print(f"{head[0]:10} {head[1]:12} {head[2]:16} " + " ".join(f"{h:>8}" for h in head[3:]))
     for ed, track, campaign, *counts in rows:
         came = counts[0]
         cells = [f"{came:>8}"] + [f"{n:>4} {round(100 * n / came):>2}%" if came else f"{n:>8}" for n in counts[1:]]
         print(f"{ed:10} {track or '-':12} {campaign or '-':16} " + " ".join(cells))
+    if parts:
+        print("
+Exam parts opened, per campaign (learners):")
+        for ed, campaign, exam, part, n in parts:
+            print(f"  {ed:10} {campaign or '-':16} {exam:6} {part:28} {n:>4}")
 
 
 def partners(month: str | None) -> None:

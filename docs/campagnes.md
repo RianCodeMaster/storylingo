@@ -143,6 +143,7 @@ Per track en campagne zie je dan:
 | plus | opende een productpagina (Plus), zonder het al te hebben |
 | to pay | klikte op betalen en ging naar Stripe |
 | paid | betaalde via Stripe in deze editie (ook als het abonnement later is opgezegd) |
+| exam | opende een onderdeel van de examentraining (DTZ) of een taak daarin; onder de tabel staat per campagne welke onderdelen (tabel `exam_starts`, alleen de eerste keer; wat de leerling schrijft blijft in zijn browser) |
 
 Wie direct via een advertentie op de Plus-pagina landt (`/almanya/p/plus-de?utm_campaign=…`), telt ook mee: die
 pagina onthoudt de campagne net als de welkomstpagina. Betalen kan alleen met een account; wie daarvoor inlogt op
