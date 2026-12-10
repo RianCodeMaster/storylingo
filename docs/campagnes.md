@@ -33,6 +33,10 @@ het proberen komt wat er verder is (de rest van de training, en het pakket). In 
 hoeveel advertentiebezoekers echt beginnen. Wie daarna ook echt tot de uitslag praat, krijgt een tweede regel
 (`sprechen-2:spoke`; wie het voorbeeld zin voor zin tot het eind oefent: `sprechen-2:practised`). In
 `storylingo.py funnel` staan die onder "Exam parts opened": zo zie je of mensen afhaken bij de microfoon of pas later.
+Wie een betaalde opdracht opent en het aanbod met het slotje ziet, krijgt de regel `offer`: zo zie je hoeveel mensen
+tegen het slot aanlopen, voordat ze (misschien) de pakketpagina openen. De DTZ-videocodes (`dtz`, `dtz01`–`dtz20`,
+`dm-dtz`) sturen ook naar de advertentiepagina `exam/dtz/try`; de bio-links (`/v/tiktok` enz.) blijven naar de editie
+gaan, omdat daar ook mensen komen die (nog) geen examen doen.
 Zet er zoals altijd `?utm_campaign=…&utm_source=google` achter.
 
 ## Campagnes meten

@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { loadSettings } from "@/lib/plan";
 import { examOffer, examOpen, formatPrice, ownedProducts, type Product } from "@/lib/products";
 import { ensureLearner } from "@/lib/supabase";
+import { useCountExamStart } from "./RecordExamStart";
 
 /**
  * The paid part of an exam training (docs/dtz.md, content/products/dtz-training.yaml). Without the exam's product (or
@@ -88,6 +89,10 @@ export function ExamOffer({ exam, offer }: { exam: string; offer: Product }) {
   const [days, setDays] = useState<number | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value (the plan on this device), unknown during server render
   useEffect(() => setDays(daysToExam(exam)), [exam]);
+  // Seeing the offer counts in the funnel as its own row (part "offer"): how many hit the lock, before the product page.
+  const countOffer = useCountExamStart(exam, "offer");
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- once per exam, not on every render of the counter
+  useEffect(() => countOffer(), [exam]);
   const text = offer.texts[edition.base];
   const price = offer.prices[0];
   if (!text || !price) return null;
