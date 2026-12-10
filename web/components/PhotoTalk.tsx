@@ -14,6 +14,7 @@ import Shadowing from "./Shadowing";
 import Steps from "./Steps";
 import { Spoken } from "./takes";
 import { LockMark, useExamAccess } from "./ExamAccess";
+import { TrialNext } from "./ExamTrial";
 
 type Step = "start" | "exam" | "model" | "practise" | "answers" | "done";
 
@@ -66,12 +67,16 @@ function Frame({ part, texts }: { part: PhotoPart; texts: PhotoTexts }) {
   );
 }
 
-export function PhotoItem({ exam, part, topic }: { exam: Exam; part: PhotoPart; topic: Topic }) {
+/**
+ * `trial`: the way in for ads (components/ExamTrial.tsx). It opens straight on exam mode with one button to start
+ * talking; "back" there leads to the model instead of the list of photos, and after trying comes what is next.
+ */
+export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; part: PhotoPart; topic: Topic; trial?: boolean }) {
   const { dict, edition, home } = useI18n();
   const router = useRouter();
   const texts = exam.texts[edition.base].parts[part.key] as PhotoTexts;
   const T = texts.topics[topic.key];
-  const [step, setStep] = useState<Step>("start");
+  const [step, setStep] = useState<Step>(trial ? "exam" : "start");
   const [shown, setShown] = useState<Set<string>>(new Set()); // questions whose model answer is open
   const back = () => router.push(examHref(home, exam.id, part.key));
 
@@ -88,7 +93,14 @@ export function PhotoItem({ exam, part, topic }: { exam: Exam; part: PhotoPart; 
     );
   }
   if (step === "exam") {
-    return <PhotoExam exam={exam} part={part} texts={texts} topic={topic} onModel={() => setStep("model")} onBack={back} />;
+    return (
+      <PhotoExam
+        exam={exam} part={part} texts={texts} topic={topic} onModel={() => setStep("model")}
+        onBack={trial ? () => setStep("model") : back}
+        trial={trial}
+        after={trial ? <TrialNext examId={exam.id} /> : undefined}
+      />
+    );
   }
 
   const photo = (small: boolean) => (
@@ -141,7 +153,7 @@ export function PhotoItem({ exam, part, topic }: { exam: Exam; part: PhotoPart; 
   if (step === "done") {
     return (
       <>
-        <p className="card nudge">🎉 {dict.exam.photoDone}</p>
+        {trial ? <TrialNext examId={exam.id} /> : <p className="card nudge">🎉 {dict.exam.photoDone}</p>}
         <button type="button" onClick={() => setStep("answers")}>🎤 {dict.exam.practiseAnswers}</button>
         <ActionBar>
           <button type="button" className="wizard-back" onClick={back}>

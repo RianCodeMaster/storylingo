@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { type Exam, type PhotoPart, type PhotoTexts, photoUrl, type Topic } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak } from "@/lib/speech";
 import SpeechNote from "./SpeechNote";
 import { Clock, clock, Linkers, SelfCheck, Spoken, type Take, TakeBack, useTakes } from "./takes";
 import ActionBar from "./ActionBar";
+import { useCountExamStart } from "./RecordExamStart";
 
 type Phase = "ready" | "talk" | "question" | "result";
 type Question = Topic["questions"][number];
@@ -21,7 +22,7 @@ const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)]
  * then compare with the model answer. Recording and listening: components/takes.tsx.
  */
 export default function PhotoExam({
-  exam, part, texts, topic, onModel, onBack,
+  exam, part, texts, topic, onModel, onBack, trial = false, after,
 }: {
   exam: Exam;
   part: PhotoPart;
@@ -29,6 +30,10 @@ export default function PhotoExam({
   topic: Topic;
   onModel: () => void;
   onBack: () => void;
+  /** The way in for ads (components/ExamTrial.tsx): an inviting heading and buttons, nothing else changes. */
+  trial?: boolean;
+  /** Shown under the result, before its buttons (what comes next, in a trial). */
+  after?: ReactNode;
 }) {
   const { dict, fill } = useI18n();
   const T = texts.topics[topic.key];
@@ -37,8 +42,10 @@ export default function PhotoExam({
   const [takes, setTakes] = useState<Take[]>([]); // the talk first, then one per question
   const [round, setRound] = useState(0); // a new try starts a fresh self-check
   const { seconds, listening, noMic, take, say, finish } = useTakes(exam.target);
+  const countStart = useCountExamStart(exam.id, part.key);
 
   async function start() {
+    if (trial) countStart(); // on the ads page, pressing a button is what counts as starting
     const asked = [pick(topic.questions.filter((q) => q.level === "A2")), pick(topic.questions.filter((q) => q.level === "B1"))]
       .filter(Boolean);
     setQuestions(asked);
@@ -99,6 +106,8 @@ export default function PhotoExam({
           );
         })}
 
+        {after}
+
         <SelfCheck
           key={round}
           items={[
@@ -119,12 +128,12 @@ export default function PhotoExam({
   return (
     <>
       <div className="card">
-        <strong>🎓 {dict.exam.examMode}</strong>
+        <strong>{trial ? dict.exam.trialTitle : `🎓 ${dict.exam.examMode}`}</strong>
         {/* eslint-disable-next-line @next/next/no-img-element -- a static picture from public/ */}
         <img className="exam-photo" src={photoUrl(exam, topic)} alt={T.title} />
         {phase === "ready" && (
           <>
-            <p className="muted">{dict.exam.examModeHint}</p>
+            <p className="muted">{trial ? dict.exam.trialHint : dict.exam.examModeHint}</p>
             <SpeechNote />
           </>
         )}
@@ -155,8 +164,10 @@ export default function PhotoExam({
 
       {phase === "ready" && (
         <ActionBar>
-          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.otherPhoto}</button>
-          <button type="button" className="primary action-main" onClick={() => void start()}>{dict.exam.start} →</button>
+          <button type="button" className="wizard-back" onClick={() => { if (trial) countStart(); onBack(); }}>{trial ? dict.exam.trialLearn : dict.exam.otherPhoto}</button>
+          <button type="button" className="primary action-main" onClick={() => void start()}>
+            {trial ? dict.exam.trialStart : `${dict.exam.start} →`}
+          </button>
         </ActionBar>
       )}
       {talking && listening && (

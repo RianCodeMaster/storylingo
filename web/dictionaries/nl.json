@@ -545,7 +545,13 @@
     "examModeSub": "Zoals in het examen: zonder tekst, met de klok",
     "setTitle": "Set {n}",
     "frameShort": "Je raamwerk",
-    "howItWorks": "Hoe werkt dit?"
+    "howItWorks": "Hoe werkt dit?",
+    "trialTitle": "Probeer het nu: beschrijf deze foto in het Duits",
+    "trialHint": "Zoals in het examen: je praat een minuut over de foto, daarna stelt de examinator twee vragen. Daarna hoor je jezelf terug en zie je het voorbeeldantwoord. Gratis, zonder account.",
+    "trialStart": "🎤 Begin met praten",
+    "trialLearn": "Eerst het voorbeeld zien",
+    "trialNext": "Dit was je eerste examenopdracht. De andere onderdelen kun je ook gratis proberen.",
+    "trialNextBtn": "Verder met de training"
   },
   "plan": {
     "title": "Mijn studieplan",

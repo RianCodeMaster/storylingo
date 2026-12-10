@@ -23,6 +23,15 @@ Een nieuwe track toevoegen: kopieer er een in het editiebestand, pas de teksten 
 voor almanya) en draai `storylingo.py sync` en `storylingo.py check`. Daarna moet de app opnieuw gedeployed worden
 (push), want het adres bestaat pas na een nieuwe build.
 
+## De advertentiepagina van een examen
+
+Advertenties voor examentraining gaan naar `/<editie>/exam/<examen>/try` (bijvoorbeeld `/almanya/exam/dtz/try`),
+niet naar de uitlegpagina voor Google. Wie een advertentie aantikt, geeft een pagina een paar seconden: daar staat
+daarom meteen de eerste gratis foto van het examen met één grote knop om te gaan praten, zoals in het examen. Pas na
+het proberen komt wat er verder is (de rest van de training, en het pakket). In de funnel telt zo'n bezoeker pas als
+"exam" wanneer hij op een knop drukt (praten of eerst het voorbeeld zien), niet bij aankomst: zo zie je per campagne
+hoeveel advertentiebezoekers echt beginnen. Zet er zoals altijd `?utm_campaign=…&utm_source=google` achter.
+
 ## Campagnes meten
 
 Hang aan elke advertentielink een campagne en een bron:

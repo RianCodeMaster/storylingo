@@ -545,7 +545,13 @@
     "examModeSub": "Like the exam: no text, against the clock",
     "setTitle": "Set {n}",
     "frameShort": "Your frame",
-    "howItWorks": "How does this work?"
+    "howItWorks": "How does this work?",
+    "trialTitle": "Try it now: describe this photo in German",
+    "trialHint": "As in the exam: you talk about the photo for a minute, then the examiner asks two questions. Afterwards you hear yourself back and see the model answer. Free, no account.",
+    "trialStart": "🎤 Start talking",
+    "trialLearn": "See the model first",
+    "trialNext": "That was your first exam task. You can try the other parts for free too.",
+    "trialNextBtn": "Continue the training"
   },
   "plan": {
     "title": "My study plan",

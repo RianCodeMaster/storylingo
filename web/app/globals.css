@@ -1835,3 +1835,6 @@ button.secondary:hover { border-color: var(--primary); }
 .exam-offer { display: flex; flex-direction: column; gap: 10px; text-align: center; align-items: center; }
 .exam-offer .cta { align-self: stretch; }
 .dtz-pack { margin-top: -4px; }
+
+/* After the first try on the ads page (components/ExamTrial.tsx): what comes next, with room between its lines. */
+.trial-next { display: flex; flex-direction: column; gap: 0.75rem; }
