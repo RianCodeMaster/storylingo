@@ -255,7 +255,8 @@ def funnel(edition: str | None) -> None:
         print(f"{ed:10} {track or '-':12} {campaign or '-':16} " + " ".join(cells))
     if parts:
         print()
-        print("Exam parts opened, per campaign (learners):")
+        print("Exam parts opened, per campaign (learners; <part>:spoke = talked through exam mode to the result,")
+        print("<part>:practised = practised the model to the end):")
         for ed, campaign, exam, part, n in parts:
             print(f"  {ed:10} {campaign or '-':16} {exam:6} {part:28} {n:>4}")
 

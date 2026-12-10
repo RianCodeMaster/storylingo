@@ -43,6 +43,9 @@ export default function PhotoExam({
   const [round, setRound] = useState(0); // a new try starts a fresh self-check
   const { seconds, listening, noMic, take, say, finish } = useTakes(exam.target);
   const countStart = useCountExamStart(exam.id, part.key);
+  // Reaching the result is counted too, as its own row (<part>:spoke): it tells "pressed start" from "really talked
+  // to the end", so the funnel shows where people drop off (docs/campagnes.md).
+  const countSpoke = useCountExamStart(exam.id, `${part.key}:spoke`);
 
   async function start() {
     if (trial) countStart(); // on the ads page, pressing a button is what counts as starting
@@ -62,6 +65,7 @@ export default function PhotoExam({
       setTakes([...all]);
     }
     setPhase("result");
+    countSpoke();
   }
 
   const talking = phase === "talk" || phase === "question";

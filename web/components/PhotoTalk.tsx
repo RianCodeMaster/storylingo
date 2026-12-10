@@ -15,6 +15,7 @@ import Steps from "./Steps";
 import { Spoken } from "./takes";
 import { LockMark, useExamAccess } from "./ExamAccess";
 import { TrialNext } from "./ExamTrial";
+import { useCountExamStart } from "./RecordExamStart";
 
 type Step = "start" | "exam" | "model" | "practise" | "answers" | "done";
 
@@ -79,6 +80,8 @@ export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; pa
   const [step, setStep] = useState<Step>(trial ? "exam" : "start");
   const [shown, setShown] = useState<Set<string>>(new Set()); // questions whose model answer is open
   const back = () => router.push(examHref(home, exam.id, part.key));
+  // Practising the model sentence by sentence to the end counts as its own row (<part>:practised), like :spoke.
+  const countPractised = useCountExamStart(exam.id, `${part.key}:practised`);
 
   useEffect(() => stopSpeaking, []);
 
@@ -88,7 +91,10 @@ export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; pa
       <Shadowing
         lines={texts_.map((text) => ({ text, start: 0, end: 0, audioUrl: null }))}
         lang={exam.target}
-        onDone={() => setStep("done")}
+        onDone={() => {
+          if (step === "practise") countPractised();
+          setStep("done");
+        }}
       />
     );
   }

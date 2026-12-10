@@ -30,7 +30,10 @@ niet naar de uitlegpagina voor Google. Wie een advertentie aantikt, geeft een pa
 daarom meteen de eerste gratis foto van het examen met één grote knop om te gaan praten, zoals in het examen. Pas na
 het proberen komt wat er verder is (de rest van de training, en het pakket). In de funnel telt zo'n bezoeker pas als
 "exam" wanneer hij op een knop drukt (praten of eerst het voorbeeld zien), niet bij aankomst: zo zie je per campagne
-hoeveel advertentiebezoekers echt beginnen. Zet er zoals altijd `?utm_campaign=…&utm_source=google` achter.
+hoeveel advertentiebezoekers echt beginnen. Wie daarna ook echt tot de uitslag praat, krijgt een tweede regel
+(`sprechen-2:spoke`; wie het voorbeeld zin voor zin tot het eind oefent: `sprechen-2:practised`). In
+`storylingo.py funnel` staan die onder "Exam parts opened": zo zie je of mensen afhaken bij de microfoon of pas later.
+Zet er zoals altijd `?utm_campaign=…&utm_source=google` achter.
 
 ## Campagnes meten
 
