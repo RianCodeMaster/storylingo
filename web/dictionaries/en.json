@@ -741,5 +741,37 @@
       "notPartner": "This account is not a partner yet.",
       "toJoin": "Become a partner"
     }
+  },
+  "reminders": {
+    "title": "📬 Reminders until your exam",
+    "hint": "Enter your exam date. You get a short e-mail with what to practise that day, right up to your exam. Free, and you can unsubscribe in every e-mail.",
+    "date": "When is your exam?",
+    "email": "Your e-mail address",
+    "consent": "Yes, send me reminders and practice tips for my exam.",
+    "submit": "Send me reminders",
+    "sent": "Almost done: we sent you an e-mail. Click the link in it to turn the reminders on.",
+    "error": "That did not work. Check your e-mail address and try again.",
+    "on": "✅ Reminders are on until your exam on {date}.",
+    "stopped": "You will not get reminders any more.",
+    "change": "Other date or e-mail address",
+    "mail": {
+      "confirmSubject": "Turn on your reminders for {exam}",
+      "confirmBody": "You asked for reminders until your {exam} on {date}. Click the button to turn them on. Was this not you? Then you need not do anything: you will not hear from us again.",
+      "confirmButton": "Yes, turn them on",
+      "daySubject": "{n} days until your {exam}: today {part}",
+      "dayBody": "{n} days until your {exam}. Today you practise: {part}. A few minutes is enough, if you do it every day.",
+      "lastSubject": "Your {exam} is tomorrow: good luck!",
+      "lastBody": "Tomorrow is the day. Do {part} one more time today, then get a good night's sleep. You have practised for this. Good luck!",
+      "button": "Practise now",
+      "offer": "Practise the whole exam? {title}: {price}.",
+      "why": "You get this e-mail because you asked for reminders for your exam on {date}.",
+      "stop": "Unsubscribe"
+    },
+    "page": {
+      "confirmed": "Your reminders are on. See you in your inbox tomorrow!",
+      "stopped": "You are unsubscribed: you will not get reminders any more.",
+      "unknown": "This link does not work (any more).",
+      "back": "To the training"
+    }
   }
 }

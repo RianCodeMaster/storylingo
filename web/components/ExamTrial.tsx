@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EXAMS, examHref, type PhotoPart } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { useExamAccess } from "./ExamAccess";
+import { ExamReminders } from "./ExamReminders";
 import { PhotoItem } from "./PhotoTalk";
 import TopBar from "./TopBar";
 
@@ -36,12 +37,13 @@ export default function ExamTrialPage({ examId }: { examId: string }) {
   );
 }
 
-/** After the first try: what comes next (the rest of the training, free to start) and the pack, if it is sold. */
+/** After the first try: what comes next (the rest of the training, free to start), the pack if it is sold, and reminders. */
 export function TrialNext({ examId }: { examId: string }) {
   const { dict, home, edition } = useI18n();
   const access = useExamAccess(examId);
   const offer = access.offer;
   return (
+    <>
     <section className="card nudge trial-next">
       <strong>🎉 {dict.exam.trialNext}</strong>
       <Link className="cta" href={examHref(home, examId)}>
@@ -53,5 +55,8 @@ export function TrialNext({ examId }: { examId: string }) {
         </p>
       )}
     </section>
+    {/* While the try is fresh: the exam date, for reminders until then (docs/herinneringen.md). */}
+    <ExamReminders examId={examId} open />
+    </>
   );
 }

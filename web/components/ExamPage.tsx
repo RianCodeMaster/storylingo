@@ -6,6 +6,7 @@ import { EXAMS, examHref, type Part, partName, setsOf, SKILLS, skillOf } from "@
 import { useI18n } from "@/lib/i18n";
 import { examProducts, ownedProducts } from "@/lib/products";
 import { ProductTile } from "./ProductTile";
+import { ExamReminders } from "./ExamReminders";
 import { PlanSummary } from "./StudyPlan";
 import TopBar from "./TopBar";
 import { Waitlist } from "./Waitlist";
@@ -55,6 +56,7 @@ export default function ExamPage({ examId }: { examId: string }) {
       <TopBar title={texts.name} />
       <p className="muted">{texts.tagline ?? texts.intro}</p>
       <PlanSummary exam={exam} />
+      <ExamReminders examId={exam.id} />
       <nav className="tiles">
         {parts.map((p) => (
           <Link key={p.key} href={examHref(home, exam.id, p.key)} className="tile">

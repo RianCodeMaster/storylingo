@@ -741,5 +741,37 @@
       "notPartner": "Dit account is nog geen partner.",
       "toJoin": "Word partner"
     }
+  },
+  "reminders": {
+    "title": "📬 Herinneringen tot je examen",
+    "hint": "Vul je examendatum in. Je krijgt een korte mail met wat je die dag oefent, tot aan je examen. Gratis, en afmelden kan in elke mail.",
+    "date": "Wanneer is je examen?",
+    "email": "Je e-mailadres",
+    "consent": "Ja, stuur me herinneringen en oefentips voor mijn examen.",
+    "submit": "Stuur me herinneringen",
+    "sent": "Bijna klaar: we hebben je een mail gestuurd. Klik op de link erin om de herinneringen aan te zetten.",
+    "error": "Dat lukte niet. Controleer je e-mailadres en probeer het opnieuw.",
+    "on": "✅ Herinneringen staan aan tot je examen op {date}.",
+    "stopped": "Je krijgt geen herinneringen meer.",
+    "change": "Andere datum of e-mailadres",
+    "mail": {
+      "confirmSubject": "Zet je herinneringen voor {exam} aan",
+      "confirmBody": "Je vroeg om herinneringen tot je {exam} op {date}. Klik op de knop om ze aan te zetten. Was jij dit niet? Dan hoef je niets te doen: je krijgt dan niets meer van ons.",
+      "confirmButton": "Ja, zet ze aan",
+      "daySubject": "Nog {n} dagen tot je {exam}: vandaag {part}",
+      "dayBody": "Nog {n} dagen tot je {exam}. Vandaag oefen je: {part}. Een paar minuten is genoeg, als je het elke dag doet.",
+      "lastSubject": "Morgen is je {exam}: succes!",
+      "lastBody": "Morgen is het zover. Doe vandaag nog één keer {part}, en ga daarna op tijd slapen. Je hebt ervoor geoefend. Succes!",
+      "button": "Oefen nu",
+      "offer": "Alles van het examen oefenen? {title}: {price}.",
+      "why": "Je krijgt deze mail omdat je herinneringen vroeg voor je examen op {date}.",
+      "stop": "Afmelden"
+    },
+    "page": {
+      "confirmed": "Je herinneringen staan aan. Tot morgen in je mailbox!",
+      "stopped": "Je bent afgemeld: je krijgt geen herinneringen meer.",
+      "unknown": "Deze link werkt niet (meer).",
+      "back": "Naar de training"
+    }
   }
 }
