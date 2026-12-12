@@ -138,6 +138,11 @@ export function dayMail(r: Reminder, day: string, owned: Set<string>): Mail | nu
 export async function send(mail: Mail): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
+    // Online a missing key is a failure: never tell someone "we sent you an e-mail" when nothing went out.
+    if (process.env.NODE_ENV === "production") {
+      console.error("RESEND_API_KEY is not set: no mail sent");
+      return false;
+    }
     console.log(`[mail not sent, no RESEND_API_KEY] to=${mail.to} subject=${mail.subject}\n${mail.text}`);
     return true;
   }
