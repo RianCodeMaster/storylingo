@@ -740,6 +740,21 @@
       "logout": "Uitloggen",
       "notPartner": "Dit account is nog geen partner.",
       "toJoin": "Word partner"
+    },
+    "videos": {
+      "title": "Je videolessen",
+      "help": "Zet je lessen op YouTube (openbaar of verborgen) en plak hier de link. Ze komen op je eigen pagina, en je link en QR-code openen die pagina.",
+      "pending": "Je pagina staat klaar. We bekijken hem één keer, daarna is hij voor iedereen zichtbaar.",
+      "none": "Nog geen lessen.",
+      "link": "YouTube-link",
+      "badLink": "Dit is geen link naar een YouTube-video.",
+      "name": "Titel van de les",
+      "add": "Les toevoegen",
+      "remove": "Verwijder",
+      "intro": "Over jou, in de taal van je leerlingen (bovenaan je pagina)",
+      "save": "Opslaan",
+      "saved": "Opgeslagen",
+      "failed": "Dat lukte niet. Probeer het nog een keer."
     }
   },
   "reminders": {
@@ -773,5 +788,15 @@
       "unknown": "Deze link werkt niet (meer).",
       "back": "Naar de training"
     }
+  },
+  "teacher": {
+    "title": "Lessen {lang} van {name}",
+    "lead": "Korte videolessen {lang}. Kijk een les en oefen daarna in Qissio met verhalen, zinnen en woorden.",
+    "lessons": "De lessen",
+    "play": "Speel af",
+    "practise": "Oefen gratis",
+    "practiseSub": "Verhalen, zinnen en woorden met geluid. Zonder account beginnen.",
+    "after": "Les bekeken? Oefen meteen, dan blijft het hangen.",
+    "youtube": "De video's staan op YouTube. Pas als je op afspelen drukt, laadt YouTube en gelden hun voorwaarden."
   }
 }

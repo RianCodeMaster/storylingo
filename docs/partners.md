@@ -14,6 +14,9 @@ maand opnieuw: dat maakt het de moeite waard om al zijn leerlingen aan te melden
   meteen.
 - **/partners/dashboard**: zijn link met kopieerknop, WhatsApp-knop en QR-code (om te downloaden voor in de les),
   het aantal leerlingen, leerlingen toevoegen met hun e-mailadres, verdiensten per maand en zijn uitbetaalgegevens.
+- **Zijn eigen pagina met videolessen** (`/espana/teacher/p-ahmad`): in het overzicht plakt hij YouTube-links met een
+  titel en schrijft hij iets over zichzelf. Zijn link en QR-code openen dan die pagina in plaats van de app. Zie
+  hieronder.
 - **/partners/terms**: de partnervoorwaarden (`partners` in `web/legal/texts.ts`).
 
 ## Wanneer een leerling bij een partner hoort
@@ -22,7 +25,7 @@ Een leerling hoort bij één partner, de eerste, en nooit bij zichzelf:
 
 1. **Via de link** (`qissio.com/v/p-ahmad`): het bezoek krijgt de code als campagne (docs/campagnes.md) en een
    trigger op `visits` maakt hem leerling van die partner. Partnercodes staan in de database, niet in
-   `video-codes.json`: `web/proxy.ts` vraagt de editie op met `partner_edition()`, dus een nieuwe partner hoeft
+   `video-codes.json`: `web/proxy.ts` vraagt de editie op met `partner_goal()`, dus een nieuwe partner hoeft
    niet te wachten op een deploy. Wie de app al eerder in die browser opende, telt alleen als hij nog geen campagne
    had.
 2. **Via e-mail**: de partner voert adressen in. Zodra een account dat adres krijgt (de leerling bewaart zijn
@@ -30,6 +33,20 @@ Een leerling hoort bij één partner, de eerste, en nooit bij zichzelf:
    een account met dat adres, dan meteen. We sturen zelf (nog) geen uitnodiging: de partner deelt zijn link.
 
 De commissie telt vanaf `joined_at`: betalingen van daarvoor tellen niet.
+
+## Videolessen van een partner
+
+Een docent heeft vaak al lessen. Zijn link is meer waard als die niet naar een vreemde app leidt maar naar hemzelf:
+eerst zijn les, daarna oefenen. De video's blijven op YouTube (openbaar of verborgen); wij bewaren alleen het
+video-id en de titel (`partner_videos`, `supabase/migrations/20261213090000_partner_videos.sql`). Zelf video's
+opslaan kost per kijker geld en levert niets extra op zolang de lessen gratis zijn.
+
+- YouTube laadt pas als de leerling op afspelen drukt (`web/components/VideoLesson.tsx`), dus geen volgcookies vooraf.
+- Iedereen kan zich als partner aanmelden, dus de pagina is pas openbaar nadat jij één keer hebt gekeken. Lessen die
+  hij daarna toevoegt, staan er meteen op. Daarvoor gaat zijn link gewoon naar de app.
+
+      python pipeline/storylingo.py partner-videos p-ahmad --cloud           zijn lessen bekijken
+      python pipeline/storylingo.py partner-videos-approve p-ahmad --cloud   de pagina openbaar maken
 
 ## Wat een partner ziet
 

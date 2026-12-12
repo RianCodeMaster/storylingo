@@ -29,6 +29,8 @@
     python storylingo.py partners [YYYY-MM]                    the partners, their students, and per partner what
                                                                they earned that month and what to pay (docs/partners.md)
     python storylingo.py partner-approve <code>                payouts for this partner from now on
+    python storylingo.py partner-videos <code>                 a partner's video lessons, to look at
+    python storylingo.py partner-videos-approve <code>         their page with lessons is public from now on
     python storylingo.py partner-paid <code> <YYYY-MM> <euros> [note]   you paid them out for that month
     python storylingo.py payment-refunded <in_…|cs_…>          a refunded payment earns no partner anything
     python storylingo.py phrases <language> <level>            DeepSeek drafts the level's phrases (up to 200) in content/phrases/
@@ -471,6 +473,16 @@ def main(argv: list[str]) -> None:
         partners(arg)
     elif command == "partner-approve":
         print("approved" if db.partner_approve(arg) else f"no partner {arg}")
+    elif command == "partner-videos":
+        rows = db.partner_videos(arg)
+        if not rows:
+            print(f"no videos for {arg}")
+        for n, (title, video, edition, intro, public) in enumerate(rows, 1):
+            if n == 1:
+                print(f"/{edition}/teacher/{arg}  {'public' if public else 'NOT public yet'}\n{intro or '(no intro)'}")
+            print(f"{n:>3}. {title}  https://youtu.be/{video}")
+    elif command == "partner-videos-approve":
+        print("public" if db.partner_videos_approve(arg) else f"no partner {arg}")
     elif command == "partner-paid":
         if len(argv) < 4:
             raise SystemExit(__doc__)

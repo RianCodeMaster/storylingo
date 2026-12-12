@@ -62,6 +62,8 @@ Om de app te laten werken en je voortgang te bewaren (uitvoering van onze overee
 
 Met elk van hen hebben we afspraken over de bescherming van je gegevens. Waar gegevens buiten de EU komen, gebeurt dat met de waarborgen die de AVG vraagt.
 
+Op de pagina van een docent kunnen videolessen van **YouTube** (Google) staan. Er gaat pas iets naar YouTube als je op afspelen drukt; dan gelden de voorwaarden van YouTube.
+
 ## Cookies en opslag
 We gebruiken alleen wat nodig is: je inlogsessie en een paar instellingen (zoals de stem en de richting van de zinnen) in je browser. Geen advertentie- of volgcookies.
 
@@ -80,6 +82,10 @@ Deze voorwaarden gelden voor het partnerprogramma van Qissio, van {name} ({addre
 - Je krijgt een eigen link (qissio.com/v/p-…) en een QR-code.
 - Een leerling hoort bij jou als hij Qissio voor het eerst opent via jouw link, of als hij zijn voortgang bewaart met een e-mailadres dat jij hebt toegevoegd. Een leerling hoort bij één partner: de eerste. Je eigen account telt nooit.
 - Voeg alleen e-mailadressen toe van mensen die je echt lesgeeft of begeleidt, en die weten dat je Qissio aanraadt. Stuur geen spam en doe je niet voor als Qissio.
+
+## Je videolessen
+- Je kunt videolessen van YouTube op je eigen pagina zetten. Ze blijven van jou en je kunt ze altijd weghalen.
+- Plaats alleen video's die je zelf maakte of mag gebruiken. We bekijken je pagina voordat hij zichtbaar wordt, en mogen een video weghalen die niet klopt of niet past.
 
 ## Wat je verdient
 - **30% van elke betaling** van jouw leerlingen, gerekend over het bedrag zonder btw, zolang zij betalen: elke maand bij een maandabonnement, elk jaar bij een jaarabonnement.
@@ -156,6 +162,8 @@ To run the app and keep your progress (performing our agreement with you), to ha
 
 We have agreements with each of them on protecting your data. Where data leaves the EU, this happens with the safeguards the GDPR requires.
 
+A teacher's page can show video lessons from **YouTube** (Google). Nothing goes to YouTube until you press play; then YouTube's terms apply.
+
 ## Cookies and storage
 We only use what is needed: your login session and a few settings (such as the voice and the direction of the phrases) in your browser. No advertising or tracking cookies.
 
@@ -174,6 +182,10 @@ These terms apply to the Qissio partner program, run by {name} ({address}, Chamb
 - You get your own link (qissio.com/v/p-…) and a QR code.
 - A student is yours when they first open Qissio through your link, or when they save their progress with an e-mail address you added. A student belongs to one partner: the first. Your own account never counts.
 - Only add e-mail addresses of people you really teach or coach, and who know you recommend Qissio. Do not send spam and do not pretend to be Qissio.
+
+## Your video lessons
+- You can put video lessons from YouTube on your own page. They stay yours and you can remove them at any time.
+- Only add videos you made yourself or may use. We look at your page before it becomes visible, and may remove a video that is wrong or does not fit.
 
 ## What you earn
 - **30% of every payment** your students make, counted on the amount without VAT, for as long as they pay: every month for a monthly plan, every year for a yearly plan.
@@ -250,6 +262,8 @@ Qissio تطبيق لتعلّم اللغات بالقصص القصيرة. تقد�
 
 لدينا اتفاقات مع كل منهم لحماية بياناتك. وإن خرجت بيانات من الاتحاد الأوروبي، فبالضمانات التي تطلبها اللائحة العامة لحماية البيانات.
 
+قد تحتوي صفحة المعلم على دروس فيديو من **YouTube** (Google). لا يُرسل أي شيء إلى YouTube إلا عندما تضغط على زر التشغيل، وعندها تنطبق شروط YouTube.
+
 ## ملفات تعريف الارتباط والتخزين
 نستخدم فقط ما يلزم: جلسة تسجيل الدخول وبعض الإعدادات (مثل الصوت واتجاه الجمل) في متصفحك. لا ملفات إعلانية ولا ملفات تتبّع.
 
@@ -268,6 +282,10 @@ Qissio موجّه لمن هم في السادسة عشرة فما فوق. إن �
 - تحصل على رابط خاص بك (qissio.com/v/p-…) ورمز QR.
 - يُحسب الطالب لك إذا فتح Qissio لأول مرة عن طريق رابطك، أو إذا حفظ تقدّمه ببريد إلكتروني أضفته أنت. الطالب يُحسب لشريك واحد فقط: الأول. حسابك الشخصي لا يُحسب أبدًا.
 - لا تضف إلا عناوين بريد أشخاص تدرّسهم أو ترافقهم فعلًا ويعرفون أنك تنصح بـ Qissio. لا ترسل رسائل مزعجة ولا تنتحل صفة Qissio.
+
+## دروس الفيديو الخاصة بك
+- يمكنك وضع دروس فيديو من YouTube في صفحتك الخاصة. تبقى ملكًا لك ويمكنك حذفها في أي وقت.
+- لا تضع إلا فيديوهات صنعتها بنفسك أو يحق لك استخدامها. نراجع صفحتك قبل أن تصبح مرئية، ويجوز لنا حذف فيديو غير صحيح أو غير مناسب.
 
 ## ما تربحه
 - **30% من كل دفعة** يدفعها طلابك، محسوبة على المبلغ بدون ضريبة، طالما يدفعون: كل شهر في الاشتراك الشهري، وكل سنة في الاشتراك السنوي.

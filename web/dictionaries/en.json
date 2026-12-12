@@ -740,6 +740,21 @@
       "logout": "Log out",
       "notPartner": "This account is not a partner yet.",
       "toJoin": "Become a partner"
+    },
+    "videos": {
+      "title": "Your video lessons",
+      "help": "Put your lessons on YouTube (public or unlisted) and paste the link here. They appear on your own page, and your link and QR code open that page.",
+      "pending": "Your page is ready. We look at it once; after that everyone can see it.",
+      "none": "No lessons yet.",
+      "link": "YouTube link",
+      "badLink": "This is not a link to a YouTube video.",
+      "name": "Title of the lesson",
+      "add": "Add lesson",
+      "remove": "Remove",
+      "intro": "About you, in your students' language (at the top of your page)",
+      "save": "Save",
+      "saved": "Saved",
+      "failed": "That did not work. Please try again."
     }
   },
   "reminders": {
@@ -773,5 +788,15 @@
       "unknown": "This link does not work (any more).",
       "back": "To the training"
     }
+  },
+  "teacher": {
+    "title": "{lang} lessons by {name}",
+    "lead": "Short {lang} video lessons. Watch one, then practise in Qissio with stories, phrases and words.",
+    "lessons": "The lessons",
+    "play": "Play",
+    "practise": "Practise for free",
+    "practiseSub": "Stories, phrases and words with audio. Start without an account.",
+    "after": "Watched a lesson? Practise right away, so it sticks.",
+    "youtube": "The videos are on YouTube. YouTube only loads when you press play; their terms then apply."
   }
 }

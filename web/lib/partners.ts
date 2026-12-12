@@ -15,6 +15,14 @@ export interface Partner {
   payout_details: string | null;
   payout_name: string | null;
   payouts_approved_at: string | null;
+  intro: string | null; // shown on their page with video lessons
+  videos_approved_at: string | null; // null: the owner has not looked at that page yet, so it is not public
+}
+
+export interface PartnerVideo {
+  id: string;
+  youtube_id: string;
+  title: string;
 }
 
 export interface PartnerStudent {
@@ -101,4 +109,26 @@ export async function myMonths(): Promise<PartnerMonth[]> {
   const { data, error } = await supabase().rpc("partner_months");
   if (error) throw error;
   return (data as PartnerMonth[]) ?? [];
+}
+
+/** Their video lessons, in the order they were added (supabase/migrations/…_partner_videos.sql). */
+export async function myVideos(): Promise<PartnerVideo[]> {
+  const { data, error } = await supabase().rpc("partner_videos_list");
+  if (error) throw error;
+  return (data as PartnerVideo[]) ?? [];
+}
+
+export async function addVideo(youtubeId: string, title: string): Promise<void> {
+  const { error } = await supabase().rpc("partner_add_video", { p_youtube_id: youtubeId, p_title: title });
+  if (error) throw error;
+}
+
+export async function removeVideo(id: string): Promise<void> {
+  const { error } = await supabase().rpc("partner_remove_video", { p_id: id });
+  if (error) throw error;
+}
+
+export async function setIntro(intro: string): Promise<void> {
+  const { error } = await supabase().rpc("partner_set_intro", { p_intro: intro });
+  if (error) throw error;
 }

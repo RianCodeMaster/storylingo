@@ -126,7 +126,8 @@ async function videoCode(request: NextRequest, code: string | undefined) {
 
 /**
  * A partner's link (docs/partners.md): partners sign up themselves, so their codes are not in video-codes.json but in
- * the database, with the edition their students learn. Asked with the publishable key, like any visitor could.
+ * the database, with the edition their students learn and, if they have video lessons, their own page there. Asked
+ * with the publishable key, like any visitor could.
  */
 async function partnerGoal(code: string): Promise<Partial<VideoGoal> | null> {
   if (!code.startsWith("p-")) return null;
@@ -134,14 +135,13 @@ async function partnerGoal(code: string): Promise<Partial<VideoGoal> | null> {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!key) return null;
   try {
-    const response = await fetch(`${base}/rest/v1/rpc/partner_edition`, {
+    const response = await fetch(`${base}/rest/v1/rpc/partner_goal`, {
       method: "POST",
       headers: { apikey: key, "Content-Type": "application/json" },
       body: JSON.stringify({ p_code: code }),
       signal: AbortSignal.timeout(2000),
     });
-    const edition = response.ok ? ((await response.json()) as string | null) : null;
-    return edition ? { edition } : null;
+    return response.ok ? ((await response.json()) as Partial<VideoGoal> | null) : null;
   } catch {
     return null; // the link still works: it goes to the visitor's own language and still counts as the partner's
   }

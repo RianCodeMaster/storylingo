@@ -18,6 +18,7 @@ import {
 } from "@/lib/partners";
 import type { PartnerTexts } from "@/app/(hub)/partners/texts";
 import { PartnerJoin } from "./PartnerJoin";
+import { PartnerVideos } from "./PartnerVideos";
 
 /**
  * A partner's overview (app/(hub)/partners/dashboard): their link with a QR code and a WhatsApp share, their students
@@ -168,6 +169,8 @@ function Overview(props: {
         )}
         {!partner.payouts_approved_at && <p className="small muted">{t.pendingApproval}</p>}
       </section>
+
+      <PartnerVideos t={all.videos} partner={partner} />
 
       <section className="partner-stats">
         <Stat label={t.stats.students} value={String(joined.length)} />

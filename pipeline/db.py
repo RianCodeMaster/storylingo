@@ -357,6 +357,22 @@ def partner_approve(code: str) -> int:
         return cur.rowcount
 
 
+def partner_videos_approve(code: str) -> int:
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("update partners set videos_approved_at = coalesce(videos_approved_at, now()) where code = %s",
+                    (code,))
+        return cur.rowcount
+
+
+def partner_videos(code: str) -> list[tuple]:
+    """A partner's video lessons as their page shows them, to look at before approving it."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("""select v.title, v.youtube_id, pa.edition, pa.intro, pa.videos_approved_at is not null
+                       from partner_videos v join partners pa on pa.id = v.partner_id
+                       where pa.code = %s order by v.added_at""", (code,))
+        return cur.fetchall()
+
+
 def partner_paid(code: str, month: str, cents: int, note: str | None) -> int:
     with connect() as conn, conn.cursor() as cur:
         cur.execute(

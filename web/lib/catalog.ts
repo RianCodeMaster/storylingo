@@ -133,3 +133,24 @@ export async function storyLanguages(editionSlug: string, slug: string): Promise
   }
   return out;
 }
+
+export interface TeacherPage {
+  code: string;
+  name: string;
+  intro: string | null;
+  videos: { id: string; title: string }[];
+}
+
+/**
+ * A partner's page with video lessons (docs/partners.md), or null: no such partner, not looked at by the owner yet, no
+ * videos, or a partner of another edition. Kept for a minute, so a teacher sees a new lesson almost at once.
+ */
+export async function teacherPage(editionSlug: string, code: string): Promise<TeacherPage | null> {
+  "use cache";
+  cacheLife("minutes");
+  if (!/^p-[a-z0-9-]{1,28}$/.test(code)) return null;
+  const { data, error } = await server().rpc("partner_page", { p_code: code });
+  if (error) throw error;
+  const page = data as (TeacherPage & { edition: string }) | null;
+  return page?.edition === editionSlug ? page : null;
+}
