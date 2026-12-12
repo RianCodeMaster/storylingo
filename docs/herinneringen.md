@@ -34,8 +34,9 @@ In de funnel telt aanmelden als examenrij `reminders` (net als `offer` en `:spok
 3. Maak een API-key (alleen "sending access") en zet in Vercel (Production) deze variabelen:
    - `RESEND_API_KEY` = de key
    - `MAIL_FROM` = bijvoorbeeld `Qissio <oefenen@qissio.com>` (optioneel, dit is de standaard)
-   - `CRON_SECRET` = een lange willekeurige tekst (Vercel stuurt hem mee bij de cron, zodat niemand anders mails kan
-     laten versturen)
+   - `CRON_SECRET` is niet nodig. De verzending werkt alleen tussen 6:00 en 8:00 UTC, stuurt iedereen hooguit één mail
+     per dag en geeft geen gegevens terug, dus een aanroep door een ander kan niets extra's. Wie hem toch instelt
+     (een lange willekeurige tekst): Vercel stuurt hem dan vanzelf mee en de app controleert hem.
 4. Migratie `20261211120000_exam_reminders.sql` op de cloud-database zetten (`npx supabase db push`).
 5. Opnieuw deployen.
 
