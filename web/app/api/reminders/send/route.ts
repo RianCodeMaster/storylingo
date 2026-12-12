@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { admin, json } from "@/lib/payments";
 import { dayMail, send, today } from "@/lib/reminders";
 
@@ -15,6 +16,7 @@ export const maxDuration = 120;
  * maximum counts all calls together, and the answer tells nothing. With CRON_SECRET set, that is checked as well.
  */
 export async function GET(request: Request) {
+  await connection(); // never prerendered: a stored answer would mean no mails
   const secret = process.env.CRON_SECRET;
   if (secret && request.headers.get("authorization") !== `Bearer ${secret}`) return json({ error: "auth" }, 401);
   // The cron runs at 6:00 UTC; on Vercel's free plan that is somewhere within the hour.
