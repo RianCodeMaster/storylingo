@@ -4,6 +4,25 @@ import { admin, json, learnerOf } from "@/lib/payments";
 import { confirmMail, send, today } from "@/lib/reminders";
 
 /**
+ * Whether a confirmation mail must wait. Anyone can type any address here, so without a limit this form could fill
+ * a stranger's mailbox or use up the day's mails, which the login codes need too (Resend free: 100 a day). One mail
+ * per learner a minute, one per address in ten minutes, and 30 unconfirmed sign-ups a day in all. When counting
+ * fails, no mail goes out.
+ */
+async function tooMany(email: string, lastTry?: string): Promise<boolean> {
+  const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+  if (lastTry && Date.parse(lastTry) > Date.parse(ago(1))) return true;
+  const waiting = () =>
+    admin().from("exam_reminders").select("id", { count: "exact", head: true }).is("confirmed_at", null);
+  const [address, all] = await Promise.all([
+    waiting().eq("email", email).gt("consent_at", ago(10)),
+    waiting().gt("consent_at", ago(24 * 60)),
+  ]);
+  if (address.error || all.error) return true;
+  return (address.count ?? 0) >= 1 || (all.count ?? 0) >= 30;
+}
+
+/**
  * Sign up for exam reminders (docs/herinneringen.md): the app posts { edition, exam, date, email, consent } with the
  * learner's session token (an anonymous learner too). A new sign-up, or a new address, gets the confirmation mail
  * first; nothing else goes out until that link is clicked. Someone already confirmed at this address who only
@@ -34,12 +53,13 @@ export async function POST(request: Request) {
   const db = admin();
   const { data: before } = await db
     .from("exam_reminders")
-    .select("email, confirmed_at, stopped_at")
+    .select("email, confirmed_at, stopped_at, consent_at")
     .eq("user_id", user.id)
     .eq("edition", edition.slug)
     .eq("exam", exam.id)
     .maybeSingle();
   const stillOn = !!before && before.email === email && !!before.confirmed_at && !before.stopped_at;
+  if (!stillOn && (await tooMany(email, before?.consent_at))) return json({ error: "later" }, 429);
   const now = new Date().toISOString();
   const row = {
     user_id: user.id,

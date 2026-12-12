@@ -42,6 +42,13 @@ In de funnel telt aanmelden als examenrij `reminders` (net als `offer` en `:spok
 Zonder `RESEND_API_KEY` (lokaal) wordt een mail niet verstuurd maar in het serverlog gezet, zodat je alles kunt
 proberen zonder mailaccount.
 
+## Grenzen
+
+Gratis Resend stuurt 100 mails per dag, en de inlogcodes gaan daar ook van af. Daarom hooguit 60 herinneringen per dag
+(`MAX_A_DAY` in `api/reminders/send`, het dichtstbijzijnde examen eerst) en hooguit 30 onbevestigde aanmeldingen per
+dag, met per adres een pauze van tien minuten (`tooMany` in `api/reminders`). Bij meer dan zo'n 50 actieve
+aanmeldingen: Resend upgraden en deze getallen verhogen.
+
 ## Na een tijdje kijken
 
 ```sql
