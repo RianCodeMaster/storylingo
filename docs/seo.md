@@ -62,3 +62,11 @@ Het domein: zonder instelling gebruikt de site Vercels eigen productieadres. Met
 **Google Search Console** staat aan sinds november 2026, als domein-property (`sc-domain:qissio.com`), bewezen met een
 TXT-regel bij de domeinnaam; de sitemap is ingediend. Hij is open in de tweede Chrome van de eigenaar, niet in die van
 het advertentieaccount.
+
+## Wat Search Console laat zien (28 dagen, tot en met 11 december 2026)
+
+22 klikken, 298 vertoningen, gemiddelde plek 13,6; 161 pagina's in Google (7 dec: 131). De **niveaupagina's** doen het
+het best: `/almanya/level/a1` 68 vertoningen op plek 7,6 en `/espana/level/a1` plek 5,9. Mensen typen "قصص الماني a1",
+"قصص المانية مستوى a1", "verhaal in het spaans", "spanish a1 story". Daarom staan die woorden, met "beginner" erbij, in de
+titel, en begint op de niveaupagina meteen een verhaal met vertaling. De DTZ-pagina's staan nog laag (plek 11 tot 64):
+daar helpen vooral links van andere sites.

@@ -5,9 +5,10 @@ import { loginHref } from "@/lib/account";
 import { examsOf } from "@/lib/exam";
 import { Brand } from "@/components/Brand";
 import { legalTitle } from "@/components/Legal";
-import { publicStories, type PublicCard } from "@/lib/catalog";
+import { publicStories, type PublicCard, type PublicScene, type PublicStory } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
 import type { Dictionary } from "@/lib/i18n";
+import { direction } from "@/lib/locales";
 import { plusOf } from "@/lib/products";
 import { fill } from "@/lib/site";
 
@@ -48,6 +49,37 @@ export function StoryList({ edition, dict, stories }: { edition: Edition; dict: 
       })}
     </div>
   );
+}
+
+/** A free story's key words with their meaning. */
+export function StoryWords({ story, dict, target }: { story: PublicStory; dict: Dictionary; target: string }) {
+  if (!story.words.length) return null;
+  return (
+    <section>
+      <h2 className="section-title">{dict.seo.words}</h2>
+      <dl className="read-words">
+        {story.words.map((w) => (
+          <div key={w.text}>
+            <dt dir="ltr" lang={target}>{w.text}</dt>
+            <dd>{w.gloss}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/** Scenes as text: the picture (the first one is the cover, already on the page), the sentences and the translation. */
+export function StoryScenes({ scenes, target, base }: { scenes: PublicScene[]; target: string; base: string }) {
+  return scenes.map((scene) => (
+    <article key={scene.position} className="read-scene">
+      {scene.image && scene.position > 1 && (
+        <Image src={scene.image} alt={scene.translation ?? ""} width={1152} height={896} sizes="(max-width: 640px) 92vw, 608px" />
+      )}
+      <p dir="ltr" lang={target} className="read-text">{scene.text}</p>
+      {scene.translation && <p dir={direction(base)} className="muted read-translation">{scene.translation}</p>}
+    </article>
+  ));
 }
 
 /** The way back up: edition, all stories, a level. The same trail goes into the page's structured data. */

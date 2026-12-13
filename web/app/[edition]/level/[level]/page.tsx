@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { breadcrumbLd, Crumbs, JsonLd, langName, levelName, libraryTrail, LevelLinks, StoryList } from "@/components/Library";
-import { editionLanguages, publicStories } from "@/lib/catalog";
+import { breadcrumbLd, Crumbs, JsonLd, langName, levelName, libraryTrail, LevelLinks, StoryList, StoryScenes, StoryWords } from "@/components/Library";
+import { editionLanguages, publicStories, publicStory } from "@/lib/catalog";
 import { EDITIONS } from "@/lib/editions";
+import { direction } from "@/lib/locales";
 import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
 
@@ -45,6 +46,10 @@ export default async function LevelPage({ params }: PageProps<"/[edition]/level/
   const { edition, dict, level } = await levelOf(params);
   if (!level) notFound();
   const stories = (await publicStories(edition.slug)).filter((s) => s.level === level);
+  // The start of this level's first free story: whoever searched for "stories A1" reads one at once.
+  const free = stories.find((s) => s.free);
+  const story = free && (await publicStory(edition.slug, free.slug));
+  const taste = story?.scenes.length ? story : null;
   const lang = langName(dict, edition.target);
   const trail = [
     ...libraryTrail(edition, dict),
@@ -63,6 +68,18 @@ export default async function LevelPage({ params }: PageProps<"/[edition]/level/
         {dict.seo.start} <span className="arrow">→</span>
       </Link>
       <StoryList edition={edition} dict={dict} stories={stories} />
+      {taste && (
+        <>
+          <section>
+            <h2 className="section-title">
+              {dict.seo.storyWord}: <Link href={`/${edition.slug}/read/${taste.slug}`} dir="ltr" lang={edition.target}>{taste.title}</Link>
+            </h2>
+            <StoryScenes scenes={taste.scenes.slice(0, 2)} target={edition.target} base={edition.base} />
+            <Link href={`/${edition.slug}/read/${taste.slug}`} className="read-more">{dict.seo.readOn} {direction(edition.base) === "rtl" ? "←" : "→"}</Link>
+          </section>
+          <StoryWords story={taste} dict={dict} target={edition.target} />
+        </>
+      )}
       <LevelLinks edition={edition} dict={dict} />
     </main>
   );

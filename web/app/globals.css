@@ -1147,6 +1147,7 @@ label.check input { margin-top: 3px; }
 .read-scene img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
 .read-text { font-size: 1.1rem; line-height: 1.6; }
 .read-translation { line-height: 1.6; }
+.read-more { color: var(--primary); font-weight: 700; }
 .read-levels { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .read-levels > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .read-level { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; }

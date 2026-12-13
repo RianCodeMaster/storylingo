@@ -12,10 +12,11 @@ import {
   libraryTrail,
   LevelLinks,
   StoryList,
+  StoryScenes,
+  StoryWords,
   unlockHref,
 } from "@/components/Library";
 import { publicStories, publicStory, storyLanguages } from "@/lib/catalog";
-import { direction } from "@/lib/locales";
 import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
 
@@ -66,7 +67,6 @@ export default async function StoryPreview({ params }: PageProps<"/[edition]/rea
   const others = (await publicStories(edition.slug)).filter((s) => s.level === story.level && s.slug !== story.slug);
   const site = siteUrl();
   const target = edition.target;
-  const baseDir = direction(edition.base);
 
   return (
     <main className="read">
@@ -103,34 +103,12 @@ export default async function StoryPreview({ params }: PageProps<"/[edition]/rea
         sub={locked ? dict.seo.locked : dict.seo.playSub}
       />
 
-      {story.words.length > 0 && (
-        <section>
-          <h2 className="section-title">{dict.seo.words}</h2>
-          <dl className="read-words">
-            {story.words.map((w) => (
-              <div key={w.text}>
-                <dt dir="ltr" lang={target}>{w.text}</dt>
-                <dd>{w.gloss}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
+      <StoryWords story={story} dict={dict} target={target} />
 
       {story.scenes.length > 0 && (
         <section>
           <h2 className="section-title">{dict.seo.story}</h2>
-          {story.scenes.map((scene) => (
-            <article key={scene.position} className="read-scene">
-              {scene.image && scene.position > 1 && (
-                <Image src={scene.image} alt={scene.translation ?? ""} width={1152} height={896} sizes="(max-width: 640px) 92vw, 608px" />
-              )}
-              <p dir="ltr" lang={target} className="read-text">{scene.text}</p>
-              {scene.translation && (
-                <p dir={baseDir} className="muted read-translation">{scene.translation}</p>
-              )}
-            </article>
-          ))}
+          <StoryScenes scenes={story.scenes} target={target} base={edition.base} />
           <PlayButton href={`/${edition.slug}/story/${story.id}`} label={dict.seo.play} sub={dict.seo.playSub} />
         </section>
       )}

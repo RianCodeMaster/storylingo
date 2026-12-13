@@ -292,7 +292,9 @@
     "libraryTitle": "Short stories in {lang} with translation ({levels})",
     "libraryDescription": "Short, funny stories in {lang}, from beginner to advanced, with an English translation. Read them here and play them free in the app, with audio and questions.",
     "libraryIntro": "You learn a language fastest from stories you almost fully understand. Every story here is short, a little silly, and keeps repeating the same few words, so they stick by themselves. Pick your level and start.",
-    "levelTitle": "{lang} {level} short stories with translation",
+    "storyWord": "Start reading",
+    "readOn": "Read the whole story",
+    "levelTitle": "{lang} {level} short stories ({levelName}) with translation",
     "levelDescription": "{count} short stories in {lang} at level {level}, with translation and the key words. Read them here, play them free in the app.",
     "levelAbout": {
       "A1": "A1 is the very beginning. Short sentences in the present tense about things you see every day: food, the neighbours, the supermarket. You need to know nothing yet.",
