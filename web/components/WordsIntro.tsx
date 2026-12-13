@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { feedback, narrate, phrases, stopSpeaking } from "@/lib/speech";
 import type { CoreWord } from "@/lib/types";
+import ActionBar from "./ActionBar";
+import { RoundProgress } from "./Review";
 
 export type WordResults = Map<string, { seen: number; correct: number }>;
 
@@ -23,12 +25,10 @@ function optionsFor(answer: number, count: number): number[] {
  * establishes the words before telling.
  */
 export default function WordsIntro({
-  title,
   words,
   lang,
   onDone,
 }: {
-  title: string;
   words: CoreWord[];
   lang: string;
   onDone: (results: WordResults) => void;
@@ -37,7 +37,6 @@ export default function WordsIntro({
   const [step, setStep] = useState<Step>({ kind: "learn", i: 0 });
   const [results] = useState<WordResults>(() => new Map());
   const [repeated] = useState(() => new Set<number>());
-  const [firstTry, setFirstTry] = useState(0);
   const current = step.kind === "learn" ? words[step.i] : words[step.queue[0]];
 
   // Every word is heard as it appears: the sound comes before the meaning.
@@ -58,7 +57,6 @@ export default function WordsIntro({
     const word = words[answer];
     const r = results.get(word.lexeme_id) ?? { seen: 0, correct: 0 };
     results.set(word.lexeme_id, { seen: r.seen + 1, correct: r.correct + (correct ? 1 : 0) });
-    if (correct && !repeated.has(answer)) setFirstTry((n) => n + 1);
     feedback(correct, lang);
     setStep({ ...step, picked: option });
     if (correct) setTimeout(() => advance(step.queue, false), 1200);
@@ -79,10 +77,9 @@ export default function WordsIntro({
     const last = step.i === words.length - 1;
     return (
       <>
-        <h1 dir="ltr">{title}</h1>
-        <span className="badge">{fill(dict.words.progress, { n: step.i + 1, total: words.length })}</span>
+        <RoundProgress n={step.i + 1} total={words.length} />
         {/* Says that the story follows: someone who pressed "start a story" should not think this is all there is. */}
-        <p className="muted">{fill(dict.words.hint, { total: words.length })}</p>
+        {step.i === 0 && <p className="muted">{fill(dict.words.hint, { total: words.length })}</p>}
         <div className="card word-card">
           {word.image_url && (
             // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage
@@ -92,9 +89,11 @@ export default function WordsIntro({
           {word.gloss && <p className="sheet-gloss">{word.gloss}</p>}
           <button onClick={() => narrate(word.audio_url, word.text, lang)}>{dict.common.again}</button>
         </div>
-        <button className="primary" onClick={() => (last ? startGame() : setStep({ kind: "learn", i: step.i + 1 }))}>
-          {last ? dict.words.toGame : dict.words.next}
-        </button>
+        <ActionBar>
+          <button className="primary action-main" onClick={() => (last ? startGame() : setStep({ kind: "learn", i: step.i + 1 }))}>
+            {last ? dict.words.toGame : dict.words.next}
+          </button>
+        </ActionBar>
       </>
     );
   }
@@ -103,7 +102,7 @@ export default function WordsIntro({
   const missed = step.picked !== null && step.picked !== answer;
   return (
     <>
-      <span className="badge">{dict.words.game}</span>
+      <h2>{dict.words.game}</h2>
       <div className="row">
         <button onClick={() => narrate(words[answer].audio_url, words[answer].text, lang)}>{dict.common.again}</button>
         {step.picked !== null && <p className="big-feedback" dir="ltr">{words[answer].text}</p>}
@@ -127,11 +126,12 @@ export default function WordsIntro({
         ))}
       </div>
       {missed && (
-        <button className="primary" onClick={() => advance(step.queue, true)}>
-          {phrases(lang).next} <span className="arrow">→</span>
-        </button>
+        <ActionBar>
+          <button className="primary action-main" onClick={() => advance(step.queue, true)}>
+            {phrases(lang).next} <span className="arrow">→</span>
+          </button>
+        </ActionBar>
       )}
-      <p className="muted">{fill(dict.words.score, { correct: firstTry, total: words.length })}</p>
     </>
   );
 }

@@ -34,17 +34,6 @@ export function Upsell({ plus, line, small = false }: { plus: Product | null; li
   );
 }
 
-/** Always there, never in the way: the small label at the top of the start screen. */
-export function PlusChip({ plus }: { plus: Product | null }) {
-  const { dict, home } = useI18n();
-  if (!plus) return null;
-  return (
-    <Link href={`${home}/p/${plus.slug}`} className="plus-chip">
-      {dict.plus.chip}
-    </Link>
-  );
-}
-
 /** At the end of a story, for a learner without Plus: one small line under the score. */
 export function AfterStoryPlus() {
   const { dict, edition } = useI18n();

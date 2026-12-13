@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import ExamRow from "./ExamRow";
 import TopBar from "@/components/TopBar";
 import {
   type Account,
@@ -129,13 +129,9 @@ export function AccountPage() {
         </section>
         <h2 className="section-title">{dict.account.products}</h2>
         {mine.length ? (
-          <nav className="tiles">
+          <nav className="exam-rows">
             {mine.map((p) => (
-              <Link key={p.slug} href={`${home}/p/${p.slug}`} className="tile">
-                <span className="tile-icon">{p.texts[edition.base].icon}</span>
-                <strong>{p.texts[edition.base].title}</strong>
-                <span className="tile-sub">{dict.product.owned}</span>
-              </Link>
+              <ExamRow key={p.slug} icon={p.texts[edition.base].icon} title={p.texts[edition.base].title} sub={dict.product.owned} href={`${home}/p/${p.slug}`} />
             ))}
           </nav>
         ) : (

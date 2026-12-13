@@ -14,24 +14,15 @@ import { LANGUAGES } from "@/lib/locales";
  * menu: learning another language altogether, on the landing page at /.
  *
  * keepQuery: the welcome carries the address's campaign and video goal along, so the visit still counts for its
- * video. warn: on the start screen, a learner's progress belongs to the edition, so they are told first.
+ * video. On the start screen the same choice is in the menu (AppMenu).
  */
-export function LanguageSwitch({
-  keepQuery = false,
-  warn = false,
-  compact = false,
-}: {
-  keepQuery?: boolean;
-  warn?: boolean;
-  compact?: boolean; // a full header (the start screen): 🌐 and the language's code only
-}) {
+export function LanguageSwitch({ keepQuery = false }: { keepQuery?: boolean }) {
   const { dict, edition } = useI18n();
   const [open, setOpen] = useState(false);
   const family = siblingsOf(edition);
 
   function go(slug: string) {
     if (slug === edition.slug) return setOpen(false);
-    if (warn && !window.confirm(dict.language.keepsProgress)) return;
     // A full load on purpose: another edition has its own layout, language and direction.
     window.location.assign(new URL(`/${slug}${keepQuery ? window.location.search : ""}`, window.location.origin));
   }
@@ -46,8 +37,8 @@ export function LanguageSwitch({
         onClick={() => setOpen((o) => !o)}
       >
         🌐{" "}
-        <span lang={edition.base}>{compact ? edition.base.toUpperCase() : (LANGUAGES[edition.base]?.name ?? edition.base)}</span>
-        {!compact && <span aria-hidden> ▾</span>}
+        <span lang={edition.base}>{LANGUAGES[edition.base]?.name ?? edition.base}</span>
+        <span aria-hidden> ▾</span>
       </button>
       {open && (
         <>

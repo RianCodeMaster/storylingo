@@ -61,6 +61,12 @@ export async function countDue(target: string): Promise<number> {
   return count ?? 0;
 }
 
+/** Where a word stands in a sentence as a word of its own ("Hund", not the "hund" in "dreihundertmal"), or -1. */
+export function wordAt(sentence: string, word: string): number {
+  const literal = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return sentence.search(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${literal}(?![\\p{L}\\p{M}\\p{N}])`, "iu"));
+}
+
 /** The sentence from the stories where each word first appeared, so a card shows the word in context. */
 async function contexts(): Promise<Map<string, { sentence: string; form: string }>> {
   const { data, error } = await supabase().from("scenes").select("text, glossary");
@@ -70,7 +76,7 @@ async function contexts(): Promise<Map<string, { sentence: string; form: string 
     const sentences = scene.text.split(/(?<=[.!?…])\s+/);
     for (const entry of scene.glossary ?? []) {
       if (found.has(entry.lexeme_id)) continue;
-      const sentence = sentences.find((s) => s.toLowerCase().includes(entry.word.toLowerCase()));
+      const sentence = sentences.find((s) => wordAt(s, entry.word) >= 0);
       if (sentence) found.set(entry.lexeme_id, { sentence, form: entry.word });
     }
   }

@@ -3,18 +3,45 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import { type Grade, loadDue, type ReviewCard } from "@/lib/review";
+import { type Grade, loadDue, type ReviewCard, wordAt } from "@/lib/review";
 import { narrate, stopSpeaking } from "@/lib/speech";
 import { ensureLearner } from "@/lib/supabase";
+import ActionBar from "./ActionBar";
 import TopBar from "./TopBar";
 import { useRound } from "./useRound";
 
-/** The three answers to "did you know it?", shared with the phrases section. */
-export const GRADES: { grade: Grade; className: string }[] = [
+/** The three answers to "did you know it?". */
+const GRADES: { grade: Grade; className: string }[] = [
   { grade: "again", className: "wrong" },
   { grade: "hard", className: "" },
   { grade: "good", className: "correct" },
 ];
+
+/** Those answers in the bar at the bottom, where the thumb is. Shared with the phrases and words. */
+export function GradeBar({ onGrade }: { onGrade: (g: Grade) => void }) {
+  const { dict } = useI18n();
+  return (
+    <ActionBar>
+      {GRADES.map((g) => (
+        <button key={g.grade} className={`grade ${g.className}`} onClick={() => onGrade(g.grade)}>
+          {dict.review[g.grade]}
+        </button>
+      ))}
+    </ActionBar>
+  );
+}
+
+/** How far this round is: a line and "3 / 10" (left to right in every language). */
+export function RoundProgress({ n, total }: { n: number; total: number }) {
+  return (
+    <div className="wizard-progress">
+      <div className="wizard-progress-bar">
+        <div style={{ width: `${((n - 1) / total) * 100}%` }} />
+      </div>
+      <bdi dir="ltr">{n} / {total}</bdi>
+    </div>
+  );
+}
 
 /**
  * The pause in a round when the only cards left are ones that came back and are not due yet: a short countdown (it
@@ -37,7 +64,7 @@ export function Waiting({ ms, onStop }: { ms: number; onStop: () => void }) {
 function Context({ card }: { card: ReviewCard }) {
   if (!card.sentence) return null;
   const form = card.form ?? card.text;
-  const at = card.sentence.toLowerCase().indexOf(form.toLowerCase());
+  const at = wordAt(card.sentence, form);
   if (at < 0) return <p className="muted" dir="ltr">{card.sentence}</p>;
   return (
     <p className="muted" dir="ltr">
@@ -49,7 +76,7 @@ function Context({ card }: { card: ReviewCard }) {
 }
 
 export default function Review() {
-  const { lang, dict, fill, edition } = useI18n();
+  const { lang, dict, fill, edition, home } = useI18n();
   const [userId, setUserId] = useState<string | null>(null);
   const [cards, setCards] = useState<ReviewCard[] | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -85,10 +112,10 @@ export default function Review() {
 
   // Nothing (more) due is never a dead end: learning something new is always one tap away.
   const learnNew = (
-    <div className="row">
-      <Link className="cta" href={`/${edition.slug}/words`}>{dict.review.learnWords}</Link>
-      <Link className="cta" href={`/${edition.slug}/phrases`}>{dict.review.learnPhrases}</Link>
-    </div>
+    <ActionBar>
+      <Link className="wizard-back" href={`${home}/phrases`}>💬 {dict.phrases.title}</Link>
+      <Link className="cta action-main" href={`${home}/words`}>{dict.review.learnWords}</Link>
+    </ActionBar>
   );
 
   if (cards.length === 0) {
@@ -131,12 +158,7 @@ export default function Review() {
   return (
     <main>
       {bar}
-      <div className="progress">
-        <div style={{ width: `${(round.answered / total) * 100}%` }} />
-      </div>
-      <span className="badge">
-        {round.answered + 1} / {total}
-      </span>
+      <RoundProgress n={round.answered + 1} total={total} />
       <div className="card review-card">
         <p className="review-word" dir="ltr">
           {card.emoji && `${card.emoji} `}
@@ -146,27 +168,22 @@ export default function Review() {
         <Context card={card} />
         {revealed && (
           <>
+            {/* The meaning first: it is what was asked, and must not end up below the picture. */}
+            <p className="sheet-gloss">{card.gloss}</p>
             {card.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage
               <img className="word-picture" src={card.imageUrl} alt="" />
             )}
-            <p className="sheet-gloss">{card.gloss}</p>
             {card.gesture && <p className="muted">{fill(dict.common.gesture, { gesture: card.gesture })}</p>}
           </>
         )}
       </div>
       {revealed ? (
-        <div className="row">
-          {GRADES.map((g) => (
-            <button key={g.grade} className={`option ${g.className}`} onClick={() => answer(g.grade)}>
-              {dict.review[g.grade]}
-            </button>
-          ))}
-        </div>
+        <GradeBar onGrade={answer} />
       ) : (
-        <button className="primary" onClick={() => setRevealed(true)}>
-          {dict.review.reveal}
-        </button>
+        <ActionBar>
+          <button className="primary action-main" onClick={() => setRevealed(true)}>{dict.review.reveal}</button>
+        </ActionBar>
       )}
     </main>
   );

@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppMenu from "@/components/AppMenu";
+import ExamRow from "@/components/ExamRow";
 import { ProductTile } from "@/components/ProductTile";
-import { PlusChip, Upsell } from "@/components/Upsell";
+import { Upsell } from "@/components/Upsell";
 import { Waitlist } from "@/components/Waitlist";
 import { currentAccount } from "@/lib/account";
 import { arrival, recordVisit } from "@/lib/attribution";
 import { useDevActions } from "@/lib/devtools";
-import { siblingsOf, trackOf } from "@/lib/editions";
-import { direction, LANGUAGES } from "@/lib/locales";
+import { trackOf } from "@/lib/editions";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { type Enrollment, getEnrollment, LEVELS, type Level, setLevel } from "@/lib/enrollment";
-import { examsOf } from "@/lib/exam";
+import { examHref, examsOf } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { isTopic, phraseProgress, type PhraseProgress } from "@/lib/phrases";
 import { isLocked, tierOf } from "@/lib/plus";
@@ -25,9 +26,9 @@ import type { StoryCard } from "@/lib/types";
 
 const PRINCIPLES = ["input", "bizarre", "body", "picture", "speak", "timing"] as const;
 
-/** The first visit's wizard: the app's language, the level, what to start with. */
-type WizardStep = "language" | "level" | "start";
-const WIZARD_STEPS: readonly string[] = ["language", "level", "start"];
+/** The first visit's wizard: the level, what to start with. (The app's language is the button on top.) */
+type WizardStep = "level" | "start";
+const WIZARD_STEPS: readonly string[] = ["level", "start"];
 const asStep = (s: string | null): WizardStep | null => (s && WIZARD_STEPS.includes(s) ? (s as WizardStep) : null);
 
 /** One answer of the wizard as a card: tapping selects it (a dot shows which); Next goes on. */
@@ -47,7 +48,7 @@ function WhyItWorks() {
   return (
     <details className="why">
       <summary>
-        {dict.welcome.method} <strong>{dict.welcome.why}</strong>
+        <strong>{dict.welcome.why}</strong>
       </summary>
       <dl>
         {PRINCIPLES.map((key) => {
@@ -124,10 +125,9 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   const [goal, setGoal] = useState<{ story: string | null; start: string | null; topic: string | null }>({
     story: null, start: null, topic: null,
   });
-  // The wizard's step (null: its first). Coming from another language's wizard (?step=level) skips the language.
+  // The wizard's step (null: its first).
   const [step, setStep] = useState<WizardStep | null>(null);
-  // The wizard's answers until Next: the app's language (an edition) and what to start with (story, phrases, track:x).
-  const [langPick, setLangPick] = useState<string | null>(null);
+  // The wizard's answer until Next: what to start with (story, phrases, exam:x, track:x).
   const [pick, setPick] = useState<string | null>(null);
   const router = useRouter();
 
@@ -145,8 +145,6 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-  // This language in every base language it is taught in (almanya, duits, german): the wizard's first question.
-  const family = siblingsOf(edition);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -240,11 +238,10 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
     // A phrase video about one topic (the doctor) leads to that topic's phrases.
     const topic = isTopic(goal.topic) ? goal.topic : null;
     // The first visit is a wizard: one question per screen, the answer chosen by tapping a card (nothing jumps
-    // away), and always the same bar at the bottom: Back and Next (on the last screen: Start). Steps: the app's
-    // language (when this language is also taught in another one), the level (when there is a choice), what to start
-    // with. Each step is in the address (?step=…), so the phone's back button goes back one step.
+    // away), and always the same bar at the bottom: Back and Next (on the last screen: Start). Steps: the level
+    // (when there is a choice), what to start with. The language of the app is no question: the page is already in
+    // theirs, and the button on top changes it. Each step is in the address (?step=…), so the phone's back button goes back one step.
     const steps: WizardStep[] = [
-      ...(family.length > 1 ? (["language"] as const) : []),
       ...(levels.length > 1 ? (["level"] as const) : []),
       "start",
     ];
@@ -257,18 +254,14 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
     const storyHref = first ? `${home}/story/${first.id}` : null;
     const phrasesHref = topic ? `${home}/phrases?topic=${topic}` : `${home}/phrases`;
 
-    /** Next: the next screen; on the language screen another language opens that edition at its level screen. */
+    /** Next: the next screen; on the last one, what was chosen. */
     function onNext() {
-      if (current === "language" && langPick && langPick !== edition.slug) {
-        const url = new URL(window.location.href);
-        url.pathname = `/${langPick}`;
-        url.searchParams.set("step", "level");
-        // A full load on purpose: another edition has its own layout, language and direction.
-        window.location.assign(url);
-      } else if (current !== "start") {
+      if (current !== "start") {
         goToStep(steps[at + 1]);
       } else if (picked === "phrases") {
         void begin(level, phrasesHref);
+      } else if (picked.startsWith("exam:")) {
+        void begin(level, examHref(home, picked.slice(5)));
       } else if (picked.startsWith("track:")) {
         router.push(`${home}/${picked.slice(6)}?step=start`);
       } else {
@@ -300,17 +293,6 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
         {at === 0 && <p className="tagline-small">{track?.tagline ?? edition.tagline}</p>}
         {stories.length === 0 ? (
           <p className="card">{dict.welcome.soon}</p>
-        ) : current === "language" ? (
-          <section className="choices" role="radiogroup" aria-label={dict.language.title}>
-            <h1 className="wizard-question">{dict.language.title}</h1>
-            {family.map((e) => (
-              <Card key={e.slug} on={(langPick ?? edition.slug) === e.slug} onPick={() => setLangPick(e.slug)} badge={e.base.toUpperCase()}>
-                <strong lang={e.base} dir={direction(e.base)}>
-                  {LANGUAGES[e.base]?.name ?? e.base}
-                </strong>
-              </Card>
-            ))}
-          </section>
         ) : current === "level" ? (
           <section className="choices" role="radiogroup" aria-label={dict.level.question}>
             <h1 className="wizard-question">{dict.level.question}</h1>
@@ -346,6 +328,13 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
                 </Card>
               </span>
             )}
+            {/* Whoever has an exam coming finds its training at once, not behind a story. */}
+            {examsOf(edition).map((exam) => (
+              <Card key={exam.id} on={picked === `exam:${exam.id}`} onPick={() => setPick(`exam:${exam.id}`)}>
+                <strong>🎓 {exam.texts[edition.base].name}</strong>
+                <span className="choice-line">{dict.tiles.exam}</span>
+              </Card>
+            ))}
             {tracks.map((t) => (
               <Card key={t.slug} on={picked === `track:${t.slug}`} onPick={() => setPick(`track:${t.slug}`)}>
                 <strong>🎓 {t.tagline}</strong>
@@ -360,7 +349,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
             p.status === "coming" ? (
               <Waitlist key={p.slug} product={p} track={track.slug} />
             ) : (
-              <nav key={p.slug} className="tiles">
+              <nav key={p.slug} className="exam-rows">
                 <ProductTile product={p} owned={owned.has(p.slug)} />
               </nav>
             ),
@@ -405,12 +394,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
       <header className="dash-head">
         <span className="edition-name">{edition.name}</span>
         <LevelChip levels={levels} mine={mine} name={levelName} onChoose={(l) => void choose(l)} />
-        {tier.plus && !tier.has && <PlusChip plus={tier.plus} />}
-        {/* Another language of the app: their progress stays with this one, so they are asked first. */}
-        <LanguageSwitch warn compact />
-        <Link href={`${home}/account`} className="dash-account" aria-label={dict.account.title}>
-          👤
-        </Link>
+        <AppMenu start />
       </header>
 
       {/* One clear next step: the next story at the learner's level (or, past the free part, the way to Plus). */}
@@ -443,49 +427,35 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
         <p className="card hero-plain">{dict.level.allDone}</p>
       )}
 
-      {/* Only once a story is finished (they have something to lose), and only while they have no account. */}
-      {anonymous && finished.size > 0 && (
-        <Link href={`${home}/account`} className="card nudge">
-          💾 {dict.account.nudge} <span className="arrow">→</span>
-        </Link>
-      )}
-
-      {/* Everything else: one tile per part of the app, then the products (what they have, what is offered). */}
-      <nav className="tiles">
-        <Link href={`${home}/stories`} className="tile">
-          <span className="tile-icon">📖</span>
-          <strong>{dict.tiles.stories}</strong>
-          <span className="tile-sub">{fill(dict.tiles.count, { done, total: group.length })}</span>
-        </Link>
-        <Link href={`${home}/review`} className="tile">
-          <span className="tile-icon">🔁</span>
-          {due > 0 && <span className="tile-dot">{due}</span>}
-          <strong>{dict.tiles.words}</strong>
-          <span className="tile-sub">{due > 0 ? plural(dict.tiles.due, due) : dict.tiles.upToDate}</span>
-        </Link>
+      {/* Everything else: one list, a line per part of the app, then what is offered. */}
+      <nav className="exam-rows">
+        {due > 0 && (
+          <ExamRow icon="🔁" title={dict.tiles.words} sub={plural(dict.tiles.due, due)} count={due} href={`${home}/review`} />
+        )}
+        <ExamRow icon="📖" title={dict.tiles.stories} sub={fill(dict.tiles.count, { done, total: group.length })} href={`${home}/stories`} />
         {phraseCount && (
-          <Link href={`${home}/phrases`} className="tile">
-            <span className="tile-icon">💬</span>
-            <strong>{dict.phrases.title}</strong>
-            <span className="tile-sub">{fill(dict.tiles.count, { done: phraseCount.learned, total: phraseCount.total })}</span>
-          </Link>
+          <ExamRow
+            icon="💬"
+            title={dict.phrases.title}
+            sub={fill(dict.tiles.count, { done: phraseCount.learned, total: phraseCount.total })}
+            href={`${home}/phrases`}
+          />
         )}
         {wordCount && (
-          <Link href={`${home}/words`} className="tile">
-            <span className="tile-icon">📚</span>
-            <strong>{dict.vocab.title}</strong>
-            <span className="tile-sub">{fill(dict.tiles.count, { done: wordCount.learned, total: wordCount.total })}</span>
-          </Link>
+          <ExamRow
+            icon="🔤"
+            title={dict.vocab.title}
+            sub={fill(dict.tiles.count, { done: wordCount.learned, total: wordCount.total })}
+            href={`${home}/words`}
+          />
         )}
         {/* Exam training (docs/dtz.md): every exam this edition's language offers, at every level, so whoever
             prepares for it finds it here without knowing an address. */}
         {examsOf(edition).map((exam) => (
-          <Link key={exam.id} href={`${home}/exam/${exam.id}`} className="tile">
-            <span className="tile-icon">🎓</span>
-            <strong>{exam.texts[edition.base].name}</strong>
-            <span className="tile-sub">{dict.tiles.exam}</span>
-          </Link>
+          <ExamRow key={exam.id} icon="🎓" title={exam.texts[edition.base].name} sub={dict.tiles.exam} href={examHref(home, exam.id)} />
         ))}
+        {/* Only once a story is finished (they have something to lose), and only while they have no account. */}
+        {anonymous && finished.size > 0 && <ExamRow icon="💾" title={dict.account.saveTitle} href={`${home}/account`} />}
         {visibleProducts(edition, owned).map((p) => (
           <ProductTile key={p.slug} product={p} owned={owned.has(p.slug)} />
         ))}

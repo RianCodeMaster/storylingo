@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { formatPrice, type Product } from "@/lib/products";
+import ExamRow from "./ExamRow";
 
 /**
- * A product on the start screen, next to stories, words and phrases. Owned: it opens. Coming: "coming soon".
+ * A product as a line in the list of the start screen, after stories, phrases and words. Owned: it opens. Coming: "coming soon".
  * For sale: a lock and the price. Every state leads to the product's own page (/<edition>/p/<slug>).
  */
 export function ProductTile({ product, owned }: { product: Product; owned: boolean }) {
@@ -19,13 +19,9 @@ export function ProductTile({ product, owned }: { product: Product; owned: boole
     : product.status === "coming" || !price
       ? dict.product.coming
       : price.interval === "month"
-        ? `🔒 ${fill(dict.plus.perMonthOf, { price: formatPrice(price, lang) })}`
-        : `🔒 ${formatPrice(price, lang)}`;
+        ? fill(dict.plus.perMonthOf, { price: formatPrice(price, lang) })
+        : formatPrice(price, lang);
   return (
-    <Link href={`${home}/p/${product.slug}`} className={`tile${owned ? "" : " tile-locked"}`}>
-      <span className="tile-icon">{text.icon}</span>
-      <strong>{text.title}</strong>
-      <span className="tile-sub">{sub}</span>
-    </Link>
+    <ExamRow icon={text.icon} title={text.title} sub={sub} locked={!owned} href={`${home}/p/${product.slug}`} />
   );
 }

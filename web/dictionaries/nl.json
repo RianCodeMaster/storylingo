@@ -4,42 +4,23 @@
   },
   "common": {
     "error": "Er ging iets mis: {error}",
-    "back": "← Terug naar de verhalen",
     "loading": "Laden…",
     "again": "🔊 Nog een keer",
     "gesture": "Gebaar: {gesture}"
   },
   "home": {
-    "due": {
-      "one": "🔁 {n} woord om te herhalen",
-      "other": "🔁 {n} woorden om te herhalen"
-    },
-    "dueHint": "Even herhalen voordat je een nieuw verhaal begint.",
-    "empty": "Nog geen gepubliceerde verhalen.",
     "finished": "✓ Uitgespeeld",
-    "yourStories": "Jouw verhalen",
     "continue": "Verder met",
     "play": "▶ Start"
   },
   "welcome": {
-    "start": "Begin je eerste verhaal",
     "free": "Gratis, zonder account",
     "soon": "De eerste verhalen komen eraan.",
-    "choose": "Of kies zelf een verhaal",
     "pick": "Waarmee wil je beginnen?",
     "fromVideo": "Het verhaal uit de video",
     "storyTitle": "Een kort, grappig verhaal",
-    "storyLine": "Luisteren en hardop antwoorden. Vooraf een paar woorden uit het verhaal, met plaatjes.",
     "phrasesTitle": "Handige zinnen voor elke dag",
-    "phrasesLine": "De meest gebruikte zinnen uit het dagelijks leven, met stem en betekenis. 10 per keer.",
     "phrasesTopic": "Handige zinnen: {topic}",
-    "phrasesTopicLine": "De zinnen die je daar nodig hebt, met stem en betekenis. 10 per keer.",
-    "pillars": {
-      "words": "Zes woorden met plaatje",
-      "speak": "Vragen hardop beantwoorden",
-      "review": "Herhaling op het juiste moment"
-    },
-    "method": "Gebouwd op zes principes uit taal- en geheugenonderzoek.",
     "why": "Waarom het werkt",
     "principles": {
       "input": {
@@ -72,7 +53,13 @@
         "line": "Wat je bijna vergeet, komt precies dan terug.",
         "term": "Spaced repetition"
       }
-    }
+    },
+    "pillars": {
+      "words": "Zes woorden met plaatje",
+      "speak": "Vragen hardop beantwoorden",
+      "review": "Herhaling op het juiste moment"
+    },
+    "method": "Gebouwd op zes principes uit taal- en geheugenonderzoek."
   },
   "level": {
     "question": "Hoe goed ken je de taal al?",
@@ -94,19 +81,16 @@
     },
     "yours": "Jouw niveau",
     "change": "Ander niveau",
-    "progress": "{done} van {total} uitgespeeld",
     "next": "Volgende verhaal",
     "ready": "Klaar voor {level}?",
     "readyHint": "Je hebt alle verhalen van {current} uitgespeeld.",
     "readyButton": "Naar {level}",
     "allDone": "Je hebt alle verhalen uitgespeeld. Er komen er nieuwe bij.",
-    "onlyYours": "Je ziet alleen verhalen en zinnen van jouw niveau. Wisselen kan altijd.",
     "noneYet": "Nog geen verhalen op {level}. Ze komen eraan; de zinnen kun je al oefenen."
   },
   "story": {
     "loading": "Verhaal laden…",
     "saveFailed": "Opslaan mislukt: {error}",
-    "gesturesIntro": "Eerst de gebaren. Doe ze echt na, groot en overdreven: je lichaam onthoudt mee.",
     "pronounce": "Spreek {word} uit",
     "begin": "Begin het verhaal",
     "scene": "Scène {n} / {total}",
@@ -114,7 +98,6 @@
       "one": "Scène {n} · nog {left} vraag",
       "other": "Scène {n} · nog {left} vragen"
     },
-    "tell": "🔊 Vertel",
     "meaning": "👁 Betekenis",
     "toQuestions": "Vragen →",
     "skipped": "✓ {names} zit erin: die vragen sla ik over.",
@@ -126,22 +109,18 @@
     "nothingHeard": "Ik hoorde niets. Zeg het nog eens, of tik.",
     "micBlocked": "Geen toegang tot je microfoon. Sta het toe in je browser om hardop te antwoorden.",
     "micFailed": "Spraakherkenning werkt nu niet in deze browser. Tik je antwoord.",
-    "playAgain": "↻ Nog een keer spelen",
     "gesturesOnceMore": "Doe de gebaren nog één keer na voordat je stopt.",
     "lookups": {
       "one": "{n} opgezocht woord komt morgen terug in je herhaling.",
       "other": "{n} opgezochte woorden komen morgen terug in je herhaling."
     },
-    "toStart": "Naar het begin",
     "unavailable": "Dit verhaal is niet beschikbaar voor jou. Het hoort misschien bij een pakket dat je (nog) niet hebt."
   },
   "words": {
-    "progress": "Woord {n} van {total}",
-    "hint": "Eerst {total} woorden uit het verhaal, één minuut, dan begint het verhaal. Kijk, luister en zeg elk woord hardop na.",
+    "hint": "Eerst {total} woorden, dan het verhaal. Zeg ze hardop na.",
     "next": "Volgende →",
     "toGame": "Luisterspel →",
-    "game": "Welk plaatje hoor je?",
-    "score": "{correct} van {total} meteen goed"
+    "game": "Welk plaatje hoor je?"
   },
   "shadow": {
     "progress": "Nazeggen · zin {n} van {total}",
@@ -162,12 +141,9 @@
     "progress": "{learned} van {total} geleerd",
     "learn": "Leer 10 nieuwe zinnen",
     "allLearned": "Je hebt alle zinnen van dit niveau geoefend.",
-    "card": "Zin {n} van {total}",
     "hint": "Luister en lees. Wat betekent het? Bedenk het, kijk dan pas.",
     "done": "Deze zinnen komen terug in je herhaling.",
     "more": "Nog 10",
-    "back": "← Terug naar zinnen",
-    "homeHint": "{learned} van {total} op {level}",
     "understand": "👂 Verstaan",
     "say": "🗣️ Zeggen",
     "sayHint": "Hoe zeg je dit? Zeg het hardop, kijk dan pas.",
@@ -183,24 +159,23 @@
       "everyday": "Elke dag"
     },
     "allTopics": "Alle",
-    "topicsLabel": "Onderwerpen"
+    "topicsLabel": "Onderwerpen",
+    "newOnes": "Nieuwe leren"
   },
   "vocab": {
-    "title": "Woordenschat",
+    "title": "Woorden",
     "intro": "De belangrijkste woorden van je niveau, elk met een voorbeeldzin. Leer ze tien tegelijk; daarna komen ze vanzelf terug in je herhaling, samen met de woorden uit de verhalen.",
     "progress": "{learned} van {total} geleerd",
     "learn": "Leer 10 nieuwe woorden",
     "allLearned": "Je hebt alle woorden van dit niveau geoefend.",
-    "card": "Woord {n} van {total}",
     "hint": "Luister en lees. Wat betekent het? Bedenk het, kijk dan pas.",
     "done": "Deze woorden komen terug in je herhaling.",
     "more": "Nog 10",
-    "back": "← Terug naar woordenschat",
-    "homeHint": "{learned} van {total} op {level}",
     "understand": "👂 Verstaan",
     "say": "🗣️ Zeggen",
     "sayHint": "Hoe zeg je dit? Zeg het hardop, kijk dan pas.",
-    "showAnswer": "Toon antwoord"
+    "showAnswer": "Toon antwoord",
+    "newOnes": "Nieuwe leren"
   },
   "word": {
     "meaningOf": "Betekenis van {word}",
@@ -211,10 +186,10 @@
     "title": "Herhalen",
     "loading": "Herhaling laden…",
     "nothing": "Niets te herhalen op dit moment 🎉",
-    "nothingHint": "Wat je leert in verhalen, zinnen en woordenschat komt hier vanzelf terug, net voordat je het zou vergeten. Leer intussen iets nieuws:",
+    "nothingHint": "Wat je leert, komt hier vanzelf terug, net voordat je het vergeet.",
     "done": "Klaar! 🎉",
     "tally": "{good} wist je · {hard} twijfel · {again} nog niet",
-    "doneHint": "Wat je wist, zie je pas over een paar dagen terug. Wat je niet wist, komt over een paar minuten nog eens langs.",
+    "doneHint": "Wat je wist, komt over een paar dagen terug. De rest al over een paar minuten.",
     "reveal": "Toon betekenis",
     "again": "Wist ik niet",
     "hard": "Twijfel",
@@ -224,8 +199,7 @@
     "stopNow": "Stoppen, later herhalen",
     "first": "Eerst herhalen: {n} klaar voor vandaag",
     "manyNew": "Je leerde vandaag al {n} nieuwe. Meer mag, maar elke nieuwe kaart komt de komende dagen terug in je herhaling.",
-    "learnWords": "📚 Nieuwe woorden leren",
-    "learnPhrases": "💬 Nieuwe zinnen leren",
+    "learnWords": "Nieuwe woorden leren",
     "practiseAgain": "Geleerde nog eens oefenen"
   },
   "nav": {
@@ -240,7 +214,6 @@
       "one": "{n} om te herhalen",
       "other": "{n} om te herhalen"
     },
-    "upToDate": "Klaar ✓",
     "exam": "Spreken, schrijven, lezen, luisteren"
   },
   "waitlist": {
@@ -288,11 +261,9 @@
     "products": "Jouw pakketten",
     "noProducts": "Nog geen pakketten.",
     "logout": "Uitloggen",
-    "logoutNote": "Je account houdt alles. Op dit toestel begin je daarna opnieuw, tot je weer inlogt.",
-    "nudge": "Bewaar je voortgang met je e-mailadres"
+    "logoutNote": "Je account houdt alles. Op dit toestel begin je daarna opnieuw, tot je weer inlogt."
   },
   "plus": {
-    "chip": "⭐ Plus",
     "cta": "Bekijk Plus",
     "locked": "Dit verhaal zit in Plus.",
     "lockedLevel": "De andere verhalen van dit niveau zitten in Plus.",

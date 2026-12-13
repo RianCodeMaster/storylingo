@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
-import ExamMenu from "./ExamMenu";
+import AppMenu from "./AppMenu";
 
 /**
  * The bar above every page below the start screen: one way back and the page's name. Back is the start screen,
  * unless a page sits deeper (an exam's part goes back to the exam, an item to its part): always one level up.
- * Exam pages (`exam`) add ☰ on the other side: everything that is not the exercise itself (docs/ux.md).
+ * On the other side ☰: everything that is not the exercise itself (docs/ux.md); on an exam page (`exam`) with
+ * that exam's parts and plan.
  */
 export default function TopBar({ title, back, exam }: { title: string; back?: string; exam?: string }) {
   const { dict, home } = useI18n();
@@ -17,7 +18,7 @@ export default function TopBar({ title, back, exam }: { title: string; back?: st
         <span className="arrow">←</span>
       </Link>
       <h1>{title}</h1>
-      {exam && <ExamMenu examId={exam} />}
+      <AppMenu examId={exam} />
     </header>
   );
 }

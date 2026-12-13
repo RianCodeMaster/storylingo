@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDevActions } from "@/lib/devtools";
 import { getEnrollment } from "@/lib/enrollment";
@@ -15,7 +15,9 @@ import { countDue, loadStates } from "@/lib/review";
 import { type Grade, NEW_ROW } from "@/lib/srs";
 import { narrate, stopSpeaking } from "@/lib/speech";
 import { ensureLearner, supabase } from "@/lib/supabase";
-import { GRADES, Waiting } from "./Review";
+import ActionBar from "./ActionBar";
+import Fold from "./Fold";
+import { GradeBar, RoundProgress, Waiting } from "./Review";
 import TopBar from "./TopBar";
 import { Upsell } from "./Upsell";
 import { useRound } from "./useRound";
@@ -75,14 +77,16 @@ function Practice({
 
   if (round.done || stopped) {
     return (
-      <div className="card">
-        <h1>{dict.review.done}</h1>
-        <p className="story-text">{fill(dict.review.tally, round.tally)}</p>
-        <p className="muted">{T.done}</p>
-        <button className="primary" onClick={onDone}>
-          {T.back}
-        </button>
-      </div>
+      <>
+        <div className="card">
+          <h1>{dict.review.done}</h1>
+          <p className="story-text">{fill(dict.review.tally, round.tally)}</p>
+          <p className="muted">{T.done}</p>
+        </div>
+        <ActionBar>
+          <button className="primary action-main" onClick={onDone}>{dict.wizard.next}</button>
+        </ActionBar>
+      </>
     );
   }
 
@@ -102,11 +106,9 @@ function Practice({
 
   return (
     <>
-      <div className="progress">
-        <div style={{ width: `${(round.answered / total) * 100}%` }} />
-      </div>
-      <span className="badge">{fill(T.card, { n: round.answered + 1, total })}</span>
-      <p className="muted">{direction === "understand" ? T.hint : T.sayHint}</p>
+      <RoundProgress n={round.answered + 1} total={total} />
+      {/* What to do, once: on the first card. */}
+      {round.answered === 0 && <p className="muted">{direction === "understand" ? T.hint : T.sayHint}</p>}
       <div className="card word-card">
         {direction === "understand" ? phrase : meaning}
         {revealed && (direction === "understand" ? meaning : phrase)}
@@ -119,17 +121,13 @@ function Practice({
         )}
       </div>
       {revealed ? (
-        <div className="row">
-          {GRADES.map((g) => (
-            <button key={g.grade} className={`option ${g.className}`} onClick={() => grade(g.grade)}>
-              {dict.review[g.grade]}
-            </button>
-          ))}
-        </div>
+        <GradeBar onGrade={grade} />
       ) : (
-        <button className="primary" onClick={reveal}>
-          {direction === "understand" ? dict.review.reveal : T.showAnswer}
-        </button>
+        <ActionBar>
+          <button className="primary action-main" onClick={reveal}>
+            {direction === "understand" ? dict.review.reveal : T.showAnswer}
+          </button>
+        </ActionBar>
       )}
     </>
   );
@@ -143,10 +141,12 @@ const rank = (level: string) => LEVEL_ORDER.indexOf(level);
  * at a time, as many rounds a day as they like (no daily limit; without Plus a level has its free part). It opens at
  * the learner's level, or the nearest level below it that has cards; the other levels are one tap away. When a level
  * is done, the next level and practising again (the learned cards, the least stable first) keep the box from running
- * empty. Both sections work the same; only their texts, their table and their free part differ.
+ * empty. The page has one thing to do (review, learn, or go on); level, topic and direction are behind one line that
+ * says what is chosen. Both sections work the same; only their texts, their table and their free part differ.
  */
 export default function Phrases({ section = "phrases" }: { section?: Section }) {
-  const { lang, dict, fill, edition } = useI18n();
+  const { lang, dict, fill, edition, home } = useI18n();
+  const router = useRouter();
   const T = section === "words" ? dict.vocab : dict.phrases;
   const [mine, setMine] = useState<string | null>(null); // the learner's own level in this edition
   const [levels, setLevels] = useState<PhraseProgress>({}); // the levels this section has, with counts
@@ -271,79 +271,79 @@ export default function Phrases({ section = "phrases" }: { section?: Section }) 
   const lockedPart = !!limits && total > (phrases?.length ?? 0);
   const order = Object.keys(levels).sort((a, b) => rank(a) - rank(b));
   const next = level ? order.find((l) => rank(l) > rank(level)) : undefined;
+  const chosen = [level, topic && dict.phrases.topics[topic], T[direction]].filter(Boolean).join(" · ");
+
+  // One main button: what is due sticks only if it is repeated now, so that comes first; then new cards; then the next
+  // level; then what was learned, once more. The box never runs empty.
+  type Action = { label: string; run: () => void };
+  const learn: Action | null = fresh.length ? { label: fresh.length < BATCH ? T.more : T.learn, run: () => setBatch(fresh.slice(0, BATCH)) } : null;
+  const onward: Action | null = !fresh.length && !lockedPart && next ? { label: `${fill(dict.level.readyButton, { level: next })} →`, run: () => chooseLevel(next) } : null;
+  const again: Action | null = done > 0 ? { label: `🔁 ${dict.exam.again}`, run: () => void practiseAgain() } : null;
+  const review: Action | null = due > 0 ? { label: `🔁 ${dict.tiles.words} (${due})`, run: () => router.push(`${home}/review`) } : null;
+  // Out of free cards, the way to Plus is the page's main button (Upsell above).
+  const main = review ?? learn ?? onward ?? (lockedPart ? null : again);
+  const quiet = review ? (learn ? { ...learn, label: T.newOnes } : again) : main === again ? null : again;
   return (
     <main>
       <TopBar title={topic ? `${T.title}: ${dict.phrases.topics[topic]}` : T.title} />
-      <p className="muted">{T.intro}</p>
-      {/* The levels this section has, each with how far the learner is; their own level has a star. */}
-      {order.length > 0 && (
-        <nav className="topic-chips" aria-label={dict.level.yours}>
-          {order.map((l) => (
-            <button key={l} className={l === level ? "chosen-level" : ""} onClick={() => chooseLevel(l)}>
-              {l === mine ? "★ " : ""}
-              {l} <span className="small muted">{levels[l].learned}/{levels[l].total}</span>
-            </button>
-          ))}
-        </nav>
-      )}
-      {/* Topics of daily life: the ones this level has, as chips; "all" goes back to the whole level. */}
-      {Object.keys(topics).length > 0 && (
-        <nav className="topic-chips" aria-label={dict.phrases.topicsLabel}>
-          <button className={topic ? "" : "chosen-level"} onClick={() => chooseTopic(null)}>
-            {dict.phrases.allTopics}
-          </button>
-          {TOPICS.filter((t) => topics[t]).map((t) => (
-            <button key={t} className={t === topic ? "chosen-level" : ""} onClick={() => chooseTopic(t)}>
-              {dict.phrases.topics[t]}
-            </button>
-          ))}
-        </nav>
-      )}
-      <div className="row">
-        {(["understand", "say"] as const).map((d) => (
-          <button key={d} className={d === direction ? "chosen-level" : ""} onClick={() => chooseDirection(d)}>
-            {T[d]}
-          </button>
-        ))}
-      </div>
       {!phrases || !tier ? (
         <p className="muted">{dict.common.loading}</p>
       ) : (
-        <div className="card">
-          {/* Against everything the level has (also what is behind Plus): the whole list, not the free part. */}
-          <strong>{fill(T.progress, { learned: done, total: Math.max(total, phrases.length) })}</strong>
-          <div className="progress">
-            <div style={{ width: `${total ? (100 * done) / total : 0}%` }} />
+        <>
+          <div className="card">
+            {/* Against everything the level has (also what is behind Plus): the whole list, not the free part. */}
+            <strong>{fill(T.progress, { learned: done, total: Math.max(total, phrases.length) })}</strong>
+            <div className="progress">
+              <div style={{ width: `${total ? (100 * done) / total : 0}%` }} />
+            </div>
+            {fresh.length === 0 && !lockedPart && <p className="muted">{T.allLearned}</p>}
+            {usedToday !== undefined && usedToday >= MANY_NEW && (
+              <p className="muted small">{fill(dict.review.manyNew, { n: usedToday })}</p>
+            )}
           </div>
-          {/* Review first: what is due today sticks only if it is repeated now; new cards can wait. */}
-          {due > 0 && (
-            <Link href={`/${edition.slug}/review`} className="card nudge">
-              🔁 {fill(dict.review.first, { n: due })} <span className="arrow">→</span>
-            </Link>
+          {lockedPart && (
+            <Upsell plus={tier.plus} line={fill(upsellLevel, { free: phrases.length, total })} small={fresh.length > 0} />
           )}
-          {usedToday !== undefined && usedToday >= MANY_NEW && (
-            <p className="muted small">{fill(dict.review.manyNew, { n: usedToday })}</p>
+          <Fold title={chosen}>
+            {/* The levels this section has, each with how far the learner is; their own level has a star. */}
+            {order.length > 1 && (
+              <nav className="topic-chips" aria-label={dict.level.yours}>
+                {order.map((l) => (
+                  <button key={l} className={l === level ? "chosen-level" : ""} onClick={() => chooseLevel(l)}>
+                    {l === mine ? "★ " : ""}
+                    {l} <span className="small muted">{levels[l].learned}/{levels[l].total}</span>
+                  </button>
+                ))}
+              </nav>
+            )}
+            <nav className="topic-chips">
+              {(["understand", "say"] as const).map((d) => (
+                <button key={d} className={d === direction ? "chosen-level" : ""} onClick={() => chooseDirection(d)}>
+                  {T[d]}
+                </button>
+              ))}
+            </nav>
+            {/* Topics of daily life: the ones this level has, as chips; "all" goes back to the whole level. */}
+            {Object.keys(topics).length > 0 && (
+              <nav className="topic-chips" aria-label={dict.phrases.topicsLabel}>
+                <button className={topic ? "" : "chosen-level"} onClick={() => chooseTopic(null)}>
+                  {dict.phrases.allTopics}
+                </button>
+                {TOPICS.filter((t) => topics[t]).map((t) => (
+                  <button key={t} className={t === topic ? "chosen-level" : ""} onClick={() => chooseTopic(t)}>
+                    {dict.phrases.topics[t]}
+                  </button>
+                ))}
+              </nav>
+            )}
+          </Fold>
+          {(main || again) && (
+            <ActionBar>
+              {quiet ? <button className="wizard-back" onClick={quiet.run}>{quiet.label}</button> : <span />}
+              {main && <button className="primary action-main" onClick={main.run}>{main.label}</button>}
+            </ActionBar>
           )}
-          {fresh.length > 0 ? (
-            <button className="primary" onClick={() => setBatch(fresh.slice(0, BATCH))}>
-              {fresh.length < BATCH ? T.more : T.learn}
-            </button>
-          ) : lockedPart ? (
-            <Upsell plus={tier.plus} line={fill(upsellLevel, { free: phrases.length, total })} />
-          ) : (
-            <p className="muted">{T.allLearned}</p>
-          )}
-          {lockedPart && fresh.length > 0 && (
-            <Upsell plus={tier.plus} line={fill(upsellLevel, { free: phrases.length, total })} small />
-          )}
-          {/* The box never runs empty: the next level, and practising what was learned again. */}
-          {fresh.length === 0 && next && (
-            <button className="primary" onClick={() => chooseLevel(next)}>
-              {fill(dict.level.readyButton, { level: next })} <span className="arrow">→</span>
-            </button>
-          )}
-          {done > 0 && <button onClick={() => void practiseAgain()}>🔁 {dict.review.practiseAgain}</button>}
-        </div>
+        </>
       )}
     </main>
   );

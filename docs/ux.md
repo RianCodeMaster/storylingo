@@ -55,7 +55,7 @@ e-mail gegeven en dan vraagt de volgende pagina het weer." Het hele traject is o
 |---|---|
 | Startpagina: studieplan, herinneringen en zes tegels, geen begin | Eén lijst; de volgende oefening staat in kleur (`lib/progress.ts` nextStep) |
 | Niet te zien wat je al deed | ✓ en "2 / 8" in de lijsten, bewaard op het apparaat |
-| Studieplan, verhalen, account door de pagina's heen | Achter ☰ rechtsboven op elke examenpagina (`ExamMenu`) |
+| Studieplan, verhalen, account door de pagina's heen | Achter ☰ rechtsboven op elke examenpagina (`AppMenu`) |
 | Datum en e-mail op drie plekken gevraagd | Eén keer na de eerste probeerles, daarna alleen op de planpagina; de datum wordt hergebruikt |
 | Per opdracht kiezen tussen oefenexamen en leren | "Beginnen" leidt erdoorheen: voorbeeld, nazeggen, oefenexamen (`StartBar`) |
 | Uitslag met zeven blokken onder elkaar | Samenvatting; terugluisteren en zelfcontrole ingeklapt (`Fold`); altijd "Verder" naar de volgende (`DoneBar`) |
@@ -65,3 +65,20 @@ e-mail gegeven en dan vraagt de volgende pagina het weer." Het hele traject is o
 
 Vaste regels die hieruit volgen: **één gekleurde knop per scherm**; hooguit één rustige ernaast; niets twee keer vragen
 wat de app al weet; uitleg hooguit één zin, de rest ingeklapt; na elke oefening is er een volgende stap.
+
+## Derde ronde (13 december 2026): startscherm, verhalen, zinnen en woorden
+
+Dezelfde regels, nu voor de rest van de app:
+
+| Gevonden | Nu |
+|---|---|
+| Eerste vraag aan een nieuwe bezoeker (taal van de app) staat ook al rechtsboven | Vraag weg: twee stappen in plaats van drie |
+| Examentraining niet te kiezen bij het eerste bezoek | Derde keuze bij "Waarmee wil je beginnen?" |
+| Startscherm: vijf knoppen bovenin, zes tegels | Naam, niveau en ☰; het volgende verhaal groot; daaronder één lijst (`ExamRow`) |
+| "Woordenschat" naast "Woorden" | Overal "Woorden" |
+| Zinnen/woorden: drie rijen keuzeknoppen boven de enige knop die telt | Eén hoofdknop (eerst herhalen, dan nieuwe); niveau, richting en onderwerp achter één regel die zegt wat gekozen is |
+| Antwoordknoppen halverwege het scherm | In de balk onderaan (`GradeBar`) |
+| Gebaren: drie kaarten met lange tekst | Eén gebaar per scherm (`Steps`) |
+| Scène: drie knoppen naast elkaar | Eén hoofdknop, "Betekenis" rustig ernaast |
+| Einde van een verhaal sprong na 5 seconden weg, ook tijdens het lezen | Blijft staan zodra je het scherm aanraakt |
+| Herhalen: zin met "drei**hund**ertmal" bij "der Hund"; betekenis onder het plaatje | Alleen hele woorden (`wordAt`); betekenis eerst |

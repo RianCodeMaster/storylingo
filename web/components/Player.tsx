@@ -10,7 +10,10 @@ import { canListen, listen, matchAnswer, type ListenError } from "@/lib/listen";
 import { feedback, narrate, phrases, speak, stopSpeaking } from "@/lib/speech";
 import { finishSession, recordAnswer, recordLookup, startSession } from "@/lib/story";
 import type { GlossEntry, Question, Story, Target } from "@/lib/types";
+import ActionBar from "./ActionBar";
+import Fold from "./Fold";
 import InteractiveText, { WordSheet, type Tapped } from "./InteractiveText";
+import Steps from "./Steps";
 import Shadowing, { pickLines } from "./Shadowing";
 import { AfterStoryPlus } from "./Upsell";
 import WordsIntro, { type WordResults } from "./WordsIntro";
@@ -119,9 +122,11 @@ function QuestionView(props: {
           <p className="big-feedback" dir="ltr">
             {picked === question.answer ? `${props.line} 🎉` : `${props.line} → ${question.answer}`}
           </p>
-          <button className="primary" onClick={props.onNext}>
-            {phrases(props.lang).next} <span className="arrow">→</span>
-          </button>
+          <ActionBar>
+            <button className="primary action-main" onClick={props.onNext}>
+              {phrases(props.lang).next} <span className="arrow">→</span>
+            </button>
+          </ActionBar>
         </>
       )}
     </>
@@ -368,11 +373,19 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
     if (sessionId) finishSession(sessionId, userId, results.current).catch((e) => setError(e.message));
   }
 
-  // A finished story goes back to the start screen by itself, after a moment to see the score.
+  // A finished story goes back to the start screen by itself, after a moment to see the score; not once the learner
+  // touches the page (they are reading, or about to choose for themselves).
   useEffect(() => {
     if (phase.kind !== "done") return;
     const back = setTimeout(() => router.push(home), DONE_MS);
-    return () => clearTimeout(back);
+    const stay = () => clearTimeout(back);
+    window.addEventListener("pointerdown", stay);
+    window.addEventListener("wheel", stay, { passive: true });
+    return () => {
+      stay();
+      window.removeEventListener("pointerdown", stay);
+      window.removeEventListener("wheel", stay);
+    };
   }, [phase, router, home]);
 
   // Timers and the microphone call back later: they must use the latest functions, not those of an old render.
@@ -390,38 +403,38 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
         <Link href={home} className="player-close" aria-label={dict.nav.stop}>
           ✕
         </Link>
-        <div className="progress">
-          <div style={{ width: `${progress * 100}%` }} />
-        </div>
+        {/* What comes before and after the story counts its own steps. */}
+        {phase.kind !== "scene" && phase.kind !== "question" ? (
+          <strong dir="ltr">{story.title}</strong>
+        ) : (
+          <div className="progress">
+            <div style={{ width: `${progress * 100}%` }} />
+          </div>
+        )}
       </div>
       {error && <p className="card">{fill(dict.story.saveFailed, { error })}</p>}
       {skipNote && <p className="skip-note">{skipNote}</p>}
 
-      {phase.kind === "words" && <WordsIntro title={story.title} words={story.words} lang={lang} onDone={wordsDone} />}
+      {phase.kind === "words" && <WordsIntro words={story.words} lang={lang} onDone={wordsDone} />}
 
+      {/* One gesture per screen: hear the word, do the gesture. */}
       {phase.kind === "intro" && (
-        <>
-          <h1 dir="ltr">{story.title}</h1>
-          <p className="muted">{dict.story.gesturesIntro}</p>
-          {story.targets.map((t) => (
-            <div key={t.id} className="card gesture">
-              <span className="emoji">{t.emoji ?? "✋"}</span>
-              <div>
-                <strong>
-                  <bdi>{t.text}</bdi> = {t.gloss}
-                </strong>
-                {t.note && <p className="muted">{t.note}</p>}
-                {t.gesture && <p className="muted">{t.gesture}</p>}
-              </div>
+        <Steps
+          steps={story.targets.map((t) => (
+            <div key={t.id} className="card word-card">
+              <span className="gesture-emoji">{t.emoji ?? "✋"}</span>
+              <p className="review-word" dir="ltr">{t.text}</p>
+              <p className="sheet-gloss">{t.gloss}</p>
+              {t.gesture && <p>{t.gesture}</p>}
               <button aria-label={fill(dict.story.pronounce, { word: t.text })} onClick={() => speak(t.text, lang, "cheer")}>
-                🔊
+                {dict.common.again}
               </button>
             </div>
           ))}
-          <button className="primary" onClick={next}>
-            {dict.story.begin}
-          </button>
-        </>
+          doneLabel={dict.story.begin}
+          onStep={(i) => story.targets[i] && speak(story.targets[i].text, lang, "cheer")}
+          onDone={next}
+        />
       )}
 
       {phase.kind === "scene" && (
@@ -438,16 +451,14 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
               <InteractiveText text={story.scenes[phase.s].text} targets={story.targets} words={words} core={coreIds} onTap={tap} />
             </p>
             {showTranslation && <p className="muted">{story.scenes[phase.s].translation}</p>}
-          </div>
-          <div className="row">
             <button onClick={() => narrate(story.scenes[phase.s].audio_url, story.scenes[phase.s].text, lang)}>
-              {dict.story.tell}
-            </button>
-            <button onClick={() => setShowTranslation((v) => !v)}>{dict.story.meaning}</button>
-            <button className="primary" onClick={next}>
-              {dict.story.toQuestions}
+              {dict.common.again}
             </button>
           </div>
+          <ActionBar>
+            <button className="wizard-back" onClick={() => setShowTranslation((v) => !v)}>{dict.story.meaning}</button>
+            <button className="primary action-main" onClick={next}>{dict.story.toQuestions}</button>
+          </ActionBar>
         </>
       )}
 
@@ -479,24 +490,27 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
         <div className="card">
           <h1 dir="ltr">{phrases(lang).done} 🎉</h1>
           <p className="story-text">{fill(dict.story.score, { correct: score.correct, total: score.total })}</p>
-          <p className="muted">{dict.story.gesturesOnceMore}</p>
-          <div className="row" dir="ltr">
-            {story.targets.map((t) => (
-              <span key={t.id} className="badge">
-                {t.emoji} {t.text}
-              </span>
-            ))}
-          </div>
           {lookups > 0 && <p className="muted">{plural(dict.story.lookups, lookups)}</p>}
           {/* Right after a success: the best moment to show what Plus adds (only to who does not have it). */}
           <AfterStoryPlus />
-          <Link href={home} className="cta">
-            {dict.story.toStart} <span className="arrow">→</span>
-          </Link>
-          <button className="link muted" onClick={onRestart}>
-            {dict.story.playAgain}
-          </button>
         </div>
+      )}
+      {phase.kind === "done" && (
+        <>
+          <Fold title={dict.story.gesturesOnceMore}>
+            <div className="row" dir="ltr">
+              {story.targets.map((t) => (
+                <span key={t.id} className="badge">
+                  {t.emoji} {t.text}
+                </span>
+              ))}
+            </div>
+          </Fold>
+          <ActionBar>
+            <button className="wizard-back" onClick={onRestart}>🔁 {dict.exam.again}</button>
+            <button className="primary action-main" onClick={() => router.push(home)}>{dict.wizard.next}</button>
+          </ActionBar>
+        </>
       )}
 
       {tapped && <WordSheet tapped={tapped} onSpeak={() => speak(tapped.lemma, lang)} onClose={() => setTapped(null)} />}
