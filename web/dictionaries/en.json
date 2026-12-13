@@ -29,7 +29,7 @@
     "pick": "What do you want to start with?",
     "fromVideo": "The story from the video",
     "storyTitle": "A short, funny story",
-    "storyLine": "Listen and answer out loud, about 5 minutes. First a few words from the story, with pictures (1 minute).",
+    "storyLine": "Listen and answer out loud. First a few words from the story, with pictures.",
     "phrasesTitle": "Useful phrases for every day",
     "phrasesLine": "The most-used phrases of daily life, with voice and meaning. 10 at a time.",
     "phrasesTopic": "Useful phrases: {topic}",
@@ -294,13 +294,11 @@
   "plus": {
     "chip": "⭐ Plus",
     "cta": "See Plus",
-    "storyToday": "Today's new story is done. Another one comes tomorrow, or carry on right now with Plus.",
-    "replay": "You can always replay a story you already know.",
     "locked": "This story is in Plus.",
     "lockedLevel": "The other stories of this level are in Plus.",
     "phrasesLevel": "The first {free} phrases of this level are free. With Plus you get all {total}.",
     "wordsLevel": "The first {free} words of this level are free. With Plus you get all {total}.",
-    "afterStory": "Well done! With Plus you get every story and no daily limit.",
+    "afterStory": "Well done! With Plus you get every story, at every level.",
     "perMonthOf": "{price} per month",
     "yearly": "{price} per year · {monthly} per month",
     "best": "Best value"
@@ -338,7 +336,7 @@
     "start": "Start free in the app",
     "levels": "Stories by level",
     "homeTitle": "Learn {lang} with short stories – free | Qissio",
-    "homeDescription": "Learn {lang} with short, funny stories with audio and pictures. Listen, answer out loud and remember the words. 5 minutes a day, from A1 to B1. Start free."
+    "homeDescription": "Learn {lang} with short, funny stories with audio and pictures. Listen, answer out loud and remember the words. At your own pace, from A1 to B1. Start free."
   },
   "pay": {
     "buy": "Continue to payment",
@@ -370,14 +368,14 @@
     "back": "← Back",
     "next": "Next →",
     "begin": "Start →",
-    "storyShort": "Listen and answer out loud, 5 minutes.",
+    "storyShort": "Listen and answer out loud.",
     "phrasesShort": "With voice and meaning, 10 at a time."
   },
   "landing": {
     "metaTitle": "Qissio – learn a language with short, funny stories",
-    "metaDescription": "Learn German, Spanish or Dutch with short, funny stories with audio and pictures. You listen, answer out loud and remember the words. 5 minutes a day, free to start.",
+    "metaDescription": "Learn German, Spanish or Dutch with short, funny stories with audio and pictures. You listen, answer out loud and remember the words. At your own pace, free to start.",
     "h1": "Learn a language with short, funny stories",
-    "sub": "Listen, answer out loud and remember. 5 minutes a day, from your very first word to B1.",
+    "sub": "Listen, answer out loud and remember. At your own pace, from your very first word to B1.",
     "speak": "I speak",
     "learn": "I want to learn",
     "start": "Start learning",
@@ -413,8 +411,8 @@
         "a": "None. You can start at A1 knowing nothing at all. Already know some? Choose A2 or B1."
       },
       {
-        "q": "How long does it take a day?",
-        "a": "About 5 minutes: one story or ten phrases. A little every day works better than a lot once a week."
+        "q": "How much time do I need?",
+        "a": "That is entirely up to you. Do one story in between or study all day: there is no limit and no fixed schedule. The app remembers where you were."
       },
       {
         "q": "Why stories?",
@@ -426,7 +424,7 @@
       }
     ],
     "editionsTitle": "All languages",
-    "teachersLink": "For teachers: partner program",
+    "teachersLink": "For teachers: partner programme",
     "other": "Learn another language"
   },
   "exam": {
@@ -559,13 +557,15 @@
     "makeHint": "Enter your exam date and your hours a week. Every week you get a plan: first mostly words, phrases and stories, and the closer the exam, the more exam training.",
     "examDate": "When is your exam?",
     "hours": "How many hours a week can you study?",
-    "hoursN": "{n} hours",
+    "hoursN": {
+      "one": "{n} hour",
+      "other": "{n} hours"
+    },
     "create": "Make my plan",
     "weeksLeft": "{n} weeks until your exam ({date})",
     "oneWeek": "1 week until your exam ({date})",
     "past": "Your exam date is today or has passed. Good luck! Choose a new date if you want to keep practising.",
-    "thisWeek": "This week (5 study days)",
-    "perDay": "≈ {n} min a day",
+    "thisWeek": "This week",
     "minutes": "{n} min",
     "done": "{done} of {total} done this week",
     "change": "Change the plan",
@@ -592,7 +592,7 @@
     "open": "see your week"
   },
   "partners": {
-    "metaTitle": "Partner program for teachers and language schools – Qissio",
+    "metaTitle": "Partner programme for teachers and language schools – Qissio",
     "metaDescription": "Recommend Qissio to your students and earn 30% of every payment, every month for as long as they stay. Free, with your own link and QR code.",
     "badge": "For teachers, language schools and courses",
     "h1": "Your students practise at home. You earn from it every month.",
@@ -604,17 +604,17 @@
       {
         "icon": "⏱️",
         "title": "Practice between lessons",
-        "text": "Five minutes a day: listening, answering out loud and reviewing words just before they are forgotten. What you teach in class sticks."
+        "text": "Your students listen, answer out loud and review words just before they forget them. For as long and as often as they like. What you teach in class sticks."
       },
       {
         "icon": "🗣️",
         "title": "Explained in their own language",
-        "text": "Arabic, Dutch or English as the language of the app, with German, Dutch or Spanish to learn. Beginners can follow from day one."
+        "text": "The app explains everything in Arabic, Dutch or English. Students can learn German, Dutch or Spanish. Beginners can follow from day one."
       },
       {
         "icon": "🎓",
-        "title": "Daily life and the exam",
-        "text": "Stories about the town hall, the doctor, work and housing, and for German, practice questions in the format of the DTZ."
+        "title": "Material for A1, A2 and B1",
+        "text": "Stories, phrases and words at every level, about the town hall, the doctor, work and housing. With training at B1 level, and new, useful material at every level each month."
       },
       {
         "icon": "🚪",
@@ -630,7 +630,7 @@
       "Your overview shows who started and what you earn. We pay out every month, by bank transfer or PayPal."
     ],
     "earnTitle": "What you earn",
-    "earnLine": "Plus costs {price} a month. You get 30% of the amount without VAT: about {share} per student, per month. Not once, but every month for as long as your student stays.",
+    "earnLine": "Plus costs {price} a month. You get 30% of the amount without VAT: about {share} per student per month. Not once, but every month for as long as your student stays.",
     "calcLabel": "Students with Plus",
     "calcMonth": "a month",
     "calcYear": "a year",
@@ -657,15 +657,15 @@
       },
       {
         "q": "When am I paid?",
-        "a": "Once a month, for payments at least 30 days old: that is how long a student can ask for a refund. The first time we briefly check that everything is right."
+        "a": "Once a month, for payments that are at least 30 days old: that is how long a student can ask for a refund. The first time, we briefly check that everything is right."
       },
       {
         "q": "What do I see of my students?",
-        "a": "Of students you added by e-mail: whether they started and when they last practised. Students who only came through your link you see as a number. You never see who pays what: only amounts and dates."
+        "a": "For students you added by e-mail: whether they have started and when they last practised. Students who only came through your link appear as a number. You never see who pays what: only amounts and dates."
       },
       {
         "q": "Do I need to do anything about taxes?",
-        "a": "What you earn is income for you. If you have a business, you send us an invoice; otherwise you declare it yourself. Ask an accountant if in doubt."
+        "a": "What you earn counts as your income. If you have a business, you send us an invoice; otherwise you declare it yourself. If in doubt, ask an accountant."
       },
       {
         "q": "Does my own account count?",
@@ -682,7 +682,7 @@
       "verify": "Confirm",
       "codeSent": "We sent a code to {email}.",
       "detailsTitle": "Your link",
-      "name": "Your name or your school's",
+      "name": "Your name or your school's name",
       "slug": "Your link",
       "slugFree": "Available",
       "slugTaken": "Already taken, choose another",
@@ -713,9 +713,9 @@
       "addButton": "Add",
       "added": "{n} added",
       "viaLink": "{n} through your link or QR code",
-      "joined": "Started {date}",
+      "joined": "Started on {date}",
       "waitingOne": "Not started yet",
-      "active": "Last active {date}",
+      "active": "Last active on {date}",
       "remove": "Remove",
       "noStudents": "No students yet. Share your link or add a few above.",
       "monthsTitle": "Earnings per month",
@@ -728,15 +728,15 @@
       },
       "noMonths": "No payments yet. As soon as a student of yours takes Plus, you will see it here.",
       "payoutTitle": "Payout",
-      "payoutHelp": "Where we send your share. Only you and Qissio see this.",
-      "method": "How",
+      "payoutHelp": "This is where we send your share. Only you and Qissio can see it.",
+      "method": "Payout method",
       "iban": "Bank account (IBAN)",
       "paypal": "PayPal",
-      "holder": "Account holder",
+      "holder": "Name of the account holder",
       "details": "IBAN or PayPal address",
       "save": "Save",
       "saved": "Saved",
-      "pendingApproval": "Your link already works. Before the first payout we briefly check that everything is right.",
+      "pendingApproval": "Your link already works. Before the first payout, we briefly check that everything is right.",
       "logout": "Log out",
       "notPartner": "This account is not a partner yet.",
       "toJoin": "Become a partner"
@@ -744,7 +744,7 @@
     "videos": {
       "title": "Your video lessons",
       "help": "Put your lessons on YouTube (public or unlisted) and paste the link here. They appear on your own page, and your link and QR code open that page.",
-      "pending": "Your page is ready. We look at it once; after that everyone can see it.",
+      "pending": "Your page is ready. We review it once; after that, everyone can see it.",
       "none": "No lessons yet.",
       "link": "YouTube link",
       "badLink": "This is not a link to a YouTube video.",
@@ -774,7 +774,7 @@
       "confirmBody": "You asked for reminders until your {exam} on {date}. Click the button to turn them on. Was this not you? Then you need not do anything: you will not hear from us again.",
       "confirmButton": "Yes, turn them on",
       "daySubject": "{n} days until your {exam}: today {part}",
-      "dayBody": "{n} days until your {exam}. Today you practise: {part}. A few minutes is enough, if you do it every day.",
+      "dayBody": "{n} days until your {exam}. Today you practise: {part}. How long you practise is up to you.",
       "lastSubject": "Your {exam} is tomorrow: good luck!",
       "lastBody": "Tomorrow is the day. Do {part} one more time today, then get a good night's sleep. You have practised for this. Good luck!",
       "button": "Practise now",
@@ -797,6 +797,6 @@
     "practise": "Practise for free",
     "practiseSub": "Stories, phrases and words with audio. Start without an account.",
     "after": "Watched a lesson? Practise right away, so it sticks.",
-    "youtube": "The videos are on YouTube. YouTube only loads when you press play; their terms then apply."
+    "youtube": "The videos are on YouTube. YouTube only loads when you press play, and then its terms apply."
   }
 }

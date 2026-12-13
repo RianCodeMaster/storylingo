@@ -5,7 +5,7 @@ base: en
 target: es
 name: Spanish Stories
 tagline: Spanish that sticks.
-intro: Short, crazy stories in Spanish. You act out the gestures, answer out loud and repeat after the narrator. Five minutes a day.
+intro: Short, crazy stories in Spanish. You act out the gestures, answer out loud and repeat after the narrator. At your own pace.
 color: "#ff5e7e"
 stories:
   tags: [algemeen]

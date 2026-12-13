@@ -47,10 +47,9 @@ class Text(BaseModel):
 class Free(BaseModel):
     """
     What a learner without the membership gets of its target languages (docs/plus.md). Per level the first stories
-    and phrases (in learning order); per day a few new ones. Replaying a story or a phrase already learned is free.
+    and phrases (in learning order). Never a limit per day: how long someone studies is up to them.
     """
     stories_per_level: int = 2
-    stories_per_day: int = 1
     phrases_per_level: int = 10
     phrases_per_topic: int = 5     # and per level the first of every topic (phrases.TOPICS): a taste of a topic video
     words_per_level: int = 50      # the word trainer (words.py), the same way: per level the first words,

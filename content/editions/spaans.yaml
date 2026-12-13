@@ -5,7 +5,7 @@ base: nl
 target: es
 name: Spaans met verhalen
 tagline: Spaans dat blijft hangen.
-intro: Korte, gekke verhalen in het Spaans. Je doet de gebaren, antwoordt hardop en spreekt na. Vijf minuten per dag.
+intro: Korte, gekke verhalen in het Spaans. Je doet de gebaren, antwoordt hardop en spreekt na. In je eigen tempo.
 color: "#ff7849"
 stories:
   tags: [algemeen]

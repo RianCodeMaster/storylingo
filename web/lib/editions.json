@@ -6,7 +6,7 @@
     "target": "de",
     "name": "الألمانية بالقصص",
     "tagline": "افهم الطبيب ومكتب الأجانب وزملاءك في العمل.",
-    "intro": "قصص قصيرة ومضحكة عن الحياة اليومية في ألمانيا، مع صور وصوت. تسمع، وتجيب بصوت عالٍ، وتتذكّر الكلمات. خمس دقائق يوميًا.",
+    "intro": "قصص قصيرة ومضحكة عن الحياة اليومية في ألمانيا، مع صور وصوت. تسمع، وتجيب بصوت عالٍ، وتتذكّر الكلمات. بالسرعة التي تناسبك.",
     "color": "#2ec4b6",
     "stories": {
       "tags": [
@@ -28,9 +28,9 @@
       {
         "slug": "werken",
         "title": "الألمانية للعمل في ألمانيا بالقصص",
-        "description": "ألمانية للعمل والحياة في ألمانيا، مع الزملاء والمدير والمواعيد والأوراق. قصص قصيرة مع صوت وصور، خمس دقائق يوميًا، مجانًا.",
+        "description": "ألمانية للعمل والحياة في ألمانيا، مع الزملاء والمدير والمواعيد والأوراق. قصص قصيرة مع صوت وصور، مجانًا.",
         "tagline": "ألمانية لعملك الجديد في ألمانيا.",
-        "intro": "جئت إلى ألمانيا للعمل؟ قصص قصيرة ومضحكة عن الزملاء والمدير والمواعيد والحياة اليومية. تسمع، وتجيب بصوت عالٍ، وتتذكر. خمس دقائق يوميًا.",
+        "intro": "جئت إلى ألمانيا للعمل؟ قصص قصيرة ومضحكة عن الزملاء والمدير والمواعيد والحياة اليومية. تسمع، وتجيب بصوت عالٍ، وتتذكر. بالسرعة التي تناسبك.",
         "level": null,
         "prefer": [
           "werk"
@@ -48,7 +48,7 @@
     "target": "de",
     "name": "Duits met verhalen",
     "tagline": "Duits dat blijft hangen.",
-    "intro": "Korte, gekke verhalen in het Duits. Je doet de gebaren, antwoordt hardop en spreekt na. Vijf minuten per dag.",
+    "intro": "Korte, gekke verhalen in het Duits. Je doet de gebaren, antwoordt hardop en spreekt na. In je eigen tempo.",
     "color": "#00d68f",
     "stories": {
       "tags": [
@@ -75,7 +75,7 @@
     "target": "es",
     "name": "الإسبانية بالقصص",
     "tagline": "إسبانية تبقى في الذاكرة.",
-    "intro": "قصص قصيرة ومضحكة عن الحياة في إسبانيا. تؤدي الإيماءات، وتجيب بصوت عالٍ، وتردد بعد الراوي. خمس دقائق يوميًا.",
+    "intro": "قصص قصيرة ومضحكة عن الحياة في إسبانيا. تؤدي الإيماءات، وتجيب بصوت عالٍ، وتردد بعد الراوي. بالسرعة التي تناسبك.",
     "color": "#f4a261",
     "stories": {
       "tags": [
@@ -97,7 +97,7 @@
     "target": "de",
     "name": "German Stories",
     "tagline": "German that sticks.",
-    "intro": "Short, crazy stories in German. You act out the gestures, answer out loud and repeat after the narrator. Five minutes a day.",
+    "intro": "Short, crazy stories in German. You act out the gestures, answer out loud and repeat after the narrator. At your own pace.",
     "color": "#4f9dff",
     "stories": {
       "tags": [
@@ -124,7 +124,7 @@
     "target": "nl",
     "name": "الهولندية بالقصص",
     "tagline": "هولندية تبقى في الذاكرة.",
-    "intro": "قصص قصيرة ومضحكة عن الحياة في هولندا. تؤدي الإيماءات، وتجيب بصوت عالٍ، وتردد بعد الراوي. خمس دقائق يوميًا.",
+    "intro": "قصص قصيرة ومضحكة عن الحياة في هولندا. تؤدي الإيماءات، وتجيب بصوت عالٍ، وتردد بعد الراوي. بالسرعة التي تناسبك.",
     "color": "#ff8c42",
     "stories": {
       "tags": [
@@ -147,7 +147,7 @@
     "target": "es",
     "name": "Spaans met verhalen",
     "tagline": "Spaans dat blijft hangen.",
-    "intro": "Korte, gekke verhalen in het Spaans. Je doet de gebaren, antwoordt hardop en spreekt na. Vijf minuten per dag.",
+    "intro": "Korte, gekke verhalen in het Spaans. Je doet de gebaren, antwoordt hardop en spreekt na. In je eigen tempo.",
     "color": "#ff7849",
     "stories": {
       "tags": [
@@ -170,7 +170,7 @@
     "target": "es",
     "name": "Spanish Stories",
     "tagline": "Spanish that sticks.",
-    "intro": "Short, crazy stories in Spanish. You act out the gestures, answer out loud and repeat after the narrator. Five minutes a day.",
+    "intro": "Short, crazy stories in Spanish. You act out the gestures, answer out loud and repeat after the narrator. At your own pace.",
     "color": "#ff5e7e",
     "stories": {
       "tags": [

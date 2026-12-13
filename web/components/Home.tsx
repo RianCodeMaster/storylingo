@@ -16,7 +16,7 @@ import { type Enrollment, getEnrollment, LEVELS, type Level, setLevel } from "@/
 import { examsOf } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { isTopic, phraseProgress, type PhraseProgress } from "@/lib/phrases";
-import { isLocked, storyLimitReached, tierOf, type Usage, usageToday } from "@/lib/plus";
+import { isLocked, tierOf } from "@/lib/plus";
 import { ownedProducts, trackProducts, visibleProducts } from "@/lib/products";
 import { countDue } from "@/lib/review";
 import { finishedStories, listStories } from "@/lib/story";
@@ -118,7 +118,6 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   const [finished, setFinished] = useState<Set<string>>(new Set());
   const [owned, setOwned] = useState<Set<string>>(new Set());
   const [anonymous, setAnonymous] = useState(true);
-  const [usage, setUsage] = useState<Usage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // What the video showed, from its code (proxy.ts, lib/video-codes.json): its own story, or the phrases first.
@@ -160,12 +159,11 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
     (async () => {
       const learner = await ensureLearner(lang);
       setUserId(learner);
-      const [enrolled, dueCount, done, list, phraseCounts, wordCounts, mine, today] = await Promise.all([
+      const [enrolled, dueCount, done, list, phraseCounts, wordCounts, mine] = await Promise.all([
         getEnrollment(edition.slug), countDue(edition.target), finishedStories(), listStories(edition),
-        phraseProgress(edition.target), phraseProgress(edition.target, "words"), ownedProducts(), usageToday(edition.target),
+        phraseProgress(edition.target), phraseProgress(edition.target, "words"), ownedProducts(),
       ]);
       setOwned(mine);
-      setUsage(today);
       setAnonymous((await currentAccount())?.anonymous ?? true);
       if (!enrolled) void recordVisit(learner, edition.slug, arrival(edition.slug, trackSlug));
       setPhrases(phraseCounts);
@@ -215,7 +213,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   }
 
   if (error) return <main><p className="card">{fill(dict.common.error, { error })}</p></main>;
-  if (!stories || enrollment === undefined || !usage) return <main><p className="muted">{dict.common.loading}</p></main>;
+  if (!stories || enrollment === undefined) return <main><p className="muted">{dict.common.loading}</p></main>;
 
   // Plus: what is locked for this learner, and whether today's free new story is used.
   const tier = tierOf(edition, owned);
@@ -392,8 +390,6 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   const group = preferring(stories, track?.prefer ?? []).filter((s) => s.cefr_level === mine);
   const done = group.filter((s) => finished.has(s.id)).length;
   const next = group.find((s) => !finished.has(s.id) && !locked(s));
-  // A new story while today's free one is used: offer Plus instead (one already started can always be replayed).
-  const waitForTomorrow = !!next && !usage.startedEver.has(next.id) && storyLimitReached(tier, usage);
   const lockedLeft = group.some((s) => !finished.has(s.id) && locked(s));
   const higher = levelsOf(stories).find((l) => LEVELS.indexOf(l) > LEVELS.indexOf(mine as Level));
 
@@ -418,12 +414,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
       </header>
 
       {/* One clear next step: the next story at the learner's level (or, past the free part, the way to Plus). */}
-      {waitForTomorrow ? (
-        <>
-          <Upsell plus={tier.plus} line={dict.plus.storyToday} />
-          <p className="muted small">{dict.plus.replay}</p>
-        </>
-      ) : next ? (
+      {next ? (
         <Link href={`${home}/story/${next.id}`} className="hero">
           {next.cover && (
             // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage

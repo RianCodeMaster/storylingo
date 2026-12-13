@@ -11,7 +11,6 @@ prices:
   - {amount: 7900, currency: eur, interval: year}
 free:
   stories_per_level: 2     # per level the first 2 stories (in the order the app shows them)
-  stories_per_day: 1       # of which 1 new story a day; replaying a story is always free
   phrases_per_level: 10    # per level the first 10 phrases
   phrases_per_topic: 5     # and per level the first 5 of every topic (gezondheid, werk, ...); no limit per day
   words_per_level: 50      # word trainer: per level the first 50 words
@@ -23,11 +22,10 @@ texts:
     text: "كل شيء في اللغة، بلا حدود. لن تنتهي من التعلّم: هناك دائمًا المزيد."
     perks:
       - "كل القصص في كل المستويات، وقصص جديدة باستمرار"
-      - "قصص بقدر ما تريد كل يوم، بلا حد يومي"
       - "كل الجمل للحياة اليومية، {phrases} جملة حتى الآن: عند الطبيب، في العمل، في المتجر، وتزداد باستمرار"
       - "مدرّب الكلمات: {words} كلمة حتى الآن، لكل كلمة جملة مثال، والقائمة تكبر باستمرار"
       - "تدريب امتحان DTZ كاملًا: كل الصور والحوارات والرسائل والامتحانات التجريبية"
-      - "تعلّم بإيقاعك: ربع ساعة أو المساء كله"
+      - "تعلّم بإيقاعك: ربع ساعة أو اليوم كله"
       - "اشتراك واحد للغة كلها، بأي لغة تستخدم التطبيق"
   nl:
     icon: ⭐
@@ -35,11 +33,10 @@ texts:
     text: "Alles van de taal, zonder limiet. Je raakt niet uitgeleerd: er komt steeds meer bij."
     perks:
       - "Alle verhalen van {levels}, en er komen steeds nieuwe bij"
-      - "Zoveel verhalen per dag als je wilt, zonder daglimiet"
       - "Alle zinnen voor het echte leven, nu al {phrases}: bij de dokter, op je werk, in de winkel, en er komen er steeds meer bij"
       - "Een woordentrainer met nu al {words} woorden, elk met een voorbeeldzin, en de lijst groeit steeds verder"
       - "De hele DTZ-examentraining: alle foto's, gesprekken, brieven en oefenexamens"
-      - "Leer in je eigen tempo: een kwartier of de hele avond"
+      - "Leer in je eigen tempo: een kwartier of de hele dag"
       - "Eén abonnement voor de hele taal, in welke taal je de app ook gebruikt"
   en:
     icon: ⭐
@@ -47,9 +44,8 @@ texts:
     text: "Everything in the language, no limits. You won't run out: there is always more coming."
     perks:
       - "Every story from {levels}, with new ones added all the time"
-      - "As many stories a day as you like, no daily limit"
       - "Every phrase for real life, already {phrases}: at the doctor, at work, in the shop, and the list keeps growing"
       - "A word trainer with already {words} words, each with an example sentence, and the list keeps growing"
       - "The full DTZ exam training: every photo, conversation, letter and practice exam"
-      - "Learn at your own pace: fifteen minutes or the whole evening"
+      - "Learn at your own pace: fifteen minutes or the whole day"
       - "One subscription for the whole language, whatever language you use the app in"

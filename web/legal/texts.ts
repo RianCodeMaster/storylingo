@@ -15,7 +15,7 @@ const nl: Texts = {
 Qissio is een app om talen te leren met korte verhalen. Qissio wordt aangeboden door {name}, {address}, ingeschreven bij de KvK onder nummer {kvk}, btw-nummer {vat}. Je bereikt ons via {email}.
 
 ## Gratis en Plus
-Een deel van Qissio is gratis: per niveau een aantal verhalen en zinnen, met een dagelijkse limiet. Met Qissio Plus heb je alle verhalen, zinnen en herhalingen van één taal, zonder daglimiet. Wat precies gratis is, kunnen we aanpassen; wat je met Plus betaald hebt, blijft je hele betaalde periode beschikbaar.
+Een deel van Qissio is gratis: per niveau een aantal verhalen, zinnen en woorden. Met Qissio Plus heb je alle verhalen, zinnen en woorden van één taal. Wat precies gratis is, kunnen we aanpassen; wat je met Plus betaald hebt, blijft je hele betaalde periode beschikbaar.
 
 ## Een account
 Om te betalen maak je een account met je e-mailadres; je logt in met een code die we je mailen. Houd de toegang tot je e-mail voor jezelf. Eén account is voor één persoon.
@@ -93,7 +93,7 @@ Deze voorwaarden gelden voor het partnerprogramma van Qissio, van {name} ({addre
 
 ## Uitbetaling
 - Eens per maand, voor betalingen die minstens 30 dagen oud zijn, naar de bankrekening of het PayPal-adres in je overzicht.
-- Voor de eerste uitbetaling bekijken we je aanmelding. Bij misbruik, zoals jezelf of verzonnen accounts als leerling aanmelden, houden we de uitbetaling in.
+- Vóór de eerste uitbetaling bekijken we je aanmelding. Bij misbruik, zoals jezelf of verzonnen accounts als leerling aanmelden, houden we de uitbetaling in.
 - Belasting over wat je verdient regel je zelf. Heb je een bedrijf, stuur ons dan een factuur.
 
 ## Wat je ziet
@@ -115,7 +115,7 @@ const en: Texts = {
 Qissio is an app for learning languages with short stories. Qissio is offered by {name}, {address}, registered with the Dutch Chamber of Commerce (KvK) under number {kvk}, VAT number {vat}. You can reach us at {email}.
 
 ## Free and Plus
-Part of Qissio is free: a number of stories and phrases per level, with a daily limit. With Qissio Plus you get all stories, phrases and reviews of one language, without a daily limit. We may change what exactly is free; what you paid for with Plus stays available for your whole paid period.
+Part of Qissio is free: a number of stories, phrases and words per level. With Qissio Plus you get all stories, phrases and words of one language. We may change what exactly is free; what you paid for with Plus stays available for your whole paid period.
 
 ## An account
 To pay you create an account with your e-mail address; you log in with a code we e-mail you. Keep access to your e-mail to yourself. One account is for one person.
@@ -176,7 +176,7 @@ You may see, correct or delete your data, object, withdraw your consent and get 
 ## Children
 Qissio is meant for people aged 16 and over. If you are younger, ask your parent or guardian for permission.`,
   partners: `## What this is
-These terms apply to the Qissio partner program, run by {name} ({address}, Chamber of Commerce {kvk}). You are a partner once you have signed up at qissio.com/partners. Becoming a partner is free.
+These terms apply to the Qissio partner programme, run by {name} ({address}, Chamber of Commerce {kvk}). You are a partner once you have signed up at qissio.com/partners. Becoming a partner is free.
 
 ## Your link and your students
 - You get your own link (qissio.com/v/p-…) and a QR code.
@@ -201,7 +201,7 @@ You see how many students started through you. Of students you added by e-mail, 
 
 ## Changes and stopping
 - You can stop at any time: e-mail {email}. What you earned until then, we still pay out.
-- If we change the program or the percentage, we tell you at least 30 days in advance. What you already earned stays.
+- If we change the programme or the percentage, we tell you at least 30 days in advance. What you already earned stays.
 - In case of abuse we can end the partnership at once.
 
 ## Law
@@ -215,7 +215,7 @@ const ar: Texts = {
 Qissio تطبيق لتعلّم اللغات بالقصص القصيرة. تقدّمه {name}، {address}، المسجّلة في الغرفة التجارية الهولندية (KvK) برقم {kvk}، الرقم الضريبي {vat}. يمكنك مراسلتنا على {email}.
 
 ## المجاني وPlus
-جزء من Qissio مجاني: عدد من القصص والجمل في كل مستوى، مع حدّ يومي. مع Qissio Plus تحصل على كل القصص والجمل والمراجعات للغة واحدة، بلا حدّ يومي. قد نغيّر ما هو مجاني بالضبط؛ أما ما دفعت ثمنه في Plus فيبقى متاحًا لك طوال الفترة المدفوعة.
+جزء من Qissio مجاني: عدد من القصص والجمل والكلمات في كل مستوى. مع Qissio Plus تحصل على كل القصص والجمل والكلمات للغة واحدة. قد نغيّر ما هو مجاني بالضبط؛ أما ما دفعت ثمنه في Plus فيبقى متاحًا لك طوال الفترة المدفوعة.
 
 ## الحساب
 للدفع تُنشئ حسابًا ببريدك الإلكتروني، وتسجّل الدخول برمز نرسله إليك. احتفظ بالوصول إلى بريدك لنفسك. الحساب الواحد لشخص واحد.
@@ -288,12 +288,12 @@ Qissio موجّه لمن هم في السادسة عشرة فما فوق. إن �
 - لا تضع إلا فيديوهات صنعتها بنفسك أو يحق لك استخدامها. نراجع صفحتك قبل أن تصبح مرئية، ويجوز لنا حذف فيديو غير صحيح أو غير مناسب.
 
 ## ما تربحه
-- **30% من كل دفعة** يدفعها طلابك، محسوبة على المبلغ بدون ضريبة، طالما يدفعون: كل شهر في الاشتراك الشهري، وكل سنة في الاشتراك السنوي.
+- **30% من كل دفعة** يدفعها طلابك، محسوبة على المبلغ بدون ضريبة، ما داموا يدفعون: كل شهر في الاشتراك الشهري، وكل سنة في الاشتراك السنوي.
 - فقط الدفعات من اللحظة التي أصبح فيها الطالب لك. المبالغ المستردة لا تُحسب.
 
 ## الدفع لك
 - مرة في الشهر، عن الدفعات التي مضى عليها 30 يومًا على الأقل، إلى الحساب البنكي أو عنوان PayPal في لوحتك.
-- قبل الدفعة الأولى نراجع تسجيلك. في حالة سوء الاستخدام، مثل تسجيل نفسك أو حسابات وهمية كطلاب، نوقف الدفع.
+- قبل الدفعة الأولى نراجع تسجيلك. في حالة سوء الاستخدام، مثل تسجيل نفسك أو حسابات وهمية كطلاب، لا ندفع المبلغ.
 - أنت مسؤول عن الضرائب على ما تربحه. إن كان لديك عمل تجاري، أرسل لنا فاتورة.
 
 ## ما تراه
@@ -301,7 +301,7 @@ Qissio موجّه لمن هم في السادسة عشرة فما فوق. إن �
 
 ## التغيير والتوقف
 - يمكنك التوقف في أي وقت: راسلنا على {email}. ما ربحته حتى ذلك الحين ندفعه لك.
-- إذا غيّرنا البرنامج أو النسبة، نخبرك قبل 30 يومًا على الأقل. ما ربحته يبقى لك.
+- إذا غيّرنا البرنامج أو النسبة، نخبرك بذلك قبل 30 يومًا على الأقل. ما ربحته يبقى لك.
 - في حالة سوء الاستخدام يمكننا إنهاء الشراكة فورًا.
 
 ## القانون

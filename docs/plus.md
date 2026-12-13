@@ -2,10 +2,10 @@
 
 ## Het idee
 
-Een gratis gebruiker leert elke dag een beetje, en loopt elke dag tegen een grens aan. Zoals bij Duolingo beperken we
-vooral **hoe vaak** je mag leren, en maar een deel van **wat** je mag zien. Met 4 verhalen per niveau zou een slot op
-bijna alles betekenen dat iemand in een kwartier klaar is en vertrekt. Met een daglimiet komt hij terug, bouwt hij
-een gewoonte op, en ziet hij elke dag op het juiste moment de weg naar Plus.
+Gratis krijgt iedereen per niveau een vast deel van de verhalen, zinnen en woorden; Plus opent de rest. **Er is geen
+daglimiet en geen advies over hoe lang iemand moet leren** (besluit van de eigenaar, 13 dec 2026): sommigen leren een
+kwartier per dag, anderen studeren voltijds. Wie veel wil doen, is juist de klant die Plus nodig heeft. Schrijf dus
+nergens "5 minuten per dag", ook niet in video's en reclame.
 
 ## Wat is gratis
 
@@ -14,7 +14,6 @@ Per doeltaal staat het in het Plus-product (`content/products/plus-de.yaml`, `pl
 ```yaml
 free:
   stories_per_level: 2     # per niveau de eerste 2 verhalen
-  stories_per_day: 1       # waarvan 1 nieuw verhaal per dag; een verhaal opnieuw spelen mag altijd
   phrases_per_level: 10    # per niveau de eerste 10 zinnen
   phrases_per_topic: 5     # en per niveau de eerste 5 van elk onderwerp (dokter, werk, …: om te proeven)
   words_per_level: 50      # woordenschat: per niveau de eerste 50 woorden
@@ -42,11 +41,9 @@ productpagina en de landingspagina tonen dezelfde regels.
 | | bewaakt door |
 |---|---|
 | Plus-verhalen en zinnen na de eerste 30 lezen | de database (leesregels op `stories` en `phrases`, `has_plus()`) |
-| 1 nieuw verhaal per dag | de database weigert een tweede nieuwe sessie (`may_start_story()`), en de app toont het vooraf |
-| 10 nieuwe zinnen en 20 herhalingen per dag | de app |
 
 Van een dicht verhaal mag iedereen alleen titel, samenvatting en plaatje zien (view `story_cards`), zodat de app er
-een slotje bij kan zetten. "Vandaag" begint om middernacht Midden-Europese tijd.
+een slotje bij kan zetten.
 
 ## De momenten
 
@@ -54,9 +51,8 @@ De weg naar Plus is er altijd, maar groot alleen op het juiste moment:
 
 - **altijd, klein**: het ⭐ Plus-label bovenaan het startscherm, de Plus-tegel met de prijs, en een slotje bij elk
   dicht verhaal in de lijst;
-- **groot, op het moment zelf**: als het nieuwe verhaal van vandaag erop zit (op het startscherm en bij het openen
-  van een nieuw verhaal), als de gratis verhalen van een niveau op zijn, als de 10 zinnen of 20 herhalingen van
-  vandaag erop zitten, en als de gratis zinnen van een niveau geleerd zijn;
+- **groot, op het moment zelf**: als de gratis verhalen van een niveau op zijn, en als de gratis zinnen of woorden van
+  een niveau geleerd zijn;
 - **klein, na een succes**: onder de score van een afgemaakt verhaal;
 - **nooit** op de welkomstpagina: wie nog niets geprobeerd heeft, schrikt van een prijs.
 

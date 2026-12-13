@@ -7,7 +7,7 @@ target: de
 name: الألمانية بالقصص
 # tagline: what a newcomer wants (understand the doctor, the immigration office, colleagues), not the method.
 tagline: افهم الطبيب ومكتب الأجانب وزملاءك في العمل.
-intro: قصص قصيرة ومضحكة عن الحياة اليومية في ألمانيا، مع صور وصوت. تسمع، وتجيب بصوت عالٍ، وتتذكّر الكلمات. خمس دقائق يوميًا.
+intro: قصص قصيرة ومضحكة عن الحياة اليومية في ألمانيا، مع صور وصوت. تسمع، وتجيب بصوت عالٍ، وتتذكّر الكلمات. بالسرعة التي تناسبك.
 color: "#2ec4b6"
 stories:
   tags: [algemeen, alltag, behoerde, werk, geld, techniek, dieren]
@@ -17,9 +17,9 @@ domain: null
 tracks:
   - slug: werken
     title: الألمانية للعمل في ألمانيا بالقصص
-    description: ألمانية للعمل والحياة في ألمانيا، مع الزملاء والمدير والمواعيد والأوراق. قصص قصيرة مع صوت وصور، خمس دقائق يوميًا، مجانًا.
+    description: ألمانية للعمل والحياة في ألمانيا، مع الزملاء والمدير والمواعيد والأوراق. قصص قصيرة مع صوت وصور، مجانًا.
     tagline: ألمانية لعملك الجديد في ألمانيا.
-    intro: جئت إلى ألمانيا للعمل؟ قصص قصيرة ومضحكة عن الزملاء والمدير والمواعيد والحياة اليومية. تسمع، وتجيب بصوت عالٍ، وتتذكر. خمس دقائق يوميًا.
+    intro: جئت إلى ألمانيا للعمل؟ قصص قصيرة ومضحكة عن الزملاء والمدير والمواعيد والحياة اليومية. تسمع، وتجيب بصوت عالٍ، وتتذكر. بالسرعة التي تناسبك.
     prefer: [werk]
 # Old addresses that now live elsewhere (proxy.ts sends visitors on): the B1 exam track became the exam training.
 moved:

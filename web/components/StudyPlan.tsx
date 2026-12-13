@@ -6,8 +6,8 @@ import { type Exam, examHref } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { loadSettings, loadTicks, type PlanSettings, saveSettings, saveTicks, weekPlan } from "@/lib/plan";
 
-const HOURS = [1, 2, 3, 4, 5, 6, 8, 10];
-const DAYS = 5; // a week's minutes are shown per day as well, for five study days
+// From an hour on the side to studying full time; how the week is divided over the days is up to the learner.
+const HOURS = [1, 2, 3, 5, 8, 10, 15, 20, 30, 40];
 
 /**
  * The study plan by exam date (lib/plan.ts): the learner gives the date and the hours a week; every week the plan
@@ -17,7 +17,8 @@ const DAYS = 5; // a week's minutes are shown per day as well, for five study da
  * exam's home shows PlanSummary.
  */
 export default function StudyPlan({ exam }: { exam: Exam }) {
-  const { dict, edition, home, fill, lang } = useI18n();
+  const { dict, edition, home, fill, plural, lang } = useI18n();
+  const hours = (n: number) => plural(dict.plan.hoursN, n);
   const T = exam.texts[edition.base];
   const [settings, setSettings] = useState<PlanSettings | null>(null);
   const [editing, setEditing] = useState(false);
@@ -74,7 +75,7 @@ export default function StudyPlan({ exam }: { exam: Exam }) {
                 className={draft.hours === h ? "chosen-level" : ""}
                 onClick={() => setDraft({ ...draft, hours: h })}
               >
-                {fill(dict.plan.hoursN, { n: h })}
+                {hours(h)}
               </button>
             ))}
           </span>
@@ -134,7 +135,7 @@ export default function StudyPlan({ exam }: { exam: Exam }) {
                 {r.label}
               </Link>
               <span className="small muted">
-                {fill(dict.plan.minutes, { n: r.minutes })} · {fill(dict.plan.perDay, { n: Math.max(1, Math.round(r.minutes / DAYS)) })}
+                {r.minutes < 120 ? fill(dict.plan.minutes, { n: r.minutes }) : hours(Math.round(r.minutes / 60))}
               </span>
             </div>
           ))}

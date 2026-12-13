@@ -15,7 +15,7 @@ base: nl
 target: de
 name: Duits met verhalen
 tagline: Duits dat blijft hangen.
-intro: Korte, gekke verhalen in het Duits. Je doet de gebaren, antwoordt hardop en spreekt na. Vijf minuten per dag.
+intro: Korte, gekke verhalen in het Duits. Je doet de gebaren, antwoordt hardop en spreekt na. In je eigen tempo.
 color: "#00d68f"
 stories:
   tags: [algemeen, geld, werk, techniek, dieren]

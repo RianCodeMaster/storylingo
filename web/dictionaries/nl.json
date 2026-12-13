@@ -29,7 +29,7 @@
     "pick": "Waarmee wil je beginnen?",
     "fromVideo": "Het verhaal uit de video",
     "storyTitle": "Een kort, grappig verhaal",
-    "storyLine": "Luisteren en hardop antwoorden, zo'n 5 minuten. Vooraf een paar woorden uit het verhaal, met plaatjes (1 minuut).",
+    "storyLine": "Luisteren en hardop antwoorden. Vooraf een paar woorden uit het verhaal, met plaatjes.",
     "phrasesTitle": "Handige zinnen voor elke dag",
     "phrasesLine": "De meest gebruikte zinnen uit het dagelijks leven, met stem en betekenis. 10 per keer.",
     "phrasesTopic": "Handige zinnen: {topic}",
@@ -294,13 +294,11 @@
   "plus": {
     "chip": "⭐ Plus",
     "cta": "Bekijk Plus",
-    "storyToday": "Je nieuwe verhaal van vandaag zit erop. Morgen komt er weer een, of ga nu meteen verder met Plus.",
-    "replay": "Een verhaal dat je al kent, kun je altijd opnieuw spelen.",
     "locked": "Dit verhaal zit in Plus.",
     "lockedLevel": "De andere verhalen van dit niveau zitten in Plus.",
     "phrasesLevel": "De eerste {free} zinnen van dit niveau zijn gratis. Met Plus heb je alle {total}.",
     "wordsLevel": "De eerste {free} woorden van dit niveau zijn gratis. Met Plus heb je alle {total}.",
-    "afterStory": "Goed bezig! Met Plus heb je alle verhalen en geen daglimiet.",
+    "afterStory": "Goed bezig! Met Plus heb je alle verhalen, op elk niveau.",
     "perMonthOf": "{price} per maand",
     "yearly": "{price} per jaar · {monthly} per maand",
     "best": "Voordeligst"
@@ -338,7 +336,7 @@
     "start": "Begin gratis in de app",
     "levels": "Verhalen per niveau",
     "homeTitle": "{lang} leren met korte verhalen – gratis | Qissio",
-    "homeDescription": "Leer {lang} met korte, grappige verhalen met geluid en plaatjes. Luister, antwoord hardop en onthoud de woorden. 5 minuten per dag, van A1 tot B1. Gratis beginnen."
+    "homeDescription": "Leer {lang} met korte, grappige verhalen met geluid en plaatjes. Luister, antwoord hardop en onthoud de woorden. In je eigen tempo, van A1 tot B1. Gratis beginnen."
   },
   "pay": {
     "buy": "Verder naar betalen",
@@ -370,14 +368,14 @@
     "back": "← Terug",
     "next": "Verder →",
     "begin": "Beginnen →",
-    "storyShort": "Luisteren en hardop antwoorden, 5 minuten.",
+    "storyShort": "Luisteren en hardop antwoorden.",
     "phrasesShort": "Met stem en betekenis, 10 per keer."
   },
   "landing": {
     "metaTitle": "Qissio – leer een taal met korte, grappige verhalen",
-    "metaDescription": "Leer Duits of Spaans met korte, grappige verhalen met geluid en plaatjes. Je luistert, antwoordt hardop en onthoudt de woorden. 5 minuten per dag, gratis beginnen.",
+    "metaDescription": "Leer Duits of Spaans met korte, grappige verhalen met geluid en plaatjes. Je luistert, antwoordt hardop en onthoudt de woorden. In je eigen tempo, gratis beginnen.",
     "h1": "Leer een taal met korte, grappige verhalen",
-    "sub": "Luisteren, hardop antwoorden en onthouden. 5 minuten per dag, van je allereerste woord tot B1.",
+    "sub": "Luisteren, hardop antwoorden en onthouden. In je eigen tempo, van je allereerste woord tot B1.",
     "speak": "Ik spreek",
     "learn": "Ik wil leren",
     "start": "Begin met leren",
@@ -413,8 +411,8 @@
         "a": "Geen. Je kunt op A1 beginnen zonder iets te kennen. Ken je al wat? Kies dan A2 of B1."
       },
       {
-        "q": "Hoeveel tijd kost het per dag?",
-        "a": "Ongeveer 5 minuten: één verhaal of tien zinnen. Elke dag een beetje werkt beter dan één keer per week veel."
+        "q": "Hoeveel tijd heb ik nodig?",
+        "a": "Dat bepaal je helemaal zelf. Doe één verhaal tussendoor of studeer de hele dag: er is geen limiet en geen verplicht schema. De app onthoudt waar je was."
       },
       {
         "q": "Waarom verhalen?",
@@ -559,13 +557,15 @@
     "makeHint": "Vul je examendatum en je uren per week in. Je krijgt elke week een plan: eerst vooral woorden, zinnen en verhalen, en hoe dichter bij het examen, hoe meer examentraining.",
     "examDate": "Wanneer is je examen?",
     "hours": "Hoeveel uur per week kun je leren?",
-    "hoursN": "{n} uur",
+    "hoursN": {
+      "one": "{n} uur",
+      "other": "{n} uur"
+    },
     "create": "Maak mijn plan",
     "weeksLeft": "Nog {n} weken tot je examen ({date})",
     "oneWeek": "Nog 1 week tot je examen ({date})",
     "past": "Je examendatum is vandaag of voorbij. Succes! Kies een nieuwe datum als je verder wilt oefenen.",
-    "thisWeek": "Deze week (5 studiedagen)",
-    "perDay": "≈ {n} min per dag",
+    "thisWeek": "Deze week",
     "minutes": "{n} min",
     "done": "{done} van {total} gedaan deze week",
     "change": "Plan aanpassen",
@@ -593,7 +593,7 @@
   },
   "partners": {
     "metaTitle": "Partnerprogramma voor docenten en taalscholen – Qissio",
-    "metaDescription": "Raad Qissio aan je leerlingen aan en verdien 30% van elke betaling, elke maand zolang ze blijven. Gratis, met je eigen link en QR-code.",
+    "metaDescription": "Raad Qissio aan je leerlingen aan en verdien 30% van elke betaling, elke maand, zolang ze blijven. Gratis, met je eigen link en QR-code.",
     "badge": "Voor docenten, taalscholen en cursussen",
     "h1": "Je leerlingen oefenen thuis. Jij verdient er elke maand aan.",
     "sub": "Qissio is een app met korte, grappige verhalen om een taal te leren: luisteren, hardop antwoorden, woorden herhalen. Raad hem aan je leerlingen aan en krijg 30% van alles wat ze betalen, elke maand, zolang ze blijven.",
@@ -604,17 +604,17 @@
       {
         "icon": "⏱️",
         "title": "Oefenen tussen de lessen",
-        "text": "Vijf minuten per dag: luisteren, hardop antwoorden en woorden herhalen op het moment dat ze bijna vergeten zijn. Wat jij in de les uitlegt, blijft hangen."
+        "text": "Je leerlingen luisteren, antwoorden hardop en herhalen woorden vlak voordat ze die vergeten. Zo lang en zo vaak als ze willen. Wat jij in de les uitlegt, blijft hangen."
       },
       {
         "icon": "🗣️",
         "title": "Uitleg in hun eigen taal",
-        "text": "Arabisch, Nederlands of Engels als uitleg, met Duits, Nederlands of Spaans als doel. Ook beginners komen meteen mee."
+        "text": "De app legt uit in het Arabisch, Nederlands of Engels. Leerlingen kunnen Duits, Nederlands of Spaans leren. Ook beginners komen meteen mee."
       },
       {
         "icon": "🎓",
-        "title": "Gericht op het dagelijks leven en het examen",
-        "text": "Verhalen over het Bürgeramt, de dokter, werk en wonen, en voor Duits oefenvragen in de vorm van het DTZ."
+        "title": "Oefenstof voor A1, A2 en B1",
+        "text": "Verhalen, zinnen en woorden op elk niveau, over de gemeente, de dokter, werk en wonen. Met een training op B1-niveau, en elke maand nieuwe, bruikbare oefenstof op alle niveaus."
       },
       {
         "icon": "🚪",
@@ -627,7 +627,7 @@
       "Meld je aan met je e-mailadres en kies je eigen link, bijvoorbeeld qissio.com/v/p-ahmad.",
       "Deel je link of QR-code in de les, in de WhatsApp-groep van je klas of op je website. Of voeg leerlingen toe met hun e-mailadres.",
       "Elke leerling die via jou begint, hoort bij jou. Neemt hij Plus, dan krijg je 30% van elke betaling, zolang hij betaalt.",
-      "In je overzicht zie je wie er begonnen is en wat je verdient. We betalen elke maand uit, per bank of PayPal."
+      "In je overzicht zie je wie er begonnen is en wat je verdient. We betalen elke maand uit, via de bank of PayPal."
     ],
     "earnTitle": "Wat je verdient",
     "earnLine": "Plus kost {price} per maand. Jij krijgt 30% van het bedrag zonder btw: ongeveer {share} per leerling, per maand. Niet één keer, maar elke maand zolang je leerling blijft.",
@@ -665,7 +665,7 @@
       },
       {
         "q": "Moet ik iets regelen voor de belasting?",
-        "a": "Wat je verdient is inkomen voor jou. Heb je een bedrijf, dan stuur je ons een factuur; anders geef je het zelf op. Vraag bij twijfel een boekhouder."
+        "a": "Wat je verdient, is inkomen voor jou. Heb je een bedrijf, dan stuur je ons een factuur; anders geef je het zelf op. Raadpleeg bij twijfel een boekhouder."
       },
       {
         "q": "Telt mijn eigen account mee?",
@@ -677,7 +677,7 @@
       "title": "Partner worden",
       "intro": "Eerst je e-mailadres: daarmee log je later in op je overzicht. Je krijgt een code van 6 cijfers, geen wachtwoord.",
       "email": "E-mailadres",
-      "sendCode": "Stuur code",
+      "sendCode": "Code versturen",
       "code": "Code uit de e-mail",
       "verify": "Bevestigen",
       "codeSent": "We stuurden een code naar {email}.",
@@ -695,12 +695,12 @@
       "title": "Je partneroverzicht",
       "hello": "Hallo {name}",
       "linkTitle": "Je link",
-      "copy": "Kopieer",
+      "copy": "Kopiëren",
       "copied": "Gekopieerd",
-      "whatsapp": "Deel via WhatsApp",
-      "shareText": "Oefen thuis met Qissio: korte verhalen, luisteren en hardop antwoorden. Gratis beginnen: {link}",
+      "whatsapp": "Delen via WhatsApp",
+      "shareText": "Oefen thuis met Qissio: korte verhalen, luisteren en hardop antwoorden. Begin gratis: {link}",
       "qr": "QR-code voor in de les",
-      "download": "Download QR-code",
+      "download": "QR-code downloaden",
       "stats": {
         "students": "Leerlingen",
         "waiting": "Uitgenodigd, nog niet begonnen",
@@ -713,10 +713,10 @@
       "addButton": "Toevoegen",
       "added": "{n} toegevoegd",
       "viaLink": "{n} via je link of QR-code",
-      "joined": "Begonnen {date}",
+      "joined": "Begonnen op {date}",
       "waitingOne": "Nog niet begonnen",
-      "active": "Laatst actief {date}",
-      "remove": "Verwijder",
+      "active": "Laatst actief op {date}",
+      "remove": "Verwijderen",
       "noStudents": "Nog geen leerlingen. Deel je link of voeg er hierboven een paar toe.",
       "monthsTitle": "Verdiensten per maand",
       "monthCols": {
@@ -728,15 +728,15 @@
       },
       "noMonths": "Nog geen betalingen. Zodra een leerling van jou Plus neemt, zie je het hier.",
       "payoutTitle": "Uitbetaling",
-      "payoutHelp": "Waar we je deel naartoe sturen. Alleen jij en Qissio zien dit.",
-      "method": "Hoe",
+      "payoutHelp": "Hier sturen we jouw deel naartoe. Alleen jij en Qissio zien dit.",
+      "method": "Manier van uitbetalen",
       "iban": "Bankrekening (IBAN)",
       "paypal": "PayPal",
-      "holder": "Naam rekeninghouder",
+      "holder": "Naam van de rekeninghouder",
       "details": "IBAN of PayPal-adres",
       "save": "Opslaan",
       "saved": "Opgeslagen",
-      "pendingApproval": "Je link werkt al. Voor de eerste uitbetaling kijken we nog even of alles klopt.",
+      "pendingApproval": "Je link werkt al. Vóór de eerste uitbetaling kijken we nog even of alles klopt.",
       "logout": "Uitloggen",
       "notPartner": "Dit account is nog geen partner.",
       "toJoin": "Word partner"
@@ -750,11 +750,11 @@
       "badLink": "Dit is geen link naar een YouTube-video.",
       "name": "Titel van de les",
       "add": "Les toevoegen",
-      "remove": "Verwijder",
+      "remove": "Verwijderen",
       "intro": "Over jou, in de taal van je leerlingen (bovenaan je pagina)",
       "save": "Opslaan",
       "saved": "Opgeslagen",
-      "failed": "Dat lukte niet. Probeer het nog een keer."
+      "failed": "Dat lukte niet. Probeer het opnieuw."
     }
   },
   "reminders": {
@@ -774,7 +774,7 @@
       "confirmBody": "Je vroeg om herinneringen tot je {exam} op {date}. Klik op de knop om ze aan te zetten. Was jij dit niet? Dan hoef je niets te doen: je krijgt dan niets meer van ons.",
       "confirmButton": "Ja, zet ze aan",
       "daySubject": "Nog {n} dagen tot je {exam}: vandaag {part}",
-      "dayBody": "Nog {n} dagen tot je {exam}. Vandaag oefen je: {part}. Een paar minuten is genoeg, als je het elke dag doet.",
+      "dayBody": "Nog {n} dagen tot je {exam}. Vandaag oefen je: {part}. Hoe lang je oefent, bepaal je zelf.",
       "lastSubject": "Morgen is je {exam}: succes!",
       "lastBody": "Morgen is het zover. Doe vandaag nog één keer {part}, en ga daarna op tijd slapen. Je hebt ervoor geoefend. Succes!",
       "button": "Oefen nu",
@@ -791,12 +791,12 @@
   },
   "teacher": {
     "title": "Lessen {lang} van {name}",
-    "lead": "Korte videolessen {lang}. Kijk een les en oefen daarna in Qissio met verhalen, zinnen en woorden.",
+    "lead": "Korte videolessen {lang}. Bekijk een les en oefen daarna in Qissio met verhalen, zinnen en woorden.",
     "lessons": "De lessen",
-    "play": "Speel af",
+    "play": "Afspelen",
     "practise": "Oefen gratis",
-    "practiseSub": "Verhalen, zinnen en woorden met geluid. Zonder account beginnen.",
+    "practiseSub": "Verhalen, zinnen en woorden met geluid. Begin zonder account.",
     "after": "Les bekeken? Oefen meteen, dan blijft het hangen.",
-    "youtube": "De video's staan op YouTube. Pas als je op afspelen drukt, laadt YouTube en gelden hun voorwaarden."
+    "youtube": "De video's staan op YouTube. YouTube laadt pas als je op afspelen drukt; dan gelden hun voorwaarden."
   }
 }

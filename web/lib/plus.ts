@@ -5,9 +5,8 @@ import type { StoryCard } from "./types";
 
 /**
  * The free tier and Plus (docs/plus.md). An edition whose language has a membership product gives without it per
- * level the first stories and phrases, and per day a few new ones; with it, everything. The database enforces what
- * may be read (and the daily new stories); this file tells the app what to show: locks, counts and the moments to
- * offer Plus.
+ * level the first stories, phrases and words; with it, everything. There is no limit per day: how long someone studies
+ * is up to them. The database enforces what may be read; this file tells the app what to show: locks and counts.
  */
 export interface Tier {
   plus: Product | null; // the membership of this edition (null: no limits here at all)
@@ -33,37 +32,24 @@ export const todayStart = () => {
 };
 
 export interface Usage {
-  newStories: number; // stories started today for the first time
-  startedEver: Set<string>; // every story ever started (replaying those is free)
   newPhrases: number; // phrases practised today for the first time
   newWords: number; // words of the word trainer practised today for the first time
   reviews: number; // word review cards answered today (not counting new phrases or words)
 }
 
 /**
- * What the learner did today, to compare with the limits. New phrases, new words and reviews count per target
+ * What the learner did today. New phrases, new words and reviews count per target
  * language (target): learning German words today does not use up the Spanish ones.
  */
-export async function usageToday(target?: string): Promise<Usage> {
+export async function usageToday(target: string): Promise<Usage> {
   const since = todayStart();
   const sb = supabase();
-  const [{ data: sessions, error: e1 }, { data: today, error: e2 }] = await Promise.all([
-    sb.from("sessions").select("story_id, started_at"),
-    (target
-      ? sb.from("reviews")
-          .select("lexeme_id, lexemes!inner ( language_code, phrases ( level ), words ( level ) )")
-          .eq("lexemes.language_code", target)
-      : sb.from("reviews").select("lexeme_id, lexemes!inner ( phrases ( level ), words ( level ) )")
-    ).gte("created_at", since),
-  ]);
-  if (e1 || e2) throw e1 ?? e2;
-
-  const first = new Map<string, string>();
-  for (const s of sessions) {
-    const at = first.get(s.story_id);
-    if (!at || s.started_at < at) first.set(s.story_id, s.started_at);
-  }
-  const newStories = [...first.values()].filter((at) => at >= since).length;
+  const { data: today, error: e } = await sb
+    .from("reviews")
+    .select("lexeme_id, lexemes!inner ( language_code, phrases ( level ), words ( level ) )")
+    .eq("lexemes.language_code", target)
+    .gte("created_at", since);
+  if (e) throw e;
 
   // A phrase or list word is new today when it has no review before today.
   const ids = (section: "phrases" | "words") =>
@@ -84,8 +70,6 @@ export async function usageToday(target?: string): Promise<Usage> {
   const freshWords = wordIds.filter((id) => !older.has(id));
   const fresh = new Set([...freshPhrases, ...freshWords]);
   return {
-    newStories,
-    startedEver: new Set(first.keys()),
     newPhrases: freshPhrases.length,
     newWords: freshWords.length,
     reviews: today.filter((r) => !fresh.has(r.lexeme_id as string)).length,
@@ -97,7 +81,3 @@ function inSection(lexeme: unknown, section: "phrases" | "words"): boolean {
   const p = l?.[section];
   return Array.isArray(p) ? p.length > 0 : !!p;
 }
-
-/** Whether today's free new story is used up (replaying a story already started stays possible). */
-export const storyLimitReached = (tier: Tier, usage: Usage) =>
-  !!tier.limits && usage.newStories >= tier.limits.stories_per_day;

@@ -97,7 +97,7 @@ betekent dat:
 
 ### D. Rond het examen
 
-- **Examendatum en dagplan**: "nog 23 dagen". Elke dag 5–10 minuten verdeeld over de delen, de zwakste delen eerst.
+- **Examendatum en dagplan**: "nog 23 dagen". De uren die de leerling zelf kiest, verdeeld over de delen, de zwakste delen eerst.
 - **B1-meter per deel**: een inschatting of je op A2 of B1 zit, op basis van oefenresultaten.
 - **Proefexamen** aan het eind, met tijdsdruk.
 
