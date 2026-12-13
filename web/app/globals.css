@@ -871,7 +871,6 @@ body:has(.wizard) .read-footer {
 
 .dash-head {
   display: flex;
-  flex-wrap: wrap; /* on a narrow phone the chips go to a second line instead of off the screen */
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
@@ -1130,7 +1129,7 @@ label.check input { margin-top: 3px; }
 .read-list { display: flex; flex-direction: column; gap: 10px; }
 .read-tag { align-self: flex-start; font-size: 0.75rem; font-weight: 700; color: var(--primary); }
 .read-tag-plus { color: var(--accent); }
-.crumbs { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--muted); }
 .crumbs a:hover { color: var(--text); }
 .crumbs-sep { margin-inline: 6px; }
 .read-cover { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
@@ -1162,8 +1161,7 @@ button.secondary:hover { border-color: var(--primary); }
 .legal ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
 .legal a, .muted.small a { text-decoration: underline; }
 
-/* The landing page at / (components/Landing.tsx): the two language choices and one big button first, then why it
-   works, the plans and the questions. */
+/* The partner pages' narrow column; the plans, the choices and the questions are the front page's too. */
 .landing { gap: 28px; padding-bottom: 64px; }
 .landing h2 { font-size: 1.25rem; font-weight: 800; }
 .landing .center { text-align: center; }
@@ -1189,10 +1187,6 @@ button.secondary:hover { border-color: var(--primary); }
 .landing-pillars li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
 .landing-section { display: flex; flex-direction: column; gap: 12px; }
 .steps { padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; }
-.principles { display: flex; flex-direction: column; gap: 10px; }
-.principles dt { font-weight: 700; }
-.principles dd { color: var(--muted); line-height: 1.5; }
-.principles .term { font-size: 0.8rem; opacity: 0.75; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 520px) { .plans { grid-template-columns: 1fr; } }
 .plan h3 { font-size: 1.1rem; }
@@ -1224,10 +1218,6 @@ button.secondary:hover { border-color: var(--primary); }
 .faq { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
 .faq summary { cursor: pointer; font-weight: 700; }
 .faq p { margin-top: 8px; color: var(--muted); line-height: 1.5; }
-.landing-editions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 16px; }
-.landing-editions a:hover strong { color: var(--primary); }
-.landing-partners { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-.landing-partners:hover { color: var(--primary); }
 
 /* The word trainer's example sentence, under the answer: the word in a sentence, and that sentence in your language. */
 .word-example { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; padding-top: 10px;
@@ -1771,7 +1761,9 @@ button.reminders-card { flex-direction: row; justify-content: space-between; ali
 a.wizard-back { text-decoration: none; }
 .fold .topic-chips + .topic-chips { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
 .dash-head .exam-menu { margin-inline-start: 0; }
-.dash-head .edition-name { margin-inline-end: auto; }
+/* On a narrow phone the name takes two lines; the level and the menu stay beside it. */
+.dash-head .edition-name { flex: 1; min-width: 0; line-height: 1.25; }
+.dash-head .level-chip { white-space: nowrap; }
 .card .progress { background: var(--border); }
 .fold:not([open]) { gap: 0; }
 .hero img { aspect-ratio: 2 / 1; }
@@ -1789,3 +1781,88 @@ a.wizard-back { text-decoration: none; }
 /* "Log in", top right where people look for it (landing page, welcome, partner page). */
 .login-button { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--primary); border-radius: 999px; color: var(--primary); font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
 .welcome-actions { display: flex; align-items: center; gap: 8px; }
+
+/* The front page, qissio.com (components/Landing.tsx): wide and quiet, the stories' own drawings carry it. The partner
+   pages keep the narrow .landing. */
+.front { max-width: 1120px; padding: 20px 24px 40px; gap: 96px; }
+.front h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.front section { scroll-margin-top: 24px; }
+.front > section:not(.front-hero) { display: flex; flex-direction: column; gap: 24px; }
+.front-top { display: flex; align-items: center; gap: 16px; margin-bottom: -56px; }
+.front-top .brand { margin-inline-end: auto; }
+.front-top .brand-icon { width: 34px; height: 34px; }
+.front-top .edition-name { font-size: 1.25rem; color: var(--text); }
+.front-nav { display: flex; gap: 28px; margin-inline-end: 12px; font-weight: 600; font-size: 0.95rem; color: var(--muted); }
+.front-nav a:hover, .front-foot a:hover { color: var(--text); }
+.front-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.front-hero-text { display: flex; flex-direction: column; gap: 20px; }
+.front-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.front-sub { font-size: 1.12rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.front-choose { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.front .center { text-align: center; }
+.front-sample { position: relative; animation: front-in 0.35s ease-out; }
+.front-sample img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.front-sample figcaption {
+  position: relative; margin: -72px 20px 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+}
+.front-say { font-size: 1.2rem; font-weight: 800; text-align: start; }
+.front-words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.front-words > span { padding: 5px 12px; border-radius: 999px; background: var(--bg); }
+.front-words b { color: var(--primary); }
+@keyframes front-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .front-sample { animation: none; } }
+.front-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.front-steps li { display: flex; flex-direction: column; gap: 14px; font-size: 1.08rem; line-height: 1.5; font-weight: 600; }
+.front-number { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-weight: 800; font-size: 1.15rem; color: var(--primary); background: color-mix(in srgb, var(--primary) 16%, transparent); }
+.front-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.front-head a, .front-more { color: var(--primary); font-weight: 700; }
+.front-stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+.front-stories a { position: relative; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; }
+.front-stories img { width: 100%; height: auto; border-radius: 20px; margin-bottom: 8px; transition: transform 0.2s ease-out; }
+.front-stories a:hover img { transform: translateY(-4px); }
+.front-stories strong { font-size: 1.08rem; text-align: start; }
+[dir="rtl"] .front-stories strong { text-align: right; }
+.front-level { position: absolute; top: 12px; inset-inline-start: 12px; padding: 3px 12px; border-radius: 999px; background: var(--bg); font-weight: 800; font-size: 0.8rem; }
+.front-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+.front-why > div { border-top: 2px solid var(--border); padding-top: 14px; }
+.front-why dt { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
+.front-why dd { color: var(--muted); line-height: 1.55; }
+.front .plan { padding: 28px; gap: 10px; }
+.front-teachers { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px; border-radius: 28px; background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+.front-teachers strong { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 24ch; }
+.front > .front-faq { gap: 12px; max-width: 760px; width: 100%; margin-inline: auto; }
+.front-faq h2 { margin-bottom: 12px; }
+.front-faq .faq { padding: 18px 20px; }
+.front > .front-last { align-items: center; text-align: center; }
+.front-last h2 { max-width: 20ch; }
+.front-last .cta { max-width: 340px; }
+.front-foot { display: flex; flex-wrap: wrap; gap: 32px 96px; padding-top: 32px; border-top: 1px solid var(--border); }
+.front-foot > div { display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.95rem; }
+.front-foot h3 { font-size: 0.95rem; color: var(--text); }
+.front-foot a { text-align: start; }
+@media (max-width: 860px) {
+  .front { gap: 64px; padding: 16px 16px 32px; }
+  .front-top { margin-bottom: -36px; }
+  .front-nav { display: none; }
+  .front-hero, .front-steps, .front-why { grid-template-columns: 1fr; }
+  .front-hero { gap: 32px; }
+  .front-steps { gap: 20px; }
+  .front-steps li { flex-direction: row; align-items: center; }
+  .front-number { flex-shrink: 0; }
+  .front-why { gap: 18px; }
+  .front-sample figcaption { margin: -48px 12px 0; }
+  .front-stories { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; gap: 16px; }
+  .front-stories a { flex: 0 0 72%; scroll-snap-align: start; }
+  .front-teachers { padding: 28px 22px; }
+}
+
+/* The logo in an app page's bar: only the icon, the way to the front page. */
+.brand-small { flex-shrink: 0; }
+.topbar .brand-small { margin-inline-start: auto; }
+.topbar .exam-menu { margin-inline-start: 0; }
+.brand-small .brand-icon { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); }
+.dash-head .brand-small .brand-icon { display: block; }
+.crumbs .brand-small { display: inline-flex; vertical-align: middle; }
+.crumbs .brand-small .brand-icon { width: 28px; height: 28px; }
+.login-who { font-weight: 700; overflow-wrap: anywhere; }

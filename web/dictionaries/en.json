@@ -242,6 +242,7 @@
     "onTheWay": "One more step to your {product}: your e-mail, then you pay."
   },
   "account": {
+    "switch": "Log in with another account",
     "login": "Log in",
     "loginIntro": "You get a code by e-mail, no password.",
     "failed": "That did not work. Check your e-mail address and try again.",
@@ -351,6 +352,7 @@
     "phrasesShort": "With voice and meaning, 10 at a time."
   },
   "landing": {
+    "storiesTitle": "Stories you won't forget",
     "metaTitle": "Qissio – learn a language with short, funny stories",
     "metaDescription": "Learn German, Spanish or Dutch with short, funny stories with audio and pictures. You listen, answer out loud and remember the words. At your own pace, free to start.",
     "h1": "Learn a language with short, funny stories",

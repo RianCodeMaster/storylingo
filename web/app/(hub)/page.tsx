@@ -4,7 +4,8 @@ import { Landing, type LandingEdition, type LandingTexts } from "@/components/La
 import ar from "@/dictionaries/ar.json";
 import en from "@/dictionaries/en.json";
 import nl from "@/dictionaries/nl.json";
-import { publicEditions } from "@/lib/catalog";
+import { publicEditions, publicStories, publicStory } from "@/lib/catalog";
+import { legalTitle } from "@/components/Legal";
 import { direction, LANGUAGES, script } from "@/lib/locales";
 import { formatPrice, perksOf, plusOf } from "@/lib/products";
 import { siteUrl } from "@/lib/site";
@@ -43,11 +44,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Per edition what the landing page shows: its plans in its own base language, priced in that language's format. */
-function landingEditions(): LandingEdition[] {
-  return publicEditions()
+async function landingEditions(): Promise<LandingEdition[]> {
+  const editions = publicEditions()
     .filter((e) => DICTS[e.base])
-    .sort((a, b) => a.base.localeCompare(b.base) || a.target.localeCompare(b.target))
-    .map((e) => {
+    .sort((a, b) => a.base.localeCompare(b.base) || a.target.localeCompare(b.target));
+  return Promise.all(
+    editions.map(async (e) => {
       const plus = plusOf(e);
       const month = plus?.prices.find((p) => p.interval === "month");
       const year = plus?.prices.find((p) => p.interval === "year");
@@ -73,8 +75,37 @@ function landingEditions(): LandingEdition[] {
         free: plus?.free
           ? { stories: plus.free.stories_per_level, phrases: plus.free.phrases_per_level, words: plus.free.words_per_level }
           : null,
+        ...(await showcase(e.slug)),
       };
-    });
+    }),
+  );
+}
+
+const firstSentence = (text: string | null | undefined) => text?.split(/(?<=[.!?؟])\s/)[0] ?? "";
+
+/**
+ * What the front page shows of an edition: its first free story as a small piece of the app (picture, first sentence,
+ * three words) and six free stories. Without stories, or with the database away, the page simply leaves them out.
+ */
+async function showcase(slug: string): Promise<Pick<LandingEdition, "sample" | "stories">> {
+  try {
+    const free = (await publicStories(slug)).filter((s) => s.free && s.cover);
+    const story = free[0] && (await publicStory(slug, free[0].slug));
+    const scene = story?.scenes[0];
+    return {
+      sample: story && scene
+        ? {
+            title: story.title, level: story.level, cover: story.cover!,
+            text: firstSentence(scene.text), translation: firstSentence(scene.translation),
+            words: story.words.filter((w) => w.gloss).slice(0, 3) as { text: string; gloss: string }[],
+          }
+        : null,
+      stories: free.slice(0, 6).map(({ slug, title, level, summary, cover }) => ({ slug, title, level, summary, cover: cover! })),
+    };
+  } catch (e) {
+    console.error("landing showcase", slug, e);
+    return { sample: null, stories: [] };
+  }
 }
 
 function landingTexts(base: string): LandingTexts {
@@ -86,7 +117,10 @@ function landingTexts(base: string): LandingTexts {
     target: d.seo.lang,
     t: d.landing,
     login: d.account.login,
-    pillars: d.welcome.pillars,
+    account: d.account.title,
+    allStories: d.seo.allStories,
+    partners: { badge: d.partners.badge, title: d.partners.h1 },
+    legal: { terms: legalTitle(base, "terms"), privacy: legalTitle(base, "privacy") },
     why: d.welcome.why,
     method: d.welcome.method,
     principles: PRINCIPLES.map((k) => d.welcome.principles[k]),
@@ -95,7 +129,7 @@ function landingTexts(base: string): LandingTexts {
 
 export default async function LandingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[]>> }) {
   const base = await visitorBase();
-  const editions = landingEditions();
+  const editions = await landingEditions();
   const texts = Object.fromEntries([...new Set(editions.map((e) => e.base))].map((b) => [b, landingTexts(b)]));
   const query = new URLSearchParams(
     Object.entries(await searchParams).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x) => [k, x]) : [[k, v]])),

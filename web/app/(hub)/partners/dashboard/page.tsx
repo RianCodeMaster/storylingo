@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Brand } from "@/components/Brand";
 import { LangLinks, PageLanguage } from "@/components/PartnerCalc";
 import { PartnerDashboard } from "@/components/PartnerDashboard";
 import { partnerPage } from "../texts";
@@ -20,11 +21,7 @@ export default async function DashboardPage({ searchParams }: Props) {
     <main className="landing partners" lang={page.base} dir={page.dir}>
       <PageLanguage lang={page.base} dir={page.dir} script={page.script} />
       <header className="partner-top">
-        <a href={`/partners?lang=${page.base}`} className="edition-name brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="" className="brand-icon" />
-          Qissio
-        </a>
+        <Brand />
         <LangLinks langs={page.langs} current={page.base} path="/partners/dashboard" />
       </header>
       <h1>{page.t.dash.title}</h1>

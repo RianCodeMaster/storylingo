@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DTZ_SEO } from "@/lib/dtz-seo";
 import { loginHref } from "@/lib/account";
 import { examsOf } from "@/lib/exam";
+import { Brand } from "@/components/Brand";
 import { legalTitle } from "@/components/Legal";
 import type { PublicCard } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
@@ -53,6 +54,7 @@ export function StoryList({ edition, dict, stories }: { edition: Edition; dict: 
 export function Crumbs({ trail }: { trail: { name: string; href: string }[] }) {
   return (
     <nav className="crumbs" aria-label="breadcrumb">
+      <Brand small />
       {trail.map((c, i) => (
         <span key={c.href}>
           {i > 0 && <span className="crumbs-sep">›</span>}

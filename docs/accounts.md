@@ -20,8 +20,10 @@ Niemand hoeft een adres te onthouden: **qissio.com/login** is voor leerlingen, p
 
 - **Ingangen**: knop "Inloggen" rechtsboven op qissio.com, op het eerste scherm van elke taal en op `/partners`; in
   het menu ☰ van de app; onderaan elke openbare pagina.
-- **Daarna vanzelf goed**: een leerling gaat naar de taal die hij het laatst leerde, een partner naar zijn overzicht.
-  Wie meer is (een docent die zelf ook leert), kiest "Waar wil je heen?". Wie nog ingelogd is, hoeft niets te doen.
+- **Daarna vanzelf goed**: na de code gaat een leerling naar de taal die hij het laatst leerde, een partner naar zijn
+  overzicht. Wie meer is (een docent die zelf ook leert), kiest "Waar wil je heen?".
+- **Nog ingelogd?** Dan staat er wie er is ingelogd, met "Inloggen met een ander account". Nooit ongezien doorsturen:
+  privévensters delen hun login zolang er nog één open is, dus het kan iemand anders zijn.
 - **Een adres zonder account** krijgt dat eerst te horen, zodat een tikfout niet lijkt op verdwenen voortgang.
 - **Uitloggen** staat in hetzelfde menu en komt uit op de inlogpagina. Het geldt alleen voor dat toestel.
 

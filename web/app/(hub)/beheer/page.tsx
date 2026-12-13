@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Brand } from "@/components/Brand";
 import OwnerPage from "@/components/OwnerPage";
 import { PageLanguage } from "@/components/PartnerCalc";
 import nl from "@/dictionaries/nl.json";
@@ -13,6 +14,7 @@ export default function BeheerPage() {
   return (
     <main className="landing partners" lang="nl" dir="ltr">
       <PageLanguage lang="nl" dir="ltr" script="latin" />
+      <Brand />
       <OwnerPage login={nl.account} />
     </main>
   );

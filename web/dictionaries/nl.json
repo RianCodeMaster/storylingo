@@ -242,6 +242,7 @@
     "onTheWay": "Nog één stap naar je {product}: je e-mailadres, dan betaal je."
   },
   "account": {
+    "switch": "Inloggen met een ander account",
     "login": "Inloggen",
     "loginIntro": "Je krijgt een code per mail, geen wachtwoord.",
     "failed": "Dat lukte niet. Kijk je e-mailadres na en probeer het opnieuw.",
@@ -351,6 +352,7 @@
     "phrasesShort": "Met stem en betekenis, 10 per keer."
   },
   "landing": {
+    "storiesTitle": "Verhalen die je niet vergeet",
     "metaTitle": "Qissio – leer een taal met korte, grappige verhalen",
     "metaDescription": "Leer Duits of Spaans met korte, grappige verhalen met geluid en plaatjes. Je luistert, antwoordt hardop en onthoudt de woorden. In je eigen tempo, gratis beginnen.",
     "h1": "Leer een taal met korte, grappige verhalen",

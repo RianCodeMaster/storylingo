@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Brand } from "@/components/Brand";
 import { PractiseButton } from "@/components/DtzPages";
 import { langName } from "@/components/Library";
 import { RecordArrival } from "@/components/RecordArrival";
@@ -46,7 +47,7 @@ export default async function TeacherPage({ params }: PageProps<"/[edition]/teac
   return (
     <main className="read teacher">
       <RecordArrival edition={edition.slug} base={edition.base} />
-      <p className="edition-name">{edition.name}</p>
+      <Brand />
       <h1>{fill(t.title, { name: teacher.name, lang })}</h1>
       <p className="read-summary teacher-intro" dir="auto">{teacher.intro ?? fill(t.lead, { lang })}</p>
       <PractiseButton href={`/${edition.slug}`} label={t.practise} sub={t.practiseSub} />

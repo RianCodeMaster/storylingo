@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import AppMenu from "./AppMenu";
+import { Brand } from "./Brand";
 
 /**
  * The bar above every page below the start screen: one way back and the page's name. Back is the start screen,
@@ -18,6 +19,7 @@ export default function TopBar({ title, back, exam }: { title: string; back?: st
         <span className="arrow">←</span>
       </Link>
       <h1>{title}</h1>
+      <Brand small />
       <AppMenu examId={exam} />
     </header>
   );

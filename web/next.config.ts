@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Phones on the home network open the dev server by IP address.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
+  // Story pictures are 1.5 MB drawings in Supabase Storage; the front page shows them small (next/image).
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/assets/**" }],
+    localPatterns: [{ pathname: "/**" }],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
   rewrites() {
     return [{ source: "/sb/:path*", destination: `${SUPABASE_LOCAL}/:path*` }];
   },

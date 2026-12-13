@@ -82,3 +82,11 @@ Dezelfde regels, nu voor de rest van de app:
 | Scène: drie knoppen naast elkaar | Eén hoofdknop, "Betekenis" rustig ernaast |
 | Einde van een verhaal sprong na 5 seconden weg, ook tijdens het lezen | Blijft staan zodra je het scherm aanraakt |
 | Herhalen: zin met "drei**hund**ertmal" bij "der Hund"; betekenis onder het plaatje | Alleen hele woorden (`wordAt`); betekenis eerst |
+
+## Voorpagina en logo (13 december 2026)
+
+- **qissio.com** (`web/components/Landing.tsx`, klasse `.front`): de tekeningen uit de verhalen dragen de pagina. Naast
+  de keuze en de ene grote knop staat een echt stukje verhaal in de gekozen taal; alles komt uit de edities en de
+  database, dus een nieuwe taal krijgt vanzelf haar eigen plaatjes. Ze gaan verkleind de deur uit (next/image).
+- **Het logo** (`web/components/Brand.tsx`) staat op vrijwel elke pagina en leidt altijd naar de voorpagina. In de app is
+  het alleen het icoon naast ☰. Tijdens een verhaal staat het er niet: daar is ✕ de enige uitgang.

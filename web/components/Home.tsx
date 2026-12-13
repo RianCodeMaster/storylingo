@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AppMenu from "@/components/AppMenu";
+import { Brand } from "@/components/Brand";
 import ExamRow from "@/components/ExamRow";
 import { ProductTile } from "@/components/ProductTile";
 import { Upsell } from "@/components/Upsell";
@@ -280,11 +281,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
         {/* Only the name and icon of the channel (a video's viewer sees they are in the right place) and the
             language of the app: one question per screen, nothing else. */}
         <div className="welcome-top">
-          <Link href="/" className="edition-name brand">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-            <img src="/icon.svg" alt="" className="brand-icon" />
-            Qissio
-          </Link>
+          <Brand />
           <div className="welcome-actions">
             <LanguageSwitch keepQuery />
             {anonymous && <a className="login-button" href={loginHref(lang)}>{dict.account.login}</a>}
@@ -401,6 +398,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   return (
     <main className="dash">
       <header className="dash-head">
+        <Brand small />
         <span className="edition-name">{edition.name}</span>
         <LevelChip levels={levels} mine={mine} name={levelName} onChoose={(l) => void choose(l)} />
         <AppMenu start />

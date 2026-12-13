@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Brand } from "@/components/Brand";
+import { LoginButton } from "@/components/LoginButton";
 import { LangLinks, PageLanguage, PartnerCalc } from "@/components/PartnerCalc";
 import { loginHref } from "@/lib/account";
 import { siteUrl } from "@/lib/site";
@@ -44,12 +45,8 @@ export default async function PartnersPage({ searchParams }: Props) {
       <PageLanguage lang={base} dir={page.dir} script={page.script} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="partner-top">
-        <Link href="/" className="edition-name brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="" className="brand-icon" />
-          Qissio
-        </Link>
-        <a className="login-button" href={loginHref(base)}>{page.login.login}</a>
+        <Brand />
+        <LoginButton base={base} login={page.login.login} account={page.login.title} />
         <LangLinks langs={page.langs} current={base} path="/partners" />
       </header>
 

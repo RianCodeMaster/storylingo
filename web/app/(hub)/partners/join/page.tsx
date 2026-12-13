@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Brand } from "@/components/Brand";
 import { LangLinks, PageLanguage } from "@/components/PartnerCalc";
 import { PartnerJoin } from "@/components/PartnerJoin";
 import { partnerEditions, partnerPage } from "../texts";
@@ -20,11 +21,7 @@ export default async function JoinPage({ searchParams }: Props) {
     <main className="landing partners" lang={page.base} dir={page.dir}>
       <PageLanguage lang={page.base} dir={page.dir} script={page.script} />
       <header className="partner-top">
-        <a href={`/partners?lang=${page.base}`} className="edition-name brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.svg" alt="" className="brand-icon" />
-          Qissio
-        </a>
+        <Brand />
         <LangLinks langs={page.langs} current={page.base} path="/partners/join" />
       </header>
       <h1>{page.t.join.title}</h1>
