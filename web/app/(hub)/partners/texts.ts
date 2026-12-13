@@ -21,6 +21,7 @@ export interface PartnerPage {
   dir: "ltr" | "rtl";
   script: string;
   t: PartnerTexts;
+  login: (typeof en)["account"]; // the login form's texts, the same as in the app
   langs: { code: string; name: string }[];
 }
 
@@ -34,6 +35,7 @@ export async function partnerPage(searchParams: Promise<Record<string, string | 
     dir: direction(base) === "rtl" ? "rtl" : "ltr",
     script: script(base),
     t: DICTS[base].partners,
+    login: DICTS[base].account,
     langs: PARTNER_LANGS.map((code) => ({ code, name: LANGUAGES[code].name })),
   };
 }

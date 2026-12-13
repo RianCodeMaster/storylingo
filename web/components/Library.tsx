@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DTZ_SEO } from "@/lib/dtz-seo";
+import { loginHref } from "@/lib/account";
 import { examsOf } from "@/lib/exam";
 import { legalTitle } from "@/components/Legal";
 import type { PublicCard } from "@/lib/catalog";
@@ -82,6 +83,8 @@ export function LevelLinks({ edition, dict }: { edition: Edition; dict: Dictiona
         <Link href={`/${edition.slug}/terms`}>{legalTitle(edition.base, "terms")}</Link>
         {" · "}
         <Link href={`/${edition.slug}/privacy`}>{legalTitle(edition.base, "privacy")}</Link>
+        {" · "}
+        <a href={loginHref(edition.base)}>{dict.account.login}</a>
       </span>
     </nav>
   );

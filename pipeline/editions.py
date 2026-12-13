@@ -22,7 +22,8 @@ WEB_FILE = ROOT / "web" / "lib" / "editions.json"
 
 Status = Literal["draft", "beta", "live"]
 # Paths the app uses itself; an edition cannot be called like this.
-RESERVED = {"story", "review", "sb", "api", "_next"}
+RESERVED = {"story", "review", "sb", "api", "_next", "v", "partners", "beheer", "editions",
+            "login", "inloggen", "signin", "sign-in", "log-in", "account"}
 # Pages inside an edition; a track cannot be called like this.
 EDITION_PAGES = {"story", "stories", "review", "phrases", "p", "account", "videos", "teacher"}
 SLUG = r"[a-z][a-z0-9-]*"

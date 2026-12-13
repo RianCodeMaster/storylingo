@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { loginHref } from "@/lib/account";
 
 /**
  * qissio.com itself (app/(hub)/page.tsx): first the two choices that decide everything (the language you speak, the
@@ -50,6 +51,7 @@ export interface LandingTexts {
     editionsTitle: string;
     teachersLink: string;
   };
+  login: string;
   pillars: { words: string; speak: string; review: string };
   why: string;
   method: string;
@@ -99,11 +101,14 @@ export function Landing(props: {
 
   return (
     <main className="landing">
-      <p className="edition-name brand">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icon.svg" alt="" className="brand-icon" />
-        Qissio
-      </p>
+      <header className="welcome-top">
+        <p className="edition-name brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icon.svg" alt="" className="brand-icon" />
+          Qissio
+        </p>
+        <a className="login-button" href={loginHref(base)}>{L.login}</a>
+      </header>
 
       <section id="choose" className="landing-hero card">
         <h1>{L.t.h1}</h1>

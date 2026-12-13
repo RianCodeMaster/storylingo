@@ -13,7 +13,7 @@ export default function BeheerPage() {
   return (
     <main className="landing partners" lang="nl" dir="ltr">
       <PageLanguage lang="nl" dir="ltr" script="latin" />
-      <OwnerPage login={nl.partners} />
+      <OwnerPage login={nl.account} />
     </main>
   );
 }

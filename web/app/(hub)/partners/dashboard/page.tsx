@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LangLinks, PageLanguage } from "@/components/PartnerCalc";
 import { PartnerDashboard } from "@/components/PartnerDashboard";
-import { partnerEditions, partnerPage } from "../texts";
+import { partnerPage } from "../texts";
 
 /** A partner's own overview: link, QR code, students, earnings, payout (components/PartnerDashboard.tsx). */
 
@@ -28,7 +28,7 @@ export default async function DashboardPage({ searchParams }: Props) {
         <LangLinks langs={page.langs} current={page.base} path="/partners/dashboard" />
       </header>
       <h1>{page.t.dash.title}</h1>
-      <PartnerDashboard t={page.t} base={page.base} editions={partnerEditions(page.base)} />
+      <PartnerDashboard t={page.t} login={page.login} base={page.base} />
     </main>
   );
 }

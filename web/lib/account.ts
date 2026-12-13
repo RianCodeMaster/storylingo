@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { forgetLearner, supabase } from "./supabase";
 
 /**
  * Accounts (docs/accounts.md). Everyone starts without one: an anonymous account per browser, made on the first visit,
@@ -14,14 +14,19 @@ export interface Account {
   id: string;
   email: string | null;
   anonymous: boolean;
+  owner: boolean; // shows the way to /beheer; whether they may open it is decided by the server (lib/owner.ts)
 }
 
 export type CodeFor = "save" | "login";
 
+/** The one login page, for learners, partners and the owner alike (components/LoginPage.tsx). */
+export const loginHref = (base: string) => `/login?lang=${base}`;
+
 export async function currentAccount(): Promise<Account | null> {
   const { data } = await supabase().auth.getUser();
   if (!data.user) return null;
-  return { id: data.user.id, email: data.user.email ?? null, anonymous: !!data.user.is_anonymous };
+  return { id: data.user.id, email: data.user.email ?? null, anonymous: !!data.user.is_anonymous,
+           owner: data.user.app_metadata?.owner === true };
 }
 
 /** Send a code to `email`: to save this account under it, or, if it already has an account, to log in to that. */
@@ -72,4 +77,5 @@ export async function marketingConsent(id: string): Promise<boolean> {
 export async function logOut(): Promise<void> {
   // Only this browser ("local"): Supabase would otherwise sign the learner out on their other devices too.
   await supabase().auth.signOut({ scope: "local" });
+  forgetLearner();
 }

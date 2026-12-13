@@ -2,32 +2,27 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { type CodeFor, currentAccount, sendCode, verifyCode } from "@/lib/account";
+import { LoginForm, type LoginTexts } from "@/components/LoginForm";
+import { currentAccount } from "@/lib/account";
 import { becomePartner, codeFree, myPartner, toCode } from "@/lib/partners";
-import { ensureLearner } from "@/lib/supabase";
 import type { PartnerTexts } from "@/app/(hub)/partners/texts";
 
 /**
  * Becoming a partner (app/(hub)/partners/join), in as few steps as possible:
- * 1. e-mail address and the 6-digit code (the same login as learners, lib/account.ts; no password);
+ * 1. e-mail address and the 6-digit code (the same login as learners, components/LoginForm.tsx);
  * 2. name, link and edition, then the link exists at once.
- * Someone who already is a partner goes straight to their overview. With mode "login" (the overview without an
- * account) only step 1 is shown.
+ * Someone who already is a partner goes straight to their overview.
  */
 export function PartnerJoin(props: {
   t: PartnerTexts;
+  login: LoginTexts;
   base: string;
   editions: { slug: string; label: string }[];
-  mode: "join" | "login";
-  onLoggedIn?: () => void;
 }) {
   const t = props.t.join;
   const router = useRouter();
   const q = `?lang=${props.base}`;
-  const [step, setStep] = useState<"loading" | "email" | "code" | "details">("loading");
-  const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [codeFor, setCodeFor] = useState<CodeFor>("save");
+  const [step, setStep] = useState<"loading" | "login" | "details">("loading");
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
@@ -42,13 +37,12 @@ export function PartnerJoin(props: {
     void (async () => {
       const account = await currentAccount().catch(() => null);
       if (account && !account.anonymous && account.email) return afterLogin();
-      setStep("email");
+      setStep("login");
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function afterLogin() {
-    if (props.mode === "login") return props.onLoggedIn?.();
     if (await myPartner()) return router.replace(`/partners/dashboard${q}`);
     setStep("details");
   }
@@ -80,54 +74,16 @@ export function PartnerJoin(props: {
     }
   };
 
-  const submitEmail = run(async () => {
-    await ensureLearner(props.base); // an (anonymous) account to put the address on
-    setCodeFor(await sendCode(email));
-    setStep("code");
-  });
-  const submitCode = run(async () => {
-    await verifyCode(email, code, codeFor, false);
-    await afterLogin();
-  });
   const submitDetails = run(async () => {
     await becomePartner(name.trim(), link, edition);
     router.replace(`/partners/dashboard${q}`);
   });
 
   if (step === "loading") return <p className="muted center">…</p>;
+  if (step === "login") return <LoginForm t={props.login} base={props.base} onDone={afterLogin} />;
 
   return (
     <div className="card partner-form">
-      {step !== "details" && (
-        <>
-          <p className="muted">{t.intro}</p>
-          <form onSubmit={submitEmail} className="partner-fields">
-            <label>
-              <span className="small muted">{t.email}</span>
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email"
-                     disabled={step === "code"} dir="ltr" />
-            </label>
-            {step === "email" && (
-              <button className="cta" disabled={busy || !email}>
-                {t.sendCode}
-              </button>
-            )}
-          </form>
-        </>
-      )}
-      {step === "code" && (
-        <form onSubmit={submitCode} className="partner-fields">
-          <p className="small">{t.codeSent.replace("{email}", email)}</p>
-          <label>
-            <span className="small muted">{t.code}</span>
-            <input inputMode="numeric" autoComplete="one-time-code" required value={code} maxLength={6} dir="ltr"
-                   onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
-          </label>
-          <button className="cta" disabled={busy || code.length !== 6}>
-            {t.verify}
-          </button>
-        </form>
-      )}
       {step === "details" && (
         <form onSubmit={submitDetails} className="partner-fields">
           <h2>{t.detailsTitle}</h2>

@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { PartnerTexts } from "@/app/(hub)/partners/texts";
 import { logOut } from "@/lib/account";
 import { EDITIONS } from "@/lib/editions";
 import type { GiftLength, OwnerAction, OwnerOverview } from "@/lib/owner";
 import { PRODUCTS } from "@/lib/products";
 import { supabase } from "@/lib/supabase";
 import Fold from "./Fold";
-import { PartnerJoin } from "./PartnerJoin";
+import { LoginForm, type LoginTexts } from "./LoginForm";
 
 type Tab = "learners" | "partners" | "purchases" | "visitors";
 type State = { kind: "loading" | "login" | "denied" | "failed" } | { kind: "ready"; data: OwnerOverview };
@@ -58,7 +57,7 @@ async function ask(days: number): Promise<State> {
  * The owner's page: four lists, one at a time, and two buttons (give Plus, a teacher's video page public). The server
  * decides who may do anything (app/api/beheer); this page only shows what it gets, or the login.
  */
-export default function OwnerPage({ login }: { login: PartnerTexts }) {
+export default function OwnerPage({ login }: { login: LoginTexts }) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [tab, setTab] = useState<Tab>("learners");
   const [days, setDays] = useState(30);
@@ -80,7 +79,7 @@ export default function OwnerPage({ login }: { login: PartnerTexts }) {
     return (
       <>
         <h1>Beheer</h1>
-        <PartnerJoin t={login} base="nl" editions={[]} mode="login" onLoggedIn={() => void load(days)} />
+        <LoginForm t={login} base="nl" onDone={() => load(days)} />
       </>
     );
   if (state.kind !== "ready")

@@ -85,6 +85,7 @@ function landingTexts(base: string): LandingTexts {
     script: script(base),
     target: d.seo.lang,
     t: d.landing,
+    login: d.account.login,
     pillars: d.welcome.pillars,
     why: d.welcome.why,
     method: d.welcome.method,

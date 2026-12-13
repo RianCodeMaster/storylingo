@@ -8,7 +8,7 @@ import ExamRow from "@/components/ExamRow";
 import { ProductTile } from "@/components/ProductTile";
 import { Upsell } from "@/components/Upsell";
 import { Waitlist } from "@/components/Waitlist";
-import { currentAccount } from "@/lib/account";
+import { currentAccount, loginHref } from "@/lib/account";
 import { arrival, recordVisit } from "@/lib/attribution";
 import { useDevActions } from "@/lib/devtools";
 import { trackOf } from "@/lib/editions";
@@ -285,7 +285,10 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
             <img src="/icon.svg" alt="" className="brand-icon" />
             Qissio
           </p>
-          <LanguageSwitch keepQuery />
+          <div className="welcome-actions">
+            <LanguageSwitch keepQuery />
+            {anonymous && <a className="login-button" href={loginHref(lang)}>{dict.account.login}</a>}
+          </div>
         </div>
         {steps.length > 1 && (
           <div className="wizard-progress" aria-label={fill(dict.wizard.progress, { n: at + 1, total: steps.length })}>

@@ -2,7 +2,7 @@
 
 import QRCode from "qrcode";
 import { useCallback, useEffect, useState } from "react";
-import { currentAccount, logOut } from "@/lib/account";
+import { currentAccount, loginHref, logOut } from "@/lib/account";
 import {
   addStudents,
   emailsIn,
@@ -17,7 +17,7 @@ import {
   updatePartner,
 } from "@/lib/partners";
 import type { PartnerTexts } from "@/app/(hub)/partners/texts";
-import { PartnerJoin } from "./PartnerJoin";
+import { LoginForm, type LoginTexts } from "./LoginForm";
 import { PartnerVideos } from "./PartnerVideos";
 
 /**
@@ -25,7 +25,7 @@ import { PartnerVideos } from "./PartnerVideos";
  * (added by e-mail, or a count of those who came through the link), what they earned per month and where to pay it.
  * Not signed in: the e-mail login first. Signed in but not a partner: a link to sign up.
  */
-export function PartnerDashboard(props: { t: PartnerTexts; base: string; editions: { slug: string; label: string }[] }) {
+export function PartnerDashboard(props: { t: PartnerTexts; login: LoginTexts; base: string }) {
   const t = props.t.dash;
   const q = `?lang=${props.base}`;
   const [state, setState] = useState<"loading" | "login" | "none" | "ready">("loading");
@@ -57,7 +57,7 @@ export function PartnerDashboard(props: { t: PartnerTexts; base: string; edition
 
   if (state === "loading") return <p className="muted center">…</p>;
   if (state === "login")
-    return <PartnerJoin t={props.t} base={props.base} editions={props.editions} mode="login" onLoggedIn={() => void load()} />;
+    return <LoginForm t={props.login} base={props.base} onDone={load} />;
   if (state === "none")
     return (
       <div className="card partner-form">
@@ -253,7 +253,7 @@ function Overview(props: {
 
       <p className="center small">
         <a href={`/partners/terms?lang=${base}`}>{all.termsLink}</a> ·{" "}
-        <button type="button" className="link small" onClick={() => void logOut().then(() => window.location.reload())}>
+        <button type="button" className="link small" onClick={() => void logOut().then(() => window.location.assign(loginHref(base)))}>
           {t.logout}
         </button>
       </p>

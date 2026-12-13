@@ -242,6 +242,14 @@
     "onTheWay": "Nog één stap naar je {product}: je e-mailadres, dan betaal je."
   },
   "account": {
+    "login": "Inloggen",
+    "loginIntro": "Je krijgt een code per mail, geen wachtwoord.",
+    "failed": "Dat lukte niet. Kijk je e-mailadres na en probeer het opnieuw.",
+    "newAddress": "Er is nog geen account met {email}. Met de code die we net stuurden, maak je er een. Had je al een account? Kies dan een ander adres.",
+    "spam": "Geen mail? Kijk bij ongewenste post.",
+    "where": "Waar wil je heen?",
+    "learn": "Leren",
+    "without": "Verder zonder account",
     "title": "Je account",
     "saveTitle": "Bewaar je voortgang",
     "saveWhy": "Je voortgang staat nu alleen op dit toestel. Met je e-mailadres bewaar je hem en kun je op elk toestel verder. Geen wachtwoord: je krijgt een code per mail.",
@@ -622,12 +630,6 @@
     "termsLink": "Partnervoorwaarden",
     "join": {
       "title": "Partner worden",
-      "intro": "Eerst je e-mailadres: daarmee log je later in op je overzicht. Je krijgt een code van 6 cijfers, geen wachtwoord.",
-      "email": "E-mailadres",
-      "sendCode": "Code versturen",
-      "code": "Code uit de e-mail",
-      "verify": "Bevestigen",
-      "codeSent": "We stuurden een code naar {email}.",
       "detailsTitle": "Jouw link",
       "name": "Jouw naam of die van je school",
       "slug": "Je link",

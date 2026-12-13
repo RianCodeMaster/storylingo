@@ -28,7 +28,7 @@ export default async function JoinPage({ searchParams }: Props) {
         <LangLinks langs={page.langs} current={page.base} path="/partners/join" />
       </header>
       <h1>{page.t.join.title}</h1>
-      <PartnerJoin t={page.t} base={page.base} editions={partnerEditions(page.base)} mode="join" />
+      <PartnerJoin t={page.t} login={page.login} base={page.base} editions={partnerEditions(page.base)} />
     </main>
   );
 }

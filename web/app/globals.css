@@ -1785,3 +1785,7 @@ a.wizard-back { text-decoration: none; }
 .owner-row .fold { padding: 12px 14px; background: var(--bg); }
 .owner-mark { color: var(--primary); font-weight: 700; }
 .owner-table { overflow-x: auto; }
+
+/* "Log in", top right where people look for it (landing page, welcome, partner page). */
+.login-button { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--primary); border-radius: 999px; color: var(--primary); font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+.welcome-actions { display: flex; align-items: center; gap: 8px; }

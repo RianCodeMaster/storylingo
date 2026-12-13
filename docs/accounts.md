@@ -13,6 +13,18 @@ Om een e-mailadres vragen we pas als het hem iets oplevert:
 - **via het 👤-icoon** rechtsboven op het startscherm, op elk moment;
 - **bij het kopen** (stap 3, Stripe): een aankoop moet aan een e-mailadres hangen.
 
+## Eén inlogpagina voor iedereen
+
+Niemand hoeft een adres te onthouden: **qissio.com/login** is voor leerlingen, partners en de eigenaar
+(`web/components/LoginPage.tsx`). `/inloggen`, `/account` en `/signin` komen er ook uit.
+
+- **Ingangen**: knop "Inloggen" rechtsboven op qissio.com, op het eerste scherm van elke taal en op `/partners`; in
+  het menu ☰ van de app; onderaan elke openbare pagina.
+- **Daarna vanzelf goed**: een leerling gaat naar de taal die hij het laatst leerde, een partner naar zijn overzicht.
+  Wie meer is (een docent die zelf ook leert), kiest "Waar wil je heen?". Wie nog ingelogd is, hoeft niets te doen.
+- **Een adres zonder account** krijgt dat eerst te horen, zodat een tikfout niet lijkt op verdwenen voortgang.
+- **Uitloggen** staat in hetzelfde menu en komt uit op de inlogpagina. Het geldt alleen voor dat toestel.
+
 ## Eén veld, twee gevallen
 
 Op `/almanya/account` vult hij zijn e-mailadres in en krijgt hij een code van 6 cijfers per mail. Er zijn geen

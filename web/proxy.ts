@@ -5,6 +5,9 @@ import VIDEO_GOALS from "@/lib/video-codes.json";
 
 import { EDITION_COOKIE, EDITION_FOR, guessBase } from "@/lib/visitor";
 
+/** What people type when they look for the login page; it is at /login. */
+const LOGIN_WORDS = new Set(["inloggen", "signin", "sign-in", "log-in", "account"]);
+
 /** An edition a visitor may be sent to: one that exists and is not a draft (drafts only while developing). */
 const open = (slug: string | undefined): slug is string =>
   isEdition(slug) && (EDITIONS[slug].status !== "draft" || showsEverything());
@@ -43,6 +46,10 @@ function guessed(url: URL): NextResponse {
 export async function proxy(request: NextRequest) {
   const [, first, ...rest] = request.nextUrl.pathname.split("/");
   if (first === "v") return videoCode(request, rest[0]);
+  if (LOGIN_WORDS.has(first) && !rest.some(Boolean)) {
+    request.nextUrl.pathname = "/login";
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
   if (!first) {
     const last = request.cookies.get(EDITION_COOKIE)?.value;
     if (open(last) && !request.nextUrl.searchParams.has("choose")) {

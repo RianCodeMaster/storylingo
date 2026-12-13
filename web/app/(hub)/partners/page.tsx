@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LangLinks, PageLanguage, PartnerCalc } from "@/components/PartnerCalc";
+import { loginHref } from "@/lib/account";
 import { siteUrl } from "@/lib/site";
 import { partnerExample, partnerPage } from "./texts";
 
@@ -48,6 +49,7 @@ export default async function PartnersPage({ searchParams }: Props) {
           <img src="/icon.svg" alt="" className="brand-icon" />
           Qissio
         </Link>
+        <a className="login-button" href={loginHref(base)}>{page.login.login}</a>
         <LangLinks langs={page.langs} current={base} path="/partners" />
       </header>
 
@@ -59,7 +61,7 @@ export default async function PartnersPage({ searchParams }: Props) {
           {t.cta} {arrow}
         </a>
         <p className="center small">
-          <a href={`/partners/dashboard${q}`}>{t.loginLink}</a>
+          <a href={loginHref(base)}>{t.loginLink}</a>
         </p>
       </section>
 

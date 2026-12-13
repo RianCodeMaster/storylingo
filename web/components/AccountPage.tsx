@@ -7,6 +7,7 @@ import {
   type Account,
   type CodeFor,
   currentAccount,
+  loginHref,
   logOut,
   marketingConsent,
   sendCode,
@@ -109,7 +110,7 @@ export function AccountPage() {
 
   async function leave() {
     await logOut();
-    window.location.href = home;
+    window.location.href = loginHref(lang);
   }
 
   if (!account) {

@@ -242,6 +242,14 @@
     "onTheWay": "One more step to your {product}: your e-mail, then you pay."
   },
   "account": {
+    "login": "Log in",
+    "loginIntro": "You get a code by e-mail, no password.",
+    "failed": "That did not work. Check your e-mail address and try again.",
+    "newAddress": "There is no account with {email} yet. The code we just sent creates one. Already have an account? Choose another address.",
+    "spam": "No e-mail? Check your spam folder.",
+    "where": "Where do you want to go?",
+    "learn": "Learn",
+    "without": "Continue without an account",
     "title": "Your account",
     "saveTitle": "Keep your progress",
     "saveWhy": "Your progress is only on this device now. With your e-mail address you keep it and can continue on any device. No password: you get a code by e-mail.",
@@ -622,12 +630,6 @@
     "termsLink": "Partner terms",
     "join": {
       "title": "Become a partner",
-      "intro": "First your e-mail address: you will use it to log in to your overview. You get a 6-digit code, no password.",
-      "email": "E-mail address",
-      "sendCode": "Send code",
-      "code": "Code from the e-mail",
-      "verify": "Confirm",
-      "codeSent": "We sent a code to {email}.",
       "detailsTitle": "Your link",
       "name": "Your name or your school's name",
       "slug": "Your link",

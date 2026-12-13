@@ -39,6 +39,11 @@ export function ensureLearner(base: string): Promise<string> {
   return learner;
 }
 
+/** After logging out: the next ensureLearner starts a new learner instead of returning the one who just left. */
+export function forgetLearner(): void {
+  learner = null;
+}
+
 async function signInLearner(base: string): Promise<string> {
   const sb = supabase();
   // getUser checks with the server, so a stale browser session (e.g. after a database reset) is replaced.
