@@ -3,7 +3,7 @@ import { EDITIONS, isEdition, showsEverything } from "@/lib/editions";
 // Per video code, what the video showed (docs/campagnes.md): a story video → that story, a phrase video → phrases.
 import VIDEO_GOALS from "@/lib/video-codes.json";
 
-import { EDITION_COOKIE, EDITION_COOKIE_AGE, EDITION_FOR, guessBase } from "@/lib/visitor";
+import { EDITION_COOKIE, EDITION_COOKIE_AGE, EDITION_FOR, guessBase, isBase, LANG_HEADER } from "@/lib/visitor";
 
 /** What people type when they look for the login page; it is at /login. */
 const LOGIN_WORDS = new Set(["inloggen", "signin", "sign-in", "log-in", "account"]);
@@ -50,13 +50,21 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.pathname = "/login";
     return NextResponse.redirect(request.nextUrl, 308);
   }
+  // A page outside the editions in a chosen language (/?lang=ar, /partners?lang=nl): the layout cannot read the
+  // address, so it gets the language as a header.
+  const lang = request.nextUrl.searchParams.get("lang");
+  const asked = isBase(lang);
+  const headers = new Headers(request.headers);
+  if (asked) headers.set(LANG_HEADER, lang);
+  else headers.delete(LANG_HEADER);
+  const withLang = NextResponse.next({ request: { headers } });
   if (!first) {
     const last = request.cookies.get(EDITION_COOKIE)?.value;
-    if (open(last) && !request.nextUrl.searchParams.has("choose")) {
+    if (open(last) && !request.nextUrl.searchParams.has("choose") && !asked) {
       request.nextUrl.pathname = `/${last}`;
       return guessed(request.nextUrl);
     }
-    const response = NextResponse.next();
+    const response = withLang;
     response.headers.set("Vary", "Accept-Language, Cookie");
     response.headers.set("Cache-Control", "private, no-store");
     return response;
@@ -76,7 +84,7 @@ export async function proxy(request: NextRequest) {
   }
   const edition = EDITION_FOR[first];
   if (!edition) {
-    if (!/^[a-z]{2}$/.test(first) || rest.some(Boolean)) return;
+    if (!/^[a-z]{2}$/.test(first) || rest.some(Boolean)) return withLang;
     request.nextUrl.pathname = "/";
     return NextResponse.redirect(request.nextUrl);
   }

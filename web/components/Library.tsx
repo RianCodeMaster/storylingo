@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { DTZ_SEO } from "@/lib/dtz-seo";
 import { loginHref } from "@/lib/account";
 import { examsOf } from "@/lib/exam";
 import { Brand } from "@/components/Brand";
 import { legalTitle } from "@/components/Legal";
-import type { PublicCard } from "@/lib/catalog";
+import { publicStories, type PublicCard } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
 import type { Dictionary } from "@/lib/i18n";
 import { plusOf } from "@/lib/products";
@@ -31,8 +32,7 @@ export function StoryList({ edition, dict, stories }: { edition: Edition; dict: 
         return (
           <Link key={s.slug} href={`/${edition.slug}/read/${s.slug}`} className="story-row">
             {s.cover ? (
-              // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage
-              <img src={s.cover} alt={s.title} loading="lazy" />
+              <Image src={s.cover} alt={s.title} width={1152} height={896} sizes="110px" />
             ) : (
               <span className="story-row-blank">📖</span>
             )}
@@ -66,12 +66,13 @@ export function Crumbs({ trail }: { trail: { name: string; href: string }[] }) {
 }
 
 /** The levels of an edition as links, at the bottom of every public page, so every level is one click away. */
-export function LevelLinks({ edition, dict }: { edition: Edition; dict: Dictionary }) {
+export async function LevelLinks({ edition, dict }: { edition: Edition; dict: Dictionary }) {
+  const filled = new Set((await publicStories(edition.slug)).map((s) => s.level));
   return (
     <nav className="read-levels" aria-label={dict.seo.levels}>
       <strong>{dict.seo.levels}</strong>
       <div>
-        {edition.stories.levels.map((level) => (
+        {edition.stories.levels.filter((l) => filled.has(l)).map((level) => (
           <Link key={level} href={`/${edition.slug}/level/${level.toLowerCase()}`} className="read-level">
             {level} · {dict.level.names[level as keyof typeof dict.level.names]}
           </Link>
@@ -81,6 +82,9 @@ export function LevelLinks({ edition, dict }: { edition: Edition; dict: Dictiona
       {examsOf(edition).some((e) => e.id === "dtz") && DTZ_SEO[edition.base] && (
         <Link href={`/${edition.slug}/dtz`}>{DTZ_SEO[edition.base].overview} →</Link>
       )}
+      {edition.tracks.map((t) => (
+        <Link key={t.slug} href={`/${edition.slug}/${t.slug}`}>{t.title} →</Link>
+      ))}
       <span className="muted small">
         <Link href={`/${edition.slug}/terms`}>{legalTitle(edition.base, "terms")}</Link>
         {" · "}
@@ -115,5 +119,9 @@ export const levelName = (dict: Dictionary, level: string) =>
 
 export const langName = (dict: Dictionary, code: string) => dict.seo.lang[code as keyof typeof dict.seo.lang] ?? code;
 
-export const libraryTitle = (edition: Edition, dict: Dictionary) =>
-  fill(dict.seo.libraryTitle, { lang: langName(dict, edition.target) });
+/** The library's title, with the levels that really have stories ("A1–B1"); easiest first, as publicStories gives them. */
+export const libraryTitle = (edition: Edition, dict: Dictionary, stories: PublicCard[]) =>
+  fill(dict.seo.libraryTitle, {
+    lang: langName(dict, edition.target),
+    levels: [...new Set([stories[0]?.level, stories.at(-1)?.level])].filter(Boolean).join("–"),
+  });

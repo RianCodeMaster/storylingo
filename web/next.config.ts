@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/assets/**" }],
     localPatterns: [{ pathname: "/**" }],
+    // Few sizes: every size of every picture is made (and counted by Vercel) separately.
+    deviceSizes: [640, 828, 1200],
+    imageSizes: [128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   rewrites() {

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Home } from "@/components/Home";
+import { EditionAbout } from "@/components/EditionAbout";
 import { LevelLinks } from "@/components/Library";
 import { EDITIONS, trackOf } from "@/lib/editions";
+import { shareCard } from "@/lib/site";
 import { getEdition } from "../dictionaries";
 
 /**
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/[track]
     title: track.title,
     description: track.description,
     alternates: { canonical: `/${edition.slug}/${track.slug}` },
-    openGraph: { title: track.title, description: track.description },
+    openGraph: shareCard(edition.base, edition.slug, { title: track.title, description: track.description }),
   };
 }
 
@@ -38,6 +40,7 @@ export default async function TrackHome({ params }: PageProps<"/[edition]/[track
     <>
       <Home trackSlug={track.slug} />
       <footer className="read-footer">
+        <EditionAbout edition={edition} dict={dict} title={track.title} text={track.intro} />
         <LevelLinks edition={edition} dict={dict} />
       </footer>
     </>

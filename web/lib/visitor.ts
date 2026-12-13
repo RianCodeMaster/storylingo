@@ -41,6 +41,16 @@ export function guessBase(acceptLanguage: string | null, country: string | null)
   return base ?? FALLBACK_BASE;
 }
 
+/** The language a page outside the editions was asked in (?lang=ar), passed on by the proxy to the layout and the page. */
+export const LANG_HEADER = "x-qissio-lang";
+export const isBase = (lang: string | null | undefined): lang is string => !!lang && Object.hasOwn(EDITION_FOR, lang);
+
+/** The language of a page outside the editions: the one in its address, else what the browser suggests. */
+export function pageBase(h: { get(name: string): string | null }): string {
+  const asked = h.get(LANG_HEADER);
+  return isBase(asked) ? asked : guessBase(h.get("accept-language"), h.get("x-vercel-ip-country"));
+}
+
 /**
  * The edition someone is learning in, kept in their browser, so qissio.com brings them straight back to it (and to
  * their progress there) whatever their browser's language. Only for who really started (chose a level, opened an exam)

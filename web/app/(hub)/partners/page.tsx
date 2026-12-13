@@ -3,7 +3,8 @@ import { Brand } from "@/components/Brand";
 import { LoginButton } from "@/components/LoginButton";
 import { LangLinks, PageLanguage, PartnerCalc } from "@/components/PartnerCalc";
 import { loginHref } from "@/lib/account";
-import { siteUrl } from "@/lib/site";
+import { shareCard, siteUrl } from "@/lib/site";
+import { EDITION_FOR } from "@/lib/visitor";
 import { partnerExample, partnerPage } from "./texts";
 
 /**
@@ -17,13 +18,13 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export const instant = false;
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { t } = await partnerPage(searchParams);
+  const { t, base } = await partnerPage(searchParams);
   return {
     metadataBase: new URL(siteUrl()),
     title: t.metaTitle,
     description: t.metaDescription,
-    alternates: { canonical: "/partners", languages: { nl: "/partners?lang=nl", en: "/partners?lang=en", ar: "/partners?lang=ar" } },
-    openGraph: { title: t.metaTitle, description: t.metaDescription, type: "website", siteName: "Qissio", url: "/partners" },
+    alternates: { canonical: `/partners?lang=${base}`, languages: { "x-default": "/partners?lang=en", nl: "/partners?lang=nl", en: "/partners?lang=en", ar: "/partners?lang=ar" } },
+    openGraph: shareCard(base, EDITION_FOR[base], { title: t.metaTitle, description: t.metaDescription }),
   };
 }
 

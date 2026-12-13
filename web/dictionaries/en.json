@@ -289,10 +289,10 @@
       "es": "Spanish",
       "nl": "Dutch"
     },
-    "libraryTitle": "Stories in {lang} by level, with translation",
+    "libraryTitle": "Short stories in {lang} with translation ({levels})",
     "libraryDescription": "Short, funny stories in {lang}, from beginner to advanced, with an English translation. Read them here and play them free in the app, with audio and questions.",
     "libraryIntro": "You learn a language fastest from stories you almost fully understand. Every story here is short, a little silly, and keeps repeating the same few words, so they stick by themselves. Pick your level and start.",
-    "levelTitle": "{lang} at level {level} ({levelName}): short stories",
+    "levelTitle": "{lang} {level} short stories with translation",
     "levelDescription": "{count} short stories in {lang} at level {level}, with translation and the key words. Read them here, play them free in the app.",
     "levelAbout": {
       "A1": "A1 is the very beginning. Short sentences in the present tense about things you see every day: food, the neighbours, the supermarket. You need to know nothing yet.",
@@ -303,6 +303,7 @@
       "C2": ""
     },
     "storyTitle": "{title}: a story in {lang} ({level})",
+    "storyFreeTitle": "{title} – {lang} story {level} with translation",
     "story": "The story",
     "words": "The words of this story",
     "play": "Play this story in the app",
@@ -751,8 +752,6 @@
     "lessons": "The lessons",
     "play": "Play",
     "practise": "Practise for free",
-    "practiseSub": "Stories, phrases and words with audio. Start without an account.",
-    "after": "Watched a lesson? Practise right away, so it sticks.",
     "youtube": "The videos are on YouTube. YouTube only loads when you press play, and then its terms apply."
   }
 }

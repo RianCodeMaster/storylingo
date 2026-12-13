@@ -6,7 +6,7 @@ import { EDITIONS } from "@/lib/editions";
 import { I18nProvider } from "@/lib/i18n";
 import "../globals.css";
 import { direction, script } from "@/lib/locales";
-import { siteUrl } from "@/lib/site";
+import { shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "./dictionaries";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -36,7 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: edition.name,
     description: edition.tagline,
     icons: { icon: "/icon.svg" },
-    openGraph: { siteName: "Qissio", locale: edition.base },
+    openGraph: shareCard(edition.base, edition.slug, { title: edition.name, description: edition.tagline }),
+    twitter: { card: "summary_large_image" },
   };
 }
 

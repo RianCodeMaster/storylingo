@@ -294,6 +294,10 @@ export function Landing(props: {
           <Link href={`/${edition.slug}/terms`}>{L.legal.terms}</Link>
           <Link href={`/${edition.slug}/privacy`}>{L.legal.privacy}</Link>
         </div>
+        <div>
+          <h3 aria-hidden>🌐</h3>
+          {bases.map((b) => <a key={b} href={`/?lang=${b}`} lang={b}>{props.texts[b].baseName}</a>)}
+        </div>
       </footer>
     </main>
   );

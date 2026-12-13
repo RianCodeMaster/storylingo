@@ -8,8 +8,8 @@ import { publicEditions, publicStories, publicStory } from "@/lib/catalog";
 import { legalTitle } from "@/components/Legal";
 import { direction, LANGUAGES, script } from "@/lib/locales";
 import { formatPrice, perksOf, plusOf } from "@/lib/products";
-import { siteUrl } from "@/lib/site";
-import { guessBase } from "@/lib/visitor";
+import { shareCard, siteUrl } from "@/lib/site";
+import { EDITION_FOR, isBase, LANG_HEADER, pageBase } from "@/lib/visitor";
 
 /**
  * qissio.com itself: the landing page for everyone who did not come through an edition's address (returning visitors
@@ -26,20 +26,26 @@ export const instant = false;
 const PRINCIPLES = ["input", "bizarre", "body", "picture", "speak", "timing"] as const;
 
 async function visitorBase(): Promise<string> {
-  const h = await headers();
-  const base = guessBase(h.get("accept-language"), h.get("x-vercel-ip-country"));
+  const base = pageBase(await headers());
   return DICTS[base] ? base : "en";
 }
 
+/**
+ * One address per language (/?lang=ar), so each is found by people who search in it; plain qissio.com is for everyone
+ * else and opens in the browser's language.
+ */
+const LANDING_LANGUAGES = { "x-default": "/", ...Object.fromEntries(Object.keys(DICTS).map((l) => [l, `/?lang=${l}`])) };
+
 export async function generateMetadata(): Promise<Metadata> {
   const base = await visitorBase();
+  const canonical = isBase((await headers()).get(LANG_HEADER)) ? `/?lang=${base}` : "/";
   const t = DICTS[base].landing;
   return {
     metadataBase: new URL(siteUrl()),
     title: t.metaTitle,
     description: t.metaDescription,
-    alternates: { canonical: "/" },
-    openGraph: { title: t.metaTitle, description: t.metaDescription, type: "website", siteName: "Qissio", url: "/" },
+    alternates: { canonical, languages: LANDING_LANGUAGES },
+    openGraph: shareCard(base, EDITION_FOR[base], { title: t.metaTitle, description: t.metaDescription }),
   };
 }
 

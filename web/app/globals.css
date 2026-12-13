@@ -777,10 +777,14 @@ button.chosen-level {
   padding-bottom: 96px; /* room for the bar */
 }
 
-/* The links to the public story pages stay in the page for search engines, out of sight during the wizard. */
-body:has(.wizard) .read-footer {
-  display: none;
-}
+/* What Qissio is (components/EditionAbout.tsx) starts below the first screen, so the wizard keeps that for itself;
+   whoever is learning already does not see it. */
+.wizard, .home-loading { min-height: 100svh; }
+body:has(.wizard) .read-footer { padding-bottom: 110px; }
+body:has(.dash) .about { display: none; }
+.about { display: flex; flex-direction: column; gap: 28px; line-height: 1.6; }
+.about h1 { font-size: 1.6rem; }
+.about-steps, .about-why { display: flex; flex-direction: column; gap: 8px; padding-inline-start: 22px; }
 
 .wizard-progress {
   display: flex;
@@ -1672,8 +1676,13 @@ button.secondary:hover { border-color: var(--primary); }
 .teacher-intro { white-space: pre-line; }
 .video-lessons { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .video-lesson { padding: 12px; gap: 10px; }
+/* The lesson being watched takes the whole width; the others close up around it. */
+main.teacher { max-width: 960px; }
+.video-lessons { grid-auto-flow: dense; }
+.video-open { grid-column: 1 / -1; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--bg); }
-.video-tall { aspect-ratio: 9 / 16; }
+.video-tall { aspect-ratio: 9 / 16; width: min(100%, 48svh); margin-inline: auto; }
+@media (max-width: 640px) { .video-open { padding: 0 0 12px; overflow: hidden; } .video-open > strong { padding-inline: 12px; } }
 .video-frame iframe, .video-frame button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; }
 .video-frame button { display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, var(--bg)), var(--bg)); cursor: pointer; }
 .video-number { position: absolute; inset-block-start: 8px; inset-inline-start: 12px; font-weight: 800; font-size: 1.3rem; color: var(--text); }

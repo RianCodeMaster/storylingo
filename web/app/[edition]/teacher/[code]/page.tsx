@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Brand } from "@/components/Brand";
-import { PractiseButton } from "@/components/DtzPages";
 import { langName } from "@/components/Library";
 import { RecordArrival } from "@/components/RecordArrival";
-import { VideoLesson } from "@/components/VideoLesson";
+import { VideoLessons } from "@/components/VideoLessons";
 import { teacherPage } from "@/lib/catalog";
-import { fill } from "@/lib/site";
+import { fill, shareCard } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
 
 /**
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/teacher
     title,
     description,
     alternates: { canonical: `/${edition.slug}/teacher/${teacher.code}` },
-    openGraph: { title, description, type: "website" },
+    openGraph: shareCard(edition.base, edition.slug, { title, description }),
   };
 }
 
@@ -47,20 +47,18 @@ export default async function TeacherPage({ params }: PageProps<"/[edition]/teac
   return (
     <main className="read teacher">
       <RecordArrival edition={edition.slug} base={edition.base} />
-      <Brand />
+      {/* One quiet way into the app: a new student lands here from the teacher's link, and the lessons come first. */}
+      <div className="welcome-top">
+        <Brand />
+        <Link className="login-button" href={`/${edition.slug}`}>{t.practise}</Link>
+      </div>
       <h1>{fill(t.title, { name: teacher.name, lang })}</h1>
       <p className="read-summary teacher-intro" dir="auto">{teacher.intro ?? fill(t.lead, { lang })}</p>
-      <PractiseButton href={`/${edition.slug}`} label={t.practise} sub={t.practiseSub} />
       <section>
         <h2 className="section-title">{t.lessons}</h2>
-        <ol className="video-lessons">
-          {teacher.videos.map((v, i) => (
-            <VideoLesson key={v.id} id={v.id} title={v.title} number={i + 1} play={t.play} />
-          ))}
-        </ol>
+        <VideoLessons videos={teacher.videos} play={t.play} />
         <p className="muted small">{t.youtube}</p>
       </section>
-      <PractiseButton href={`/${edition.slug}`} label={t.practise} sub={t.after} />
     </main>
   );
 }

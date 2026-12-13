@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbLd, Crumbs, JsonLd, langName, libraryTitle, libraryTrail, LevelLinks, StoryList } from "@/components/Library";
-import { publicStories } from "@/lib/catalog";
-import { fill, siteUrl } from "@/lib/site";
+import { editionLanguages, publicStories } from "@/lib/catalog";
+import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../dictionaries";
 
 /**
@@ -11,13 +11,13 @@ import { getEdition } from "../dictionaries";
  */
 export async function generateMetadata(): Promise<Metadata> {
   const { edition, dict } = await getEdition();
-  const title = libraryTitle(edition, dict);
+  const title = libraryTitle(edition, dict, await publicStories(edition.slug));
   const description = fill(dict.seo.libraryDescription, { lang: langName(dict, edition.target) });
   return {
     title,
     description,
-    alternates: { canonical: `/${edition.slug}/read` },
-    openGraph: { title, description, type: "website" },
+    alternates: { canonical: `/${edition.slug}/read`, languages: editionLanguages(edition, "/read") },
+    openGraph: shareCard(edition.base, edition.slug, { title, description }),
   };
 }
 
@@ -29,7 +29,7 @@ export default async function Library() {
     <main className="read">
       <JsonLd data={breadcrumbLd(siteUrl(), trail)} />
       <Crumbs trail={trail.slice(0, 1)} />
-      <h1>{libraryTitle(edition, dict)}</h1>
+      <h1>{libraryTitle(edition, dict, stories)}</h1>
       <p>{dict.seo.libraryIntro}</p>
       <Link className="cta" href={`/${edition.slug}`}>
         {dict.seo.start} <span className="arrow">→</span>

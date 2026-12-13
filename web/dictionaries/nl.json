@@ -289,10 +289,10 @@
       "es": "Spaans",
       "nl": "Nederlands"
     },
-    "libraryTitle": "Verhalen in het {lang} per niveau, met vertaling",
+    "libraryTitle": "Korte verhalen in het {lang} met vertaling ({levels})",
     "libraryDescription": "Korte, grappige verhalen in het {lang}, van beginner tot gevorderd, met vertaling in het Nederlands. Lees ze hier en speel ze gratis in de app, met audio en vragen.",
     "libraryIntro": "Je leert een taal het snelst met verhalen die je bijna helemaal begrijpt. Elk verhaal hier is kort, een beetje gek, en herhaalt steeds dezelfde paar woorden, zodat ze vanzelf blijven hangen. Kies je niveau en begin.",
-    "levelTitle": "{lang} op niveau {level} ({levelName}): korte verhalen",
+    "levelTitle": "{lang} {level} oefenen: korte verhalen met vertaling",
     "levelDescription": "{count} korte verhalen in het {lang} op niveau {level}, met vertaling en de belangrijkste woorden. Lees ze hier, speel ze gratis in de app.",
     "levelAbout": {
       "A1": "A1 is het begin. Korte zinnen in de tegenwoordige tijd over dingen die je elke dag ziet: eten, de buren, de supermarkt. Je hoeft nog niets te kennen.",
@@ -303,6 +303,7 @@
       "C2": ""
     },
     "storyTitle": "{title}: verhaal in het {lang} ({level})",
+    "storyFreeTitle": "{title} – {lang} verhaal {level} met vertaling",
     "story": "Het verhaal",
     "words": "De woorden van dit verhaal",
     "play": "Speel dit verhaal in de app",
@@ -751,8 +752,6 @@
     "lessons": "De lessen",
     "play": "Afspelen",
     "practise": "Oefen gratis",
-    "practiseSub": "Verhalen, zinnen en woorden met geluid. Begin zonder account.",
-    "after": "Les bekeken? Oefen meteen, dan blijft het hangen.",
     "youtube": "De video's staan op YouTube. YouTube laadt pas als je op afspelen drukt; dan gelden hun voorwaarden."
   }
 }

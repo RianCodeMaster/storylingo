@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbLd, Crumbs, JsonLd, langName, levelName, libraryTrail, LevelLinks, StoryList } from "@/components/Library";
-import { publicStories } from "@/lib/catalog";
+import { editionLanguages, publicStories } from "@/lib/catalog";
 import { EDITIONS } from "@/lib/editions";
-import { fill, siteUrl } from "@/lib/site";
+import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
 
 /**
@@ -31,8 +31,13 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/level/[
   return {
     title,
     description,
-    alternates: { canonical: `/${edition.slug}/level/${level.toLowerCase()}` },
-    openGraph: { title, description, type: "website" },
+    alternates: {
+      canonical: `/${edition.slug}/level/${level.toLowerCase()}`,
+      languages: editionLanguages(edition, `/level/${level.toLowerCase()}`, (e) => e.stories.levels.includes(level)),
+    },
+    // A level whose stories are still to come has nothing to find yet.
+    robots: count ? undefined : { index: false, follow: true },
+    openGraph: shareCard(edition.base, edition.slug, { title, description }),
   };
 }
 

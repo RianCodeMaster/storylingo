@@ -36,7 +36,19 @@ De schermen van de app zelf zeggen `noindex`, zodat zoekmachines die niet als lo
   krijgt;
 - **gestructureerde data** (JSON-LD): een verhaal is een `LearningResource` met niveau, taal, woorden en gratis/betaald,
   plus een kruimelpad;
-- **deelplaatje**: het eerste plaatje van het verhaal, zodat een gedeelde link in WhatsApp of Facebook er goed uitziet.
+- **deelplaatje** op elke pagina: de tekening van het verhaal (of het eerste verhaal van de editie) als klein plaatje van
+  1200 x 630, gemaakt door `web/app/og`. De tekeningen zelf zijn 1,5 MB; die laat WhatsApp weg.
+
+## Sinds 13 december 2026
+
+- **De voorpagina per taal**: `/?lang=nl`, `/?lang=en` en `/?lang=ar`, elk met een eigen titel. Zonder `lang` kiest de
+  browser. `proxy.ts` geeft de gevraagde taal door aan de pagina.
+- **De startpagina van een editie** (`/duits`) vertelt onder het keuzescherm wat Qissio is: hoe het werkt, de gratis
+  verhalen, waarom het werkt en de vragen (`web/components/EditionAbout.tsx`). Wie al leert, ziet het niet.
+- **Titels met de woorden die mensen typen**: "Duits verhaal A1 met vertaling". Alleen gratis verhalen beloven een
+  vertaling, want alleen die laten hem zien.
+- **Plaatjes klein** (next/image): de verhaalpagina's laadden voor elk miniatuur de volle tekening.
+- **Een niveau zonder verhalen** (nu B2) staat niet in de sitemap en zegt `noindex`, tot het eerste verhaal er is.
 
 ## Bijwerken
 

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { langName } from "@/components/Library";
 import TopBar from "@/components/TopBar";
-import { VideoLesson } from "@/components/VideoLesson";
-import { fill } from "@/lib/site";
+import { VideoLessons } from "@/components/VideoLessons";
+import { fill, shareCard } from "@/lib/site";
 import { getEdition } from "../dictionaries";
 
 /**
@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title, description,
     alternates: { canonical: `/${edition.slug}/videos` },
+    openGraph: shareCard(edition.base, edition.slug, { title, description }),
     robots: edition.videos.length ? undefined : { index: false },
   };
 }
@@ -28,11 +29,7 @@ export default async function VideosPage() {
   return (
     <main className="teacher">
       <TopBar title={dict.videos.title} />
-      <ol className="video-lessons">
-        {edition.videos.map((v, i) => (
-          <VideoLesson key={v.id} id={v.id} title={v.title} number={i + 1} play={dict.teacher.play} tall />
-        ))}
-      </ol>
+      <VideoLessons videos={edition.videos.map((v) => ({ ...v, tall: true }))} play={dict.teacher.play} />
       <p className="muted small">{dict.teacher.youtube}</p>
     </main>
   );

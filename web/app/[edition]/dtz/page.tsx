@@ -5,7 +5,7 @@ import { RecordArrival } from "@/components/RecordArrival";
 import { appHref, dtzAlternates, dtzHome, dtzPage, packPrice, partHref, PractiseButton, publicParts } from "@/components/DtzPages";
 import { PART_SLUGS } from "@/lib/dtz-seo";
 import { partName } from "@/lib/exam";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, shareCard } from "@/lib/site";
 
 /**
  * /almanya/dtz: the DTZ exam for search engines ("dtz prüfung b1 üben", "امتحان dtz b1"). Every part with what it
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.hub.title,
     description: seo.hub.description,
     alternates: { canonical: dtzHome(edition), languages: dtzAlternates(dtzHome) },
-    openGraph: { title: seo.hub.title, description: seo.hub.description, type: "website" },
+    openGraph: shareCard(edition.base, edition.slug, { title: seo.hub.title, description: seo.hub.description }),
   };
 }
 

@@ -14,11 +14,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The landing page first: where everyone starts who has not chosen their languages yet.
   const pages: MetadataRoute.Sitemap = [
     { url: `${site}/`, changeFrequency: "weekly", priority: 1 },
+    ...["nl", "en", "ar"].map((lang) => ({ url: `${site}/?lang=${lang}`, changeFrequency: "weekly" as const, priority: 1 })),
     // The partner program for teachers and schools (docs/partners.md), in each of its languages.
     ...["nl", "en", "ar"].map((lang) => ({ url: `${site}/partners?lang=${lang}`, changeFrequency: "monthly" as const, priority: 0.8 })),
   ];
   for (const edition of publicEditions()) {
     const at = (path: string) => `${site}/${edition.slug}${path}`;
+    const stories = await publicStories(edition.slug);
     pages.push({ url: at(""), changeFrequency: "weekly", priority: 1 });
     for (const track of edition.tracks) pages.push({ url: at(`/${track.slug}`), changeFrequency: "monthly", priority: 0.9 });
     pages.push({ url: at("/read"), changeFrequency: "weekly", priority: 0.8 });
@@ -32,14 +34,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }
       }
     }
-    for (const level of edition.stories.levels) {
+    if (edition.videos.length) pages.push({ url: at("/videos"), changeFrequency: "weekly", priority: 0.7 });
+    for (const level of edition.stories.levels.filter((l) => stories.some((s) => s.level === l))) {
       pages.push({ url: at(`/level/${level.toLowerCase()}`), changeFrequency: "weekly", priority: 0.7 });
     }
-    for (const story of await publicStories(edition.slug)) {
+    for (const story of stories) {
       const languages = Object.fromEntries(
         Object.entries(await storyLanguages(edition.slug, story.slug)).map(([lang, path]) => [lang, `${site}${path}`]),
       );
-      pages.push({ url: at(`/read/${story.slug}`), changeFrequency: "monthly", priority: 0.6, alternates: { languages } });
+      pages.push({ url: at(`/read/${story.slug}`), changeFrequency: "monthly", priority: 0.6, lastModified: story.published ?? undefined, alternates: { languages } });
     }
   }
   return pages;

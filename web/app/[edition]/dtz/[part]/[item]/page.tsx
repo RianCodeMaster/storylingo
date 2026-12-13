@@ -17,7 +17,7 @@ import {
 } from "@/components/DtzPages";
 import { ITEM_SLUGS, PART_SLUGS, itemBySlug, partBySlug } from "@/lib/dtz-seo";
 import { itemsOf, photoUrl, type LetterTexts, type PhotoTexts, type PlanTexts } from "@/lib/exam";
-import { fill, siteUrl } from "@/lib/site";
+import { fill, siteUrl, shareCard } from "@/lib/site";
 
 /**
  * One photo, planning task or model letter of the DTZ as a public page (/almanya/dtz/brief-schreiben/beschwerde-laerm):
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/dtz/[pa
       canonical: itemHref(edition, part.key, key),
       languages: dtzAlternates((e) => itemHref(e, part.key, key)),
     },
-    openGraph: { title, description, type: "article", images: image ? [image] : undefined },
+    openGraph: { ...shareCard(edition.base, edition.slug, { title, description, type: "article" }), ...(image && { images: [image] }) },
   };
 }
 

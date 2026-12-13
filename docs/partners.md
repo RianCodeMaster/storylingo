@@ -41,7 +41,7 @@ eerst zijn les, daarna oefenen. De video's blijven op YouTube (openbaar of verbo
 video-id en de titel (`partner_videos`, `supabase/migrations/20261213090000_partner_videos.sql`). Zelf video's
 opslaan kost per kijker geld en levert niets extra op zolang de lessen gratis zijn.
 
-- YouTube laadt pas als de leerling op afspelen drukt (`web/components/VideoLesson.tsx`), dus geen volgcookies vooraf.
+- YouTube laadt pas als de leerling op afspelen drukt (`web/components/VideoLessons.tsx`), dus geen volgcookies vooraf.
 - Iedereen kan zich als partner aanmelden, dus de pagina is pas openbaar nadat jij één keer hebt gekeken. Lessen die
   hij daarna toevoegt, staan er meteen op. Daarvoor gaat zijn link gewoon naar de app.
 

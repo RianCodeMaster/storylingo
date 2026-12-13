@@ -218,7 +218,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   }
 
   if (error) return <main><p className="card">{fill(dict.common.error, { error })}</p></main>;
-  if (!stories || enrollment === undefined) return <main><p className="muted">{dict.common.loading}</p></main>;
+  if (!stories || enrollment === undefined) return <main className="home-loading"><p className="muted">{dict.common.loading}</p></main>;
 
   // Plus: what is locked for this learner, and whether today's free new story is used.
   const tier = tierOf(edition, owned);
@@ -301,7 +301,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
           <p className="card">{dict.welcome.soon}</p>
         ) : current === "level" ? (
           <section className="choices" role="radiogroup" aria-label={dict.level.question}>
-            <h1 className="wizard-question">{dict.level.question}</h1>
+            <h2 className="wizard-question">{dict.level.question}</h2>
             {levels.map((l) => (
               <Card key={l} on={l === level} onPick={() => setChoice(l)} badge={l}>
                 <strong>{dict.level.options[l]}</strong>
@@ -312,7 +312,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
           // What to start with: the story, the phrases (of the video's topic), a track with its own course. Whoever
           // came from a video finds what it showed chosen, and on top.
           <section className={phrasesFirst ? "choices phrases-first" : "choices"} role="radiogroup" aria-label={dict.welcome.pick}>
-            <h1 className="wizard-question choices-title">{dict.welcome.pick}</h1>
+            <h2 className="wizard-question choices-title">{dict.welcome.pick}</h2>
             <span className="choice-story">
               <Card on={picked === "story"} onPick={() => setPick("story")}>
                 <strong>📖 {first && first === fromVideo ? dict.welcome.fromVideo : dict.welcome.storyTitle}</strong>

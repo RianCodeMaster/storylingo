@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductPage } from "@/components/ProductPage";
 import { PRODUCTS } from "@/lib/products";
+import { shareCard } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
 
 /**
@@ -17,7 +18,14 @@ export function generateStaticParams({ params }: { params: { edition: string } }
 export async function generateMetadata({ params }: PageProps<"/[edition]/p/[product]">): Promise<Metadata> {
   const { edition } = await getEdition();
   const text = PRODUCTS[(await params).product]?.texts[edition.base];
-  return text ? { title: `${text.title} · ${edition.name}`, description: text.text } : {};
+  if (!text) return {};
+  const title = `${text.title} · ${edition.name}`;
+  return {
+    title,
+    description: text.text,
+    alternates: { canonical: `/${edition.slug}/p/${(await params).product}` },
+    openGraph: shareCard(edition.base, edition.slug, { title, description: text.text }),
+  };
 }
 
 export default async function Product({ params }: PageProps<"/[edition]/p/[product]">) {

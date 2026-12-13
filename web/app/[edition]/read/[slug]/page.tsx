@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -15,7 +16,7 @@ import {
 } from "@/components/Library";
 import { publicStories, publicStory, storyLanguages } from "@/lib/catalog";
 import { direction } from "@/lib/locales";
-import { fill, siteUrl } from "@/lib/site";
+import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
 
 /**
@@ -38,7 +39,8 @@ async function storyOf(params: PageProps<"/[edition]/read/[slug]">["params"]) {
 export async function generateMetadata({ params }: PageProps<"/[edition]/read/[slug]">): Promise<Metadata> {
   const { edition, dict, story } = await storyOf(params);
   if (!story) return {};
-  const title = fill(dict.seo.storyTitle, { title: story.title, lang: langName(dict, edition.target), level: story.level });
+  // Only a free story shows its text with the translation, so only its title promises that.
+  const title = fill(isLockedCard(edition, story) ? dict.seo.storyTitle : dict.seo.storyFreeTitle, { title: story.title, lang: langName(dict, edition.target), level: story.level });
   const description = story.summary ?? undefined;
   return {
     title,
@@ -47,8 +49,7 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/read/[s
       canonical: `/${edition.slug}/read/${story.slug}`,
       languages: await storyLanguages(edition.slug, story.slug),
     },
-    openGraph: { title, description, type: "article", images: story.cover ? [story.cover] : undefined },
-    twitter: { card: story.cover ? "summary_large_image" : "summary" },
+    openGraph: shareCard(edition.base, story.cover ? `${edition.slug}/${story.slug}` : edition.slug, { title, description, type: "article" }),
   };
 }
 
@@ -92,8 +93,7 @@ export default async function StoryPreview({ params }: PageProps<"/[edition]/rea
         {langName(dict, target)} · {level} · {locked ? dict.seo.plus : dict.seo.free}
       </p>
       {story.cover && (
-        // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage
-        <img className="read-cover" src={story.cover} alt={story.title} />
+        <Image className="read-cover" src={story.cover} alt={story.summary ?? story.title} width={1152} height={896} sizes="(max-width: 640px) 92vw, 608px" preload />
       )}
       {story.summary && <p className="read-summary">{story.summary}</p>}
 
@@ -123,8 +123,7 @@ export default async function StoryPreview({ params }: PageProps<"/[edition]/rea
           {story.scenes.map((scene) => (
             <article key={scene.position} className="read-scene">
               {scene.image && scene.position > 1 && (
-                // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage
-                <img src={scene.image} alt="" loading="lazy" />
+                <Image src={scene.image} alt={scene.translation ?? ""} width={1152} height={896} sizes="(max-width: 640px) 92vw, 608px" />
               )}
               <p dir="ltr" lang={target} className="read-text">{scene.text}</p>
               {scene.translation && (

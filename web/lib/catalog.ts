@@ -18,6 +18,7 @@ export interface PublicCard {
   free: boolean;
   product: string | null;
   cover: string | null;
+  published: string | null;
 }
 
 export interface PublicScene {
@@ -62,7 +63,7 @@ export async function publicStories(editionSlug: string): Promise<PublicCard[]> 
   if (!edition) return [];
   const { data, error } = await server()
     .from("story_cards")
-    .select("id, slug, title, cefr_level, summary, free, product, cover_id, cover_path")
+    .select("id, slug, title, cefr_level, summary, free, product, cover_id, cover_path, published_at")
     .eq("base_language", edition.base)
     .eq("language_code", edition.target)
     .overlaps("tags", edition.stories.tags)
@@ -80,6 +81,7 @@ export async function publicStories(editionSlug: string): Promise<PublicCard[]> 
     free: s.free,
     product: s.product,
     cover: s.cover_id ? fileUrl({ id: s.cover_id, storage_path: s.cover_path }) : null,
+    published: s.published_at,
   }));
 }
 
@@ -134,11 +136,23 @@ export async function storyLanguages(editionSlug: string, slug: string): Promise
   return out;
 }
 
+/**
+ * The same page in the other editions of this language, for hreflang; `path` is what comes after the edition
+ * ("/read"). One edition per base language, this one first.
+ */
+export function editionLanguages(edition: Edition, path: string, has: (e: Edition) => boolean = () => true): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const e of [edition, ...publicEditions()]) {
+    if (e.target === edition.target && !out[e.base] && has(e)) out[e.base] = `/${e.slug}${path}`;
+  }
+  return out;
+}
+
 export interface TeacherPage {
   code: string;
   name: string;
   intro: string | null;
-  videos: { id: string; title: string }[];
+  videos: { id: string; title: string; tall: boolean }[];
 }
 
 /**
@@ -152,5 +166,19 @@ export async function teacherPage(editionSlug: string, code: string): Promise<Te
   const { data, error } = await server().rpc("partner_page", { p_code: code });
   if (error) throw error;
   const page = data as (TeacherPage & { edition: string }) | null;
-  return page?.edition === editionSlug ? page : null;
+  if (page?.edition !== editionSlug) return null;
+  const videos = await Promise.all(page.videos.map(async (v) => ({ ...v, tall: await isUpright(v.id).catch(() => false) })));
+  return { ...page, videos };
+}
+
+/** Whether a YouTube video was filmed upright; YouTube tells its shape when asked for it as a Short. Never changes. */
+async function isUpright(id: string): Promise<boolean> {
+  "use cache";
+  cacheLife("max");
+  const answer = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/shorts/${id}`)}`, {
+    signal: AbortSignal.timeout(3000),
+  });
+  if (!answer.ok) throw new Error(`YouTube ${answer.status}`);
+  const { width, height } = (await answer.json()) as { width: number; height: number };
+  return height > width;
 }

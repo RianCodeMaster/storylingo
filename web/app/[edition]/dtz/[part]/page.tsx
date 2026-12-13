@@ -31,7 +31,7 @@ import {
   type SelfIntroTexts,
 } from "@/lib/exam";
 import type { Edition } from "@/lib/editions";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, shareCard } from "@/lib/site";
 
 /**
  * One part of the DTZ as a public page (/almanya/dtz/sprechen-teil-2-bildbeschreibung): what the exam asks, the
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/dtz/[pa
     title,
     description,
     alternates: { canonical: partHref(edition, part.key), languages: dtzAlternates((e) => partHref(e, part.key)) },
-    openGraph: { title, description, type: "article" },
+    openGraph: shareCard(edition.base, edition.slug, { title, description, type: "article" }),
   };
 }
 
