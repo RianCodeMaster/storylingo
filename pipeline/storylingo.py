@@ -23,6 +23,7 @@
     python storylingo.py stripe [live]                         products and prices in Stripe from content/products
                                                                (test mode; `live` on purpose with a live key)
     python storylingo.py learners [all]                        the learners with an account (all: anonymous ones too)
+    python storylingo.py owner <e-mail> [off]                  this account may open qissio.com/beheer (docs/beheer.md)
     python storylingo.py funnel [edition]                      per track and campaign: came, started, finished a story,
                                                                back after a week, on a waitlist, opened Plus, went to
                                                                pay, paid, opened an exam part (docs/campagnes.md)
@@ -490,6 +491,9 @@ def main(argv: list[str]) -> None:
         print("recorded" if db.partner_paid(arg, argv[2], cents, " ".join(argv[4:]) or None) else f"no partner {arg}")
     elif command == "payment-refunded":
         print("marked" if db.payment_refunded(arg) else f"no payment {arg}")
+    elif command == "owner":
+        on = "off" not in argv[2:]
+        print(("may open /beheer" if on else "no longer") if db.set_owner(arg, on) else f"no account {arg}: log in once at /beheer first")
     elif command == "learners":
         learners(arg == "all")
     elif command == "list":

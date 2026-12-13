@@ -320,6 +320,15 @@ def purchases(product: str | None = None) -> list[tuple]:
         return cur.fetchall()
 
 
+def set_owner(email: str, on: bool) -> int:
+    """May this account open the owner's overview (docs/beheer.md)? app_metadata: learners cannot write it themselves."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("update auth.users set raw_app_meta_data = case when %s then coalesce(raw_app_meta_data, '{}') || "
+                    "'{\"owner\": true}' else coalesce(raw_app_meta_data, '{}') - 'owner' end "
+                    "where lower(email) = lower(%s) and email_confirmed_at is not null", (on, email))
+        return cur.rowcount
+
+
 def partners_overview() -> list[tuple]:
     """Per partner (docs/partners.md): code, name, edition, address, students joined and still invited, whether their
     payouts are approved and payout details are filled in."""

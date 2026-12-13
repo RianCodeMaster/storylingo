@@ -1776,3 +1776,11 @@ a.wizard-back { text-decoration: none; }
 .hero img { aspect-ratio: 2 / 1; }
 .gesture-emoji { font-size: 4.5rem; line-height: 1.2; }
 .review-card .word-picture { max-height: 34vh; width: auto; max-width: 100%; align-self: center; }
+
+/* The owner's overview (components/OwnerPage.tsx). */
+.owner-list { display: flex; flex-direction: column; gap: 12px; }
+.owner-row { gap: 6px; text-align: start; overflow-wrap: anywhere; }
+.owner-row > p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.owner-row .fold { padding: 12px 14px; background: var(--bg); }
+.owner-mark { color: var(--primary); font-weight: 700; }
+.owner-table { overflow-x: auto; }
