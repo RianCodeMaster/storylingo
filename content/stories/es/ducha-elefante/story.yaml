@@ -41,8 +41,8 @@ story:
   - key: s1
     text: Marina busca un piso en Barcelona. Vive con sus padres, su abuela y seis gatos. Busca trescientos días. Todos los
       pisos son muy caros.
-    image_prompt: Marina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands tired in
-      a busy city street looking up at tall apartment buildings, holding a newspaper; cartoon style.
+    image_prompt: A young woman with a brown ponytail and a red coat, tired, looking up at tall apartment buildings in a city
+      street
     questions:
     - key: s1q1
       kind: yes_no
@@ -123,8 +123,8 @@ story:
       emotion: angry
   - key: s2
     text: 'Un día ve un piso grande y bonito. ¡Solo cuesta diez euros! Marina quiere ver el piso. Pregunta: «¿Hay un problema?»'
-    image_prompt: Marina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands amazed in
-      a big beautiful sunny empty living room, next to a nervous man in a grey suit; cartoon style.
+    image_prompt: A young woman with a brown ponytail and a red coat, happy and surprised, arms wide, standing in a big empty
+      sunny living room
     questions:
     - key: s2q1
       kind: who_what
@@ -197,8 +197,7 @@ story:
   - key: s3
     text: 'El señor dice: «Hay una cocina. Hay una cama. Pero no hay ducha». Marina abre la puerta del baño. ¡En el baño vive
       un elefante!'
-    image_prompt: Marina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, opens a bathroom
-      door with her mouth wide open; inside the small tiled bathroom stands a big friendly grey elephant; cartoon style.
+    image_prompt: A big friendly grey elephant standing in a small tiled bathroom next to a bathtub, funny surprise
     questions:
     - key: s3q1
       kind: yes_no
@@ -278,9 +277,8 @@ story:
   - key: s4
     text: El elefante se llama Ramón. Marina quiere ducharse. Ramón bebe mucha agua. Levanta la nariz y… ¡plaf! ¡Ramón es
       la ducha!
-    image_prompt: A big friendly grey elephant in a small tiled bathroom sprays water from its trunk like a shower over Marina,
-      a young woman with long brown hair in a ponytail, a red coat and white sneakers, who laughs under an umbrella of water
-      drops; cartoon style.
+    image_prompt: A big grey elephant spraying water from its trunk over a laughing young woman with a brown ponytail and
+      a red raincoat, in a tiled bathroom, water splashing
     questions:
     - key: s4q1
       kind: who_what
@@ -354,8 +352,8 @@ story:
   - key: s5
     text: 'Ahora Marina vive con Ramón. Se ducha todas las mañanas. Pero hay un problema nuevo: todos los vecinos llegan con
       una toalla. ¡Todo el edificio quiere ducharse!'
-    image_prompt: A long line of happy neighbours with towels waits in a hallway in front of a bathroom door, where a big
-      grey elephant looks out with surprised eyes; cartoon style.
+    image_prompt: A line of smiling people in bathrobes and slippers with white towels, waiting in front of a bathroom door
+      in an apartment hallway
     questions:
     - key: s5q1
       kind: either_or

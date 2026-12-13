@@ -43,8 +43,8 @@ story:
   - key: s1
     text: Ruben heeft hoofdpijn. Op maandag heeft hij hoofdpijn. Op dinsdag heeft hij hoofdpijn. Ruben heeft ook een nieuwe
       hoed. De hoed is heel klein.
-    image_prompt: Ruben, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
-      his head, sits at a kitchen table holding his head with both hands, in pain; cartoon style.
+    image_prompt: A young man with short black hair and a green sweater, wearing a tiny blue baby hat on top of his head,
+      holding his head in pain, sitting at a kitchen table
     questions:
     - key: s1q1
       kind: yes_no
@@ -113,9 +113,8 @@ story:
       emotion: amused
   - key: s2
     text: Ruben gaat naar de dokter. Hij loopt heel langzaam. De dokter heeft honderd pillen. Ruben wil de pillen niet.
-    image_prompt: Ruben, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
-      his head, stands in a doctor's office shaking his head, in front of a friendly female doctor with grey hair in a bun,
-      glasses and a white coat next to a huge mountain of pills; cartoon style.
+    image_prompt: A huge pile of colourful pills on a desk, behind it a grey-haired woman doctor with glasses and a white
+      coat, smiling, in a doctor's office
     questions:
     - key: s2q1
       kind: who_what
@@ -181,8 +180,8 @@ story:
   - key: s3
     text: De dokter wil helpen. Ruben drinkt tien liter water. Hij gaat naar bed en slaapt drie dagen. Maar hij heeft nog
       steeds hoofdpijn!
-    image_prompt: Ruben, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
-      his head, lies in bed with big tired eyes, surrounded by many empty water bottles; cartoon style.
+    image_prompt: A young man with short black hair and a green sweater, wearing a blue knitted hat, alone, sitting in bed
+      with tired eyes, drinking from a big water bottle, many water bottles on the floor
     questions:
     - key: s3q1
       kind: yes_no
@@ -274,8 +273,8 @@ story:
   - key: s4
     text: 'De dokter ziet de hoed. Op de hoed staat: ‘Voor een baby’. De dokter pakt de hoed. Ruben lacht: ‘Ik heb geen hoofdpijn
       meer!’'
-    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat lifts a tiny blue hat off the
-      head of a laughing young man with short black hair and a green sweater; cartoon style.
+    image_prompt: A grey-haired woman doctor with glasses and a white coat, very surprised, holding a small blue knitted hat
+      with a pompom in her hands
     questions:
     - key: s4q1
       kind: who_what
@@ -348,8 +347,8 @@ story:
   - key: s5
     text: 'Ruben gaat naar huis, zonder hoed. De dokter vindt de kleine hoed mooi. Zij wil de hoed houden. ’s Avonds zegt
       ze: ‘Au! Ik heb hoofdpijn!’'
-    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat sits at home at night wearing
-      a tiny blue hat that is far too small, holding her head in pain; cartoon style.
+    image_prompt: A grey-haired old woman with glasses, wearing a blue knitted hat with a pompom, holding her head with both
+      hands, headache, sitting at a kitchen table at night
     questions:
     - key: s5q1
       kind: either_or
@@ -443,9 +442,9 @@ story:
   - lemma: de dokter
     image_prompt: a doctor in a white coat with a stethoscope
   - lemma: de pil
-    image_prompt: a single round pill
+    image_prompt: an open hand holding one small white pill, close-up
   - lemma: klein
-    image_prompt: a tiny hat held between two fingers
+    image_prompt: a tiny mouse standing next to a huge elephant
   - lemma: de baby
     image_prompt: a baby in a diaper
 generation:

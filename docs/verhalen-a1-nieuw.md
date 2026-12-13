@@ -1,7 +1,7 @@
 # Vier nieuwe A1-verhalen (concept, 13 december 2026)
 
 Goedgekeurd door de eigenaar op 13 dec 2026. De verhalen staan nu als concept in `content/stories/<taal>/`; pas ze daar aan,
-dit bestand is alleen om te lezen. Nog te doen: tekeningen, stemmen (ElevenLabs, 18.604 tekens voor alle twaalf), nalezen
+dit bestand is alleen om te lezen. Tekeningen en stemmen zijn klaar (14 dec, online als concept). Nog te doen: nalezen
 door een moedertaalspreker, `publish`. Gratis door `stories_also` in `content/products/plus-*.yaml`.
 
 ## 1. De hoed (bij de dokter)

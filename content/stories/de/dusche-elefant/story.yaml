@@ -41,8 +41,8 @@ story:
   - key: s1
     text: Nina sucht eine Wohnung in Hamburg. Sie sucht am Morgen, und sie sucht in der Nacht. Sie sucht 300 Tage. Alle Wohnungen
       sind sehr teuer.
-    image_prompt: Nina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands tired in a
-      busy city street looking up at tall apartment buildings, holding a newspaper; cartoon style.
+    image_prompt: A young woman with a brown ponytail and a red coat, tired, looking up at tall apartment buildings in a city
+      street
     questions:
     - key: s1q1
       kind: yes_no
@@ -116,8 +116,8 @@ story:
   - key: s2
     text: 'Dann findet sie eine große und schöne Wohnung. Sie kostet nur 10 Euro! Nina will die Wohnung sehen. Sie fragt:
       „Was ist das Problem?“'
-    image_prompt: Nina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands amazed in
-      a big beautiful sunny empty living room, next to a nervous man in a grey suit; cartoon style.
+    image_prompt: A young woman with a brown ponytail and a red coat, happy and surprised, arms wide, standing in a big empty
+      sunny living room
     questions:
     - key: s2q1
       kind: who_what
@@ -196,8 +196,7 @@ story:
   - key: s3
     text: 'Der Mann sagt: „Es gibt eine Küche. Es gibt ein Bett. Aber es gibt keine Dusche.“ Nina macht die Tür zum Bad auf.
       Im Bad steht ein Elefant!'
-    image_prompt: Nina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, opens a bathroom
-      door with her mouth wide open; inside the small tiled bathroom stands a big friendly grey elephant; cartoon style.
+    image_prompt: A big friendly grey elephant standing in a small tiled bathroom next to a bathtub, funny surprise
     questions:
     - key: s3q1
       kind: yes_no
@@ -279,9 +278,8 @@ story:
   - key: s4
     text: Der Elefant heißt Otto. Nina will duschen. Otto trinkt viel Wasser. Seine Nase geht hoch und … platsch! Otto ist
       die Dusche!
-    image_prompt: A big friendly grey elephant in a small tiled bathroom sprays water from its trunk like a shower over Nina,
-      a young woman with long brown hair in a ponytail, a red coat and white sneakers, who laughs under an umbrella of water
-      drops; cartoon style.
+    image_prompt: A big grey elephant spraying water from its trunk over a laughing young woman with a brown ponytail and
+      a red raincoat, in a tiled bathroom, water splashing
     questions:
     - key: s4q1
       kind: who_what
@@ -358,8 +356,8 @@ story:
   - key: s5
     text: 'Jetzt wohnt Nina mit Otto. Sie duscht jeden Morgen. Aber es gibt ein neues Problem: Alle Nachbarn kommen mit einem
       Handtuch. Das ganze Haus will duschen!'
-    image_prompt: A long line of happy neighbours with towels waits in a hallway in front of a bathroom door, where a big
-      grey elephant looks out with surprised eyes; cartoon style.
+    image_prompt: A line of smiling people in bathrobes and slippers with white towels, waiting in front of a bathroom door
+      in an apartment hallway
     questions:
     - key: s5q1
       kind: either_or

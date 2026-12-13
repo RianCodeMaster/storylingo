@@ -41,8 +41,7 @@ story:
   scenes:
   - key: s1
     text: Nuria quiere un café con leche. Tiene café, pero no tiene leche. Va al supermercado. Solo quiere leche.
-    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a kitchen holding
-      a cup of black coffee and looking sadly at an empty open fridge; cartoon style.
+    image_prompt: A young woman with curly black hair and a yellow sweater, looking sadly into an empty open fridge, kitchen
     questions:
     - key: s1q1
       kind: yes_no
@@ -107,8 +106,8 @@ story:
       emotion: amused
   - key: s2
     text: En el supermercado todo es barato. Nuria compra veinte panes. Compra cincuenta tomates. También compra una bicicleta.
-    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a supermarket with
-      a shopping cart full of loaves of bread and tomatoes and a bicycle on top; cartoon style.
+    image_prompt: A young woman with curly black hair and a yellow sweater, happy, in a supermarket with a shopping cart full
+      of bread and tomatoes and a bicycle
     questions:
     - key: s2q1
       kind: either_or
@@ -170,8 +169,8 @@ story:
   - key: s3
     text: El carro está lleno. ¡Es alto como una casa! Nuria no ve nada. Compra también una caja muy grande. ¿Qué hay en la
       caja? Nuria no lo sabe.
-    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, pushes a shopping cart piled
-      as high as a house with bread, tomatoes, a bicycle and one very big cardboard box; cartoon style.
+    image_prompt: A shopping cart with a very tall tower of bread, tomatoes and one big cardboard box, higher than the shelves,
+      in a supermarket
     questions:
     - key: s3q1
       kind: yes_no
@@ -266,9 +265,8 @@ story:
   - key: s4
     text: Nuria está en casa. Tiene veinte panes, cincuenta tomates y una bicicleta. ¡Pero no tiene leche! Nuria llora. Su
       café está frío.
-    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, sits crying at a kitchen table
-      with a cup of coffee, surrounded by loaves of bread, tomatoes, a bicycle and a very big closed cardboard box; cartoon
-      style.
+    image_prompt: A young woman with curly black hair and a yellow sweater, crying at a kitchen table with a cup of coffee,
+      many loaves of bread and tomatoes on the table
     questions:
     - key: s4q1
       kind: yes_no
@@ -347,8 +345,8 @@ story:
   - key: s5
     text: 'Entonces la caja hace: «¡Muuu!» Nuria abre la caja. ¡Hay una vaca! Ahora Nuria tiene leche para cien años. Pero
       la vaca también quiere café.'
-    image_prompt: A happy black and white cow looks out of a very big open cardboard box in a kitchen, drinking a cup of coffee,
-      next to Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, who laughs; cartoon style.
+    image_prompt: A funny black and white cow sitting inside a huge open cardboard box, only head and front legs above the
+      box, in a kitchen
     questions:
     - key: s5q1
       kind: who_what
@@ -430,7 +428,7 @@ story:
   - lemma: el supermercado
     image_prompt: a small supermarket building with shopping carts outside
   - lemma: el carro
-    image_prompt: a shopping cart full of groceries
+    image_prompt: a woman pushing a shopping cart with groceries in a supermarket
   - lemma: la bicicleta
     image_prompt: a red bicycle
   - lemma: la caja
