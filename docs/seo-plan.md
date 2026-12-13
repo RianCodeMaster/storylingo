@@ -45,6 +45,13 @@ Gecontroleerd op 13 december: de pagina bestaat, wordt bijgehouden en linkt naar
 Niet gedaan: links kopen, linkruil in het groot, honderden gidsen, reacties met links op blogs. Google negeert die of straft
 ze, en ze kosten vertrouwen. Links in blogreacties zijn bijna altijd `nofollow`.
 
+**Verstuurd** vanaf info@qissio.com (in Gmail onder "Mail sturen als", via Resend):
+
+| datum | aan | antwoord |
+|---|---|---|
+| 13 dec 2026 | IBIS e.V. | nog niet |
+| 13 dec 2026 | asyl.net | nog niet |
+
 ### Bericht (Duits)
 
 > Betreff: Kostenloser Übungstipp für Ihre Linkliste (Arabisch – Deutsch)
@@ -60,7 +67,7 @@ ze, en ze kosten vertrouwen. Links in blogreacties zijn bijna altijd `nofollow`.
 > mehr Inhalten. Würde das in Ihre Liste passen? Über Rückmeldungen freue ich mich auch.
 >
 > Viele Grüße
-> [Name]
+> Rian, Qissio
 
 ### Bericht (Nederlands)
 
@@ -77,7 +84,7 @@ ze, en ze kosten vertrouwen. Links in blogreacties zijn bijna altijd `nofollow`.
 > dit in jullie lijst? Tips om het beter te maken zijn ook welkom.
 >
 > Vriendelijke groet,
-> [naam]
+> Rian, Qissio
 
 ## Volgorde
 
