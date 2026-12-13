@@ -58,3 +58,7 @@ Niets met de hand. De pagina's worden bij elke build gemaakt en daarna elk uur v
 Het domein: zonder instelling gebruikt de site Vercels eigen productieadres. Met een eigen domein zet je in Vercel
 `NEXT_PUBLIC_SITE_URL=https://jouwdomein` en deploy je opnieuw. Meld daarna de sitemap aan bij Google Search Console
 (`https://jouwdomein/sitemap.xml`).
+
+**Google Search Console** staat aan sinds november 2026, als domein-property (`sc-domain:qissio.com`), bewezen met een
+TXT-regel bij de domeinnaam; de sitemap is ingediend. Hij is open in de tweede Chrome van de eigenaar, niet in die van
+het advertentieaccount.
