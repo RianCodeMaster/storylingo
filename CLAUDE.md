@@ -106,7 +106,7 @@ and `storylingo.py check` must end with "complete and in sync"; every problem it
   (`components/useRound.ts`), story results and tapped words (`lib/story.ts`). Never show a card right after its
   answer: in a round an "again" card returns after ≥3 other cards and not before its due time (the `Waiting` screen);
   (re)learning cards are due by the minute, review cards by the day (`dueFilter` in lib/review.ts).
-- **Word trainer ("Woordenschat", section `words`):** the phrases section's twin for single words (pipeline/words.py,
+- **Word trainer ("Woorden", section `words`):** the phrases section's twin for single words (pipeline/words.py,
   table `words` with level, position, topics, example; `lexeme_glosses.example` holds the example per base language).
   A list word is the same lexeme as a story glossary word with the same dictionary form. The app's card screen is
   shared: `components/Phrases.tsx` with `section="words"` (texts in `dict.vocab`, since `dict.words` is the story's
