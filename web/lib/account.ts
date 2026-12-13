@@ -1,4 +1,5 @@
 import { forgetLearner, supabase } from "./supabase";
+import { forgetEdition } from "./visitor";
 
 /**
  * Accounts (docs/accounts.md). Everyone starts without one: an anonymous account per browser, made on the first visit,
@@ -78,4 +79,5 @@ export async function logOut(): Promise<void> {
   // Only this browser ("local"): Supabase would otherwise sign the learner out on their other devices too.
   await supabase().auth.signOut({ scope: "local" });
   forgetLearner();
+  forgetEdition(); // qissio.com is the landing page again, not the edition of whoever was here
 }

@@ -280,11 +280,11 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
         {/* Only the name and icon of the channel (a video's viewer sees they are in the right place) and the
             language of the app: one question per screen, nothing else. */}
         <div className="welcome-top">
-          <p className="edition-name brand">
+          <Link href="/" className="edition-name brand">
             {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
             <img src="/icon.svg" alt="" className="brand-icon" />
             Qissio
-          </p>
+          </Link>
           <div className="welcome-actions">
             <LanguageSwitch keepQuery />
             {anonymous && <a className="login-button" href={loginHref(lang)}>{dict.account.login}</a>}

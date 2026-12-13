@@ -107,8 +107,10 @@ Een adres met een editie (`/almanya`, een videocode met een regel) gaat altijd d
 
 **`qissio.com` zelf** (`web/proxy.ts`):
 
-1. **Wie al eens een editie opende**, gaat direct terug naar die editie en zijn voortgang. Wie een editie opent,
-   krijgt het cookie `qissio_edition` (alleen de naam van de editie, een jaar geldig: een voorkeur, geen tracking).
+1. **Wie in een editie leert**, gaat direct terug naar die editie en zijn voortgang. Dat onthoudt het cookie
+   `qissio_learning` (alleen de naam van de editie, een jaar geldig: een voorkeur, geen tracking). Het komt er pas als
+   iemand echt begint (een niveau kiest of een examendeel opent), en uitloggen haalt het weg. Alleen kijken telt niet:
+   wie terug wil naar de voorpagina, bijvoorbeeld om in te loggen, komt daar dus gewoon.
 2. **Iedereen anders** krijgt de landingspagina (`app/(hub)/page.tsx`, `components/Landing.tsx`). Bovenaan, als
    eerste en grootste: "Ik spreek … / Ik wil leren …" en de knop "Begin met leren", die naar de welkomst van die
    editie gaat (`/<editie>?step=level`, met de campagne-parameters erbij). Daaronder, voor bezoekers én Google: hoe

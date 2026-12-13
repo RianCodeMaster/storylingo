@@ -3,7 +3,7 @@ import { EDITIONS, isEdition, showsEverything } from "@/lib/editions";
 // Per video code, what the video showed (docs/campagnes.md): a story video → that story, a phrase video → phrases.
 import VIDEO_GOALS from "@/lib/video-codes.json";
 
-import { EDITION_COOKIE, EDITION_FOR, guessBase } from "@/lib/visitor";
+import { EDITION_COOKIE, EDITION_COOKIE_AGE, EDITION_FOR, guessBase } from "@/lib/visitor";
 
 /** What people type when they look for the login page; it is at /login. */
 const LOGIN_WORDS = new Set(["inloggen", "signin", "sign-in", "log-in", "account"]);
@@ -14,7 +14,7 @@ const open = (slug: string | undefined): slug is string =>
 
 /**
  * Where someone goes who did not say which edition (qissio.com itself, a video code without a line):
- * 1. the edition they used last in this browser (the cookie);
+ * 1. the edition they are learning in, in this browser (the cookie);
  * 2. their browser's language, but English only weakly: in a country with its own base language (the Netherlands,
  *    Morocco …) that country's language wins, since many there have English Windows or phones;
  * 3. else the English edition.
@@ -34,14 +34,14 @@ function guessed(url: URL): NextResponse {
 }
 
 /**
- * - qissio.com itself: someone who used an edition before goes straight back to it (keeping campaign parameters);
+ * - qissio.com itself: someone who is learning in an edition goes straight back to it (keeping campaign parameters);
  *   everyone else gets the landing page (app/(hub)/page.tsx), where they choose the language they speak and the one
  *   they want to learn. Its language depends on the browser, so no cache may share it between visitors.
  * - /nl/story/123 (old links) becomes /duits/story/123. A bare language code without an edition (/fr, /no: guessed
  *   addresses, or left over from the domain's earlier life) goes to qissio.com itself instead of a 404.
  * - /v/<code>: a short address shown in a video, see videoCode().
  * - an address an edition has moved (`moved` in content/editions, e.g. a removed track): on to where it lives now.
- * - any page of an edition: that edition is remembered as the visitor's last (EDITION_COOKIE).
+ * - any page of the edition someone learns in: that memory (EDITION_COOKIE, lib/visitor.ts) lasts another year.
  */
 export async function proxy(request: NextRequest) {
   const [, first, ...rest] = request.nextUrl.pathname.split("/");
@@ -67,10 +67,10 @@ export async function proxy(request: NextRequest) {
       request.nextUrl.pathname = `/${first}/${moved}`;
       return NextResponse.redirect(request.nextUrl, 308);
     }
-    if (request.cookies.get(EDITION_COOKIE)?.value === first) return;
+    if (request.cookies.get(EDITION_COOKIE)?.value !== first) return;
     const response = NextResponse.next();
     response.cookies.set(EDITION_COOKIE, first, {
-      path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax", secure: process.env.NODE_ENV === "production",
+      path: "/", maxAge: EDITION_COOKIE_AGE, sameSite: "lax", secure: process.env.NODE_ENV === "production",
     });
     return response;
   }

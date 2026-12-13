@@ -10,7 +10,7 @@ import { LANGUAGES } from "@/lib/locales";
  * The language of the app, top right: 🌐 and the current language in its own script. It opens the other base
  * languages that teach the same language (the same edition family: almanya, duits, german), each in its own script
  * with its code as a small badge, so anyone finds theirs whatever the page is in. Only editions that exist are
- * offered. Choosing one opens that edition (which the browser then remembers: proxy.ts, qissio_edition). Last in the
+ * offered. Choosing one opens that edition (which the browser remembers once they start there: lib/visitor.ts). Last in the
  * menu: learning another language altogether, on the landing page at /.
  *
  * keepQuery: the welcome carries the address's campaign and video goal along, so the visit still counts for its

@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import { rememberEdition } from "./visitor";
 
 /**
  * A learner's place in one edition (table enrollments): one login per person, but their level and progress belong
@@ -39,6 +40,7 @@ export async function lastEdition(): Promise<string | null> {
 export async function getEnrollment(edition: string): Promise<Enrollment | null> {
   const { data, error } = await supabase().from("enrollments").select("edition, level, track").eq("edition", edition).maybeSingle();
   if (error) throw error;
+  if (data) rememberEdition(edition);
   return data;
 }
 
@@ -56,5 +58,6 @@ export async function setLevel(userId: string, edition: string, level: string, a
     .select("edition, level, track")
     .single();
   if (error) throw error;
+  rememberEdition(edition);
   return data;
 }

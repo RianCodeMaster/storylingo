@@ -41,6 +41,20 @@ export function guessBase(acceptLanguage: string | null, country: string | null)
   return base ?? FALLBACK_BASE;
 }
 
-// The visitor's last edition, kept in their browser for a year, so qissio.com brings them back to it (and to their
-// progress there) whatever their browser's language. A preference, not tracking: it holds only the edition's name.
-export const EDITION_COOKIE = "qissio_edition";
+/**
+ * The edition someone is learning in, kept in their browser, so qissio.com brings them straight back to it (and to
+ * their progress there) whatever their browser's language. Only for who really started (chose a level, opened an exam)
+ * and not logged out since: whoever just looked at an edition finds the landing page at qissio.com, with "Log in".
+ * A preference, not tracking: it holds only the edition's name.
+ */
+export const EDITION_COOKIE = "qissio_learning";
+export const EDITION_COOKIE_AGE = 60 * 60 * 24 * 365;
+
+/** In the browser. Safari keeps a cookie made here for a week; proxy.ts renews it for a year on the next page. */
+export function rememberEdition(slug: string): void {
+  document.cookie = `${EDITION_COOKIE}=${slug}; path=/; max-age=${EDITION_COOKIE_AGE}; samesite=lax`;
+}
+
+export function forgetEdition(): void {
+  document.cookie = `${EDITION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+}

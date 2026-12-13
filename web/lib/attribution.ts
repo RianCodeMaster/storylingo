@@ -1,5 +1,6 @@
 import type { Arrival } from "./enrollment";
 import { supabase } from "./supabase";
+import { rememberEdition } from "./visitor";
 
 /**
  * Where a learner came in (docs/campagnes.md): the track of the address (/almanya/b1-examen) and the campaign of the
@@ -102,6 +103,7 @@ export async function joinWaitlist(userId: string, edition: string, track: strin
  * can count who practised. The first time per part only.
  */
 export async function recordExamStart(userId: string, edition: string, exam: string, part: string): Promise<void> {
+  rememberEdition(edition);
   const { error } = await supabase()
     .from("exam_starts")
     .upsert({ user_id: userId, edition, exam, part }, { onConflict: "user_id,edition,exam,part", ignoreDuplicates: true });
