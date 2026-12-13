@@ -13,8 +13,7 @@ const HOURS = [1, 2, 3, 5, 8, 10, 15, 20, 30, 40];
  * The study plan by exam date (lib/plan.ts): the learner gives the date and the hours a week; every week the plan
  * says how many minutes go to words, phrases and stories (links to those parts of the app) and which exam parts to
  * train (links to their pages), with ticks for what is done. A phase line says where they are: laying the
- * foundation, exam training, the last weeks. Everything stays on this device. On its own page (/<exam>/plan); the
- * exam's home shows PlanSummary.
+ * foundation, exam training, the last weeks. Everything stays on this device. On its own page (/<exam>/plan).
  */
 export default function StudyPlan({ exam }: { exam: Exam }) {
   const { dict, edition, home, fill, plural, lang } = useI18n();
@@ -154,51 +153,3 @@ export default function StudyPlan({ exam }: { exam: Exam }) {
     </div>
   );
 }
-
-/**
- * The plan in one card, for the exam's home: weeks left, the phase, and this week's progress, with a link to the
- * plan's own page; without a plan, the invitation to make one.
- */
-export function PlanSummary({ exam }: { exam: Exam }) {
-  const { dict, home, fill, lang } = useI18n();
-  const [settings, setSettings] = useState<PlanSettings | null | undefined>(undefined);
-  const [today, setToday] = useState<Date | null>(null);
-  const [ticks, setTicks] = useState<string[]>([]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only values, unknown during server render
-    setToday(new Date());
-    setSettings(loadSettings(exam.id));
-  }, [exam.id]);
-
-  const plan = settings && today ? weekPlan(exam, settings, today) : null;
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- ticks are per week, read from this device
-    if (plan) setTicks(loadTicks(exam.id, plan.week));
-  }, [exam.id, plan?.week]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!exam.plan || settings === undefined) return null;
-  const href = `${examHref(home, exam.id)}/plan`;
-  if (!plan) {
-    return (
-      <Link href={href} className="card nudge plan-summary">
-        <strong>{dict.plan.make}</strong> <span className="arrow">→</span>
-      </Link>
-    );
-  }
-  const total = plan.basics.filter((b) => b.minutes > 0).length + plan.parts.length;
-  const phase = dict.plan.phases[plan.phase as keyof typeof dict.plan.phases];
-  return (
-    <Link href={href} className="card plan-summary">
-      <strong>📅 {plan.weeksLeft === 0 ? dict.plan.title : fill(plan.weeksLeft === 1 ? dict.plan.oneWeek : dict.plan.weeksLeft, {
-        n: plan.weeksLeft,
-        date: new Date(`${settings!.date}T12:00:00`).toLocaleDateString(lang, { day: "numeric", month: "short" }),
-      })}</strong>
-      {phase && <span className="small">{phase.name}</span>}
-      <span className="small muted">
-        {fill(dict.plan.done, { done: ticks.length, total })} · {dict.plan.open} <span className="arrow">→</span>
-      </span>
-    </Link>
-  );
-}
-

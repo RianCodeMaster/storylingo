@@ -2,7 +2,7 @@
 
 Wie een examentraining probeert, heeft meestal een datum: de DTZ is over zes weken. Op dat moment is de motivatie het
 grootst, maar de meeste bezoekers klikken weg en komen nooit terug. Daarom vragen we direct na de eerste poging
-(de advertentiepagina `/<editie>/exam/<examen>/try`) en op de startpagina van elk examen: wanneer is je examen, en
+(de advertentiepagina `/<editie>/exam/<examen>/try`) en op de planpagina van elk examen (☰): wanneer is je examen, en
 mogen we je tot die dag herinneren? Vanaf dan krijgt de leerder korte mails met wat die dag te oefenen, plus (zolang
 hij het pakket niet heeft) één regel met het aanbod.
 

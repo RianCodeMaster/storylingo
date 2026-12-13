@@ -45,3 +45,23 @@ Verder, handige knoppen om terug te gaan of naar je studieplan." Vooral op een t
 6. Lezen en luisteren: instructie ingeklapt, "Nakijken" in de actiebalk.
 7. Resultaten van de oefenexamens: samenvatting bovenaan, knoppen in de actiebalk.
 8. Alles nalopen als gebruiker op telefoonformaat (nl en ar), console schoon, elke route werkt.
+
+## Tweede ronde (13 december 2026): minder kiezen, minder lezen
+
+Aanleiding: "Drie grote groene knoppen, welke moet ik kiezen? Te veel tekst, te veel schermen vol, en net mijn datum en
+e-mail gegeven en dan vraagt de volgende pagina het weer." Het hele traject is opnieuw doorlopen. Gevonden en opgelost:
+
+| Gevonden | Nu |
+|---|---|
+| Startpagina: studieplan, herinneringen en zes tegels, geen begin | Eén lijst; de volgende oefening staat in kleur (`lib/progress.ts` nextStep) |
+| Niet te zien wat je al deed | ✓ en "2 / 8" in de lijsten, bewaard op het apparaat |
+| Studieplan, verhalen, account door de pagina's heen | Achter ☰ rechtsboven op elke examenpagina (`ExamMenu`) |
+| Datum en e-mail op drie plekken gevraagd | Eén keer na de eerste probeerles, daarna alleen op de planpagina; de datum wordt hergebruikt |
+| Per opdracht kiezen tussen oefenexamen en leren | "Beginnen" leidt erdoorheen: voorbeeld, nazeggen, oefenexamen (`StartBar`) |
+| Uitslag met zeven blokken onder elkaar | Samenvatting; terugluisteren en zelfcontrole ingeklapt (`Fold`); altijd "Verder" naar de volgende (`DoneBar`) |
+| Leesexamen: ±14 telefoonschermen onder elkaar | Eén vraag of tekst per scherm, met voortgang |
+| Nazeggen: vier knoppen | Eén hoofdknop: eerst 🎤, na de opname "Verder" |
+| Advertentiepagina: drie grote knoppen na de uitslag | Eén ding per scherm |
+
+Vaste regels die hieruit volgen: **één gekleurde knop per scherm**; hooguit één rustige ernaast; niets twee keer vragen
+wat de app al weet; uitleg hooguit één zin, de rest ingeklapt; na elke oefening is er een volgende stap.

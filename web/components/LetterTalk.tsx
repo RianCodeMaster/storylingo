@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { type Exam, examHref, type LetterPart, type LetterTask, type LetterTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { doneId, useDone } from "@/lib/progress";
 import LetterExam, { LetterSheet } from "./LetterExam";
 import HowItWorks from "./HowItWorks";
-import ModeChoice from "./ModeChoice";
+import { StartBar, useNext } from "./ItemBars";
 import Steps from "./Steps";
-import { LockMark, useExamAccess } from "./ExamAccess";
+import { useExamAccess } from "./ExamAccess";
+import ExamRow from "./ExamRow";
 
 type Step = "start" | "write" | "model";
 
@@ -22,9 +22,18 @@ type Step = "start" | "write" | "model";
 export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
   const { dict, edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
+  const { done } = useDone(exam.id);
   const access = useExamAccess(exam.id);
   return (
     <>
+      <nav className="exam-rows">
+        {part.tasks.map((t, i) => (
+          <ExamRow
+            key={t.key} href={examHref(home, exam.id, part.key, t.key)} icon="✉️" title={T.tasks[t.key]?.title ?? t.key}
+            done={done.has(doneId(part.key, t.key))} locked={access.locked(i)}
+          />
+        ))}
+      </nav>
       <HowItWorks intro={T.intro}>
         <strong>{T.toolbox}</strong>
         {part.functions.map((f) => (
@@ -47,29 +56,19 @@ export function LetterList({ exam, part }: { exam: Exam; part: LetterPart }) {
           </ul>
         </div>
       </HowItWorks>
-      <h2>{dict.exam.chooseTask}</h2>
-      <nav className="tiles exam-tasks">
-        {part.tasks.map((t, i) => (
-          <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
-            <span className="tile-icon">✉️</span>
-            <strong>{T.tasks[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></strong>
-            <span className="tile-sub">{T.register[t.register]}</span>
-          </Link>
-        ))}
-      </nav>
     </>
   );
 }
 
 export function LetterItem({ exam, part, task }: { exam: Exam; part: LetterPart; task: LetterTask }) {
-  const { dict, edition, home, fill } = useI18n();
-  const router = useRouter();
+  const { dict, edition, fill } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as LetterTexts;
   const [step, setStep] = useState<Step>("start");
-  const back = () => router.push(examHref(home, exam.id, part.key));
+  const { done, mark } = useDone(exam.id);
+  const next = useNext(exam, part, task.key);
 
   if (step === "write") {
-    return <LetterExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={back} />;
+    return <LetterExam exam={exam} part={part} texts={T} task={task} onResult={() => mark(part.key, task.key)} onNext={next} />;
   }
 
   // The model letter in steps (docs/ux.md): one point of the sheet per screen, with the sentences that answer it
@@ -104,7 +103,7 @@ export function LetterItem({ exam, part, task }: { exam: Exam; part: LetterPart;
   return (
     <>
       <LetterSheet texts={T} task={task} />
-      <ModeChoice onExam={() => setStep("write")} onLearn={() => setStep("model")} />
+      <StartBar done={done.has(doneId(part.key, task.key))} onExam={() => setStep("write")} onLearn={() => setStep("model")} />
     </>
   );
 }

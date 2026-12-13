@@ -4,6 +4,8 @@ import { useState } from "react";
 import { type Exam, type PlanPart, type PlanTask, type PlanTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak } from "@/lib/speech";
+import Fold from "./Fold";
+import { DoneBar } from "./ItemBars";
 import SpeechNote from "./SpeechNote";
 import { Clock, Linkers, SelfCheck, Spoken, type Take, TakeBack, useTakes } from "./takes";
 import ActionBar from "./ActionBar";
@@ -18,14 +20,15 @@ type Phase = "ready" | "partner" | "you" | "result";
  * self-check per function (proposed, said yes, said no with a reason, asked, decided).
  */
 export default function PlanExam({
-  exam, part, texts, task, onModel, onBack,
+  exam, part, texts, task, onResult, onNext,
 }: {
   exam: Exam;
   part: PlanPart;
   texts: PlanTexts;
   task: PlanTask;
-  onModel: () => void;
-  onBack: () => void;
+  /** The learner answered every turn. */
+  onResult: () => void;
+  onNext: () => void;
 }) {
   const { dict, fill } = useI18n();
   const T = texts.tasks[task.key];
@@ -48,6 +51,7 @@ export default function PlanExam({
       setTakes([...all]);
     }
     setPhase("result");
+    onResult();
   }
 
   if (phase === "result") {
@@ -57,8 +61,9 @@ export default function PlanExam({
           <strong>{dict.exam.result}</strong>
           <Linkers takes={takes} linkers={part.linkers} language={exam.target} />
         </div>
+        <Fold title={dict.exam.listenBack}>
         {task.turns.map((turn, i) => (
-          <div key={turn.key} className="card">
+          <div key={turn.key} className="exam-take">
             <p className="small">{texts.partner}</p>
             <Spoken text={turn.partner} language={exam.target} />
             <p className="small muted">{T?.turns[turn.key]?.partner}</p>
@@ -70,6 +75,8 @@ export default function PlanExam({
             </div>
           </div>
         ))}
+        <SpeechNote />
+        </Fold>
         <SelfCheck
           key={round}
           items={[
@@ -77,10 +84,7 @@ export default function PlanExam({
             { key: "linked", label: fill(dict.exam.checkLinked, { words: part.linkers.slice(0, 3).join(", ") }) },
           ]}
         />
-        <ActionBar>
-          <button type="button" className="wizard-back" onClick={() => void start()}>🔁 {dict.exam.tryAgain}</button>
-          <button type="button" className="primary action-main" onClick={onModel}>{dict.exam.showConversation}</button>
-        </ActionBar>
+        <DoneBar onAgain={() => void start()} onNext={onNext} />
       </>
     );
   }
@@ -88,13 +92,9 @@ export default function PlanExam({
   const turn = task.turns[index];
   return (
     <>
-      <p className="small">🎓 {dict.exam.examMode}</p>
       <Sheet exam={exam} texts={texts} task={task} />
       {phase === "ready" && (
-        <div className="card">
-          <p className="muted">{dict.exam.planHint}</p>
-          <SpeechNote />
-        </div>
+        <p className="muted">{dict.exam.planHint}</p>
       )}
       {(phase === "partner" || phase === "you") && (
         <div className="card">
@@ -112,8 +112,8 @@ export default function PlanExam({
       )}
       {phase === "ready" && (
         <ActionBar>
-          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.otherTask}</button>
-          <button type="button" className="primary action-main" onClick={() => void start()}>{dict.exam.start} →</button>
+          <span />
+          <button type="button" className="primary action-main" onClick={() => void start()}>🎤 {dict.exam.start}</button>
         </ActionBar>
       )}
       {phase === "you" && listening && (

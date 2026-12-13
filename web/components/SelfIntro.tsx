@@ -6,9 +6,10 @@ import {
   type SelfIntroTexts,
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { useDone } from "@/lib/progress";
 import { speak, stopSpeaking } from "@/lib/speech";
 import ActionBar from "./ActionBar";
-import HowItWorks from "./HowItWorks";
+import { useNext } from "./ItemBars";
 import SelfIntroExam from "./SelfIntroExam";
 import Shadowing from "./Shadowing";
 import Steps from "./Steps";
@@ -22,10 +23,12 @@ type Step = "form" | "text" | "practise" | "exam" | "done";
  * text, and with the examiner's follow-up questions (Teil 1b). The answers stay on this device.
  */
 export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroPart }) {
-  const { dict, edition, fill } = useI18n();
+  const { dict, edition } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as SelfIntroTexts;
   const [answers, setAnswers] = useState<Answers>({});
   const [step, setStep] = useState<Step>("form");
+  const { done, mark } = useDone(exam.id);
+  const next = useNext(exam, part);
 
   // Saved answers come from this device only, so they are read after the first render.
   useEffect(() => {
@@ -66,13 +69,16 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
       <Shadowing
         lines={lines.map((l) => ({ text: l.text, start: 0, end: 0, audioUrl: null }))}
         lang={exam.target}
-        onDone={() => setStep("done")}
+        onDone={() => {
+          mark(part.key);
+          setStep("done");
+        }}
       />
     );
   }
 
   if (step === "exam") {
-    return <SelfIntroExam exam={exam} part={part} lines={lines} followups={followups} onBack={() => setStep("text")} />;
+    return <SelfIntroExam exam={exam} part={part} lines={lines} followups={followups} onResult={() => mark(part.key)} onNext={next} />;
   }
 
   // The form as steps (docs/ux.md): one question per screen; Next waits while a required one is empty.
@@ -94,10 +100,6 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
     ));
     return (
       <>
-        <HowItWorks intro={T.intro}>
-          <p className="small muted">{T.keywords}</p>
-          <p className="exam-keywords" dir="ltr">{part.keywords.join(" · ")}</p>
-        </HowItWorks>
         <Steps
           steps={steps}
           doneLabel={dict.exam.makeText}
@@ -108,36 +110,32 @@ export default function SelfIntro({ exam, part }: { exam: Exam; part: SelfIntroP
     );
   }
 
+  const practised = done.has(part.key);
   return (
     <>
-      {step === "done" && <p className="card nudge">🎉 {dict.exam.done}</p>}
-      {/* The sheet the examiner puts on the table: the same keywords as in the exam. */}
-      <p className="exam-keywords small" dir="ltr">{part.keywords.join(" · ")}</p>
+      {step === "done" && <p className="card exam-end"><span aria-hidden>🎉</span>{dict.exam.done}</p>}
       <div className="card">
-        <strong>{dict.exam.yourText}</strong>
+        <div className="exam-head">
+          <strong>{dict.exam.yourText}</strong>
+          <span>
+            <button type="button" className="exam-icon" onClick={() => hearAll()} aria-label={dict.exam.hearAll}>🔊</button>
+            <button type="button" className="exam-icon" onClick={() => setStep("form")} aria-label={dict.exam.edit}>✏️</button>
+          </span>
+        </div>
         {lines.map((l) => (
           <div key={l.key} className="exam-line">
             <p className="story-text" dir="ltr">{l.text}</p>
             <p className="small muted">{l.meaning}</p>
           </div>
         ))}
-        <p className="small muted">{fill(dict.exam.minute, { n: lines.length })}</p>
-      </div>
-      <div className="row">
-        <button onClick={() => hearAll()}>🔊 {dict.exam.hearAll}</button>
-        <button onClick={() => setStep("form")}>✏️ {dict.exam.edit}</button>
       </div>
       <ActionBar>
-        {/* Once the text comes out fluently: without it, and with the examiner's questions. */}
-        {part.followups.length > 0 && part.timing ? (
-          <button type="button" className="wizard-back" onClick={() => setStep("exam")}>
-            🎓 {dict.exam.examMode}
-          </button>
-        ) : (
-          <span />
-        )}
-        <button type="button" className="primary action-main" onClick={() => setStep("practise")}>
-          🎤 {dict.exam.practise}
+        {/* First practising the text; once that is done, exam mode: without it, and with the examiner's questions. */}
+        <button type="button" className="wizard-back" onClick={() => setStep(practised ? "practise" : "exam")}>
+          {practised ? `🎤 ${dict.exam.again}` : `🎓 ${dict.exam.examMode}`}
+        </button>
+        <button type="button" className="primary action-main" onClick={() => setStep(practised ? "exam" : "practise")}>
+          {practised ? `🎓 ${dict.exam.examMode}` : `🎤 ${dict.exam.practise}`}
         </button>
       </ActionBar>
     </>

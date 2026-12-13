@@ -24,12 +24,11 @@ export default function ExamItemPage({ examId, partKey, itemKey }: { examId: str
   const access = useExamAccess(examId);
   if (!exam || !part || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
   const back = examHref(home, exam.id, part.key);
-  const plan = exam.plan ? `${examHref(home, exam.id)}/plan` : undefined;
   // Every real item has this bar; it also counts the start of this part (an ad or search can land right here).
   const bar = (title: string) => (
     <>
       <RecordExamStart exam={exam.id} part={part.key} />
-      <TopBar title={title} back={back} plan={plan} />
+      <TopBar title={title} back={back} exam={exam.id} />
     </>
   );
 

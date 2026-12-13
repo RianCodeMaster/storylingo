@@ -1,11 +1,11 @@
 "use client";
 
-import { EXAMS, examHref, partName } from "@/lib/exam";
+import { EXAMS, examHref, partName, setsOf } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { LetterList } from "./LetterTalk";
 import { PhotoList } from "./PhotoTalk";
 import { PlanList } from "./PlanTalk";
-import { ReadingList } from "./ReadingTalk";
+import { ReadingList, ReadingSetView } from "./ReadingTalk";
 import { RecordExamStart } from "./RecordExamStart";
 import SelfIntro from "./SelfIntro";
 import TopBar from "./TopBar";
@@ -26,7 +26,7 @@ export default function ExamPartPage({ examId, partKey }: { examId: string; part
       <TopBar
         title={partName(texts, part.key)}
         back={examHref(home, exam.id)}
-        plan={exam.plan ? `${examHref(home, exam.id)}/plan` : undefined}
+        exam={exam.id}
       />
       {part.kind === "self-intro" ? (
         <SelfIntro exam={exam} part={part} />
@@ -36,6 +36,9 @@ export default function ExamPartPage({ examId, partKey }: { examId: string; part
         <PlanList exam={exam} part={part} />
       ) : part.kind === "letter" ? (
         <LetterList exam={exam} part={part} />
+      ) : setsOf(part).length === 1 ? (
+        // One set: no list of one, its sections at once.
+        <ReadingSetView exam={exam} part={part} index={0} />
       ) : (
         <ReadingList exam={exam} part={part} />
       )}

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { EXAMS, examHref, type Part, partName, setsOf, SKILLS, skillOf } from "@/lib/exam";
+import { EXAMS, examHref, type Part, partName } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
-import { examProducts, ownedProducts } from "@/lib/products";
-import { ProductTile } from "./ProductTile";
-import { ExamReminders } from "./ExamReminders";
-import { PlanSummary } from "./StudyPlan";
+import { examProducts, formatPrice, ownedProducts } from "@/lib/products";
+import { itemName, nextStep, partsInOrder, progressOf, useDone } from "@/lib/progress";
+import { useExamAccess } from "./ExamAccess";
+import { ReminderNews } from "./ExamReminders";
+import ExamRow from "./ExamRow";
 import TopBar from "./TopBar";
 import { Waitlist } from "./Waitlist";
 
@@ -21,64 +22,69 @@ const ICON: Record<Part["kind"], string> = {
 };
 
 /**
- * An exam's home (docs/ux.md): its name and one short line, the study plan in one card, then one tile per part in
- * two columns, in the exam's order (speaking, writing, reading, listening): a short name, the skill and how much there
- * is. A tile opens the part's own page. Below, what is offered for this exam (its waitlist or product).
+ * An exam's home (docs/ux.md): one list of the parts with how far the learner is, and in it, in the edition's color,
+ * the one thing to do next (lib/progress.ts nextStep): that line opens the exercise itself. The study plan, the reminders and the rest of the app are
+ * behind ☰; what is sold for this exam is the last line of the list.
  */
 export default function ExamPage({ examId }: { examId: string }) {
-  const { dict, edition, home, fill } = useI18n();
+  const { dict, edition, home, lang } = useI18n();
   const exam = EXAMS[examId];
   const texts = exam?.texts[edition.base];
   const [owned, setOwned] = useState<Set<string>>(new Set());
+  const { done } = useDone(examId);
+  const access = useExamAccess(examId);
   useEffect(() => {
     ownedProducts().then(setOwned, () => {});
   }, []);
   if (!exam || !texts || exam.target !== edition.target) return <main><TopBar title="404" /></main>;
 
-  /** How much a part holds, in a few words. */
-  function count(part: Part): string {
-    switch (part.kind) {
-      case "self-intro": return dict.exam.countIntro;
-      case "photo": return fill(dict.exam.countPhotos, { n: part.topics.length });
-      case "plan": return fill(dict.exam.countTasks, { n: part.tasks.length });
-      case "letter": return fill(dict.exam.countLetters, { n: part.tasks.length });
-      default: {
-        const sets = setsOf(part);
-        const items = sets[0].reduce((n, s) => n + s.items.length, 0);
-        return sets.length > 1 ? fill(dict.exam.countSets, { n: sets.length, items }) : fill(dict.exam.itemCount, { n: items });
-      }
-    }
-  }
-
-  const parts = SKILLS.flatMap((skill) => exam.parts.filter((p) => skillOf(p) === skill));
+  const next = nextStep(exam, done, access.locked);
+  const nextItem = next && itemName(texts, next.part, next.item);
+  const products = examProducts(edition, exam.id, owned).filter((p) => !owned.has(p.slug));
   return (
     <main className="exam-home">
-      {/* No 📅 here: the plan card below already leads to the plan. */}
-      <TopBar title={texts.name} />
-      <p className="muted">{texts.tagline ?? texts.intro}</p>
-      <PlanSummary exam={exam} />
-      <ExamReminders examId={exam.id} />
-      <nav className="tiles">
-        {parts.map((p) => (
-          <Link key={p.key} href={examHref(home, exam.id, p.key)} className="tile">
-            <span className="tile-icon">{ICON[p.kind]}</span>
-            <strong>{partName(texts, p.key)}</strong>
-            <span className="tile-sub">
-              {/* The skill, unless the name already is it ("Reading"). */}
-              {partName(texts, p.key) === dict.exam.skills[skillOf(p)] ? count(p) : `${dict.exam.skills[skillOf(p)]} · ${count(p)}`}
-            </span>
-          </Link>
+      <TopBar title={texts.name} exam={exam.id} />
+      <ReminderNews examId={exam.id} />
+      <nav className="exam-rows">
+        {partsInOrder(exam).map((p) => {
+          const { done: n, total } = progressOf(p, done);
+          if (next?.part.key === p.key) {
+            return (
+              <Link key={p.key} href={examHref(home, exam.id, p.key, next.item)} className="exam-row exam-next">
+                <span className="exam-row-icon" aria-hidden>{ICON[p.kind]}</span>
+                <span className="exam-row-text">
+                  <strong>{partName(texts, p.key)}</strong>
+                  <span className="small">{[done.size ? dict.exam.goOn : dict.exam.startHere, nextItem].filter(Boolean).join(": ")}</span>
+                </span>
+                <span className="arrow" aria-hidden>→</span>
+              </Link>
+            );
+          }
+          return (
+            <ExamRow
+              key={p.key}
+              href={examHref(home, exam.id, p.key)}
+              icon={ICON[p.kind]}
+              title={partName(texts, p.key)}
+              // Kept left to right, so Arabic reads it as "1 of 8" too.
+              sub={total > 1 ? `\u2066${n} / ${total}\u2069` : undefined}
+              done={n === total}
+            />
+          );
+        })}
+        {products.filter((p) => p.status !== "coming" && p.prices[0] && p.texts[edition.base]).map((p) => (
+          <ExamRow
+            key={p.slug}
+            href={`${home}/p/${p.slug}`}
+            icon={p.texts[edition.base].icon}
+            title={p.texts[edition.base].title}
+            sub={`${formatPrice(p.prices[0], lang)}${p.prices[0].interval ? "" : ` ${dict.product.once}`}`}
+            locked
+            main={access.ready && !next} // everything free is done: this is what comes next
+          />
         ))}
       </nav>
-      {examProducts(edition, exam.id, owned).map((p) =>
-        p.status === "coming" && !owned.has(p.slug) ? (
-          <Waitlist key={p.slug} product={p} />
-        ) : (
-          <nav key={p.slug} className="tiles">
-            <ProductTile product={p} owned={owned.has(p.slug)} />
-          </nav>
-        ),
-      )}
+      {products.filter((p) => p.status === "coming").map((p) => <Waitlist key={p.slug} product={p} />)}
     </main>
   );
 }

@@ -1,19 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { type Exam, examHref, type PlanPart, type PlanTask, type PlanTexts } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { doneId, useDone } from "@/lib/progress";
 import { stopSpeaking } from "@/lib/speech";
 import HowItWorks from "./HowItWorks";
 import ActionBar from "./ActionBar";
-import ModeChoice from "./ModeChoice";
+import { StartBar, useNext } from "./ItemBars";
 import PlanExam, { Sheet } from "./PlanExam";
 import Shadowing from "./Shadowing";
 import Steps from "./Steps";
 import { Spoken } from "./takes";
-import { LockMark, useExamAccess } from "./ExamAccess";
+import { useExamAccess } from "./ExamAccess";
+import ExamRow from "./ExamRow";
 
 type Step = "start" | "exam" | "model" | "practise" | "done";
 
@@ -24,23 +24,23 @@ type Step = "start" | "exam" | "model" | "practise" | "done";
  * model conversation and practising one's own lines.
  */
 export function PlanList({ exam, part }: { exam: Exam; part: PlanPart }) {
-  const { dict, edition, home } = useI18n();
+  const { edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
+  const { done } = useDone(exam.id);
   const access = useExamAccess(exam.id);
   return (
     <>
+      <nav className="exam-rows">
+        {part.tasks.map((t, i) => (
+          <ExamRow
+            key={t.key} href={examHref(home, exam.id, part.key, t.key)} icon="🗓️" title={T.tasks[t.key]?.title ?? t.key}
+            done={done.has(doneId(part.key, t.key))} locked={access.locked(i)}
+          />
+        ))}
+      </nav>
       <HowItWorks intro={T.intro}>
         <Toolbox part={part} texts={T} />
       </HowItWorks>
-      <h2>{dict.exam.chooseTask}</h2>
-      <nav className="tiles exam-tasks">
-        {part.tasks.map((t, i) => (
-          <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="tile">
-            <span className="tile-icon">🗓️</span>
-            <strong>{T.tasks[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></strong>
-          </Link>
-        ))}
-      </nav>
     </>
   );
 }
@@ -66,11 +66,11 @@ function Toolbox({ part, texts }: { part: PlanPart; texts: PlanTexts }) {
 }
 
 export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; task: PlanTask }) {
-  const { dict, edition, home } = useI18n();
-  const router = useRouter();
+  const { dict, edition } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PlanTexts;
   const [step, setStep] = useState<Step>("start");
-  const back = () => router.push(examHref(home, exam.id, part.key));
+  const { done, mark } = useDone(exam.id);
+  const next = useNext(exam, part, task.key);
 
   useEffect(() => stopSpeaking, []);
 
@@ -79,12 +79,15 @@ export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; tas
       <Shadowing
         lines={task.turns.map((t) => ({ text: t.answer, start: 0, end: 0, audioUrl: null }))}
         lang={exam.target}
-        onDone={() => setStep("done")}
+        onDone={() => {
+          mark(part.key, task.key);
+          setStep("done");
+        }}
       />
     );
   }
   if (step === "exam") {
-    return <PlanExam exam={exam} part={part} texts={T} task={task} onModel={() => setStep("model")} onBack={back} />;
+    return <PlanExam exam={exam} part={part} texts={T} task={task} onResult={() => mark(part.key, task.key)} onNext={next} />;
   }
 
   // Learning with the model in steps (docs/ux.md): the sheet, then one turn per screen (what the partner says, what
@@ -114,11 +117,9 @@ export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; tas
   if (step === "done") {
     return (
       <>
-        <p className="card nudge">🎉 {dict.exam.planDone}</p>
+        <p className="card exam-end"><span aria-hidden>🎉</span>{dict.exam.planDone}</p>
         <ActionBar>
-          <button type="button" className="wizard-back" onClick={back}>
-            {dict.exam.otherTask}
-          </button>
+          <button type="button" className="wizard-back" onClick={next}>{dict.wizard.next}</button>
           <button type="button" className="primary action-main" onClick={() => setStep("exam")}>
             🎓 {dict.exam.examMode}
           </button>
@@ -130,7 +131,7 @@ export function PlanItem({ exam, part, task }: { exam: Exam; part: PlanPart; tas
   return (
     <>
       <Sheet exam={exam} texts={T} task={task} />
-      <ModeChoice onExam={() => setStep("exam")} onLearn={() => setStep("model")} />
+      <StartBar done={done.has(doneId(part.key, task.key))} onExam={() => setStep("exam")} onLearn={() => setStep("model")} />
     </>
   );
 }

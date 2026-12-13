@@ -28,8 +28,9 @@ voor almanya) en draai `storylingo.py sync` en `storylingo.py check`. Daarna moe
 Advertenties voor examentraining gaan naar `/<editie>/exam/<examen>/try` (bijvoorbeeld `/almanya/exam/dtz/try`),
 niet naar de uitlegpagina voor Google. Wie een advertentie aantikt, geeft een pagina een paar seconden: daar staat
 daarom meteen de eerste gratis foto van het examen met vier zinnen om te horen en op de betekenis te tikken, zonder
-microfoon. Direct daarna komen de uitslag, het pakket met de prijs en de herinneringen per e-mail, en de uitnodiging om
-dezelfde zinnen zelf te zeggen. (Tot 13 december 2026 moest iedereen meteen praten; toen begon maar 43% en praatte 10%
+microfoon. Daarna één ding per scherm, elk met één hoofdknop en een rustige knop om het over te slaan: de uitslag,
+dezelfde zinnen zelf zeggen, de herinneringen per e-mail (niet voor wie ze al heeft), het pakket met de prijs, en de
+training zelf. (Tot 13 december 2026 moest iedereen meteen praten; toen begon maar 43% en praatte 10%
 tot het eind.) In de funnel telt zo'n bezoeker pas als "exam" bij de eerste tik, niet bij aankomst: zo zie je per
 campagne hoeveel advertentiebezoekers echt beginnen. Alle vier zinnen getikt: `sprechen-2:tapped`; het aanbod met de
 prijs gezien: `offer:try`. Wie daarna ook echt tot de uitslag praat, krijgt een tweede regel
@@ -42,6 +43,11 @@ gaan, omdat daar ook mensen komen die (nog) geen examen doen.
 Zet er zoals altijd `?utm_campaign=…&utm_source=google` achter.
 
 ## Campagnes meten
+
+Een bezoek telt pas mee als iemand de pagina aanraakt, scrolt of iets typt (sinds 13 december 2026, `lib/attribution.ts`
+person()). Programma's die links controleren, zoals die van Instagram en Facebook, doen dat niet. Cijfers van vóór die
+datum bevatten ze nog: van de bezoeken via videolinks was toen bijna alles zo'n programma. Wie meteen weer weggaat
+zonder iets aan te raken, telt dus ook niet; hoeveel klikken een advertentie kreeg, staat in Google Ads zelf.
 
 Hang aan elke advertentielink een campagne en een bron:
 

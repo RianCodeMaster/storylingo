@@ -6,6 +6,7 @@ import { canListen, listen, wordsHeard, type StopListening } from "@/lib/listen"
 import { canRecord, record, type Recording } from "@/lib/record";
 import { playPart, speak, stopSpeaking } from "@/lib/speech";
 import type { Sentence, Story } from "@/lib/types";
+import ActionBar from "./ActionBar";
 
 // A sentence of a recording (audioUrl, start and end in seconds), or one without a recording (audioUrl null, e.g. the
 // learner's own text for an exam): that one is spoken by the browser voice.
@@ -163,12 +164,18 @@ export default function Shadowing({ lines, lang, onDone }: { lines: ShadowLine[]
     else onDone();
   }
 
+  const speakable = mic && !blocked;
+  const last = i + 1 === lines.length;
   return (
     <>
-      <span className="badge">{fill(dict.shadow.progress, { n: i + 1, total: lines.length })}</span>
-      <p className="muted">{mic && !blocked ? dict.shadow.hint : dict.shadow.sayAloud}</p>
-      <div className="card">
-        <p className="story-text">
+      <div className="wizard-progress" aria-label={fill(dict.shadow.progress, { n: i + 1, total: lines.length })}>
+        <div className="wizard-progress-bar">
+          <div style={{ width: `${((i + 1) / lines.length) * 100}%` }} />
+        </div>
+        <span><bdi dir="ltr">{i + 1} / {lines.length}</bdi></span>
+      </div>
+      <div className="card shadow-card">
+        <p className="story-text" dir="auto">
           {words.map((word, w) => (
             <span key={w} className={heard ? (heard[w] ? "heard" : "missed") : undefined}>
               {word}{" "}
@@ -176,27 +183,41 @@ export default function Shadowing({ lines, lang, onDone }: { lines: ShadowLine[]
           ))}
         </p>
         <div className="row">
-          <button onClick={hearNarrator}>{dict.shadow.listen}</button>
-          {mic && !blocked && (
-            <button
-              className={`mic ${recording ? "listening" : ""}`}
-              disabled={closing}
-              onClick={recording ? recording.stop : start}
-            >
-              {recording ? dict.shadow.stop : dict.shadow.record}
-            </button>
-          )}
-          {mine && <button onClick={() => playMine()}>{dict.shadow.mine}</button>}
+          <button type="button" onClick={hearNarrator}>{dict.shadow.listen}</button>
+          {mine && <button type="button" onClick={() => playMine()}>{dict.shadow.mine}</button>}
         </div>
       </div>
-      {heard && <p className="muted">{fill(dict.shadow.heard, { n: heard.filter(Boolean).length, total: words.length })}</p>}
+      {heard ? (
+        <p className="muted">{fill(dict.shadow.heard, { n: heard.filter(Boolean).length, total: words.length })}</p>
+      ) : (
+        i === 0 && <p className="muted">{speakable ? dict.shadow.hint : dict.shadow.sayAloud}</p>
+      )}
       {blocked && <p className="muted">{dict.story.micBlocked}</p>}
-      <button className="primary" onClick={next}>
-        {i + 1 < lines.length ? dict.shadow.next : dict.shadow.finish}
-      </button>
-      <button className="link muted" onClick={onDone}>
-        {dict.shadow.skip}
-      </button>
+      {i === 0 && lines.length > 1 && (
+        <button type="button" className="link muted" onClick={onDone}>{dict.shadow.skip}</button>
+      )}
+      {/* One main button: first saying it, and once it is recorded, on to the next sentence. */}
+      <ActionBar>
+        {!speakable ? (
+          <span />
+        ) : mine ? (
+          <button type="button" className="wizard-back" disabled={closing} onClick={start}>🔁 🎤</button>
+        ) : (
+          <button type="button" className="wizard-back" onClick={next}>{dict.wizard.next}</button>
+        )}
+        {!speakable || mine ? (
+          <button type="button" className="primary action-main" onClick={next}>{last ? dict.shadow.finish : dict.wizard.next}</button>
+        ) : (
+          <button
+            type="button"
+            className={`primary action-main ${recording ? "listening" : ""}`}
+            disabled={closing}
+            onClick={recording ? recording.stop : start}
+          >
+            {recording ? dict.shadow.stop : dict.shadow.record}
+          </button>
+        )}
+      </ActionBar>
     </>
   );
 }

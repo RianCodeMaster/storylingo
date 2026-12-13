@@ -5,6 +5,8 @@ import {
   checkLetter, type Exam, type LetterPart, type LetterTask, type LetterTexts, loadDraft, saveDraft,
 } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import Fold from "./Fold";
+import { DoneBar } from "./ItemBars";
 import { clock, SelfCheck } from "./takes";
 import ActionBar from "./ActionBar";
 
@@ -15,14 +17,15 @@ import ActionBar from "./ActionBar";
  * letter, linkers), a self-check per point of the sheet, and the model letter next to the learner's own.
  */
 export default function LetterExam({
-  exam, part, texts, task, onModel, onBack,
+  exam, part, texts, task, onResult, onNext,
 }: {
   exam: Exam;
   part: LetterPart;
   texts: LetterTexts;
   task: LetterTask;
-  onModel: () => void;
-  onBack: () => void;
+  /** The learner had the letter checked. */
+  onResult: () => void;
+  onNext: () => void;
 }) {
   const { dict, fill } = useI18n();
   const T = texts.tasks[task.key];
@@ -86,25 +89,24 @@ export default function LetterExam({
               bad={fill(dict.exam.registerBad, { words: result.informal.join(", ") })}
             />
           )}
-          <p className="small">{dict.exam.linkersUsed}</p>
-          <p className="topic-chips">
-            {part.linkers.map((w) => (
-              <span key={w} className={result.linkers.includes(w) ? "exam-word used" : "exam-word"} dir="ltr">
-                {result.linkers.includes(w) ? "✓ " : ""}{w}
-              </span>
-            ))}
-          </p>
+          {result.linkers.length > 0 ? (
+            <>
+              <p className="small">{dict.exam.linkersUsed}</p>
+              <p className="topic-chips">
+                {result.linkers.map((w) => <span key={w} className="exam-word used" dir="ltr">✓ {w}</span>)}
+              </p>
+            </>
+          ) : (
+            <p className="small muted">{dict.exam.linkersTry} <bdi dir="ltr">{part.linkers.slice(0, 3).join(", ")}</bdi></p>
+          )}
         </div>
         <SelfCheck items={task.points.map((p, i) => ({ key: String(i), label: `${i + 1}. ${T?.points[i] ?? p}` }))} />
-        <div className="card">
+        <Fold title={dict.exam.compareLetter}>
           <strong>{dict.exam.yourLetter}</strong>
           <p className="exam-letter" dir="ltr">{text}</p>
-        </div>
-        <ModelLetter exam={exam} texts={texts} task={task} />
-        <ActionBar>
-          <button type="button" className="wizard-back" onClick={onModel}>{dict.exam.showLetter}</button>
-          <button type="button" className="primary action-main" onClick={() => setChecked(false)}>✍️ {dict.exam.editAgain}</button>
-        </ActionBar>
+          <ModelLetter exam={exam} texts={texts} task={task} />
+        </Fold>
+        <DoneBar onAgain={() => setChecked(false)} onNext={onNext} />
       </>
     );
   }
@@ -112,9 +114,14 @@ export default function LetterExam({
   const total = part.timing.minutes;
   return (
     <>
-      <p className="small">✍️ {dict.exam.write}</p>
-      <LetterSheet texts={texts} task={task} />
-      <p className="small muted">{fill(dict.exam.letterHint, { minutes: total })}</p>
+      {/* The points stay in sight while writing; what they mean is on the sheet, one tap away. */}
+      <details className="card fold">
+        <summary>
+          <ol className="exam-points" dir="ltr">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
+          <span className="small muted">{dict.exam.wholeTask}</span>
+        </summary>
+        <LetterSheet texts={texts} task={task} />
+      </details>
       <div className="exam-keys" dir="ltr">
         {part.keys.map((k) => (
           <button key={k} type="button" onClick={() => type(k)}>
@@ -139,8 +146,8 @@ export default function LetterExam({
         </span>
       </p>
       <ActionBar>
-        <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.otherTask}</button>
-        <button type="button" className="primary action-main" disabled={!text.trim()} onClick={() => setChecked(true)}>
+        <span />
+        <button type="button" className="primary action-main" disabled={!text.trim()} onClick={() => { setChecked(true); onResult(); window.scrollTo(0, 0); }}>
           {dict.exam.checkLetter} →
         </button>
       </ActionBar>
@@ -178,7 +185,7 @@ export function ModelLetter({ exam, texts, task }: { exam: Exam; texts: LetterTe
   const { dict, fill } = useI18n();
   const T = texts.tasks[task.key];
   return (
-    <div className="card">
+    <div className="exam-take">
       <strong>{dict.exam.modelLetter}</strong>
       {task.letter.map((line) => (
         <div key={line.key} className="exam-line">

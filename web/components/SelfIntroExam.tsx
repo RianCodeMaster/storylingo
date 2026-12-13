@@ -4,6 +4,8 @@ import { useState } from "react";
 import { type Exam, type PersonalFollowUp, type PersonalLine, type SelfIntroPart } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { speak } from "@/lib/speech";
+import Fold from "./Fold";
+import { DoneBar } from "./ItemBars";
 import SpeechNote from "./SpeechNote";
 import { Clock, clock, Linkers, SelfCheck, Spoken, type Take, TakeBack, useTakes } from "./takes";
 import ActionBar from "./ActionBar";
@@ -19,13 +21,15 @@ const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)]
  * B1 words heard, a self-check per keyword, and the model answers, filled in with your own facts.
  */
 export default function SelfIntroExam({
-  exam, part, lines, followups, onBack,
+  exam, part, lines, followups, onResult, onNext,
 }: {
   exam: Exam;
   part: SelfIntroPart;
   lines: PersonalLine[];
   followups: PersonalFollowUp[];
-  onBack: () => void;
+  /** The learner talked to the end. */
+  onResult: () => void;
+  onNext: () => void;
 }) {
   const { dict, fill } = useI18n();
   const [phase, setPhase] = useState<Phase>("ready");
@@ -52,6 +56,7 @@ export default function SelfIntroExam({
       setTakes([...all]);
     }
     setPhase("result");
+    onResult();
   }
 
   const keywords = (
@@ -73,18 +78,17 @@ export default function SelfIntroExam({
           </p>
           <Linkers takes={takes} linkers={part.linkers} language={exam.target} />
         </div>
-        <div className="card">
+        <Fold title={dict.exam.listenBack}>
+        <div className="exam-take">
           <strong>{dict.exam.talkIntro}</strong>
           <TakeBack take={talk} />
-          <details>
-            <summary className="small">{dict.exam.yourText}</summary>
-            {lines.map((l) => (
-              <p key={l.key} className="story-text" dir="ltr">{l.text}</p>
-            ))}
-          </details>
+          <p className="small">{dict.exam.yourText}</p>
+          {lines.map((l) => (
+            <p key={l.key} className="story-text" dir="ltr">{l.text}</p>
+          ))}
         </div>
         {asked.map((q, i) => (
-          <div key={q.key} className="card">
+          <div key={q.key} className="exam-take">
             <p className="story-text" dir="ltr">{q.question}</p>
             <p className="small muted">{q.questionMeaning}</p>
             {takes[i + 1] && <TakeBack take={takes[i + 1]} />}
@@ -95,6 +99,8 @@ export default function SelfIntroExam({
             </div>
           </div>
         ))}
+        <SpeechNote />
+        </Fold>
         <SelfCheck
           key={round}
           items={[
@@ -103,10 +109,7 @@ export default function SelfIntroExam({
             { key: "fluent", label: dict.exam.checkFluent },
           ]}
         />
-        <ActionBar>
-          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.yourText}</button>
-          <button type="button" className="primary action-main" onClick={() => void start()}>🔁 {dict.exam.tryAgain}</button>
-        </ActionBar>
+        <DoneBar onAgain={() => void start()} onNext={onNext} />
       </>
     );
   }
@@ -115,13 +118,9 @@ export default function SelfIntroExam({
   const current = phase === "question" ? asked[takes.length - 1] : null;
   return (
     <>
-      <p className="small">🎓 {dict.exam.examMode}</p>
       {keywords}
       {phase === "ready" && (
-        <div className="card">
-          <p className="muted">{dict.exam.introHint}</p>
-          <SpeechNote />
-        </div>
+        <p className="muted">{dict.exam.introHint}</p>
       )}
       {talking && (
         <div className="card">
@@ -142,8 +141,8 @@ export default function SelfIntroExam({
       )}
       {phase === "ready" && (
         <ActionBar>
-          <button type="button" className="wizard-back" onClick={onBack}>{dict.exam.yourText}</button>
-          <button type="button" className="primary action-main" onClick={() => void start()}>{dict.exam.start} →</button>
+          <span />
+          <button type="button" className="primary action-main" onClick={() => void start()}>🎤 {dict.exam.start}</button>
         </ActionBar>
       )}
       {talking && listening && (

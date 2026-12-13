@@ -10,12 +10,13 @@ import ActionBar from "./ActionBar";
  * Each step starts at the top of the page.
  */
 export default function Steps({
-  steps, doneLabel, onDone, onStep, canNext,
+  steps, doneLabel, onDone, onStep, canNext, onBack,
 }: {
   steps: React.ReactNode[];
   doneLabel: string;
   onDone: () => void;
   onStep?: (index: number) => void; // e.g. to stop a voice when the step changes
+  onBack?: () => void; // Back on the first step (without it there is none)
   canNext?: (index: number) => boolean; // e.g. a required question still empty: Next waits
 }) {
   const { dict, fill } = useI18n();
@@ -41,8 +42,8 @@ export default function Steps({
       )}
       {steps[index]}
       <ActionBar>
-        {index > 0 ? (
-          <button type="button" className="wizard-back" onClick={() => setIndex(index - 1)}>
+        {index > 0 || onBack ? (
+          <button type="button" className="wizard-back" onClick={() => (index > 0 ? setIndex(index - 1) : onBack?.())}>
             {dict.wizard.back}
           </button>
         ) : (

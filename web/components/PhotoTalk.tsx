@@ -1,24 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { type Exam, examHref, type PhotoPart, type PhotoTexts, photoUrl, type Topic } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { doneId, useDone } from "@/lib/progress";
 import { speak, stopSpeaking } from "@/lib/speech";
 import HowItWorks from "./HowItWorks";
 import ActionBar from "./ActionBar";
-import ModeChoice from "./ModeChoice";
+import { StartBar, useNext } from "./ItemBars";
 import PhotoExam from "./PhotoExam";
-import PhotoTap, { tapLines } from "./PhotoTap";
 import Shadowing from "./Shadowing";
 import Steps from "./Steps";
 import { Spoken } from "./takes";
 import { LockMark, useExamAccess } from "./ExamAccess";
-import { TrialNext } from "./ExamTrial";
 import { useCountExamStart } from "./RecordExamStart";
 
-type Step = "tap" | "tapped" | "start" | "exam" | "model" | "practise" | "answers" | "done";
+type Step = "start" | "exam" | "model" | "practise" | "done";
 
 /**
  * Exam part "talk about a photo" (DTZ Sprechen Teil 2, docs/dtz.md), in two pages. The part's page (PhotoList): the
@@ -27,24 +25,24 @@ type Step = "tap" | "tapped" | "start" | "exam" | "model" | "practise" | "answer
  * answer in the frame, its meaning, practising it sentence by sentence and the examiner's questions.
  */
 export function PhotoList({ exam, part }: { exam: Exam; part: PhotoPart }) {
-  const { dict, edition, home } = useI18n();
+  const { edition, home } = useI18n();
   const T = exam.texts[edition.base].parts[part.key] as PhotoTexts;
+  const { done } = useDone(exam.id);
   const access = useExamAccess(exam.id);
   return (
     <>
-      <HowItWorks intro={T.intro}>
-        <Frame part={part} texts={T} />
-      </HowItWorks>
-      <h2>{dict.exam.photos}</h2>
       <div className="exam-photos">
         {part.topics.map((t, i) => (
           <Link key={t.key} href={examHref(home, exam.id, part.key, t.key)} className="card exam-photo-tile">
             {/* eslint-disable-next-line @next/next/no-img-element -- a small static picture from public/ */}
             <img src={photoUrl(exam, t)} alt="" loading="lazy" />
-            <span>{T.topics[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></span>
+            <span>{done.has(doneId(part.key, t.key)) ? "✓ " : ""}{T.topics[t.key]?.title ?? t.key} <LockMark shown={access.locked(i)} /></span>
           </Link>
         ))}
       </div>
+      <HowItWorks intro={T.intro}>
+        <Frame part={part} texts={T} />
+      </HowItWorks>
     </>
   );
 }
@@ -70,61 +68,30 @@ function Frame({ part, texts }: { part: PhotoPart; texts: PhotoTexts }) {
 }
 
 /**
- * `trial`: the way in for ads (components/ExamTrial.tsx). It opens on a few taps without a microphone (PhotoTap),
- * shows the result with what is next (the offer, reminders), and only then invites to say those same sentences out
- * loud or to try exam mode; "back" there leads to the model instead of the list of photos.
+ * One photo. Start leads through it by itself: the example in steps, saying it sentence by sentence, then exam mode
+ * and on to the next photo. Whoever wants can go to exam mode straight away.
  */
-export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; part: PhotoPart; topic: Topic; trial?: boolean }) {
-  const { dict, edition, fill, home } = useI18n();
-  const router = useRouter();
+export function PhotoItem({ exam, part, topic }: { exam: Exam; part: PhotoPart; topic: Topic }) {
+  const { dict, edition } = useI18n();
   const texts = exam.texts[edition.base].parts[part.key] as PhotoTexts;
   const T = texts.topics[topic.key];
-  const [step, setStep] = useState<Step>(trial ? "tap" : "start");
-  const [right, setRight] = useState(0); // how many taps of the easy start were right
+  const [step, setStep] = useState<Step>("start");
   const [shown, setShown] = useState<Set<string>>(new Set()); // questions whose model answer is open
-  const back = () => router.push(examHref(home, exam.id, part.key));
+  const { done, mark } = useDone(exam.id);
+  const next = useNext(exam, part, topic.key);
   // Practising the model sentence by sentence to the end counts as its own row (<part>:practised), like :spoke.
   const countPractised = useCountExamStart(exam.id, `${part.key}:practised`);
 
   useEffect(() => stopSpeaking, []);
 
-  if (step === "tap") {
-    return (
-      <PhotoTap
-        exam={exam} part={part} texts={texts} topic={topic}
-        onDone={(n) => {
-          setRight(n);
-          setStep("tapped");
-          window.scrollTo(0, 0);
-        }}
-      />
-    );
-  }
-  if (step === "tapped") {
-    return (
-      <>
-        <section className="card">
-          <strong>🎉 {fill(dict.exam.tapResult, { n: right, total: tapLines(topic).length })}</strong>
-          <p>{dict.exam.tapResultHint}</p>
-        </section>
-        <TrialNext examId={exam.id} />
-        <ActionBar>
-          <button type="button" className="wizard-back" onClick={() => setStep("exam")}>🎓 {dict.exam.examMode}</button>
-          <button type="button" className="primary action-main" onClick={() => setStep("practise")}>
-            🎤 {dict.exam.tapSay}
-          </button>
-        </ActionBar>
-      </>
-    );
-  }
-  if (step === "practise" || step === "answers") {
-    const texts_ = step === "practise" ? (trial ? tapLines(topic) : topic.lines).map((l) => l.text) : topic.questions.map((q) => q.answer);
+  if (step === "practise") {
     return (
       <Shadowing
-        lines={texts_.map((text) => ({ text, start: 0, end: 0, audioUrl: null }))}
+        lines={topic.lines.map((l) => ({ text: l.text, start: 0, end: 0, audioUrl: null }))}
         lang={exam.target}
         onDone={() => {
-          if (step === "practise") countPractised();
+          countPractised();
+          mark(part.key, topic.key);
           setStep("done");
         }}
       />
@@ -133,10 +100,8 @@ export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; pa
   if (step === "exam") {
     return (
       <PhotoExam
-        exam={exam} part={part} texts={texts} topic={topic} onModel={() => setStep("model")}
-        onBack={trial ? () => setStep("model") : back}
-        trial={trial}
-        after={trial ? <TrialNext examId={exam.id} /> : undefined}
+        exam={exam} part={part} texts={texts} topic={topic}
+        onResult={() => mark(part.key, topic.key)} onNext={next}
       />
     );
   }
@@ -191,12 +156,9 @@ export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; pa
   if (step === "done") {
     return (
       <>
-        {trial ? <TrialNext examId={exam.id} /> : <p className="card nudge">🎉 {dict.exam.photoDone}</p>}
-        <button type="button" onClick={() => setStep("answers")}>🎤 {dict.exam.practiseAnswers}</button>
+        <p className="card exam-end"><span aria-hidden>🎉</span>{dict.exam.photoDone}</p>
         <ActionBar>
-          <button type="button" className="wizard-back" onClick={back}>
-            {dict.exam.otherPhoto}
-          </button>
+          <button type="button" className="wizard-back" onClick={next}>{dict.wizard.next}</button>
           <button type="button" className="primary action-main" onClick={() => setStep("exam")}>
             🎓 {dict.exam.examMode}
           </button>
@@ -217,7 +179,7 @@ export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; pa
         </p>
         <p className="small muted">{texts.task}</p>
       </div>
-      <ModeChoice onExam={() => setStep("exam")} onLearn={() => setStep("model")} />
+      <StartBar done={done.has(doneId(part.key, topic.key))} onExam={() => setStep("exam")} onLearn={() => setStep("model")} />
     </>
   );
 }

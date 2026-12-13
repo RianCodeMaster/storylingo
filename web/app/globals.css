@@ -1656,41 +1656,6 @@ button.secondary:hover { border-color: var(--primary); }
 .exam-skill h2 {
   margin: 18px 0 6px;
 }
-.plan-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-decoration: none;
-  color: inherit;
-}
-.mode-choice {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 10px 0;
-}
-.mode-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 16px 10px;
-  text-align: center;
-  font: inherit;
-  width: 100%;
-}
-.mode-card .mode-icon {
-  font-size: 1.8rem;
-}
-.mode-card strong {
-  font-size: 1.05rem;
-}
-@media (max-width: 360px) {
-  .mode-choice {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Exam screens (docs/ux.md): the bar at the bottom with the one main button, the plan button in the top bar. */
 .action-bar-space {
   height: 88px;
@@ -1719,9 +1684,8 @@ button.secondary:hover { border-color: var(--primary); }
   padding: 14px 22px;
   font-size: 1.05rem;
 }
-.topbar-plan {
-  margin-inline-start: auto;
-  flex-shrink: 0;
+.topbar-menu {
+  padding: 0;
   width: 42px;
   height: 42px;
   border-radius: 999px;
@@ -1734,21 +1698,6 @@ button.secondary:hover { border-color: var(--primary); }
 .topbar h1 {
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.exam-home .tiles,
-.exam-list .tiles {
-  grid-template-columns: 1fr 1fr;
-}
-.how-it-works summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--muted);
-}
-.how-it-works[open] summary {
-  margin-bottom: 8px;
-}
-.exam-tasks .tile {
-  min-height: 96px;
 }
 .exam-photo-small {
   max-height: 120px;
@@ -1846,8 +1795,7 @@ button.secondary:hover { border-color: var(--primary); }
 .exam-offer .cta { align-self: stretch; }
 .dtz-pack { margin-top: -4px; }
 
-/* After the first try on the ads page (components/ExamTrial.tsx): what comes next, with room between its lines. */
-.trial-next { display: flex; flex-direction: column; gap: 0.75rem; }
+/* The ads page (components/ExamTrial.tsx): the perks of the pack. */
 .trial-perks { margin: 0; padding-inline-start: 20px; text-align: start; }
 
 /* The easy start there (components/PhotoTap.tsx): photo, sentence and both answers fit on one phone screen. */
@@ -1860,3 +1808,40 @@ button.secondary:hover { border-color: var(--primary); }
 /* Exam reminders (components/ExamReminders.tsx): a form card, or a folded card that is a button. */
 .reminders-card { display: flex; flex-direction: column; gap: 0.75rem; }
 button.reminders-card { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; text-align: start; font: inherit; color: inherit; cursor: pointer; }
+
+/* Exam pages, simple (docs/ux.md): the parts as one list with the next thing in color, the rest of
+   the app behind ☰, extras folded behind one line, and a calm end screen. */
+.exam-rows { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface); }
+.exam-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 12px 16px; border: none; border-radius: 0; background: none; color: inherit; font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+.exam-row + .exam-row { border-top: 1px solid var(--border); }
+.exam-row-icon { font-size: 1.4rem; width: 1.6em; text-align: center; }
+.exam-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.exam-row-done { color: var(--primary); font-weight: 800; font-size: 1.2rem; }
+.exam-row.exam-next { padding-block: 22px; background: var(--primary); color: var(--bg); }
+.exam-next strong { font-size: 1.2rem; }
+.exam-next .arrow { font-size: 1.4rem; font-weight: 800; }
+.exam-menu { position: relative; margin-inline-start: auto; flex-shrink: 0; }
+.exam-menu-shade { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / 0.5); }
+.exam-menu .topbar-menu[aria-expanded="true"] { position: relative; z-index: 22; }
+.exam-menu-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 21; width: min(290px, 80vw); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.exam-menu-list a { padding: 15px 18px; color: inherit; text-decoration: none; font-weight: 700; }
+.exam-menu-list a + a { border-top: 1px solid var(--border); }
+.fold > summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+.fold[open] > summary { margin-bottom: 12px; }
+.fold .exam-points { margin: 0 0 4px; color: var(--text); }
+.exam-take { padding: 12px 0; }
+.exam-take + .exam-take { border-top: 1px solid var(--border); }
+.exam-end { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 32px 20px; font-size: 1.1rem; }
+.exam-end > span:first-child { font-size: 3rem; line-height: 1.2; }
+.exam-end .exam-score { font-size: 1.5rem; }
+.exam-head { display: flex; justify-content: space-between; align-items: center; }
+.exam-icon { padding: 6px 10px; border: none; background: none; font-size: 1.15rem; }
+.shadow-card { padding: 28px 20px; }
+.shadow-card .story-text { font-size: 1.6rem; margin: 0 0 16px; }
+.action-main.listening { background: var(--wrong); border-color: var(--wrong); }
+.fold > summary { position: relative; list-style: none; padding-inline-end: 28px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "▾"; position: absolute; inset-inline-end: 4px; top: 0; transition: transform 0.15s; }
+.fold[open] > summary::after { transform: rotate(180deg); }
+.reminders-card .action-bar-space { display: none; }
+.reminders-card:has(.action-bar) { margin-bottom: 72px; }

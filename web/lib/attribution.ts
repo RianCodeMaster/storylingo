@@ -31,11 +31,31 @@ export function arrival(edition: string, track: string | null): Arrival {
   return first;
 }
 
+let touched: Promise<void> | null = null;
+
 /**
- * The top of the funnel: this learner saw the edition. One row per learner and edition (the first visit's time); its
+ * Resolves once a person touches, scrolls or types on this page. Programs that check links (Meta opens every link of
+ * a post several times, in a real browser) never do: before 13 December 2026 they were two thirds of all "visitors".
+ */
+function person(): Promise<void> {
+  touched ??= new Promise((resolve) => {
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+    const heard = (e: Event) => {
+      if (!e.isTrusted) return;
+      for (const name of events) window.removeEventListener(name, heard, true);
+      resolve();
+    };
+    for (const name of events) window.addEventListener(name, heard, { capture: true, passive: true });
+  });
+  return touched;
+}
+
+/**
+ * The top of the funnel: this learner saw the edition and did something on the page (person(), above). One row per learner and edition (the first visit's time); its
  * track and campaign follow arrival(), which only ever fills in an empty first touch.
  */
 export async function recordVisit(userId: string, edition: string, from: Arrival): Promise<void> {
+  await person();
   const { error } = await supabase()
     .from("visits")
     .upsert({ user_id: userId, edition, ...from }, { onConflict: "user_id,edition", ignoreDuplicates: !known(from) });

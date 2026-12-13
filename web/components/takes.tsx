@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { canListen, listenLong, type StopListening, wordsUsed } from "@/lib/listen";
 import { canRecord, record, type Recording } from "@/lib/record";
 import { speak, stopSpeaking } from "@/lib/speech";
-import SpeechNote from "./SpeechNote";
+import Fold from "./Fold";
 
 /**
  * What every exam mode shares (PhotoExam, PlanExam; docs/dtz.md): the examiner or partner speaks, then the learner
@@ -137,14 +137,14 @@ export function Linkers({ takes, linkers, language }: { takes: Take[]; linkers: 
     <>
       {canHear ? (
         <>
-          <p className="small">{dict.exam.linkersUsed}</p>
-          <p className="topic-chips">
-            {linkers.map((w) => (
-              <span key={w} className={used.includes(w) ? "exam-word used" : "exam-word"} dir="ltr">
-                {used.includes(w) ? "✓ " : ""}{w}
-              </span>
-            ))}
-          </p>
+          {used.length > 0 && (
+            <>
+              <p className="small">{dict.exam.linkersUsed}</p>
+              <p className="topic-chips">
+                {used.map((w) => <span key={w} className="exam-word used" dir="ltr">✓ {w}</span>)}
+              </p>
+            </>
+          )}
           {used.length < 2 && (
             <p className="small muted">
               {dict.exam.linkersTry} <bdi dir="ltr">{linkers.slice(0, 3).join(", ")}</bdi>
@@ -154,7 +154,6 @@ export function Linkers({ takes, linkers, language }: { takes: Take[]; linkers: 
       ) : (
         <p className="small muted">{dict.exam.noListen}</p>
       )}
-      <SpeechNote />
     </>
   );
 }
@@ -164,8 +163,7 @@ export function SelfCheck({ items }: { items: { key: string; label: string }[] }
   const { dict } = useI18n();
   const [checked, setChecked] = useState<Set<string>>(new Set());
   return (
-    <div className="card">
-      <strong>{dict.exam.selfCheck}</strong>
+    <Fold title={dict.exam.selfCheck}>
       {items.map((c) => (
         <label key={c.key} className="exam-check">
           <input
@@ -181,7 +179,7 @@ export function SelfCheck({ items }: { items: { key: string; label: string }[] }
           <span>{c.label}</span>
         </label>
       ))}
-    </div>
+    </Fold>
   );
 }
 
