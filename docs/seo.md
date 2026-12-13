@@ -19,6 +19,7 @@ zijn dat ruim 90 verhaalpagina's, en elk nieuw verhaal komt er vanzelf bij.
 | `/<editie>/level/a1` … | wat het niveau betekent, en zijn verhalen | "Duits A1 verhalen" |
 | `/<editie>/read/<slug>` | één verhaal: samenvatting, woorden, alle scènes met vertaling | de titel, het onderwerp |
 | `/<editie>/topic`, `/topic/<onderwerp>` | de gratis zinnen per situatie (dokter, werk, winkel …) met vertaling en geluid, de woorden erbij en een knop naar de oefening | "Spaanse zinnen bij de dokter", "جمل ألمانية عند الطبيب" |
+| `/<editie>/level/a1/phrases` … | de gratis zinnen van een niveau, per onderwerp, met een knop om te printen of als pdf te bewaren | "جمل المانية مستوى a1 pdf" (docs/seo-plan.md) |
 | `/<editie>/dtz`, `/dtz/<onderdeel>`, `/dtz/<onderdeel>/<item>` | de DTZ: elk onderdeel, elke foto, elk planningsgesprek en elke voorbeeldbrief, met vertaling en een knop naar de oefening | "dtz bildbeschreibung", "dtz brief schreiben", "امتحان dtz b1" (docs/seo-zoekwoorden.md) |
 | `/sitemap.xml`, `/robots.txt` | de lijst voor zoekmachines | — |
 

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { libraryTrail } from "@/components/Library";
 import { Listen } from "@/components/Listen";
-import type { PublicPhrase, PublicTopic } from "@/lib/catalog";
+import { publicLevelPhrases, type PublicPhrase, type PublicTopic } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
 import type { Dictionary } from "@/lib/i18n";
-import { fill } from "@/lib/site";
+import { fill, siteUrl } from "@/lib/site";
 import { TOPIC_ICONS, type Topic } from "@/lib/topics";
 
 /**
@@ -36,6 +36,27 @@ export function TopicLinks({ edition, dict, topics, current }: { edition: Editio
           <span aria-hidden>{TOPIC_ICONS[t.topic]}</span> {dict.phrases.topics[t.topic]}
         </Link>
       ))}
+    </nav>
+  );
+}
+
+/** The address of the page at the bottom of a print or PDF, so whoever gets the sheet can find the sound. */
+export const PrintedFrom = ({ path }: { path: string }) => (
+  <p className="print-only" dir="ltr">🔊 {new URL(path, siteUrl()).href.replace(/^https?:\/\//, "")}</p>
+);
+
+/** The levels with a page of phrases, as small links. */
+export async function PhraseLevels({ edition, dict }: { edition: Edition; dict: Dictionary }) {
+  const levels = edition.stories.levels;
+  const filled = await Promise.all(levels.map((l) => publicLevelPhrases(edition.slug, l)));
+  return (
+    <nav className="read-levels" aria-label={dict.topicPages.byLevel}>
+      <strong>{dict.topicPages.byLevel}</strong>
+      <div>
+        {levels.filter((_, i) => filled[i].length).map((l) => (
+          <Link key={l} href={`/${edition.slug}/level/${l.toLowerCase()}/phrases`} className="read-level">{l}</Link>
+        ))}
+      </div>
     </nav>
   );
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbLd, Crumbs, JsonLd, LevelLinks, levelName } from "@/components/Library";
-import { PhraseRows, topicHref, TopicLinks, topicText, topicTrail } from "@/components/TopicPages";
+import { PrintButton } from "@/components/PrintButton";
+import { PhraseLevels, PhraseRows, PrintedFrom, topicHref, TopicLinks, topicText, topicTrail } from "@/components/TopicPages";
 import { editionLanguages, publicTopics } from "@/lib/catalog";
 import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
@@ -66,6 +67,7 @@ export default async function TopicPage({ params }: PageProps<"/[edition]/topic/
       <Crumbs trail={trail.slice(0, 2)} />
       <h1>{title}</h1>
       <p>{t.intro}</p>
+      <PrintButton label={t.print} />
       {levels.map((level) => (
         <section key={level}>
           <h2 className="section-title">{level} · {levelName(dict, level)}</h2>
@@ -85,10 +87,12 @@ export default async function TopicPage({ params }: PageProps<"/[edition]/topic/
           <PhraseRows rows={here.words} edition={edition} listen={t.listen} />
         </section>
       )}
-      <section>
+      <PrintedFrom path={topicHref(edition, here.topic)} />
+      <section className="no-print">
         <h2 className="section-title">{t.others}</h2>
         <TopicLinks edition={edition} dict={dict} topics={topics} current={here.topic} />
       </section>
+      <PhraseLevels edition={edition} dict={dict} />
       <LevelLinks edition={edition} dict={dict} />
     </main>
   );

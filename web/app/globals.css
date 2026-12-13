@@ -1159,6 +1159,22 @@ label.check input { margin-top: 3px; }
 .topic-tiles a:hover { border-color: var(--primary); }
 .topic-list { display: flex; flex-direction: column; gap: 10px; }
 .topic-list .story-row-blank { width: 64px; height: 64px; }
+.print-button { align-self: flex-start; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; }
+.print-only { display: none; }
+/* Printing or saving as PDF a public page: black on white, the text without buttons and links. */
+@media print {
+  :root { color-scheme: light !important; }
+  html, body, .read { background: #fff !important; color: #000 !important; }
+  .read { padding: 0; max-width: none; gap: 12px; }
+  .read * { color: #000 !important; background: none !important; border-color: #ccc !important; box-shadow: none !important; }
+  .read img { width: auto; height: auto; max-width: 100%; max-height: 5.5cm; object-fit: contain; align-self: center; border-radius: 0; }
+  .read h2, .read h3 { break-after: avoid; }
+  .phrase-rows { display: block; columns: 2; column-gap: 1cm; }
+  .crumbs, .read-levels, .read-play, .read-more, .listen, .print-button, .no-print, .read > .cta, .test-panel { display: none !important; }
+  .print-only { display: block; }
+  .phrase-rows li { padding: 5px 0; break-inside: avoid; border-color: #ccc; }
+  .read-scene { break-inside: avoid; }
+}
 .read-more { color: var(--primary); font-weight: 700; }
 .read-levels { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .read-levels > div { display: flex; flex-wrap: wrap; gap: 8px; }

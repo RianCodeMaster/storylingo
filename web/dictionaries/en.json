@@ -284,6 +284,11 @@
     "best": "Best value"
   },
   "topicPages": {
+    "levelTitle": "{adj} phrases {level} ({levelName}), with translation and audio",
+    "levelDescription": "{count} {adj} phrases at level {level}, such as “{example}” With translation and audio, also to print or keep as a PDF. Free, no account needed.",
+    "levelIntro": "The most important phrases of this level, by topic. Tap 🔊, listen, and say them out loud.",
+    "byLevel": "Phrases by level",
+    "print": "Print or save as PDF",
     "langAdj": {
       "de": "German",
       "es": "Spanish",

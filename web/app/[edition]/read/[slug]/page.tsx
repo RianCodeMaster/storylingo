@@ -16,6 +16,8 @@ import {
   StoryWords,
   unlockHref,
 } from "@/components/Library";
+import { PrintButton } from "@/components/PrintButton";
+import { PrintedFrom } from "@/components/TopicPages";
 import { publicStories, publicStory, storyLanguages } from "@/lib/catalog";
 import { fill, shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../dictionaries";
@@ -108,13 +110,15 @@ export default async function StoryPreview({ params }: PageProps<"/[edition]/rea
       {story.scenes.length > 0 && (
         <section>
           <h2 className="section-title">{dict.seo.story}</h2>
+          <PrintButton label={dict.topicPages.print} />
           <StoryScenes scenes={story.scenes} target={target} base={edition.base} />
           <PlayButton href={`/${edition.slug}/story/${story.id}`} label={dict.seo.play} sub={dict.seo.playSub} />
         </section>
       )}
 
+      <PrintedFrom path={`/${edition.slug}/read/${story.slug}`} />
       {others.length > 0 && (
-        <section>
+        <section className="no-print">
           <h2 className="section-title">{fill(dict.seo.moreAtLevel, { level: story.level })}</h2>
           <StoryList edition={edition} dict={dict} stories={others} />
         </section>

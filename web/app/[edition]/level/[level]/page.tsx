@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbLd, Crumbs, JsonLd, langName, levelName, libraryTrail, LevelLinks, StoryList, StoryScenes, StoryWords } from "@/components/Library";
-import { editionLanguages, publicStories, publicStory } from "@/lib/catalog";
+import { PhraseRows, topicText } from "@/components/TopicPages";
+import { editionLanguages, publicLevelPhrases, publicStories, publicStory } from "@/lib/catalog";
 import { EDITIONS } from "@/lib/editions";
 import { direction } from "@/lib/locales";
 import { fill, shareCard, siteUrl } from "@/lib/site";
@@ -50,6 +51,8 @@ export default async function LevelPage({ params }: PageProps<"/[edition]/level/
   const free = stories.find((s) => s.free);
   const story = free && (await publicStory(edition.slug, free.slug));
   const taste = story?.scenes.length ? story : null;
+  // One phrase of each topic as a taste of the level's phrases.
+  const phrases = (await publicLevelPhrases(edition.slug, level)).map((g) => g.phrases[0]);
   const lang = langName(dict, edition.target);
   const trail = [
     ...libraryTrail(edition, dict),
@@ -79,6 +82,15 @@ export default async function LevelPage({ params }: PageProps<"/[edition]/level/
           </section>
           <StoryWords story={taste} dict={dict} target={edition.target} />
         </>
+      )}
+      {phrases.length > 0 && (
+        <section>
+          <h2 className="section-title">
+            {topicText(dict, edition, dict.topicPages.levelTitle, undefined, { level, levelName: levelName(dict, level) })}
+          </h2>
+          <PhraseRows rows={phrases.slice(0, 8)} edition={edition} listen={dict.topicPages.listen} />
+          <Link href={`/${edition.slug}/level/${level.toLowerCase()}/phrases`} className="read-more">{dict.seo.readOn} {direction(edition.base) === "rtl" ? "←" : "→"}</Link>
+        </section>
       )}
       <LevelLinks edition={edition} dict={dict} />
     </main>

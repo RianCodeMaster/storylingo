@@ -178,9 +178,11 @@ export default function Phrases({ section = "phrases" }: { section?: Section }) 
       const own = enrolled?.level ?? "A1";
       const have = Object.keys(progress).sort((a, b) => rank(a) - rank(b));
       const below = have.filter((l) => rank(l) <= rank(own));
+      // ?level=A2: from the public page with the phrases of that level.
+      const asked = new URLSearchParams(window.location.search).get("level") ?? "";
       setMine(own);
       setLevels(progress);
-      setLevel(below.at(-1) ?? have[0] ?? null);
+      setLevel(have.includes(asked) ? asked : (below.at(-1) ?? have[0] ?? null));
     })().catch((e) => setError(String(e.message ?? e)));
   }, [lang, edition.slug, edition.target, section]);
 

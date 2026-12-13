@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { publicEditions, publicStories, publicTopics, storyLanguages } from "@/lib/catalog";
+import { publicEditions, publicLevelPhrases, publicStories, publicTopics, storyLanguages } from "@/lib/catalog";
 import { ITEM_SLUGS, PART_SLUGS } from "@/lib/dtz-seo";
 import { examsOf } from "@/lib/exam";
 import { siteUrl } from "@/lib/site";
@@ -37,6 +37,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const topics = await publicTopics(edition.slug);
     if (topics.length) pages.push({ url: at("/topic"), changeFrequency: "monthly", priority: 0.8 });
     for (const { topic } of topics) pages.push({ url: at(`/topic/${topic}`), changeFrequency: "monthly", priority: 0.8 });
+    for (const level of edition.stories.levels) {
+      if (!(await publicLevelPhrases(edition.slug, level)).length) continue;
+      pages.push({ url: at(`/level/${level.toLowerCase()}/phrases`), changeFrequency: "monthly", priority: 0.8 });
+    }
     if (edition.videos.length) pages.push({ url: at("/videos"), changeFrequency: "weekly", priority: 0.7 });
     for (const level of edition.stories.levels.filter((l) => stories.some((s) => s.level === l))) {
       pages.push({ url: at(`/level/${level.toLowerCase()}`), changeFrequency: "weekly", priority: 0.7 });

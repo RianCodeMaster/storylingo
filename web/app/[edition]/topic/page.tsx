@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbLd, Crumbs, JsonLd, LevelLinks } from "@/components/Library";
-import { topicHref, topicText, topicTrail } from "@/components/TopicPages";
+import { PhraseLevels, topicHref, topicText, topicTrail } from "@/components/TopicPages";
 import { editionLanguages, publicTopics } from "@/lib/catalog";
 import { fill, shareCard, siteUrl } from "@/lib/site";
 import { TOPIC_ICONS } from "@/lib/topics";
@@ -44,6 +44,7 @@ export default async function TopicsPage() {
           </Link>
         ))}
       </nav>
+      <PhraseLevels edition={edition} dict={dict} />
       <LevelLinks edition={edition} dict={dict} />
     </main>
   );

@@ -150,6 +150,7 @@ export function editionLanguages(edition: Edition, path: string, has: (e: Editio
 }
 
 export interface PublicPhrase {
+  topics: string[]; // the first is the main one
   level: string;
   text: string;
   meaning: string | null;
@@ -201,8 +202,8 @@ export async function publicTopics(editionSlug: string): Promise<PublicTopic[]> 
     rows
       .filter((r) => r.topics.includes(topic))
       .sort((a, b) => a.level.localeCompare(b.level) || +(a.topics[0] !== topic) - +(b.topics[0] !== topic) || a.position - b.position)
-      .map(({ level, example, lexemes: l }) => ({
-        level, text: l.text, meaning: l.lexeme_glosses[0]?.gloss ?? null, audio: fileUrl(l.audio),
+      .map(({ level, topics, example, lexemes: l }) => ({
+        level, topics, text: l.text, meaning: l.lexeme_glosses[0]?.gloss ?? null, audio: fileUrl(l.audio),
         example: example ?? null, exampleMeaning: l.lexeme_glosses[0]?.example ?? null,
       }));
   return TOPICS.map((topic) => ({
@@ -211,6 +212,14 @@ export async function publicTopics(editionSlug: string): Promise<PublicTopic[]> 
     words: about(words, topic),
     total: counts.data.filter((c) => c.topic === topic && edition.stories.levels.includes(c.level)).reduce((n, c) => n + c.total, 0),
   })).filter((t) => t.phrases.length >= 8);
+}
+
+/** The free phrases of one level, grouped by their main topic, so each phrase stands there once; [] with too few. */
+export async function publicLevelPhrases(editionSlug: string, level: string): Promise<{ topic: Topic; phrases: PublicPhrase[] }[]> {
+  const groups = (await publicTopics(editionSlug))
+    .map(({ topic, phrases }) => ({ topic, phrases: phrases.filter((p) => p.level === level && p.topics[0] === topic) }))
+    .filter((g) => g.phrases.length);
+  return groups.reduce((n, g) => n + g.phrases.length, 0) >= 8 ? groups : [];
 }
 
 export interface TeacherPage {

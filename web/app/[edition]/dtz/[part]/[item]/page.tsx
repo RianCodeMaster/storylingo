@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { breadcrumbLd, Crumbs, JsonLd } from "@/components/Library";
+import { PrintButton } from "@/components/PrintButton";
+import { PrintedFrom } from "@/components/TopicPages";
+import { getEdition } from "../../../dictionaries";
 import { RecordArrival } from "@/components/RecordArrival";
 import {
   appHref,
@@ -64,6 +67,7 @@ export async function generateMetadata({ params }: PageProps<"/[edition]/dtz/[pa
 
 export default async function DtzItem({ params }: PageProps<"/[edition]/dtz/[part]/[item]">) {
   const { edition, exam, texts, seo, dir, part, key, de, local } = await itemOf(params);
+  const { dict } = await getEdition();
   const site = siteUrl();
   const trail = [
     { name: edition.name, href: `/${edition.slug}` },
@@ -202,11 +206,13 @@ export default async function DtzItem({ params }: PageProps<"/[edition]/dtz/[par
         <span dir="ltr" lang="de">{PART_SLUGS[part.key].de}: {de}</span>
         {local && <span className="dtz-sub">{local}</span>}
       </h1>
+      <PrintButton label={dict.topicPages.print} />
       {practise}
       {body}
       {practise}
 
-      <section>
+      <PrintedFrom path={itemHref(edition, part.key, key)} />
+      <section className="no-print">
         <h2 className="section-title">{more}</h2>
         <div className="read-levels">
           <div>

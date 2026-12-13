@@ -284,6 +284,11 @@
     "best": "Voordeligst"
   },
   "topicPages": {
+    "levelTitle": "{adj} zinnen {level}-niveau ({levelName}), met vertaling en uitspraak",
+    "levelDescription": "{count} {adj} zinnen op niveau {level}, zoals “{example}” Met vertaling en geluid, ook om te printen of als pdf te bewaren. Gratis, zonder account.",
+    "levelIntro": "De belangrijkste zinnen van dit niveau, per onderwerp. Druk op 🔊, luister, en zeg ze hardop na.",
+    "byLevel": "Zinnen per niveau",
+    "print": "Printen of bewaren als pdf",
     "langAdj": {
       "de": "Duitse",
       "es": "Spaanse",
