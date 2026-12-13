@@ -30,6 +30,7 @@ export interface Edition {
   color: string;
   stories: { tags: string[]; levels: string[] };
   tracks: Track[];
+  videos: { id: string; title: string }[]; // Qissio's own lessons on YouTube (app/[edition]/videos)
   moved: Record<string, string>; // old address inside the edition -> where it lives now (proxy.ts)
 }
 

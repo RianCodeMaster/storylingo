@@ -70,5 +70,6 @@ export async function marketingConsent(id: string): Promise<boolean> {
 
 /** Log out: the account keeps everything; this browser starts again as a new, anonymous learner. */
 export async function logOut(): Promise<void> {
-  await supabase().auth.signOut();
+  // Only this browser ("local"): Supabase would otherwise sign the learner out on their other devices too.
+  await supabase().auth.signOut({ scope: "local" });
 }

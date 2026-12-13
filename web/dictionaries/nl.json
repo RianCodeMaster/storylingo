@@ -736,6 +736,11 @@
       "back": "Naar de training"
     }
   },
+  "videos": {
+    "title": "Videolessen",
+    "teacher": "Videolessen van {name}",
+    "sub": "Korte lessen van Qissio"
+  },
   "teacher": {
     "title": "Lessen {lang} van {name}",
     "lead": "Korte videolessen {lang}. Bekijk een les en oefen daarna in Qissio met verhalen, zinnen en woorden.",

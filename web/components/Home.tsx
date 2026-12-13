@@ -16,12 +16,14 @@ import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { type Enrollment, getEnrollment, LEVELS, type Level, setLevel } from "@/lib/enrollment";
 import { examHref, examsOf } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
+import { myTeacher } from "@/lib/partners";
 import { isTopic, phraseProgress, type PhraseProgress } from "@/lib/phrases";
 import { isLocked, tierOf } from "@/lib/plus";
 import { ownedProducts, trackProducts, visibleProducts } from "@/lib/products";
 import { countDue } from "@/lib/review";
 import { finishedStories, listStories } from "@/lib/story";
 import { ensureLearner, supabase } from "@/lib/supabase";
+import type { MyTeacher } from "@/lib/teacher";
 import type { StoryCard } from "@/lib/types";
 
 const PRINCIPLES = ["input", "bizarre", "body", "picture", "speak", "timing"] as const;
@@ -119,6 +121,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   const [finished, setFinished] = useState<Set<string>>(new Set());
   const [owned, setOwned] = useState<Set<string>>(new Set());
   const [anonymous, setAnonymous] = useState(true);
+  const [teacher, setTeacher] = useState<MyTeacher | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // What the video showed, from its code (proxy.ts, lib/video-codes.json): its own story, or the phrases first.
@@ -170,6 +173,9 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
       setFinished(done);
       setStories(list);
       setEnrollment(enrolled);
+      // Last and on its own: the start screen does not wait for it, and works without it.
+      const mineTeacher = await myTeacher().catch(() => null);
+      if (mineTeacher?.edition === edition.slug) setTeacher(mineTeacher);
     })().catch((e) => setError(String(e.message ?? e)));
   }, [lang, edition, trackSlug]);
 
@@ -448,6 +454,13 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
             sub={fill(dict.tiles.count, { done: wordCount.learned, total: wordCount.total })}
             href={`${home}/words`}
           />
+        )}
+        {/* Video lessons: of the learner's own teacher, and Qissio's own (docs/partners.md). */}
+        {teacher && (
+          <ExamRow icon="🎬" title={fill(dict.videos.teacher, { name: teacher.name })} href={`${home}/teacher/${teacher.code}`} />
+        )}
+        {edition.videos.length > 0 && (
+          <ExamRow icon="🎬" title={dict.videos.title} sub={dict.videos.sub} href={`${home}/videos`} />
         )}
         {/* Exam training (docs/dtz.md): every exam this edition's language offers, at every level, so whoever
             prepares for it finds it here without knowing an address. */}

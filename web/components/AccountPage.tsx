@@ -17,6 +17,7 @@ import { openPortal, paidWithStripe } from "@/lib/checkout";
 import { isEdition } from "@/lib/editions";
 import { lastEdition } from "@/lib/enrollment";
 import { useI18n } from "@/lib/i18n";
+import { myPartner } from "@/lib/partners";
 import { ownedProducts, PRODUCTS } from "@/lib/products";
 import { ensureLearner } from "@/lib/supabase";
 
@@ -46,6 +47,7 @@ export function AccountPage() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [paid, setPaid] = useState(false);
+  const [partner, setPartner] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -56,6 +58,7 @@ export function AccountPage() {
       if (me && !me.anonymous) {
         setMarketingState(await marketingConsent(me.id));
         setPaid(await paidWithStripe());
+        setPartner(!!(await myPartner()));
       }
     })().catch((e) => setProblem(String(e.message ?? e)));
   }, [lang]);
@@ -142,6 +145,12 @@ export function AccountPage() {
           <button className="secondary" onClick={() => void openPortal(edition.slug).then((e) => e && setProblem(dict.pay.failed))}>
             {dict.pay.manage}
           </button>
+        )}
+        {partner && (
+          // Outside the edition: its own pages, so a full link instead of one inside the app.
+          <nav className="exam-rows">
+            <ExamRow icon="🤝" title={dict.partners.dash.title} href={`/partners/dashboard?lang=${lang}`} />
+          </nav>
         )}
         {problem && <p className="small">{problem}</p>}
         <label className="check">

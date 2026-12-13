@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import type { MyTeacher } from "./teacher";
 
 /**
  * The partner program (docs/partners.md), as the partner sees it: their row, their students and their earnings.
@@ -38,6 +39,14 @@ export interface PartnerMonth {
   payable: number;
   paid_out: number;
   currency: string;
+}
+
+/** The teacher this learner belongs to, with a page of video lessons; null: none. */
+export async function myTeacher(): Promise<MyTeacher | null> {
+  const { data } = await supabase().auth.getSession();
+  if (!data.session) return null;
+  const response = await fetch("/api/teacher", { headers: { authorization: `Bearer ${data.session.access_token}` } });
+  return response.ok ? response.json() : null;
 }
 
 /** A partner link: the same short address as a video code (web/proxy.ts). */

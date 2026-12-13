@@ -321,12 +321,17 @@ def purchases(product: str | None = None) -> list[tuple]:
 
 
 def set_owner(email: str, on: bool) -> int:
-    """May this account open the owner's overview (docs/beheer.md)? app_metadata: learners cannot write it themselves."""
+    """May this account open the owner's page (docs/beheer.md)? app_metadata: learners cannot write it themselves.
+    There is one owner: giving it to an account takes it from any other."""
     with connect() as conn, conn.cursor() as cur:
         cur.execute("update auth.users set raw_app_meta_data = case when %s then coalesce(raw_app_meta_data, '{}') || "
                     "'{\"owner\": true}' else coalesce(raw_app_meta_data, '{}') - 'owner' end "
                     "where lower(email) = lower(%s) and email_confirmed_at is not null", (on, email))
-        return cur.rowcount
+        changed = cur.rowcount
+        if on and changed:
+            cur.execute("update auth.users set raw_app_meta_data = raw_app_meta_data - 'owner' "
+                        "where raw_app_meta_data ? 'owner' and lower(email) <> lower(%s)", (email,))
+        return changed
 
 
 def partners_overview() -> list[tuple]:

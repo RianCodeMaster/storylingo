@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { PartnerTexts } from "@/app/(hub)/partners/texts";
 import { logOut } from "@/lib/account";
 import { EDITIONS } from "@/lib/editions";
-import type { OwnerOverview } from "@/lib/owner";
+import type { GiftLength, OwnerAction, OwnerOverview } from "@/lib/owner";
 import { PRODUCTS } from "@/lib/products";
 import { supabase } from "@/lib/supabase";
 import Fold from "./Fold";
@@ -33,19 +33,30 @@ const edition = (slug: string | null) =>
 const STATUS: Record<string, string> = { active: "actief", expired: "verlopen", cancelled: "opgezegd", refunded: "terugbetaald" };
 const SOURCE: Record<string, string> = { stripe: "betaald", gift: "cadeau", manual: "met de hand", trial: "proef" };
 
-async function ask(days: number): Promise<State> {
+/** The server, as whoever is signed in; null: nobody is. */
+async function call(path: string, init?: RequestInit): Promise<Response | null> {
   const { data } = await supabase().auth.getSession();
-  if (!data.session) return { kind: "login" };
-  const response = await fetch(`/api/beheer?days=${days}`, { headers: { authorization: `Bearer ${data.session.access_token}` } });
-  if (response.status === 401) return { kind: "login" };
+  if (!data.session) return null;
+  return fetch(path, { ...init, headers: { authorization: `Bearer ${data.session.access_token}` } });
+}
+
+async function ask(days: number): Promise<State> {
+  const response = await call(`/api/beheer?days=${days}`);
+  if (!response) return { kind: "login" };
+  if (response.status === 401) {
+    // Signed in too long ago: this page asks for a new code (lib/owner.ts). Sign out first, or the form would see the
+    // old session and think there is nothing to do.
+    if ((await response.json()).error === "login-again") await logOut();
+    return { kind: "login" };
+  }
   if (response.status === 403) return { kind: "denied" };
   if (!response.ok) return { kind: "failed" };
   return { kind: "ready", data: await response.json() };
 }
 
 /**
- * The owner's overview: four lists, one at a time, to look at only. The server decides who sees anything
- * (app/api/beheer); this page only shows what it gets, or the login.
+ * The owner's page: four lists, one at a time, and two buttons (give Plus, a teacher's video page public). The server
+ * decides who may do anything (app/api/beheer); this page only shows what it gets, or the login.
  */
 export default function OwnerPage({ login }: { login: PartnerTexts }) {
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -56,6 +67,13 @@ export default function OwnerPage({ login }: { login: PartnerTexts }) {
   useEffect(() => {
     void load(30);
   }, [load]);
+
+  /** Do one thing, then show the lists as the database has them. */
+  const act = async (action: OwnerAction) => {
+    const response = await call("/api/beheer", { method: "POST", body: JSON.stringify(action) }).catch(() => null);
+    if (!response?.ok) window.alert("Dat is niet gelukt. Laad de pagina opnieuw en probeer het nog eens.");
+    await load(days);
+  };
 
   if (state.kind === "loading") return <p className="muted center">Laden…</p>;
   if (state.kind === "login")
@@ -116,6 +134,7 @@ export default function OwnerPage({ login }: { login: PartnerTexts }) {
                 {` · ${l.stories} ${l.stories === 1 ? "verhaal" : "verhalen"} af · ${l.examParts} ${l.examParts === 1 ? "examendeel" : "examendelen"} geopend`}
               </p>
               {l.partner && <p>Leerling van {l.partner}</p>}
+              {l.account && <GivePlus onGive={(p, length) => act({ do: "give", user: l.id, product: p, length })} />}
             </Row>
           ))}
         </List>
@@ -128,6 +147,19 @@ export default function OwnerPage({ login }: { login: PartnerTexts }) {
               <p>{p.email} · qissio.com/v/{p.code} · {edition(p.edition)} · sinds {day(p.since)}</p>
               <p>Verdiend tot nu toe: {money(p.earned, p.currency)} · {p.approved ? "uitbetalen goedgekeurd" : "uitbetalen nog niet goedgekeurd"}</p>
               <p>{p.payout ?? "Nog geen uitbetaalgegevens ingevuld"}</p>
+              {p.videos.length > 0 && (
+                <Fold title={`Videopagina (${p.videosApproved ? "openbaar" : "wacht op jou"})`}>
+                  <ul className="partner-list">
+                    {p.videos.map((v) => (
+                      <li key={v.id}><a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer">{v.title}</a></li>
+                    ))}
+                  </ul>
+                  {p.videosApproved && <a href={`/${p.edition}/teacher/${p.code}`}>Pagina bekijken</a>}
+                  <button className="secondary" onClick={() => void act({ do: "videos", code: p.code, public: !p.videosApproved })}>
+                    {p.videosApproved ? "Niet meer tonen" : "Bekeken en goed: openbaar maken"}
+                  </button>
+                </Fold>
+              )}
               <Fold title={`Leerlingen (${p.students.length})`}>
                 {p.students.length === 0 && <p className="muted">Nog geen leerlingen.</p>}
                 <ul className="partner-list">
@@ -157,6 +189,9 @@ export default function OwnerPage({ login }: { login: PartnerTexts }) {
                 {p.until && ` · loopt tot ${day(p.until)}`}
                 {p.edition && ` · ${edition(p.edition)}`}
               </p>
+              {p.status === "active" && (p.source === "gift" || p.source === "manual") && (
+                <button className="link small" onClick={() => void act({ do: "take-back", purchase: p.id })}>Intrekken</button>
+              )}
             </Row>
           ))}
         </List>
@@ -191,6 +226,33 @@ export default function OwnerPage({ login }: { login: PartnerTexts }) {
         </>
       )}
     </>
+  );
+}
+
+const PLUS = Object.values(PRODUCTS).filter((p) => p.kind === "membership");
+const LENGTHS: Record<GiftLength, string> = { month: "1 maand", year: "1 jaar", forever: "Voor altijd" };
+
+function GivePlus({ onGive }: { onGive: (product: string, length: GiftLength) => Promise<void> }) {
+  const [slug, setSlug] = useState(PLUS[0]?.slug ?? "");
+  const [length, setLength] = useState<GiftLength>("month");
+  const [busy, setBusy] = useState(false);
+  return (
+    <Fold title="Plus geven">
+      <div className="partner-fields">
+        <select aria-label="Taal" value={slug} onChange={(e) => setSlug(e.target.value)}>
+          {PLUS.map((p) => <option key={p.slug} value={p.slug}>{language.of(p.slug.replace("plus-", ""))}</option>)}
+        </select>
+        <select aria-label="Hoe lang" value={length} onChange={(e) => setLength(e.target.value as GiftLength)}>
+          {Object.entries(LENGTHS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+        <button className="primary" disabled={busy} onClick={() => {
+          setBusy(true);
+          void onGive(slug, length).finally(() => setBusy(false));
+        }}>
+          Plus geven
+        </button>
+      </div>
+    </Fold>
   );
 }
 

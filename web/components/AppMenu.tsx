@@ -38,6 +38,7 @@ export default function AppMenu({ examId, start = false }: { examId?: string; st
     { icon: "📖", label: dict.tiles.stories, href: `${home}/stories` },
     { icon: "💬", label: dict.phrases.title, href: `${home}/phrases` },
     { icon: "🔤", label: dict.vocab.title, href: `${home}/words` },
+    ...(edition.videos.length ? [{ icon: "🎬", label: dict.videos.title, href: `${home}/videos` }] : []),
   ];
   const items: Item[] = start
     ? [

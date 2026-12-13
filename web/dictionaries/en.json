@@ -736,6 +736,11 @@
       "back": "To the training"
     }
   },
+  "videos": {
+    "title": "Video lessons",
+    "teacher": "Video lessons by {name}",
+    "sub": "Short lessons by Qissio"
+  },
   "teacher": {
     "title": "{lang} lessons by {name}",
     "lead": "Short {lang} video lessons. Watch one, then practise in Qissio with stories, phrases and words.",

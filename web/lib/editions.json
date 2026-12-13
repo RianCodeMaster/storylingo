@@ -37,6 +37,56 @@
         ]
       }
     ],
+    "videos": [
+      {
+        "id": "R4yjkXLDTRE",
+        "title": "3 جمل مهمة للتسوق (A1)"
+      },
+      {
+        "id": "k6U5BaTq0gA",
+        "title": "3 جمل مهمة في محطة القطار (A1)"
+      },
+      {
+        "id": "pUc2peJ2IHo",
+        "title": "3 جمل مهمة عن السكن في ألمانيا (A2)"
+      },
+      {
+        "id": "kDl1pyHudEU",
+        "title": "3 جمل عندما لا تفهم الألمانية (A2)"
+      },
+      {
+        "id": "0w_HrXLhYBA",
+        "title": "3 جمل مهمة في الدوائر الحكومية (B1)"
+      },
+      {
+        "id": "1FVT8raXVYA",
+        "title": "Ich warte dich. ❌ Ich warte auf dich. ✅"
+      },
+      {
+        "id": "pb6omwlN1Cw",
+        "title": "Ich kann sprechen Deutsch. ❌ Ich kann Deutsch sprechen. ✅"
+      },
+      {
+        "id": "zxtDyUyRjd8",
+        "title": "Ich helfe dich. ❌ Ich helfe dir. ✅"
+      },
+      {
+        "id": "byiPq85740A",
+        "title": "Ich habe nach Hause gegangen. ❌ Ich bin nach Hause gegangen. ✅"
+      },
+      {
+        "id": "90YqyhtAevs",
+        "title": "امتحان DTZ: كيف تصف صورة؟ (في الباص)"
+      },
+      {
+        "id": "tPV6jCRmfOE",
+        "title": "امتحان DTZ: كيف تصف صورة؟ (السوق)"
+      },
+      {
+        "id": "Tq-7YIi1mmA",
+        "title": "DTZ: Was würden Sie machen, wenn Sie Streit mit einem Kollegen hätten?"
+      }
+    ],
     "moved": {
       "b1-examen": "exam/dtz"
     }
@@ -66,6 +116,7 @@
       ]
     },
     "tracks": [],
+    "videos": [],
     "moved": {}
   },
   "espana": {
@@ -88,6 +139,7 @@
       ]
     },
     "tracks": [],
+    "videos": [],
     "moved": {}
   },
   "german": {
@@ -115,6 +167,7 @@
       ]
     },
     "tracks": [],
+    "videos": [],
     "moved": {}
   },
   "hollanda": {
@@ -138,6 +191,7 @@
       ]
     },
     "tracks": [],
+    "videos": [],
     "moved": {}
   },
   "spaans": {
@@ -161,6 +215,7 @@
       ]
     },
     "tracks": [],
+    "videos": [],
     "moved": {}
   },
   "spanish": {
@@ -184,6 +239,7 @@
       ]
     },
     "tracks": [],
+    "videos": [],
     "moved": {}
   }
 }

@@ -1,12 +1,30 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { PRODUCTS } from "./products";
 
 /**
- * The owner's overview (docs/beheer.md): learners, partners with their students, purchases and visitors. Server only
- * (app/api/beheer), read only. Whoever may see it has `owner: true` in their account's app_metadata: only
- * `storylingo.py owner <e-mail>` sets that, a learner cannot change it.
+ * The owner's page (docs/beheer.md): learners, partners with their students, purchases and visitors, and the two things
+ * the owner can do there (give Plus, make a teacher's video page public). Server only (app/api/beheer). One account
+ * has `owner: true` in its app_metadata: only `storylingo.py owner <e-mail>` sets that, a learner cannot change it.
  */
 export const isOwner = (user: User | null) =>
   !!user && !user.is_anonymous && !!user.email_confirmed_at && user.app_metadata?.owner === true;
+
+const FRESH = 12 * 3600; // seconds
+
+/**
+ * Did this session start with a code in the last 12 hours? Learners stay signed in for months, which is right for
+ * learning and wrong here: a browser left open somewhere must not open everyone's data. Supabase writes in the token
+ * how and when someone signed in (`amr`); refreshing the session does not change that. Only call this with a token
+ * Supabase has just accepted (learnerOf): the signature is not checked again here.
+ */
+export function signedInRecently(token: string, now = Date.now() / 1000): boolean {
+  try {
+    const { amr } = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
+    return amr.some((a: { method: string; timestamp: number }) => a.method !== "anonymous" && now - a.timestamp < FRESH);
+  } catch {
+    return false;
+  }
+}
 
 export interface OwnerLearner {
   id: string;
@@ -39,6 +57,8 @@ export interface OwnerPartner {
   edition: string;
   since: string;
   approved: boolean;
+  videos: { id: string; title: string }[];
+  videosApproved: boolean;
   payout: string | null;
   students: OwnerStudent[];
   earned: number; // cents, all time
@@ -97,7 +117,7 @@ type Own = { user_id: string; edition: string };
 
 /** Everything the page shows; `since`: visitors from that moment on (null: all). */
 export async function ownerOverview(db: SupabaseClient, since: string | null): Promise<OwnerOverview> {
-  const [profiles, enrollments, sessions, exams, reminders, purchases, partners, students, earnings, payouts, visits, users] =
+  const [profiles, enrollments, sessions, exams, reminders, purchases, partners, students, videos, earnings, payouts, visits, users] =
     await Promise.all([
       all<Profile>((a, b) => db.from("profiles").select("id, created_at, account_since, last_seen_at, marketing_consent").order("id").range(a, b)),
       all<Own & { level: string; campaign: string | null }>((a, b) =>
@@ -109,10 +129,12 @@ export async function ownerOverview(db: SupabaseClient, since: string | null): P
         db.from("exam_reminders").select("id, user_id, email, exam_date, created_at").not("confirmed_at", "is", null).is("stopped_at", null).order("id").range(a, b)),
       all<{ id: string; user_id: string; product: string; edition: string | null; source: string; status: string; amount: number | null; currency: string | null; created_at: string; valid_until: string | null }>((a, b) =>
         db.from("purchases").select("id, user_id, product, edition, source, status, amount, currency, created_at, valid_until").order("created_at", { ascending: false }).order("id").range(a, b)),
-      all<{ id: string; user_id: string; code: string; name: string; edition: string; payout_method: string | null; payout_details: string | null; payout_name: string | null; payouts_approved_at: string | null; created_at: string }>((a, b) =>
+      all<{ id: string; user_id: string; code: string; name: string; edition: string; payout_method: string | null; payout_details: string | null; payout_name: string | null; payouts_approved_at: string | null; videos_approved_at: string | null; created_at: string }>((a, b) =>
         db.from("partners").select("*").order("created_at").order("id").range(a, b)),
       all<{ partner_id: string; user_id: string | null; email: string | null; joined_at: string | null }>((a, b) =>
         db.from("partner_students").select("id, partner_id, user_id, email, joined_at").order("id").range(a, b)),
+      all<{ partner_id: string; youtube_id: string; title: string }>((a, b) =>
+        db.from("partner_videos").select("id, partner_id, youtube_id, title").order("added_at").order("id").range(a, b)),
       all<{ partner_id: string; share: number; payable: boolean; currency: string }>((a, b) =>
         db.from("partner_earnings").select("payment_id, partner_id, share, payable, currency").order("payment_id").range(a, b)),
       all<{ partner_id: string; amount: number; currency: string }>((a, b) =>
@@ -169,6 +191,8 @@ export async function ownerOverview(db: SupabaseClient, since: string | null): P
       edition: p.edition,
       since: p.created_at,
       approved: !!p.payouts_approved_at,
+      videos: videos.filter((v) => v.partner_id === p.id).map((v) => ({ id: v.youtube_id, title: v.title })),
+      videosApproved: !!p.videos_approved_at,
       payout: p.payout_details ? `${p.payout_method}: ${p.payout_details}${p.payout_name ? ` (${p.payout_name})` : ""}` : null,
       students: students
         .filter((s) => s.partner_id === p.id)
@@ -203,6 +227,44 @@ export async function ownerOverview(db: SupabaseClient, since: string | null): P
     })),
     visitors: campaigns(visits, enrollments, exams, purchases),
   };
+}
+
+/** How long a gift lasts; null: for good. */
+export const GIFTS = { month: 1, year: 12, forever: null } as const;
+export type GiftLength = keyof typeof GIFTS;
+
+export type OwnerAction =
+  | { do: "give"; user: string; product: string; length: GiftLength }
+  | { do: "take-back"; purchase: string }
+  | { do: "videos"; code: string; public: boolean };
+
+/** What the owner can change; true when something did. A paid purchase is never touched here: that goes through Stripe. */
+export async function ownerAct(db: SupabaseClient, action: OwnerAction): Promise<boolean> {
+  if (action.do === "give") {
+    const membership = PRODUCTS[action.product]?.kind === "membership";
+    if (!membership || !Object.hasOwn(GIFTS, action.length)) return false;
+    const { data } = await db.auth.admin.getUserById(action.user);
+    if (!data.user?.email) return false;
+    const months = GIFTS[action.length];
+    const until = new Date();
+    if (months) until.setMonth(until.getMonth() + months);
+    const { error } = await db.from("purchases").insert({
+      user_id: action.user, product: action.product, source: "gift", note: "via /beheer",
+      valid_until: months ? until.toISOString() : null,
+    });
+    if (error) throw new Error(error.message);
+    return true;
+  }
+  const changed =
+    action.do === "take-back"
+      ? await db.from("purchases").update({ status: "cancelled" }).eq("id", action.purchase)
+          .in("source", ["gift", "manual"]).eq("status", "active").select("id")
+      : action.do === "videos"
+        ? await db.from("partners").update({ videos_approved_at: action.public ? new Date().toISOString() : null })
+            .eq("code", action.code).select("id")
+        : null;
+  if (changed?.error) throw new Error(changed.error.message);
+  return !!changed?.data.length;
 }
 
 /** Per edition and campaign: how many came and how far they got. Our own test visits (test-…) do not count. */

@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 import languages
 import yamlio
@@ -24,7 +24,7 @@ Status = Literal["draft", "beta", "live"]
 # Paths the app uses itself; an edition cannot be called like this.
 RESERVED = {"story", "review", "sb", "api", "_next"}
 # Pages inside an edition; a track cannot be called like this.
-EDITION_PAGES = {"story", "stories", "review", "phrases", "p", "account"}
+EDITION_PAGES = {"story", "stories", "review", "phrases", "p", "account", "videos", "teacher"}
 SLUG = r"[a-z][a-z0-9-]*"
 
 
@@ -55,6 +55,12 @@ class Track(BaseModel):
         return slug
 
 
+class Video(BaseModel):
+    """One of Qissio's own video lessons: the id of the video on YouTube, and what the learner reads above it."""
+    id: str = Field(pattern=r"^[A-Za-z0-9_-]{11}$")
+    title: str
+
+
 class Edition(BaseModel):
     slug: str
     status: Status
@@ -67,6 +73,8 @@ class Edition(BaseModel):
     stories: Selection
     domain: str | None = None
     tracks: list[Track] = []
+    # Qissio's own lessons, at /<edition>/videos, in this order. A teacher's lessons are in the database (docs/partners.md).
+    videos: list[Video] = []
     # Old addresses inside the edition that now live elsewhere, e.g. a removed track: {b1-examen: exam/dtz}. Links in
     # published videos and search results keep working (proxy.ts sends them on, permanently).
     moved: dict[str, str] = {}

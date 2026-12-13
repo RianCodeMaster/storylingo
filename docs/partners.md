@@ -81,3 +81,14 @@ Wil je een partnerlink naar een bepaalde pagina laten gaan (bijvoorbeeld meteen 
 regel in `web/lib/video-codes.json`; die gaat voor de database:
 
     "p-kurs-berlin": {"edition": "almanya", "page": "exam/dtz"}
+
+## Waar een leerling de videolessen vindt
+
+Op zijn startscherm. Heeft hij een docent met een openbare videopagina, dan staat daar "Videolessen van <docent>"
+(`/api/teacher`, `web/lib/teacher.ts`). De partner zelf vindt zijn overzicht, met het toevoegen van video's, via zijn
+accountpagina of `/partners/dashboard`.
+
+**Qissio's eigen lessen** (`/almanya/videos`) zijn van niemand: ze staan in `content/editions/<taal>.yaml` onder
+`videos:` en zijn voor iedereen. Bewust geen "partner Qissio". Een leerling hoort bij precies één partner, want dat
+bepaalt wie de 30% krijgt; met meer partners per leerling zou elke betaling een verdeelvraag worden. Kijken staat
+daar los van: een videopagina is openbaar, dus een leerling kan ook lessen van een andere docent bekijken.
