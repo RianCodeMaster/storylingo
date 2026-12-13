@@ -116,7 +116,7 @@ export default function PhotoExam({
           key={round}
           items={[
             ...part.steps.map((s) => ({ key: s, label: texts.steps[s] })),
-            { key: "linked", label: dict.exam.checkLinked },
+            { key: "linked", label: fill(dict.exam.checkLinked, { words: part.linkers.slice(0, 3).join(", ") }) },
             { key: "fluent", label: dict.exam.checkFluent },
           ]}
         />

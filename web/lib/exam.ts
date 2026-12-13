@@ -210,7 +210,7 @@ export function checkLetter(part: LetterPart, task: LetterTask, text: string) {
     closing: part.closings.some((c) => lower.includes(c.toLowerCase())),
     words: words.length,
     informal: task.register === "formal" ? part.informal.filter((w) => words.includes(w.toLowerCase())) : [],
-    linkers: part.linkers.filter((l) => words.includes(l.toLowerCase())),
+    linkers: part.linkers.filter((l) => ` ${words.join(" ")} `.includes(` ${l.toLowerCase()} `)), // "por eso" is two words
   };
 }
 export interface ExamTexts {
@@ -256,6 +256,8 @@ export const missing = (part: SelfIntroPart, answers: Answers) =>
 /** "A", "A und B", "A, B und C": a list as one says it in that language. */
 function list(items: string[], and: string): string {
   if (items.length < 2) return items[0] ?? "";
+  // Spanish "y" becomes "e" before an i sound: "árabe e inglés" (but "y hielo").
+  if (and === " y " && /^h?[ií](?!e)/i.test(items.at(-1)!)) and = " e ";
   return `${items.slice(0, -1).join(", ")}${and}${items.at(-1)}`;
 }
 

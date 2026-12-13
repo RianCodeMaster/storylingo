@@ -151,10 +151,17 @@ de opdrachten staan ook op de openbare DTZ-pagina's; verkocht wordt het oefenen 
   `/exam/<exam>/plan` = studieplan, `/exam/<exam>/<part>` = onderdeel (korte uitleg, hulpmiddelen ingeklapt, keuze),
   `/exam/<exam>/<part>/<item>` = één foto/opdracht/brief/set met twee keuzes (Oefenexamen / Leren met het voorbeeld).
   Terug gaat steeds één niveau omhoog (TopBar `back`). Helpers: `skillOf`, `itemsOf`, `examHref` in lib/exam.ts.
-- **Koers (30 nov):** genoeg voor nu; maandelijks uitbreiden tot een grote oefenbank. Daarna dezelfde training
-  als generieke "B1-training" voor Nederlands, Engels en Spaans: zelfde onderdelen (content/exams/<taal>/b1.yaml),
-  ongeveer in het formaat van het B1-examen van dat land (NL: inburgering/Staatsexamen NT2 I, ES: DELE B1), maar
-  niet perfect: het doel is goede B1-oefening, en anders gewoon goed taal leren.
+- **Koers (30 nov):** genoeg voor nu; maandelijks uitbreiden tot een grote oefenbank.
+- **B1-training voor andere talen (13 dec, af):** dezelfde zes onderdelen onder een eigen naam, niet als DTZ en niet als
+  precies één officieel examen: het doel is goede B1-oefening.
+  - Spaans: `content/exams/es/b1-es.yaml`, met uitleg in ar, nl en en. Leven in Spanje (ayuntamiento, extranjería,
+    centro de salud). Nog na te lezen door onze docent Spaans.
+  - Nederlands: `content/exams/nl/b1-nl.yaml`, met uitleg in ar. Leven in Nederland (gemeente, IND, huisarts, DigiD).
+  - Omvang per taal: voorstellen, 8 foto's (dezelfde als bij DTZ), 6 planopdrachten, 8 e-mails, 1 set lezen (25 vragen)
+    en 1 set luisteren (20 vragen). Vanzelf zichtbaar in elke editie van die taal; nog zonder slot, dus helemaal gratis.
+  - Engels kan pas als de app Engels als leertaal krijgt (verhalen, zinnen, woorden en stem bestaan nog niet).
+  - Algemene teksten in web/dictionaries noemen daarom geen Duits, Sie/du of DTZ meer; wat bij een taal hoort, staat in
+    het examenbestand (bijvoorbeeld de verbindingswoorden).
 - **Nog te bouwen voor een compleet DTZ:**
   meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 

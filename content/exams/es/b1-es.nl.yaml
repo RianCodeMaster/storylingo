@@ -1,0 +1,846 @@
+# What a learner with base language nl sees around the Spanish B1 training (b1-es.yaml).
+name: B1-training Spaans
+tagline: Spreken, schrijven, lezen en luisteren op B1, stap voor stap.
+intro: 'Alles wat je op B1-niveau moet kunnen: jezelf voorstellen, een foto beschrijven, samen iets plannen, een e-mail schrijven, lezen en luisteren. Ook een goede voorbereiding op een examen zoals DELE B1.'
+and: ' en '
+parts:
+  hablar-1:
+    title: 'Spreken – deel 1: jezelf voorstellen'
+    short: Jezelf voorstellen
+    intro: Op B1-niveau kun je ongeveer een minuut over jezelf vertellen. Vul één keer je gegevens in, dan maken we een persoonlijke tekst. Die oefen je zin voor zin tot hij er vloeiend uitkomt.
+    keywords: De trefwoorden
+    fields:
+      name:
+        label: Je naam
+        help: zoals je hem zegt als je je voorstelt
+      country:
+        label: Uit welk land kom je?
+      birthplace:
+        label: Geboorteplaats
+        help: de naam van de stad, bijv. Alepo of Casablanca
+      city:
+        label: Waar woon je nu?
+        help: de stad in Spanje
+      since:
+        label: Sinds welk jaar woon je in Spanje?
+      status:
+        label: Burgerlijke staat
+      children:
+        label: Aantal kinderen
+      work:
+        label: Wat doe je nu?
+      job:
+        label: Je beroep in het Spaans
+        help: bijv. cocinero / cocinera, conductor / conductora, vendedor / vendedora
+      home_job:
+        label: Je werk in je thuisland (mag leeg)
+        help: in het Spaans, bijv. profesor / profesora, peluquero / peluquera
+      languages:
+        label: Welke talen spreek je?
+      spanish_since:
+        label: Sinds welk jaar leer je Spaans?
+      hobby:
+        label: Wat doe je graag in je vrije tijd? (mag leeg)
+      goal:
+        label: Waarom leer je Spaans? (mag leeg)
+    options:
+      country:
+        syria: Syrië
+        iraq: Irak
+        lebanon: Libanon
+        palestine: Palestina
+        jordan: Jordanië
+        egypt: Egypte
+        sudan: Soedan
+        libya: Libië
+        tunisia: Tunesië
+        algeria: Algerije
+        morocco: Marokko
+        yemen: Jemen
+        saudi: Saoedi-Arabië
+        somalia: Somalië
+        eritrea: Eritrea
+        afghanistan: Afghanistan
+        iran: Iran
+        turkey: Turkije
+        mauritania: Mauritanië
+        netherlands: Nederland
+        belgium: België
+        uk: Verenigd Koninkrijk
+        ireland: Ierland
+        usa: Verenigde Staten
+        germany: Duitsland
+        canada: Canada
+        australia: Australië
+      status:
+        single_m: ongehuwd (man)
+        single_f: ongehuwd (vrouw)
+        married_m: getrouwd (man)
+        married_f: getrouwd (vrouw)
+        divorced_m: gescheiden (man)
+        divorced_f: gescheiden (vrouw)
+        widowed_m: weduwnaar
+        widowed_f: weduwe
+      children:
+        '0': geen kinderen
+        '1': één kind
+        '2': twee kinderen
+        '3': drie kinderen
+        '4': vier kinderen
+        '5': vijf kinderen
+        '6': zes kinderen
+      work:
+        job: ik werk
+        search: ik zoek werk
+        course: ik volg een taalcursus
+        home: thuis bij het gezin
+        training: ik doe een opleiding
+      languages:
+        arabic: Arabisch
+        kurdish: Koerdisch
+        english: Engels
+        french: Frans
+        turkish: Turks
+        persian: Perzisch
+        somali: Somalisch
+        tigrinya: Tigrinya
+        berber: Berbers (Tamazight)
+        dutch: Nederlands
+        german: Duits
+        italian: Italiaans
+        portuguese: Portugees
+      hobby:
+        cooking: koken
+        football: voetballen
+        reading: lezen
+        walking: wandelen
+        family: tijd met mijn gezin
+        music: muziek luisteren
+        sport: sporten
+      goal:
+        work: om hier goed te werken
+        training: om een opleiding te doen
+        study: om hier te studeren
+        children: om mijn kinderen op school te helpen
+        life: om met de mensen hier te praten
+    lines:
+      name: Goedendag, ik heet {name}.
+      origin: Ik kom uit {country} en ben in {birthplace} geboren.
+      living: Sinds {since} woon ik in Spanje. Nu woon ik in {city}.
+      family: Ik ben {status} en heb {children}.
+      job: Ik werk als {job}.
+      search: Op dit moment zoek ik werk.
+      course: Op dit moment volg ik een cursus Spaans.
+      home: Op dit moment ben ik thuis en zorg ik voor mijn gezin.
+      training: Op dit moment doe ik een beroepsopleiding.
+      before: In mijn thuisland heb ik als {home_job} gewerkt.
+      languages: Ik spreek {languages}, en sinds {spanish_since} leer ik Spaans.
+      free: In mijn vrije tijd houd ik van {hobby}.
+      goal: Spaans is heel belangrijk voor me, {goal}.
+    followups:
+      f1:
+        question: Hoe lang leer je al Spaans?
+        answer: Ik leer sinds {spanish_since} Spaans. In het begin was het moeilijk, maar nu begrijp ik al veel.
+      f2:
+        question: Hoe bevalt het je in {city}?
+        answer: Het bevalt me goed in {city}, omdat de mensen vriendelijk zijn. Maar de woningen zijn helaas erg duur.
+      f3:
+        question: Wat doe je graag in je vrije tijd?
+        answer: In mijn vrije tijd houd ik van {hobby}. In het weekend spreek ik ook graag af met vrienden.
+      f4:
+        question: Waarom leer je Spaans?
+        answer: Ik leer Spaans, omdat ik hier woon en goed wil werken. Bovendien wil ik alle brieven zelf begrijpen.
+      f5:
+        question: Wat wil je later voor werk doen?
+        answer: Later wil ik graag goed werk vinden. Daarvoor moet ik goed Spaans spreken, daarom leer ik veel.
+      f6:
+        question: Wat is er in Spanje anders dan in je eigen land?
+        answer: In Spanje eten mensen heel laat, ook 's avonds, en voor veel dingen heb je een afspraak nodig. In mijn land is het leven anders, maar familie is ook heel belangrijk.
+  hablar-2:
+    title: 'Spreken – deel 2: foto beschrijven en je ervaring vertellen'
+    short: Foto beschrijven
+    intro: 'Je krijgt een foto. Je beschrijft wat je ziet, vertelt je eigen ervaring met het onderwerp en vergelijkt je land met Spanje, één tot twee minuten. Daarna krijg je een paar vragen. Leer dit raamwerk één keer: het past bij elke foto. De voorbeeldtekst is een voorbeeld: maak de ervaring passend bij je eigen leven.'
+    task: Wat zie je op de foto? Vertel eens.
+    frame: Je raamwerk voor elke foto
+    try: Kijk naar de foto en probeer eerst zelf hardop te praten. Bekijk daarna het voorbeeld.
+    steps:
+      describe: 1. Wat zie ik?
+      experience: 2. Mijn ervaring
+      home: 3. In mijn land en in Spanje
+    phrases:
+      see: Op de foto zie ik …
+      place: In het midden … / Links … / Rechts …
+      back: Op de voorgrond … / Op de achtergrond …
+      guess: Ik denk dat … / Misschien …
+      me: Ik heb ook al eens … / Bij mij is dat zo …
+      home: In mijn land … In Spanje daarentegen …
+      word: Ik weet het woord niet, maar …
+    topics:
+      market:
+        title: De markt
+        lines:
+          d1: Op de foto zie ik een markt op straat.
+          d2: Rechts staat een vrouw met een muts en ze kijkt naar de groente.
+          d3: Vooraan zie je veel kratten met tomaten, paprika en sla.
+          d4: Op de achtergrond zijn nog meer kramen en heel veel mensen.
+          d5: Ik denk dat het zaterdagochtend is, want de markt is heel vol.
+          e1: Ik ga ook graag naar de markt, omdat de groente daar vers is.
+          e2: Meestal doe ik mijn boodschappen wel in de supermarkt, omdat dat sneller gaat.
+          h1: In mijn land is er bijna elke dag een markt.
+          h2: Daar praat je ook over de prijs. In Spanje doe je dat niet.
+        questions:
+          q1:
+            question: Waar doe je het liefst boodschappen?
+            answer: Het liefst in de supermarkt, omdat die dicht bij mijn huis is.
+          q2:
+            question: Wat koop je op de markt?
+            answer: Daar koop ik fruit en groente, en soms ook kaas.
+          q3:
+            question: Wat is er anders bij het boodschappen doen in je land?
+            answer: Bij ons zijn de winkels langer open, vaak tot laat in de nacht.
+          q4:
+            question: Wat vind je beter, de markt of de supermarkt? Waarom?
+            answer: Ik vind de markt beter, omdat het fruit daar verser is. Maar de supermarkt is goedkoper en langer open.
+          q5:
+            question: Veel mensen kopen tegenwoordig op internet. Wat vind je daarvan?
+            answer: Kleding koop ik graag online, dat is handig. Maar eten koop ik liever in de winkel, want ik wil het zien.
+      doctor:
+        title: Bij de dokter
+        lines:
+          d1: Op de foto zie ik een wachtkamer bij een dokter.
+          d2: Links zit een moeder, en haar dochtertje zit op haar schoot.
+          d3: Ze lezen samen. Het meisje ziet er moe uit, misschien is ze ziek.
+          d4: Rechts zit een oude man met een baard en hij leest een krant.
+          d5: Op de achtergrond zie je een raam en veel planten. De kamer is rustig.
+          e1: Bij de dokter moet ik ook vaak lang wachten.
+          e2: Daarom maak ik altijd vooraf een afspraak, telefonisch of op internet.
+          h1: In mijn land gaat men vaak direct naar het ziekenhuis.
+          h2: In Spanje ga je eerst naar de huisarts, en die stuurt je dan door naar de specialist.
+        questions:
+          q1:
+            question: Hoe vaak ga je naar de dokter?
+            answer: Niet zo vaak, misschien twee of drie keer per jaar.
+          q2:
+            question: Wat doe je als je kind ziek is?
+            answer: Dan bel ik de kinderarts en maak ik een afspraak. Op het werk meld ik het.
+          q3:
+            question: Hoe gaat het in je land als je ziek bent?
+            answer: Bij ons koopt men veel medicijnen direct bij de apotheek, ook zonder recept.
+          q4:
+            question: Wat kun je doen zodat je bij de dokter niet zo lang hoeft te wachten?
+            answer: Je moet vroeg een afspraak maken. En als je alleen een recept nodig hebt, kun je van tevoren bellen.
+          q5:
+            question: 'Welk systeem vind je beter: dat in Spanje of dat in je eigen land?'
+            answer: Ik vind het Spaanse systeem goed, omdat alles georganiseerd is. Maar op een afspraak bij de specialist moet je vaak lang wachten.
+      school:
+        title: Op school
+        lines:
+          d1: Op de foto zie ik een klaslokaal in een school.
+          d2: Vooraan links zit een man met een bril aan een tafel, misschien is hij een vader.
+          d3: In het midden schrijft een oudere vrouw iets in een schrift, en een leraar helpt haar.
+          d4: Op de achtergrond zitten kinderen, en een lerares staat bij het bord.
+          d5: Ik denk dat het vandaag open dag is, en dat de ouders de klas bezoeken.
+          e1: Mijn kinderen gaan hier ook naar school, en ik ga naar elke ouderavond.
+          e2: In het begin was dat moeilijk voor me, omdat ik niet alles begreep.
+          h1: In mijn land praten de ouders niet zo vaak met de leraren.
+          h2: Hier in Spanje is het contact tussen school en ouders heel belangrijk.
+        questions:
+          q1:
+            question: Wat doen je kinderen na school?
+            answer: Eerst maken ze huiswerk, en dan voetballen ze bij de club.
+          q2:
+            question: Hoe ging je in je land naar school?
+            answer: Ik liep naar school, want de school was heel dichtbij.
+          q3:
+            question: Wat vind jij belangrijk op school?
+            answer: Ik vind het belangrijk dat de kinderen goed Spaans leren en vrienden vinden.
+          q4:
+            question: Wat moeten ouders doen zodat hun kinderen het goed doen op school?
+            answer: Ik denk dat ouders elke dag moeten vragen hoe het op school was, en moeten helpen met het huiswerk.
+          q5:
+            question: Moeten kinderen in Spanje ook hun moedertaal leren? Waarom?
+            answer: Ja, dat vind ik belangrijk, want zo kunnen ze met hun grootouders praten en vergeten ze hun cultuur niet.
+      work:
+        title: Pauze op het werk
+        lines:
+          d1: Op de foto zie ik twee collega's in de pauze.
+          d2: Ze zitten aan een tafel en drinken koffie.
+          d3: Links draagt een vrouw oranje werkkleding, misschien werkt ze in een fabriek.
+          d4: Ze lachen allebei, ik denk dat ze elkaar iets grappigs vertellen.
+          d5: Op de achtergrond zie je een klok en veel planken met kopjes.
+          e1: In mijn pauze drink ik ook graag een kop koffie met mijn collega's.
+          e2: Zo leer ik mijn collega's beter kennen, en ik spreek veel Spaans.
+          h1: In mijn land zijn de pauzes vaak langer, en men eet samen.
+          h2: In Spanje is de pauze korter, maar goed geregeld.
+        questions:
+          q1:
+            question: Wat doe je in je pauze?
+            answer: In mijn pauze eet ik iets en drink ik thee met mijn collega's.
+          q2:
+            question: Hoe lang is je pauze?
+            answer: Mijn pauze duurt een half uur, van twee uur tot half drie.
+          q3:
+            question: Werk je graag samen met anderen?
+            answer: Ja, heel graag, omdat je samen sneller werkt en meer lacht.
+          q4:
+            question: Waarom is een goede band met je collega's belangrijk?
+            answer: Dat vind ik heel belangrijk, want we zien elkaar elke dag. Als de sfeer goed is, is het werk leuker.
+          q5:
+            question: Wat zou je doen als je ruzie had met een collega?
+            answer: Ik zou eerst rustig met hem praten. Als dat niet helpt, zou ik met mijn baas praten.
+      moving:
+        title: Verhuizen
+        lines:
+          d1: Op de foto zie ik een gezin voor een huis.
+          d2: De vader draagt een grote doos, ik denk dat het gezin verhuist.
+          d3: Naast hem lopen de moeder en haar dochter, ze houden elkaar vast.
+          d4: Iedereen ziet er blij uit en lacht.
+          d5: Op de achtergrond zie je een huis van rode stenen en een hek. De zon schijnt.
+          e1: Ik ben in Spanje al twee keer verhuisd.
+          e2: Dat was veel werk, maar vrienden van mijn cursus hebben me geholpen.
+          h1: In mijn land helpt bij een verhuizing de hele familie.
+          h2: In Spanje betalen veel mensen een bedrijf of huren ze een bestelbus.
+        questions:
+          q1:
+            question: Woon je in een appartement of in een huis?
+            answer: Ik woon in een appartement op de derde verdieping. Het heeft drie kamers en een balkon.
+          q2:
+            question: Wie heeft je geholpen met verhuizen?
+            answer: Mijn buren en twee vrienden van de Spaanse cursus hebben me geholpen.
+          q3:
+            question: Wat vind je fijn aan je woning?
+            answer: Ik vind het fijn dat de woning licht is en dat de school dichtbij is.
+          q4:
+            question: Waarom is het in Spanje zo moeilijk om een woning te vinden?
+            answer: Er zijn te weinig woningen, en de huren zijn hoog. Bovendien willen veel verhuurders een vast arbeidscontract zien.
+          q5:
+            question: Woon je liever in de stad of op het platteland? Waarom?
+            answer: Ik woon liever in de stad, omdat daar bussen rijden en de scholen en dokters dichtbij zijn.
+      office:
+        title: Bij de gemeente
+        lines:
+          d1: Op de foto zie ik een grote ruimte, misschien bij een overheidsloket.
+          d2: Veel mensen zitten op stoelen en wachten.
+          d3: Vooraan hangt een groot scherm met veel nummers.
+          d4: Links staat een vrouw, ze wijst naar het scherm en legt iets uit.
+          d5: Ik denk dat de mensen wachten tot hun nummer komt.
+          e1: Ik ben ook al vaak bij het gemeentehuis en bij de vreemdelingendienst geweest.
+          e2: Je moet daar meestal lang wachten, daarom neem ik altijd iets te lezen mee.
+          h1: In mijn land zijn er vaak geen afspraken, je staat gewoon in een rij.
+          h2: In Spanje heb je voor bijna alles een afspraak en veel formulieren nodig.
+        questions:
+          q1:
+            question: Ben je al eens bij het gemeentehuis geweest?
+            answer: Ja, ik was bij het gemeentehuis, omdat ik mijn nieuwe adres moest doorgeven.
+          q2:
+            question: Wat neem je mee naar een afspraak bij een instantie?
+            answer: Ik neem mijn paspoort, mijn verblijfsvergunning en alle brieven mee.
+          q3:
+            question: Hoe maak je een afspraak bij een instantie?
+            answer: Meestal maak ik de afspraak op internet. Soms bel ik ook.
+          q4:
+            question: Wat vind je moeilijk aan de instanties in Spanje?
+            answer: De brieven zijn vaak moeilijk te begrijpen, omdat de taal heel ingewikkeld is. Daarom vraag ik soms hulp bij een adviesbureau.
+          q5:
+            question: Wat kun je doen als je een brief van een instantie niet begrijpt?
+            answer: Je kunt naar een adviesbureau gaan of vrienden vragen. Je kunt ook de instantie bellen en om uitleg vragen.
+      bus:
+        title: In de bus
+        lines:
+          d1: Op de foto zie ik een bus. Hij is heel vol.
+          d2: Veel mensen zitten, maar veel mensen moeten ook staan.
+          d3: In het midden staat een oudere vrouw met een rode hoofddoek. Ze glimlacht.
+          d4: Ik denk dat de meeste mensen naar hun werk of naar de stad gaan.
+          d5: Door de ramen zie je de huizen van de stad.
+          e1: Ik ga elke dag met de bus naar mijn Spaanse cursus.
+          e2: '''s Ochtends is de bus ook vaak zo vol, daarom vertrek ik soms eerder.'
+          h1: In mijn land reizen veel mensen met kleine busjes of met de taxi.
+          h2: In Spanje rijden de bussen volgens een dienstregeling, en je hebt een kaartje nodig.
+        questions:
+          q1:
+            question: Hoe kom je naar je Spaanse cursus?
+            answer: Ik ga met de bus. De rit duurt twintig minuten.
+          q2:
+            question: Heb je een maandkaart?
+            answer: Ja, ik heb een maandkaart. Dat is goedkoper dan veel losse kaartjes.
+          q3:
+            question: Fiets je ook?
+            answer: In de zomer fiets ik graag, maar in de winter neem ik liever de bus.
+          q4:
+            question: 'Wat is beter: een eigen auto of bus en trein? Waarom?'
+            answer: In de stad vind ik bus en trein beter, omdat je geen parkeerplaats hoeft te zoeken. Op het platteland heb je wel vaak een auto nodig.
+          q5:
+            question: Wat moet je in de bus doen als een ouder persoon geen plaats heeft?
+            answer: Je moet opstaan en je plaats aanbieden. Dat is beleefd, en bij ons doet men dat ook.
+      park:
+        title: In het park
+        lines:
+          d1: Op de foto zie ik vier mensen bij een picknick in het park.
+          d2: Ze zitten op een kleed in het gras en eten samen.
+          d3: Op het kleed staan veel borden met fruit, groente en drinken.
+          d4: 'Ik denk dat het een familie is: de grootouders en hun kinderen.'
+          d5: Op de achtergrond zie je grote bomen en andere mensen op bankjes. Het weer is mooi.
+          e1: In de zomer ga ik in het weekend ook graag met mijn familie naar het park.
+          e2: We nemen eten mee, en de kinderen voetballen.
+          h1: In mijn land barbecueën mensen vaak buiten met de hele familie.
+          h2: In Spanje mag je niet overal barbecueën, alleen op bepaalde plekken.
+        questions:
+          q1:
+            question: Wat doe je in het weekend?
+            answer: In het weekend slaap ik lang, en dan ga ik met mijn familie wandelen.
+          q2:
+            question: Is er bij jou in de buurt een park?
+            answer: Ja, er is een groot park op tien minuten van mijn woning.
+          q3:
+            question: Wat eet je graag bij een picknick?
+            answer: Bij een picknick eet ik graag brood, kaas, fruit en salade.
+          q4:
+            question: Waarom is het belangrijk om tijd met je familie door te brengen?
+            answer: Dat vind ik belangrijk, omdat je door de week weinig tijd hebt. In het weekend kun je samen praten en ontspannen.
+          q5:
+            question: 'Wat vind je beter: vrije tijd in de stad of in de natuur?'
+            answer: Ik ben liever in de natuur, want daar is het rustig en de lucht is schoon. Maar in de winter ga ik graag naar een museum.
+  hablar-3:
+    title: 'Spreken – deel 3: samen iets plannen'
+    short: Samen plannen
+    intro: 'Je plant samen met iemand iets, zoals een feestje of een uitje, ongeveer zes minuten. Er ligt een blad met de situatie en de punten. Voor B1 telt: voorstellen doen, reageren, iets afwijzen met een reden, de ander iets vragen en samen beslissen. Hier is de app je partner.'
+    toolbox: Je zinnen om samen te plannen
+    sheet: Het blad op tafel
+    partner: Partner
+    you: Jij
+    functions:
+      propose: Een voorstel doen
+      agree: Ja zeggen
+      disagree: Nee zeggen, met een reden
+      ask: De ander iets vragen
+      decide: Samen beslissen
+    phrases:
+      propose1: Hoe zou het zijn met …? / Hoe zou het zijn als we …?
+      propose2: Ik stel voor dat we …
+      propose3: We zouden … kunnen
+      agree1: Goed idee! / Akkoord. / Dat vind ik goed.
+      agree2: Ja, dat komt me goed uit.
+      disagree1: Dat vind ik niet zo goed, omdat …
+      disagree2: Liever …, want …
+      ask1: Wat vind jij? / Heb jij een idee?
+      ask2: Komt dat jou uit?
+      decide1: 'Dus, zo doen we het: …'
+    tasks:
+      party:
+        title: Een afscheidsfeestje
+        situation: Je cursusleidster stopt volgende maand. Jij en je partner willen een klein afscheidsfeestje voor haar organiseren.
+        points: ['Wanneer?', 'Waar?', 'Eten en drinken?', 'Cadeau?', 'Wie doet wat?']
+        turns:
+          t1:
+            partner: Onze cursusleidster stopt binnenkort. Zullen we een klein feestje voor haar geven? Wanneer komt het jou het best uit?
+            answer: Ja, goed idee! Hoe zou het zijn met donderdag na de les? Dan heeft iedereen tijd.
+          t2:
+            partner: Dat komt mij goed uit. En waar vieren we het? Ik stel het leslokaal voor. Wat vind jij?
+            answer: Dat vind ik goed, want het lokaal kost niets en iedereen is er al.
+          t3:
+            partner: Prima. Wat doen we met het eten en drinken?
+            answer: We zouden allemaal iets kunnen meenemen. Ik maak bijvoorbeeld een salade, en iemand neemt sap en water mee.
+          t4:
+            partner: Goed idee. Hebben we ook een cadeau nodig? Heb jij een idee?
+            answer: Ja, ik stel voor dat we haar een boek geven, omdat ze graag leest.
+          t5:
+            partner: Hm, ik weet niet of ze dat leuk vindt. Heb je nog een ander idee?
+            answer: Dan liever bloemen en een kaart. Iedereen schrijft iets aardigs op de kaart.
+          t6:
+            partner: Ja, dat is mooi. Wie doet wat? Ik kan een taart bakken.
+            answer: Super. Dan koop ik de bloemen en de kaart. Komt dat jou uit?
+          t7:
+            partner: Ja, natuurlijk. Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we vieren het donderdag in het cursuslokaal. Iedereen neemt iets te eten mee, ik koop bloemen en een kaart, en jij bakt een taart.
+      move:
+        title: Helpen met verhuizen
+        situation: Een vriend van je Spaanse cursus verhuist naar een nieuwe woning. Jij en je partner willen hem helpen met verhuizen.
+        points: ['Wanneer?', 'Hoeveel helpers?', 'Auto of bestelbus?', 'Eten?', 'Wie doet wat?']
+        turns:
+          t1:
+            partner: Karim verhuist volgende week. Zullen we hem samen helpen? Wanneer heb jij tijd?
+            answer: Ja, natuurlijk. Zaterdag ben ik vrij. Hoe zou het zijn met zaterdagochtend?
+          t2:
+            partner: Zaterdag is goed, maar 's ochtends kan ik pas vanaf tien uur. Is dat goed voor jou?
+            answer: Ja, tien uur is ook goed. Dan beginnen we om tien uur.
+          t3:
+            partner: Hoeveel mensen hebben we nodig? Wat vind jij?
+            answer: Ik denk dat we minstens vier mensen nodig hebben, want hij heeft veel zware meubels.
+          t4:
+            partner: En hoe vervoeren we de meubels? Met mijn auto?
+            answer: De auto is te klein, daarom moeten we een bestelbus huren. Dat is niet zo duur als we hem delen.
+          t5:
+            partner: Goed idee. Wat doen we met het eten? Verhuizen maakt hongerig.
+            answer: We zouden 's middags pizza kunnen bestellen. Dat is makkelijk, en iedereen houdt van pizza.
+          t6:
+            partner: Akkoord. Wie doet wat? Ik kan de bestelbus ophalen.
+            answer: Super. Dan vraag ik nog twee vrienden van de cursus of ze kunnen helpen.
+          t7:
+            partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we helpen Karim zaterdag om tien uur. We zijn met z'n vieren, jij haalt de bestelbus, ik vraag de vrienden, en 's middags bestellen we pizza.
+      trip:
+        title: Een uitje met de cursus
+        situation: Je wilt met je Spaanse cursus in het weekend een uitje maken. Plan het uitje samen met je partner.
+        points: ['Waarheen?', 'Wanneer?', 'Hoe reizen?', 'Eten?', 'Kosten?']
+        turns:
+          t1:
+            partner: Zullen we met de cursus een uitje maken? Waar zouden we heen kunnen?
+            answer: Ja, graag! Hoe zou het zijn met een uitje naar een meer? Daar kunnen we wandelen en picknicken.
+          t2:
+            partner: Hm, en als het weer slecht is? Dan is dat niet zo leuk.
+            answer: Dat klopt. Als het regent, zouden we in plaats daarvan naar het museum kunnen gaan.
+          t3:
+            partner: Goed idee. Wanneer willen we gaan? Op zaterdag of op zondag?
+            answer: Liever op zondag, want op zaterdag werken veel mensen van de cursus.
+          t4:
+            partner: Oké. En hoe reizen we? Met de auto?
+            answer: Niet iedereen heeft een auto, daarom gaan we beter met de trein. Met een groepskaartje is dat ook goedkoper.
+          t5:
+            partner: En wat doen we met het eten?
+            answer: Iedereen neemt iets mee voor de picknick. Dan hoeven we niet naar een restaurant.
+          t6:
+            partner: Hoeveel mag het uitje kosten? Sommigen hebben niet zo veel geld.
+            answer: Ik vind niet meer dan tien euro per persoon. Dat is voor iedereen goed.
+          t7:
+            partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we gaan zondag met de trein naar het meer. Als het regent, gaan we naar het museum. Iedereen neemt eten mee, en het kost hoogstens tien euro.
+      visit:
+        title: Een collega in het ziekenhuis bezoeken
+        situation: Een collega van je ligt na een operatie in het ziekenhuis. Jij en je partner willen haar samen bezoeken.
+        points:
+        - Wanneer?
+        - Wat meenemen?
+        - Hoe ernaartoe?
+        - Wie gaat er nog mee?
+        - Hoe lang blijven?
+        turns:
+          t1:
+            partner: Heb je het gehoord? María ligt na haar operatie in het ziekenhuis. Zullen we haar samen bezoeken? Wanneer komt het jou uit?
+            answer: Ja, dat is een goed idee. Hoe zou het zijn met woensdag na het werk? Dan is het bezoekuur nog niet voorbij.
+          t2:
+            partner: Woensdag kan. Wat nemen we voor haar mee? Ik dacht aan bloemen.
+            answer: Bloemen zijn mooi, maar in sommige ziekenhuizen mogen ze niet. Liever een tijdschrift en wat fruit.
+          t3:
+            partner: Klopt, daar had ik niet aan gedacht. En hoe komen we bij het ziekenhuis?
+            answer: Ik stel voor dat we met de tram gaan, want bij het ziekenhuis is bijna geen parkeerplaats.
+          t4:
+            partner: Oké. Zullen we de andere collega's ook vragen?
+            answer: 'Ik vind: niet te veel mensen tegelijk. Misschien alleen Ahmed nog, hij werkt direct met María samen.'
+          t5:
+            partner: Goed idee. Hoe lang zullen we blijven?
+            answer: Niet te lang, misschien een half uur. Na een operatie ben je snel moe.
+          t6:
+            partner: Daar heb je gelijk in. Wie koopt het fruit en het tijdschrift?
+            answer: Dat doe ik, de supermarkt is direct naast mijn werk. Kun jij het tegen Ahmed zeggen?
+          t7:
+            partner: Ja, natuurlijk. Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we bezoeken María woensdag na het werk, we gaan met de tram, Ahmed gaat mee, ik koop fruit en een tijdschrift, en we blijven ongeveer een half uur.
+      study:
+        title: Een leergroep voor het examen
+        situation: Binnenkort is het B1-examen Spaans. Jij en je partner willen met anderen van de cursus een leergroep beginnen.
+        points:
+        - Wanneer en hoe vaak?
+        - Waar?
+        - Wat oefenen?
+        - Wie doet er mee?
+        - Wat heb je nodig?
+        turns:
+          t1:
+            partner: Het examen is al over twee maanden. Zullen we een leergroep maken? Wanneer zou jij tijd hebben?
+            answer: Ja, absoluut! Ik heb dinsdag en donderdag na de cursus tijd. Hoe zou het zijn met twee keer per week?
+          t2:
+            partner: Twee keer per week is goed. Maar waar spreken we af? Bij mij thuis is het helaas te lawaaiig.
+            answer: We zouden naar de bibliotheek kunnen gaan. Daar is een studieruimte, en die is gratis.
+          t3:
+            partner: Super. Wat zullen we samen oefenen?
+            answer: Ik vind dat we vooral spreken moeten oefenen, omdat je dat alleen niet goed kunt trainen. Brieven kunnen we thuis schrijven.
+          t4:
+            partner: Hm, maar ik heb ook problemen met luisteren. Kunnen we dat ook oefenen?
+            answer: Ja, natuurlijk. Dan luisteren we donderdag samen naar oefeningen en praten we er daarna over.
+          t5:
+            partner: Wie moet er nog meedoen? Wat vind jij?
+            answer: Ik stel voor dat we Samira en Pavel vragen. Met vier mensen kun je goed gesprekken oefenen.
+          t6:
+            partner: Goed. Wat moeten we meenemen?
+            answer: Iedereen neemt zijn cursusboek en een schrift mee. Ik neem ook de oefentoetsen van internet mee.
+          t7:
+            partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we spreken op dinsdag en donderdag na de cursus af in de bibliotheek. We oefenen spreken en luisteren, we vragen Samira en Pavel, en iedereen neemt zijn boek mee.
+      yard:
+        title: Een feest met de buren
+        situation: In je gebouw wonen veel gezinnen, maar je kent elkaar nauwelijks. Jij en je partner willen een feest op de binnenplaats organiseren voor alle buren.
+        points: ['Wanneer?', 'Uitnodiging?', 'Eten en drinken?', 'Muziek en spelletjes?', 'Opruimen?']
+        turns:
+          t1:
+            partner: Ik ken bijna geen buren in ons gebouw. Zullen we een feest op de binnenplaats geven? Wanneer zou een goede datum zijn?
+            answer: Dat vind ik geweldig! Hoe zou het zijn met een zaterdag in juni? Dan is het weer meestal mooi.
+          t2:
+            partner: Juni is goed. Hoe nodigen we de buren uit?
+            answer: We zouden een briefje in het trappenhuis kunnen ophangen en in elke brievenbus een uitnodiging doen.
+          t3:
+            partner: En het eten? Zullen we alles kopen?
+            answer: Dat is te duur. Ik stel voor dat elk gezin iets meeneemt. Dan is er eten uit veel landen.
+          t4:
+            partner: Leuk. Hebben we ook muziek nodig? Ik kan mijn grote speaker meenemen.
+            answer: Ja, maar niet te hard, want sommige buren zijn al oud. Voor de kinderen zouden we spelletjes kunnen doen.
+          t5:
+            partner: Goed idee. En wie ruimt er aan het eind op?
+            answer: Het beste allemaal samen. Als iedereen een beetje helpt, zijn we snel klaar.
+          t6:
+            partner: Moeten we het de verhuurder vragen?
+            answer: Ja, dat moeten we zeker doen. Ik stuur hem morgen een e-mail.
+          t7:
+            partner: Kun je tot slot nog even samenvatten wat we gepland hebben?
+            answer: Dus, we houden het feest op een zaterdag in juni. We nodigen uit met briefjes, elk gezin neemt eten mee, er is zachte muziek en spelletjes voor kinderen, iedereen ruimt samen op, en ik vraag het de verhuurder.
+  escribir:
+    title: 'Schrijven: een korte e-mail'
+    short: E-mail schrijven
+    intro: 'Je schrijft in ongeveer 30 minuten een korte e-mail, formeel of persoonlijk. Op het blad staan vier punten: die moeten er allemaal in. Voor B1 telt ook de juiste vorm (aanhef, afsluiting, usted of tú) en dat je zinnen verbindt met porque, por eso of además.'
+    toolbox: Je bouwstenen voor een e-mail
+    sheet: De opdracht
+    tips:
+    - Na de aanhef komt in het Spaans een dubbele punt, en de volgende regel begint met een hoofdletter.
+    - 'Formeel schrijf je met usted: le, su en werkwoorden zoals „podría“. Persoonlijk schrijf je met tú: te, tu en „puedes“.'
+    - 'Vergeet de omgekeerde tekens niet: ¿Podría …? en ¡Gracias!'
+    - Behandel de punten in de volgorde van het blad, elk in een eigen zin of twee.
+    register:
+      formal: Formeel (usted)
+      informal: Persoonlijk (tú)
+    functions:
+      open: Aanhef
+      reason: Waarom je schrijft
+      request: Iets vragen of voorstellen
+      close: Afsluiten
+    phrases:
+      open1: Geachte mevrouw … / Geachte heer … (formeel)
+      open2: Lieve … / Hoi … (persoonlijk)
+      reason1: Ik schrijf u, omdat …
+      reason2: Helaas kan ik niet …, omdat …
+      reason3: Hartelijk dank voor …
+      request1: Zou u alstublieft …?
+      request2: Ik wil u vragen om …
+      request3: We zouden … kunnen / Heb jij … tijd?
+      close1: Ik kijk uit naar uw antwoord. / Alvast hartelijk dank.
+      close2: Met vriendelijke groet (formeel) / Groetjes (persoonlijk)
+    tasks:
+      birthday:
+        title: Afzeggen voor een verjaardag
+        situation: Je vriendin Sara heeft je uitgenodigd voor haar verjaardagsfeest op zaterdag. Maar je kunt niet komen. Schrijf Sara een e-mail.
+        points:
+        - Bedanken voor de uitnodiging
+        - Waarom je niet kunt komen
+        - Feliciteren
+        - Een voorstel om af te spreken
+        letter:
+          l1: Lieve Sara,
+          l2: Hartelijk dank voor je uitnodiging voor je verjaardagsfeest. Ik was er heel blij mee.
+          l3: Helaas kan ik zaterdag niet komen, omdat mijn zus die dag trouwt.
+          l4: Ik wens je een fijne verjaardag en veel plezier op het feest!
+          l5: Heb je volgende week tijd? We zouden samen naar een café kunnen gaan, dan neem ik ook je cadeau mee.
+          l6: Groetjes
+          l7: Amina
+      heating:
+        title: De verwarming is kapot
+        situation: In je woning werkt de verwarming niet. Schrijf een e-mail aan je verhuurder, meneer García.
+        points:
+        - Waarom je schrijft
+        - Sinds wanneer is er een probleem?
+        - Waarom is het dringend?
+        - Wanneer ben je thuis?
+        letter:
+          l1: Geachte heer García,
+          l2: Ik schrijf u, omdat de verwarming in mijn woning niet werkt.
+          l3: Sinds maandag blijven alle radiatoren koud.
+          l4: Het is dringend, want het is erg koud in de woning en mijn dochtertje is al verkouden.
+          l5: Zou u alstublieft snel een monteur kunnen sturen? Ik ben elke dag vanaf 14 uur thuis.
+          l6: Alvast hartelijk dank.
+          l7: Met vriendelijke groet
+          l8: Ahmad Hassan
+      school:
+        title: Je kind is ziek
+        situation: Je zoon Yusuf is ziek en kan deze week niet naar school. Schrijf een e-mail aan zijn juf, mevrouw Ruiz.
+        points:
+        - Waarom je schrijft
+        - Hoe lang is je zoon afwezig?
+        - Huiswerk
+        - Vragen om een gesprek
+        letter:
+          l1: Geachte mevrouw Ruiz,
+          l2: Ik schrijf u om te laten weten dat mijn zoon Yusuf ziek is. Hij heeft hoge koorts.
+          l3: De dokter zegt dat hij tot vrijdag thuis moet blijven.
+          l4: Kunt u mij alstublieft laten weten welk huiswerk hij moet maken? Dan kan hij thuis leren.
+          l5: Verder wil ik graag met u over zijn cijfers praten. Wanneer heeft u volgende week tijd voor een gesprek?
+          l6: Met vriendelijke groet
+          l7: Leila Haddad
+      sick:
+        title: Je ziek melden
+        situation: Je bent ziek en kunt morgen niet werken. Schrijf een e-mail aan je leidinggevende, mevrouw Navarro.
+        points:
+        - Waarom je schrijft
+        - Hoe lang ben je afwezig?
+        - Ziekmelding van de dokter
+        - Wie neemt je werk over?
+        letter:
+          l1: Geachte mevrouw Navarro,
+          l2: Ik schrijf u om te laten weten dat ik ziek ben. Ik heb sinds gisteravond koorts en keelpijn.
+          l3: Ik kan morgen en waarschijnlijk ook overmorgen niet komen werken.
+          l4: Vanmiddag ga ik naar de dokter. De ziekmelding stuur ik u daarna meteen.
+          l5: Mijn collega meneer Romero weet welke opdrachten nog open staan. Hij kan deze week mijn werk overnemen.
+          l6: Met vriendelijke groet
+          l7: Karim Mansour
+      noise:
+        title: Klacht over geluidsoverlast
+        situation: De buren boven je maken al weken 's nachts veel lawaai. Schrijf een e-mail aan je beheerder.
+        points:
+        - Waarom je schrijft
+        - Sinds wanneer is er een probleem?
+        - Wat zijn de gevolgen voor je gezin?
+        - Vragen om hulp
+        letter:
+          l1: Geachte dames en heren,
+          l2: Ik woon in de calle Mayor 14, op de tweede verdieping, en wil een klacht indienen over het lawaai in ons gebouw.
+          l3: Sinds ongeveer drie weken draaien de buren boven ons bijna elke nacht tot twee uur harde muziek.
+          l4: Mijn kinderen kunnen daardoor niet slapen en zijn 's ochtends op school erg moe.
+          l5: Ik heb al met de buren gepraat, maar er is niets veranderd. Zou u alstublieft een brief aan de buren kunnen schrijven?
+          l6: Alvast hartelijk dank.
+          l7: Met vriendelijke groet
+          l8: Fatima Rahimi
+      help:
+        title: Een vriend om hulp vragen
+        situation: Je verhuist volgende maand. Schrijf je vriend Pablo een e-mail en vraag hem om hulp.
+        points:
+        - Wanneer is de verhuizing?
+        - Waarom verhuis je?
+        - Waarmee heb je hulp nodig?
+        - Bedanken en uitnodigen om te eten
+        letter:
+          l1: Beste Pablo,
+          l2: 'Hoe gaat het met je? Ik heb goed nieuws: op zaterdag 15 maart verhuis ik.'
+          l3: Mijn nieuwe woning is groter en dichter bij mijn werk, daarom ben ik heel blij.
+          l4: Kun je me helpen de meubels te dragen? Ik heb een bestelbus gehuurd, maar de bank en de kast zijn heel zwaar.
+          l5: Als bedankje kook ik daarna voor iedereen een Syrische maaltijd. Je bent van harte uitgenodigd!
+          l6: Groetjes
+          l7: Rami
+      dentist:
+        title: Een afspraak afzeggen
+        situation: Je hebt volgende week een afspraak bij je tandarts, dokter Molina. Maar je kunt niet komen. Schrijf een e-mail aan de praktijk.
+        points:
+        - Waarom je schrijft
+        - Waarom kun je niet komen?
+        - Excuses
+        - Vragen om een nieuwe afspraak
+        letter:
+          l1: Geachte dames en heren,
+          l2: Ik heb op dinsdag 12 mei om 10 uur een afspraak bij dokter Molina. Helaas moet ik deze afspraak afzeggen.
+          l3: Ik heb een nieuwe baan en moet die dag naar een training.
+          l4: Het spijt me dat ik zo kort van tevoren afzeg.
+          l5: Zou u mij alstublieft een nieuwe afspraak kunnen geven? Het beste komt het mij uit 's middags vanaf 16 uur.
+          l6: Met vriendelijke groet
+          l7: Amal Nasser
+      dinner:
+        title: Een uitnodiging aannemen
+        situation: Je collega Lucía heeft je zaterdag uitgenodigd voor het avondeten. Je komt graag. Schrijf Lucía een e-mail.
+        points:
+        - Bedanken voor de uitnodiging
+        - Wat neem je mee?
+        - Wie komt er nog meer?
+        - Vragen naar het adres
+        letter:
+          l1: Lieve Lucía,
+          l2: Hartelijk dank voor je uitnodiging voor het avondeten op zaterdag! Ik kom heel graag.
+          l3: Zal ik iets meenemen? Ik kan bijvoorbeeld een toetje maken, ik bak namelijk heel graag.
+          l4: Wie komt er nog meer? Komen de andere collega's van ons team ook?
+          l5: Kun je me nog je adres sturen? Ik ben nog nooit bij je geweest en vind de weg anders niet.
+          l6: Tot zaterdag en lieve groetjes
+          l7: Nour
+  leer:
+    title: 'Lezen: vijf soorten teksten'
+    short: Lezen
+    intro: 'Je leest vijf soorten teksten met samen 25 vragen: een wegwijzer, advertenties, korte berichten, een bijsluiter en een brief met gaten. Neem er ongeveer 45 minuten voor. Je hoeft niet elk woord te begrijpen: zoek de zin die bij de vraag hoort. Na het nakijken zie je bij elke vraag waarom dit het antwoord is.'
+    sections:
+      parte1:
+        title: Wegwijzer
+        instruction: Je bent in het gemeentehuis en leest de wegwijzer. Naar welke verdieping ga je? Kies a, b of c.
+        items:
+          '1': 'Een nieuw adres doorgeven heet „empadronamiento (cambio de domicilio)“: dat staat bij de begane grond (planta baja).'
+          '2': 'Informatie over „permisos de residencia“ krijg je op de 3e verdieping. Die staat niet bij a of b, dus: een andere verdieping.'
+          '3': Iets verloren? Dan ga je naar „Objetos perdidos“, op de begane grond (planta baja).
+          '4': „Inscripción en escuelas infantiles“ staat op de 4e verdieping.
+          '5': 'Hulp bij de huur heet „ayudas al alquiler“ en zit op de 2e verdieping. Die staat niet bij a of b, dus: een andere verdieping.'
+      parte2:
+        title: Advertenties
+        instruction: Lees eerst de vragen en zoek dan in de advertenties a tot h. Welke advertentie past bij welke situatie? Bij één situatie past er geen; kies dan x.
+        items:
+          '6': 'Advertentie b: „piso de 3 habitaciones“ en „colegio … a solo 5 minutos a pie“. Advertentie c is een studio voor studenten.'
+          '7': 'Advertentie e: „los sábados y domingos“ is het weekend. Advertentie h is ook een cursus, maar op maandag en woensdag.'
+          '8': 'Advertentie a: „en buen estado“ betekent gebruikt maar in goede staat, en „solo 40 euros“ is goedkoop. Advertentie f verkoopt nieuwe kinderwagens.'
+          '9': 'Geen enkele advertentie past: het restaurant in d zoekt een kok, maar van 8 tot 16 uur, niet ''s avonds. Dus x.'
+          '10': 'Advertentie g: „Reparamos todo tipo de bicicletas“. „Bici“ is een kort woord voor bicicleta.'
+      parte3:
+        title: Korte berichten
+        instruction: Lees de berichten en mededelingen en beantwoord de vragen 11 tot 16.
+        items:
+          '11': 'Goed: „abre más horas“, en van maandag tot vrijdag „hasta las 20 h“.'
+          '12': 'b: „Para usar la sala de estudio se necesita el carné de la biblioteca.“ De 15 euro is per jaar, niet per bezoek.'
+          '13': 'Fout: er is alleen van 8 tot 12 uur geen water („de 8 a 12 h“), niet de hele dag.'
+          '14': 'c: „llenen antes algunas botellas de agua“. De wasmachines kunnen pas vanaf 14 uur.'
+          '15': 'Goed: de bus rijdt elke tien minuten in plaats van elke twintig („cada diez minutos y no cada veinte“).'
+          '16': 'a: het gemeentebestuur betaalt „primero durante un año“, dus eerst één jaar. Daarna beslist het opnieuw.'
+      parte4:
+        title: Een langere tekst
+        instruction: Lees eerst de vragen 17 tot 19 en zoek dan de informatie in de tekst. Zijn de zinnen goed of fout?
+        items:
+          '17': 'Goed: een kind van acht is tussen 6 en 12 jaar, en die kinderen nemen „5 ml tres veces al día“.'
+          '18': 'Fout: in de tekst staat „después de comer“, dus na het eten.'
+          '19': 'Goed: „no conduzca después de tomarlo“, omdat de siroop slaperig kan maken.'
+      parte5:
+        title: Brief met gaten
+        instruction: Lees de tekst. Welk woord past in de gaten 20 tot 25? Kies a, b of c.
+        items:
+          '20': '„a final de mes“: aan het eind van de maand. Dat is een vaste uitdrukking met a.'
+          '21': '„porque“: hij stopt, omdat hij nieuw werk heeft. „Aunque“ is hoewel, en na „para“ komt een heel werkwoord.'
+          '22': '„si“: een vraag zonder vraagwoord begint na „preguntar“ met si (of).'
+          '23': '„devuelven“: bij ustedes hoort de vorm met -n. Devolver el dinero is het geld teruggeven.'
+          '24': '„envíenme“: hij schrijft aan meer mensen met ustedes, en het gaat om hem: envíen + me. „Envíame“ is voor tú.'
+          '25': '„Un cordial saludo“: na un komt het enkelvoud. Zo sluit je een formele e-mail af.'
+  escuchar:
+    title: 'Luisteren: berichten, radio en gesprekken'
+    short: Luisteren
+    intro: Je hoort berichten, radiofragmenten, gesprekken en een enquête, met samen 20 vragen. Lees eerst de vraag en luister dan gericht naar het antwoord. Hier leest de stem van je browser de teksten voor; in het oefenexamen kun je elk fragment maar één keer afspelen. Na het nakijken zie je de tekst en waarom het antwoord klopt.
+    sections:
+      parte1:
+        title: Berichten en omroepen
+        instruction: Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.
+        items:
+          '1': '„En casos urgentes, vaya por favor a la consulta del doctor Ortega“: in dringende gevallen ga je naar dokter Ortega.'
+          '2': '„sale hoy excepcionalmente de la vía 7“: vandaag bij uitzondering van spoor 7. Spoor 4 is het gewone spoor.'
+          '3': '„venga a recogerla hoy antes, si puede ser hasta la una“: ze moet Lina vóór één uur ophalen.'
+          '4': '„todos los abrigos y las chaquetas … cuestan un 30 por ciento menos“: jassen zijn goedkoper. Op de begane grond is alleen een poppenkast.'
+      parte2:
+        title: Radio
+        instruction: Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer.
+        items:
+          '5': '„por la tarde llueve“: ''s middags regent het. Zon is er alleen ''s ochtends.'
+          '6': '„salir de la autovía y usar otra carretera“: de snelweg verlaten en een andere weg nemen.'
+          '7': „El sábado … en el Parque Central“, en de toegang is gratis („La entrada es gratuita“).
+          '8': Voor studenten en gepensioneerden „el precio no cambia“, dus wordt het duurder voor de andere reizigers.
+          '9': '„¿Cómo encuentro un piso?“: het gaat over een woning zoeken.'
+      parte3:
+        title: Gesprekken
+        instruction: Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer.
+        items:
+          '10': 'Goed: „Ayer recogió usted un paquete para mí, ¿verdad?“ – „Sí, por la tarde.“'
+          '11': „¿Podría usted regar mis plantas?“ – „Claro, con mucho gusto.“ Ze gaat de planten water geven.
+          '12': 'Fout: zijn diploma is hier nog niet erkend („todavía no está reconocido“). Eerst moet hij de erkenning aanvragen.'
+          '13': '„primero debería traducir sus títulos“: eerst de diploma''s laten vertalen.'
+          '14': 'Goed: „Le llamo porque esta semana Emil no ha hecho los deberes tres veces.“'
+          '15': Donderdag kan zij niet (ze werkt tot vijf uur). Ze spreken af op „el viernes a las dos“.
+          '16': 'Fout: er is geen vaste afspraak. Hij kan „sin cita“ komen, van 8 tot 10, en moet misschien wachten.'
+          '17': '„Sí, su tarjeta sanitaria, por favor.“: zijn zorgpas meenemen.'
+      parte4:
+        title: Een radio-enquête
+        instruction: Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer.
+        items:
+          '18': 'Ana: haar dochter krijgt pas met twaalf een telefoon („Puede tener un móvil a los doce“), dus later.'
+          '19': 'Tomás: zijn zoon kan hem bellen als de bus niet komt („Con el móvil puede llamarme“). Ouders en kinderen kunnen elkaar bereiken.'
+          '20': 'Leyla: „uno sencillo, sin internet“: een telefoon zonder internet is goed.'

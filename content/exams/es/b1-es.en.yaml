@@ -1,0 +1,836 @@
+# What a learner with base language en sees around the Spanish B1 training (b1-es.yaml).
+name: Spanish B1 training
+tagline: Speaking, writing, reading and listening at B1, step by step.
+intro: 'Everything you need to be able to do at B1: introduce yourself, describe a photo, plan something together, write an e-mail, read and listen. Also good preparation for an exam such as the DELE B1.'
+and: ' and '
+parts:
+  hablar-1:
+    title: 'Speaking – part 1: introduce yourself'
+    short: Introduce yourself
+    intro: At B1 you can talk about yourself for about a minute. Fill in your details once and we write a personal text. Then you practise it sentence by sentence until it comes out fluently.
+    keywords: The keywords
+    fields:
+      name:
+        label: Your name
+        help: as you say it when you introduce yourself
+      country:
+        label: Which country are you from?
+      birthplace:
+        label: Place of birth
+        help: the name of the city, e.g. Alepo or Casablanca
+      city:
+        label: Where do you live now?
+        help: the city in Spain
+      since:
+        label: Since which year have you lived in Spain?
+      status:
+        label: Marital status
+      children:
+        label: Number of children
+      work:
+        label: What do you do now?
+      job:
+        label: Your job in Spanish
+        help: e.g. cocinero / cocinera, conductor / conductora, vendedor / vendedora
+      home_job:
+        label: Your work in your home country (optional)
+        help: in Spanish, e.g. profesor / profesora, peluquero / peluquera
+      languages:
+        label: Which languages do you speak?
+      spanish_since:
+        label: Since which year have you been learning Spanish?
+      hobby:
+        label: What do you like doing in your free time? (optional)
+      goal:
+        label: Why are you learning Spanish? (optional)
+    options:
+      country:
+        syria: Syria
+        iraq: Iraq
+        lebanon: Lebanon
+        palestine: Palestine
+        jordan: Jordan
+        egypt: Egypt
+        sudan: Sudan
+        libya: Libya
+        tunisia: Tunisia
+        algeria: Algeria
+        morocco: Morocco
+        yemen: Yemen
+        saudi: Saudi Arabia
+        somalia: Somalia
+        eritrea: Eritrea
+        afghanistan: Afghanistan
+        iran: Iran
+        turkey: Turkey
+        mauritania: Mauritania
+        netherlands: the Netherlands
+        belgium: Belgium
+        uk: the United Kingdom
+        ireland: Ireland
+        usa: the United States
+        germany: Germany
+        canada: Canada
+        australia: Australia
+      status:
+        single_m: single (man)
+        single_f: single (woman)
+        married_m: married (man)
+        married_f: married (woman)
+        divorced_m: divorced (man)
+        divorced_f: divorced (woman)
+        widowed_m: widowed (man)
+        widowed_f: widowed (woman)
+      children:
+        '0': no children
+        '1': one child
+        '2': two children
+        '3': three children
+        '4': four children
+        '5': five children
+        '6': six children
+      work:
+        job: I work
+        search: I am looking for work
+        course: I am in a language course
+        home: at home with the family
+        training: I am doing vocational training
+      languages:
+        arabic: Arabic
+        kurdish: Kurdish
+        english: English
+        french: French
+        turkish: Turkish
+        persian: Persian
+        somali: Somali
+        tigrinya: Tigrinya
+        berber: Berber (Tamazight)
+        dutch: Dutch
+        german: German
+        italian: Italian
+        portuguese: Portuguese
+      hobby:
+        cooking: cooking
+        football: playing football
+        reading: reading
+        walking: going for walks
+        family: time with my family
+        music: listening to music
+        sport: doing sport
+      goal:
+        work: because I want to work well here
+        training: because I want to do vocational training
+        study: because I want to study here
+        children: because I want to help my children at school
+        life: because I want to talk with the people here
+    lines:
+      name: Hello, my name is {name}.
+      origin: I come from {country} and was born in {birthplace}.
+      living: I have lived in Spain since {since}. Now I live in {city}.
+      family: I am {status} and have {children}.
+      job: I work as {job}.
+      search: At the moment I am looking for work.
+      course: At the moment I am attending a Spanish course.
+      home: At the moment I am at home and look after my family.
+      training: At the moment I am doing vocational training.
+      before: In my home country I worked as {home_job}.
+      languages: I speak {languages}, and I have been learning Spanish since {spanish_since}.
+      free: In my free time I like {hobby}.
+      goal: Spanish is very important to me, {goal}.
+    followups:
+      f1:
+        question: How long have you been learning Spanish?
+        answer: I have been learning Spanish since {spanish_since}. At first it was hard, but now I already understand a lot.
+      f2:
+        question: How do you like it in {city}?
+        answer: I like it in {city}, because the people are friendly. But unfortunately the flats are very expensive.
+      f3:
+        question: What do you like doing in your free time?
+        answer: In my free time I like {hobby}. At the weekend I also like meeting friends.
+      f4:
+        question: Why are you learning Spanish?
+        answer: I am learning Spanish because I live here and want to work well. I also want to understand all my letters myself.
+      f5:
+        question: What would you like to do for work in the future?
+        answer: In the future I would like to find a good job. For that I need to speak Spanish well, so I study a lot.
+      f6:
+        question: What is different in Spain compared to your home country?
+        answer: In Spain people eat very late, in the evening too, and you need an appointment for many things. Life in my home country is different, but family is very important there too.
+  hablar-2:
+    title: 'Speaking – part 2: describe a photo and tell your experience'
+    short: Describe a photo
+    intro: 'You get a photo. You describe what you see, tell your own experience with the topic and compare your country with Spain, for one to two minutes. Then you answer a few questions. Learn this frame once: it fits every photo. The model answer is an example: change the experience to fit your own life.'
+    task: What do you see in the photo? Please tell me.
+    frame: Your frame for every photo
+    try: Look at the photo and first try to talk out loud yourself. Then look at the model answer.
+    steps:
+      describe: 1. What do I see?
+      experience: 2. My experience
+      home: 3. In my country and in Spain
+    phrases:
+      see: In the picture I see …
+      place: In the middle … / On the left … / On the right …
+      back: In the foreground … / In the background …
+      guess: I think … / Maybe …
+      me: I have also … / For me it is like this …
+      home: In my home country … In Spain, on the other hand …
+      word: I do not know the word, but …
+    topics:
+      market:
+        title: The market
+        lines:
+          d1: In the picture I see a street market.
+          d2: On the right a woman with a hat is standing and looking at the vegetables.
+          d3: In front you can see lots of crates with tomatoes, peppers and lettuce.
+          d4: In the background there are more stalls and lots of people.
+          d5: I think it is Saturday morning, because the market is very full.
+          e1: I like going to the market too, because the vegetables there are fresh.
+          e2: But mostly I shop at the supermarket, because that is quicker.
+          h1: In my home country there is a market almost every day.
+          h2: There people also talk about the price. In Spain people do not do that.
+        questions:
+          q1:
+            question: Where do you like to shop best?
+            answer: I like shopping at the supermarket best, because it is near my flat.
+          q2:
+            question: What do you buy at the market?
+            answer: I buy fruit and vegetables there, and sometimes cheese too.
+          q3:
+            question: What is different about shopping in your home country?
+            answer: Shops are open longer at home, often until late at night.
+          q4:
+            question: Which do you think is better, the market or the supermarket? Why?
+            answer: I think the market is better, because the fruit there is fresher. But the supermarket is cheaper and open longer.
+          q5:
+            question: Many people shop online today. What do you think about that?
+            answer: I like buying clothes online, it is practical. But I prefer buying food in a shop, because I want to see it.
+      doctor:
+        title: At the doctor
+        lines:
+          d1: In the picture I see a waiting room at a doctor's practice.
+          d2: On the left sits a mother, and her little daughter is sitting on her lap.
+          d3: They are reading together. The girl looks tired, maybe she is ill.
+          d4: On the right an old man with a beard is sitting and reading a newspaper.
+          d5: In the background you can see a window and lots of plants. The room is quiet.
+          e1: I often have to wait a long time at the doctor too.
+          e2: That is why I always make an appointment first, by phone or online.
+          h1: In my home country people often go straight to the hospital.
+          h2: In Spain you first go to your GP, and they then send you to a specialist.
+        questions:
+          q1:
+            question: How often do you go to the doctor?
+            answer: Not that often, maybe two or three times a year.
+          q2:
+            question: What do you do when your child is ill?
+            answer: Then I call the paediatrician and make an appointment. I tell them at work.
+          q3:
+            question: What is it like in your home country when you are ill?
+            answer: At home people buy lots of medicine straight from the pharmacy, even without a prescription.
+          q4:
+            question: What can you do so that you do not have to wait so long at the doctor?
+            answer: You should make an appointment early. And if you only need a prescription, you can call in advance.
+          q5:
+            question: 'Which system do you think is better: the one in Spain or the one in your home country?'
+            answer: I think the Spanish system is good, because everything is organised. But you often have to wait a long time for an appointment with a specialist.
+      school:
+        title: At school
+        lines:
+          d1: In the picture I see a classroom in a school.
+          d2: In front on the left a man with glasses sits at a table, maybe he is a father.
+          d3: In the middle an older woman is writing something in a notebook, and a teacher is helping her.
+          d4: In the background children are sitting, and a teacher is standing at the board.
+          d5: I think today is an open day, and the parents are visiting the class.
+          e1: My children go to school here too, and I go to every parents' evening.
+          e2: At first that was hard for me, because I did not understand everything.
+          h1: In my home country parents do not talk to the teachers that often.
+          h2: Here in Spain contact between school and parents is very important.
+        questions:
+          q1:
+            question: What do your children do after school?
+            answer: First they do their homework, and then they play football at the club.
+          q2:
+            question: How did you go to school in your home country?
+            answer: I walked to school, because the school was very close.
+          q3:
+            question: What is important to you at school?
+            answer: It is important to me that the children learn Spanish well and find friends.
+          q4:
+            question: What should parents do so that their children do well at school?
+            answer: I think parents should ask every day how school was, and help with the homework.
+          q5:
+            question: Should children in Spain also learn their mother tongue? Why?
+            answer: Yes, I think that is important, because then they can talk to their grandparents and do not forget their culture.
+      work:
+        title: A break at work
+        lines:
+          d1: In the picture I see two colleagues on their break.
+          d2: They are sitting at a table and drinking coffee.
+          d3: On the left a woman is wearing orange work clothes, maybe she works in a factory.
+          d4: They are both laughing, I think they are telling each other something funny.
+          d5: In the background you can see a clock and lots of shelves with cups.
+          e1: On my break I also like having a coffee with my colleagues.
+          e2: That way I get to know my colleagues better, and I speak a lot of Spanish.
+          h1: In my home country breaks are often longer, and people eat together.
+          h2: In Spain the break is shorter, but it is well organised.
+        questions:
+          q1:
+            question: What do you do on your break?
+            answer: On my break I eat something and drink tea with my colleagues.
+          q2:
+            question: How long is your break?
+            answer: My break is half an hour, from two to half past two.
+          q3:
+            question: Do you like working with others?
+            answer: Yes, very much, because together you work faster and laugh more.
+          q4:
+            question: Why is a good relationship with your colleagues important?
+            answer: I think that is very important, because we see each other every day. When the atmosphere is good, work is more fun.
+          q5:
+            question: What would you do if you had an argument with a colleague?
+            answer: First I would talk to him calmly. If that does not help, I would talk to my boss.
+      moving:
+        title: Moving house
+        lines:
+          d1: In the picture I see a family in front of a house.
+          d2: The father is carrying a big box, I think the family is moving.
+          d3: Next to him the mother and her daughter are walking, holding on to each other.
+          d4: Everyone looks happy and is laughing.
+          d5: In the background you can see a house made of red bricks and a fence. The sun is shining.
+          e1: I have already moved twice in Spain.
+          e2: It was a lot of work, but friends from my course helped me.
+          h1: In my home country the whole family helps with a move.
+          h2: In Spain many people pay a company or rent a van.
+        questions:
+          q1:
+            question: Do you live in a flat or in a house?
+            answer: I live in a flat on the third floor. It has three rooms and a balcony.
+          q2:
+            question: Who helped you move?
+            answer: My neighbours and two friends from the Spanish course helped me.
+          q3:
+            question: What do you like about your flat?
+            answer: I like that the flat is bright and that the school is nearby.
+          q4:
+            question: Why is it so hard to find a flat in Spain?
+            answer: There are too few flats, and the rents are high. Also many landlords want to see a permanent work contract.
+          q5:
+            question: Would you rather live in the city or in the countryside? Why?
+            answer: I prefer living in the city, because buses run there and the schools and doctors are nearby.
+      office:
+        title: At a public office
+        lines:
+          d1: In the picture I see a large room, maybe in a public office.
+          d2: Many people are sitting on chairs and waiting.
+          d3: At the front there is a big screen with lots of numbers.
+          d4: On the left a woman is standing, pointing at the screen and explaining something.
+          d5: I think the people are waiting for their number to come up.
+          e1: I have often been to the town hall and the immigration office too.
+          e2: You usually have to wait a long time there, so I always take something to read.
+          h1: In my home country there are often no appointments, you just stand in a queue.
+          h2: In Spain you need an appointment and lots of forms for almost everything.
+        questions:
+          q1:
+            question: Have you ever been to the town hall?
+            answer: Yes, I went to the town hall because I had to register my new address.
+          q2:
+            question: What do you take to an appointment at an office?
+            answer: I take my passport, my residence permit and all the letters.
+          q3:
+            question: How do you make an appointment at an office?
+            answer: Usually I make the appointment online. Sometimes I also call.
+          q4:
+            question: What do you find difficult about the offices in Spain?
+            answer: The letters are often hard to understand, because the language is very complicated. So I sometimes ask at an advice centre.
+          q5:
+            question: What can you do if you do not understand a letter from an office?
+            answer: You can go to an advice centre or ask friends. You can also call the office and ask for an explanation.
+      bus:
+        title: On the bus
+        lines:
+          d1: In the picture I see a bus. It is very full.
+          d2: Many people are sitting, but many also have to stand.
+          d3: In the middle an older woman with a red headscarf is standing. She is smiling.
+          d4: I think most people are going to work or into town.
+          d5: Through the windows you can see the houses of the city.
+          e1: I take the bus to my Spanish course every day.
+          e2: In the morning the bus is often that full too, so I sometimes leave earlier.
+          h1: In my home country many people travel by minibus or by taxi.
+          h2: In Spain the buses run to a timetable, and you need a ticket.
+        questions:
+          q1:
+            question: How do you get to your Spanish course?
+            answer: I go by bus. The journey takes twenty minutes.
+          q2:
+            question: Do you have a monthly ticket?
+            answer: Yes, I have a monthly ticket. That is cheaper than lots of single tickets.
+          q3:
+            question: Do you also cycle?
+            answer: In summer I like cycling, but in winter I prefer to take the bus.
+          q4:
+            question: 'What is better: your own car or bus and train? Why?'
+            answer: In the city I think bus and train are better, because you do not have to look for a parking space. In the countryside you often need a car though.
+          q5:
+            question: What should you do on the bus when an older person has no seat?
+            answer: You should stand up and offer your seat. That is polite, and we do that at home too.
+      park:
+        title: In the park
+        lines:
+          d1: In the picture I see four people having a picnic in the park.
+          d2: They are sitting on a blanket on the grass and eating together.
+          d3: On the blanket there are lots of plates with fruit, vegetables and drinks.
+          d4: 'I think it is a family: the grandparents and their children.'
+          d5: In the background you can see big trees and other people on benches. The weather is nice.
+          e1: In summer I also like going to the park with my family at the weekend.
+          e2: We take food with us, and the children play football.
+          h1: In my home country people often barbecue outside with the whole family.
+          h2: In Spain you are not allowed to barbecue everywhere, only in certain places.
+        questions:
+          q1:
+            question: What do you do at the weekend?
+            answer: At the weekend I sleep late, and then I go for a walk with my family.
+          q2:
+            question: Is there a park near you?
+            answer: Yes, there is a big park ten minutes from my flat.
+          q3:
+            question: What do you like eating at a picnic?
+            answer: At a picnic I like eating bread, cheese, fruit and salad.
+          q4:
+            question: Why is it important to spend time with your family?
+            answer: I think that is important, because during the week you have little time. At the weekend you can talk together and relax.
+          q5:
+            question: 'What do you prefer: free time in the city or in nature?'
+            answer: I prefer being in nature, because it is quiet there and the air is clean. But in winter I like going to a museum.
+  hablar-3:
+    title: 'Speaking – part 3: plan something together'
+    short: Plan together
+    intro: 'You plan something together with someone, such as a party or a trip, for about six minutes. There is a sheet with the situation and the points. What counts for B1: making proposals, reacting, saying no with a reason, asking the other person and deciding together. Here the app is your partner.'
+    toolbox: Your phrases for planning together
+    sheet: The sheet on the table
+    partner: Partner
+    you: You
+    functions:
+      propose: Making a proposal
+      agree: Saying yes
+      disagree: Saying no, with a reason
+      ask: Asking the other person
+      decide: Deciding together
+    phrases:
+      propose1: How about …? / How about if we …?
+      propose2: I suggest that we …
+      propose3: We could …
+      agree1: Good idea! / Agreed. / I think that is good.
+      agree2: Yes, that suits me.
+      disagree1: I do not think that is so good, because …
+      disagree2: Rather …, because …
+      ask1: What do you think? / Do you have an idea?
+      ask2: Does that suit you?
+      decide1: 'So, let us do it like this: …'
+    tasks:
+      party:
+        title: A goodbye party
+        situation: Your course teacher is leaving next month. You and your partner want to organise a small goodbye party for her.
+        points: ['When?', 'Where?', 'Food and drinks?', 'Present?', 'Who does what?']
+        turns:
+          t1:
+            partner: Our course teacher is leaving soon. Shall we have a small party for her? When suits you best?
+            answer: Yes, good idea! How about Thursday after class? Everyone has time then.
+          t2:
+            partner: That works for me. And where shall we celebrate? I suggest the classroom. What do you think?
+            answer: I think that is good, because the classroom costs nothing and everyone is already there.
+          t3:
+            partner: Great. What do we do about food and drinks?
+            answer: We could all bring something. For example I make a salad, and someone brings juice and water.
+          t4:
+            partner: Good idea. Do we need a present too? Do you have an idea?
+            answer: Yes, I suggest that we give her a book, because she likes reading.
+          t5:
+            partner: Hm, I do not know if she would like that. Do you have another idea?
+            answer: Then rather flowers and a card. Everyone writes something nice on the card.
+          t6:
+            partner: Yes, that is nice. Who does what? I can bake a cake.
+            answer: Great. Then I buy the flowers and the card. Does that suit you?
+          t7:
+            partner: Yes, of course. Can you finally sum up what we have planned?
+            answer: So, we celebrate on Thursday in the classroom. Everyone brings something to eat, I buy flowers and a card, and you bake a cake.
+      move:
+        title: Helping with a move
+        situation: A friend from your Spanish course is moving to a new flat. You and your partner want to help him move.
+        points: ['When?', 'How many helpers?', 'Car or van?', 'Food?', 'Who does what?']
+        turns:
+          t1:
+            partner: Karim is moving next week. Shall we help him together? When do you have time?
+            answer: Yes, of course. I am free on Saturday. How about Saturday morning?
+          t2:
+            partner: Saturday is good, but in the morning I can only start at ten. Is that okay for you?
+            answer: Yes, ten is fine too. Then we start at ten.
+          t3:
+            partner: How many people do we need? What do you think?
+            answer: I think we need at least four people, because he has a lot of heavy furniture.
+          t4:
+            partner: And how do we move the furniture? With my car?
+            answer: The car is too small, so we should rent a van. That is not so expensive if we share it.
+          t5:
+            partner: Good idea. What do we do about food? Moving makes you hungry.
+            answer: We could order pizza at lunchtime. That is easy, and everyone likes pizza.
+          t6:
+            partner: Agreed. Who does what? I can pick up the van.
+            answer: Great. Then I ask two more friends from the course if they can help.
+          t7:
+            partner: Can you finally sum up what we have planned?
+            answer: So, we help Karim on Saturday at ten. We are four people, you pick up the van, I ask the friends, and at lunchtime we order pizza.
+      trip:
+        title: A trip with the course
+        situation: You want to go on a trip with your Spanish course at the weekend. Plan the trip together with your partner.
+        points: ['Where to?', 'When?', 'How to travel?', 'Food?', 'Costs?']
+        turns:
+          t1:
+            partner: Shall we go on a trip with the course? Where could we go?
+            answer: Yes, I would love to! How about a trip to a lake? We can go for a walk and have a picnic there.
+          t2:
+            partner: Hm, and if the weather is bad? Then that is not so nice.
+            answer: That is true. If it rains, we could go to the museum instead.
+          t3:
+            partner: Good idea. When shall we go? On Saturday or on Sunday?
+            answer: Rather on Sunday, because many people from the course work on Saturday.
+          t4:
+            partner: Okay. And how do we travel? By car?
+            answer: Not everyone has a car, so we had better go by train. With a group ticket it is cheaper too.
+          t5:
+            partner: And what do we do about food?
+            answer: Everyone brings something for the picnic. Then we do not have to go to a restaurant.
+          t6:
+            partner: How much may the trip cost? Some people do not have much money.
+            answer: I think not more than ten euros per person. That is fine for everyone.
+          t7:
+            partner: Can you finally sum up what we have planned?
+            answer: So, we go by train to the lake on Sunday. If it rains, we go to the museum. Everyone brings food, and it costs ten euros at most.
+      visit:
+        title: Visiting a colleague in hospital
+        situation: A colleague of yours is in hospital after an operation. You and your partner want to visit her together.
+        points: ['When?', 'What to bring?', 'How to get there?', 'Who else comes?', 'How long to stay?']
+        turns:
+          t1:
+            partner: Have you heard? María is in hospital after her operation. Shall we visit her together? When suits you?
+            answer: Yes, that is a good idea. How about Wednesday after work? Visiting hours are not over then.
+          t2:
+            partner: Wednesday works. What shall we bring her? I was thinking of flowers.
+            answer: Flowers are nice, but some hospitals do not allow them. Rather a magazine and some fruit.
+          t3:
+            partner: True, I had not thought of that. And how do we get to the hospital?
+            answer: I suggest we take the tram, because there is hardly any parking at the hospital.
+          t4:
+            partner: Okay. Shall we ask the other colleagues too?
+            answer: I think not too many people at once. Maybe just Ahmed, he works directly with María.
+          t5:
+            partner: Good idea. How long shall we stay?
+            answer: Not too long, maybe half an hour. After an operation you get tired quickly.
+          t6:
+            partner: You are right. Who buys the fruit and the magazine?
+            answer: I will, the supermarket is right next to my work. Can you tell Ahmed?
+          t7:
+            partner: Yes, of course. Can you finally sum up what we have planned?
+            answer: So, we visit María on Wednesday after work, we take the tram, Ahmed comes along, I buy fruit and a magazine, and we stay about half an hour.
+      study:
+        title: A study group for the exam
+        situation: The Spanish B1 exam is coming soon. You and your partner want to start a study group with others from the course.
+        points: ['When and how often?', 'Where?', 'What to practise?', 'Who joins?', 'What do you need?']
+        turns:
+          t1:
+            partner: The exam is only two months away. Shall we start a study group? When would you have time?
+            answer: Yes, definitely! I have time on Tuesday and Thursday after the course. How about twice a week?
+          t2:
+            partner: Twice a week is good. But where do we meet? Unfortunately it is too noisy at my place.
+            answer: We could go to the city library. There is a study room there, and it is free.
+          t3:
+            partner: Great. What shall we practise together?
+            answer: I think we should mainly practise speaking, because you cannot train that well on your own. We can write letters at home.
+          t4:
+            partner: Hm, but I also have problems with listening. Can we practise that too?
+            answer: Yes, of course. Then on Thursday we listen to exercises together and talk about them afterwards.
+          t5:
+            partner: Who else should join? What do you think?
+            answer: I suggest we ask Samira and Pavel. With four people you can practise conversations well.
+          t6:
+            partner: Good. What do we need to bring?
+            answer: Everyone brings their course book and a notebook. I will also bring the practice tests from the internet.
+          t7:
+            partner: Can you finally sum up what we have planned?
+            answer: So, we meet on Tuesdays and Thursdays after the course in the library. We practise speaking and listening, we ask Samira and Pavel, and everyone brings their book.
+      yard:
+        title: A party with the neighbours
+        situation: Many families live in your building, but people hardly know each other. You and your partner want to organise a courtyard party for all the neighbours.
+        points: ['When?', 'Invitation?', 'Food and drinks?', 'Music and games?', 'Tidying up?']
+        turns:
+          t1:
+            partner: I hardly know any neighbours in our building. Shall we have a courtyard party? When would be a good date?
+            answer: I think that is great! How about a Saturday in June? The weather is usually nice then.
+          t2:
+            partner: June is good. How do we invite the neighbours?
+            answer: We could put up a note in the stairwell and put an invitation in every letterbox.
+          t3:
+            partner: And the food? Shall we buy everything?
+            answer: That is too expensive. I suggest every family brings something. Then there is food from many countries.
+          t4:
+            partner: Nice. Do we need music too? I can bring my big speaker.
+            answer: Yes, but not too loud, because some neighbours are old. For the children we could have games.
+          t5:
+            partner: Good idea. And who tidies up at the end?
+            answer: Best all together. If everyone helps a little, we are done quickly.
+          t6:
+            partner: Do we need to ask the landlord?
+            answer: Yes, we definitely should. I will write him an e-mail tomorrow.
+          t7:
+            partner: Can you finally sum up what we have planned?
+            answer: So, we have the courtyard party on a Saturday in June. We invite people with notes, every family brings food, there is quiet music and games for children, everyone tidies up together, and I ask the landlord.
+  escribir:
+    title: 'Writing: a short e-mail'
+    short: Write an e-mail
+    intro: 'You write a short e-mail, formal or personal, in about 30 minutes. The sheet has four points: all of them must be in it. For B1 the right form also counts (greeting, ending, usted or tú), and linking your sentences with porque, por eso or además.'
+    toolbox: Your building blocks for an e-mail
+    sheet: The task
+    tips:
+    - In Spanish a colon comes after the greeting, and the next line starts with a capital letter.
+    - 'Formally you write with usted: le, su and verbs like “podría”. Personally you write with tú: te, tu and “puedes”.'
+    - 'Do not forget the upside-down marks: ¿Podría …? and ¡Gracias!'
+    - Answer the points in the order of the sheet, each in a sentence or two.
+    register:
+      formal: Formal (usted)
+      informal: Personal (tú)
+    functions:
+      open: Greeting
+      reason: Why you are writing
+      request: Asking or suggesting
+      close: Ending
+    phrases:
+      open1: Dear Ms … / Dear Mr … (formal)
+      open2: Dear … / Hi … (personal)
+      reason1: I am writing to you because …
+      reason2: Unfortunately I cannot …, because …
+      reason3: Thank you very much for …
+      request1: Could you please …?
+      request2: I would like to ask you to …
+      request3: We could … / Do you have time …?
+      close1: I look forward to your reply. / Thank you in advance.
+      close2: Kind regards (formal) / Best wishes (personal)
+    tasks:
+      birthday:
+        title: Saying no to a birthday party
+        situation: Your friend Sara has invited you to her birthday party on Saturday. But you cannot come. Write Sara an e-mail.
+        points:
+        - Thanks for the invitation
+        - Why you cannot come
+        - Birthday wishes
+        - A suggestion to meet
+        letter:
+          l1: Dear Sara,
+          l2: Thank you very much for your invitation to your birthday party. I was very happy about it.
+          l3: Unfortunately I cannot come on Saturday, because my sister is getting married that day.
+          l4: I wish you a happy birthday and lots of fun at the party!
+          l5: Do you have time next week? We could go to a café together, then I will also bring your present.
+          l6: Best wishes
+          l7: Amina
+      heating:
+        title: The heating is broken
+        situation: The heating in your flat is not working. Write an e-mail to your landlord, Mr García.
+        points:
+        - Why you are writing
+        - Since when has there been a problem?
+        - Why is it urgent?
+        - When are you at home?
+        letter:
+          l1: Dear Mr García,
+          l2: I am writing to you because the heating in my flat is not working.
+          l3: Since Monday all the radiators have stayed cold.
+          l4: It is urgent, because it is very cold in the flat and my little daughter already has a cold.
+          l5: Could you please send a technician soon? I am at home every day from 2 pm.
+          l6: Thank you in advance.
+          l7: Kind regards
+          l8: Ahmad Hassan
+      school:
+        title: Your child is ill
+        situation: Your son Yusuf is ill and cannot go to school this week. Write an e-mail to his class teacher, Ms Ruiz.
+        points:
+        - Why you are writing
+        - How long will your son be away?
+        - Homework
+        - Asking for a meeting
+        letter:
+          l1: Dear Ms Ruiz,
+          l2: I am writing to let you know that my son Yusuf is ill. He has a high fever.
+          l3: The doctor says that he has to stay at home until Friday.
+          l4: Could you please tell me which homework he should do? Then he can study at home.
+          l5: I would also like to talk to you about his marks. When would you have time for a meeting next week?
+          l6: Kind regards
+          l7: Leila Haddad
+      sick:
+        title: Calling in sick
+        situation: You are ill and cannot come to work tomorrow. Write an e-mail to your manager, Ms Navarro.
+        points:
+        - Why you are writing
+        - How long will you be away?
+        - Sick note from the doctor
+        - Who takes over your work?
+        letter:
+          l1: Dear Ms Navarro,
+          l2: I am writing to let you know that I am ill. I have had a fever and a sore throat since last night.
+          l3: I cannot come to work tomorrow and probably not the day after either.
+          l4: This afternoon I am going to the doctor. I will send you the sick note straight after.
+          l5: My colleague Mr Romero knows which orders are still open. He can take over my work this week.
+          l6: Kind regards
+          l7: Karim Mansour
+      noise:
+        title: A complaint about noise
+        situation: The neighbours above you have been very loud at night for weeks. Write an e-mail to your property management.
+        points:
+        - Why you are writing
+        - Since when has there been a problem?
+        - What does it mean for your family?
+        - Asking for help
+        letter:
+          l1: Dear Sir or Madam,
+          l2: I live at Calle Mayor 14 on the second floor and would like to complain about the noise in our building.
+          l3: For about three weeks the neighbours above us have been playing loud music almost every night until two o'clock.
+          l4: Because of this my children cannot sleep and are very tired at school in the morning.
+          l5: I have already talked to the neighbours, but nothing has changed. Could you please write a letter to the neighbours?
+          l6: Thank you in advance.
+          l7: Kind regards
+          l8: Fatima Rahimi
+      help:
+        title: Asking a friend for help
+        situation: You are moving next month. Write your friend Pablo an e-mail and ask him for help.
+        points:
+        - When is the move?
+        - Why are you moving?
+        - What do you need help with?
+        - Thanks and an invitation to eat
+        letter:
+          l1: Dear Pablo,
+          l2: 'How are you? I have good news: I am moving on Saturday, 15 March.'
+          l3: My new flat is bigger and closer to my work, so I am very happy.
+          l4: Can you help me carry the furniture? I have rented a van, but the sofa and the wardrobe are very heavy.
+          l5: As a thank you I will cook a Syrian meal for everyone afterwards. You are warmly invited!
+          l6: Best wishes
+          l7: Rami
+      dentist:
+        title: Cancelling an appointment
+        situation: Next week you have an appointment with your dentist, Dr Molina. But you cannot come. Write an e-mail to the practice.
+        points:
+        - Why you are writing
+        - Why can you not come?
+        - Apology
+        - Asking for a new appointment
+        letter:
+          l1: Dear Sir or Madam,
+          l2: I have an appointment with Dr Molina on Tuesday, 12 May, at 10 am. Unfortunately I have to cancel this appointment.
+          l3: I have a new job and have to go to a training course on that day.
+          l4: I am sorry that I am cancelling at such short notice.
+          l5: Could you please give me a new appointment? Afternoons from 4 pm suit me best.
+          l6: Kind regards
+          l7: Amal Nasser
+      dinner:
+        title: Accepting an invitation
+        situation: Your colleague Lucía has invited you to dinner on Saturday. You are happy to come. Write Lucía an e-mail.
+        points:
+        - Thanks for the invitation
+        - What will you bring?
+        - Who else is coming?
+        - Asking for the address
+        letter:
+          l1: Dear Lucía,
+          l2: Thank you very much for your invitation to dinner on Saturday! I would love to come.
+          l3: Shall I bring something? I could make a dessert, for example, because I really like baking.
+          l4: Who else is coming? Are the other colleagues from our team coming too?
+          l5: Could you send me your address? I have never been to your place and otherwise I will not find the way.
+          l6: See you on Saturday, love
+          l7: Nour
+  leer:
+    title: 'Reading: five kinds of text'
+    short: Reading
+    intro: 'You read five kinds of text with 25 questions in all: a directory, small ads, short news, a leaflet and a letter with gaps. Take about 45 minutes. You do not need to understand every word: look for the sentence that belongs to the question. After checking you see for every question why that is the answer.'
+    sections:
+      parte1:
+        title: Directory
+        instruction: You are at the town hall and read the directory. Which floor do you go to? Choose a, b or c.
+        items:
+          '1': 'Reporting a new address is “empadronamiento (cambio de domicilio)”: that is on the ground floor (planta baja).'
+          '2': 'Information about “permisos de residencia” is on the 3rd floor. That is not a or b, so: another floor.'
+          '3': Lost something? Then you go to “Objetos perdidos”, on the ground floor (planta baja).
+          '4': “Inscripción en escuelas infantiles” is on the 4th floor.
+          '5': 'Help with the rent is “ayudas al alquiler”, on the 2nd floor. That is not a or b, so: another floor.'
+      parte2:
+        title: Small ads
+        instruction: First read the questions, then look in the ads a to h. Which ad fits which situation? For one situation none fits; then choose x.
+        items:
+          '6': 'Ad b: “piso de 3 habitaciones” and “colegio … a solo 5 minutos a pie”. Ad c is a studio for students.'
+          '7': 'Ad e: “los sábados y domingos” is the weekend. Ad h is a course too, but on Monday and Wednesday.'
+          '8': 'Ad a: “en buen estado” means used but in good condition, and “solo 40 euros” is cheap. Ad f sells new prams.'
+          '9': 'No ad fits: the restaurant in d is looking for a cook, but from 8 am to 4 pm, not in the evening. So x.'
+          '10': 'Ad g: “Reparamos todo tipo de bicicletas”. “Bici” is short for bicicleta.'
+      parte3:
+        title: Short news
+        instruction: Read the news and notices and answer questions 11 to 16.
+        items:
+          '11': 'True: “abre más horas”, and from Monday to Friday “hasta las 20 h”.'
+          '12': 'b: “Para usar la sala de estudio se necesita el carné de la biblioteca.” The 15 euros are per year, not per visit.'
+          '13': 'False: there is no water only from 8 to 12 (“de 8 a 12 h”), not all day.'
+          '14': 'c: “llenen antes algunas botellas de agua”. The washing machines only work from 2 pm.'
+          '15': 'True: the bus comes every ten minutes instead of every twenty (“cada diez minutos y no cada veinte”).'
+          '16': 'a: the city pays “primero durante un año”, so one year first. After that it decides again.'
+      parte4:
+        title: A longer text
+        instruction: First read questions 17 to 19, then look for the information in the text. Are the sentences true or false?
+        items:
+          '17': 'True: a child of eight is between 6 and 12, and those children take “5 ml tres veces al día”.'
+          '18': 'False: the text says “después de comer”, so after eating.'
+          '19': 'True: “no conduzca después de tomarlo”, because the syrup can make you sleepy.'
+      parte5:
+        title: Letter with gaps
+        instruction: Read the text. Which word fits in gaps 20 to 25? Choose a, b or c.
+        items:
+          '20': '“a final de mes”: at the end of the month. It is a fixed expression with a.'
+          '21': '“porque”: he stops because he has found a new job. “Aunque” means although, and “para” takes an infinitive.'
+          '22': '“si”: after “preguntar”, a question without a question word starts with si (whether).'
+          '23': '“devuelven”: ustedes takes the form with -n. Devolver el dinero is to give the money back.'
+          '24': '“envíenme”: he writes to several people with ustedes, and it is for him: envíen + me. “Envíame” is for tú.'
+          '25': '“Un cordial saludo”: after un comes the singular. This is how you end a formal e-mail.'
+  escuchar:
+    title: 'Listening: announcements, radio and conversations'
+    short: Listening
+    intro: You hear announcements, radio pieces, conversations and a survey, with 20 questions in all. Read the question first and then listen for the answer. Here your browser's voice reads the texts; in the mock exam each piece plays only once. After checking you see the text and why the answer is right.
+    sections:
+      parte1:
+        title: Announcements
+        instruction: You hear four announcements. Each has one question. Choose a, b or c. You hear each text once.
+        items:
+          '1': '“En casos urgentes, vaya por favor a la consulta del doctor Ortega”: in urgent cases you go to Dr Ortega.'
+          '2': '“sale hoy excepcionalmente de la vía 7”: today, as an exception, from platform 7. Platform 4 is the usual one.'
+          '3': '“venga a recogerla hoy antes, si puede ser hasta la una”: she has to pick Lina up before one o''clock.'
+          '4': '“todos los abrigos y las chaquetas … cuestan un 30 por ciento menos”: coats and jackets are cheaper. On the ground floor there is only a puppet show.'
+      parte2:
+        title: Radio
+        instruction: You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once.
+        items:
+          '5': '“por la tarde llueve”: it rains in the afternoon. It is sunny only in the morning.'
+          '6': '“salir de la autovía y usar otra carretera”: leave the motorway and take another road.'
+          '7': “El sábado … en el Parque Central”, and entry is free (“La entrada es gratuita”).
+          '8': For students and pensioners “el precio no cambia”, so it gets more expensive for the other passengers.
+          '9': '“¿Cómo encuentro un piso?”: it is about looking for a flat.'
+      parte3:
+        title: Conversations
+        instruction: You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once.
+        items:
+          '10': 'True: “Ayer recogió usted un paquete para mí, ¿verdad?” – “Sí, por la tarde.”'
+          '11': “¿Podría usted regar mis plantas?” – “Claro, con mucho gusto.” She is going to water the plants.
+          '12': 'False: his diploma is not recognised here yet (“todavía no está reconocido”). First he has to apply for recognition.'
+          '13': '“primero debería traducir sus títulos”: first have the diplomas translated.'
+          '14': 'True: “Le llamo porque esta semana Emil no ha hecho los deberes tres veces.”'
+          '15': She cannot on Thursday (she works until five). They agree on “el viernes a las dos”.
+          '16': 'False: there is no fixed appointment. He can come “sin cita”, from 8 to 10, and may have to wait.'
+          '17': '“Sí, su tarjeta sanitaria, por favor.”: he should bring his health card.'
+      parte4:
+        title: A radio survey
+        instruction: You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once.
+        items:
+          '18': 'Ana: her daughter can have a phone only at twelve (“Puede tener un móvil a los doce”), so later.'
+          '19': 'Tomás: his son can call him if the bus does not come (“Con el móvil puede llamarme”). Parents and children can reach each other.'
+          '20': 'Leyla: “uno sencillo, sin internet”: a phone without internet is fine.'

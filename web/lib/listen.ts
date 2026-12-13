@@ -213,6 +213,6 @@ export function listenLong(language: string, onEnd: (text: string, error: Listen
 
 /** Which of these words (e.g. weil, denn, deshalb) occur in what the recognizer heard. */
 export function wordsUsed(text: string, wanted: string[], language: string): string[] {
-  const heard = new Set(words(text, language));
-  return wanted.filter((w) => words(w, language).every((part) => heard.has(part)));
+  const heard = ` ${words(text, language).join(" ")} `;
+  return wanted.filter((w) => heard.includes(` ${words(w, language).join(" ")} `)); // "por eso": both, in a row
 }

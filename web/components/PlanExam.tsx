@@ -74,7 +74,7 @@ export default function PlanExam({
           key={round}
           items={[
             ...part.functions.map((f) => ({ key: f, label: texts.functions[f] })),
-            { key: "linked", label: dict.exam.checkLinked },
+            { key: "linked", label: fill(dict.exam.checkLinked, { words: part.linkers.slice(0, 3).join(", ") }) },
           ]}
         />
         <ActionBar>

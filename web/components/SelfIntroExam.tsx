@@ -99,7 +99,7 @@ export default function SelfIntroExam({
           key={round}
           items={[
             ...part.keywords.map((k) => ({ key: k, label: fill(dict.exam.saidKeyword, { keyword: k }) })),
-            { key: "linked", label: dict.exam.checkLinked },
+            { key: "linked", label: fill(dict.exam.checkLinked, { words: part.linkers.slice(0, 3).join(", ") }) },
             { key: "fluent", label: dict.exam.checkFluent },
           ]}
         />

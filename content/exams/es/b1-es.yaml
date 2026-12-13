@@ -1,0 +1,1653 @@
+# The B1 training for Spanish (docs/dtz.md, "Koers"): the same six parts as the German one, with texts about life in
+# Spain. Our own tasks, roughly in the shape of a B1 exam; not the format of one official exam (DELE, SIELE).
+# Everything here is in Spanish; b1-es.<base>.yaml holds the texts around it. Photos: shared with the German training
+# (web/public/exams/b1-es). Still to be read by our Spanish teacher.
+id: b1-es
+target: es
+level: B1
+and: ' y '
+plan:
+  basics:
+    words: 40
+    phrases: 30
+    stories: 30
+  phases:
+  - key: base
+    weeks: 12
+    basics: 70
+    parts: 1
+  - key: train
+    weeks: 4
+    basics: 40
+    parts: 2
+  - key: final
+    weeks: 0
+    basics: 20
+    parts: 6
+parts:
+- key: hablar-1
+  kind: self-intro
+  keywords:
+  - Nombre
+  - Lugar de nacimiento
+  - Lugar de residencia
+  - Trabajo / Profesión
+  - Familia
+  - Idiomas
+  fields:
+  - key: name
+    kind: text
+  - key: country
+    kind: choice
+    options:
+    - key: morocco
+      say: de Marruecos
+    - key: algeria
+      say: de Argelia
+    - key: syria
+      say: de Siria
+    - key: iraq
+      say: de Irak
+    - key: lebanon
+      say: del Líbano
+    - key: palestine
+      say: de Palestina
+    - key: jordan
+      say: de Jordania
+    - key: egypt
+      say: de Egipto
+    - key: sudan
+      say: de Sudán
+    - key: libya
+      say: de Libia
+    - key: tunisia
+      say: de Túnez
+    - key: yemen
+      say: de Yemen
+    - key: saudi
+      say: de Arabia Saudí
+    - key: mauritania
+      say: de Mauritania
+    - key: somalia
+      say: de Somalia
+    - key: eritrea
+      say: de Eritrea
+    - key: afghanistan
+      say: de Afganistán
+    - key: iran
+      say: de Irán
+    - key: netherlands
+      say: de los Países Bajos
+    - key: belgium
+      say: de Bélgica
+    - key: uk
+      say: del Reino Unido
+    - key: ireland
+      say: de Irlanda
+    - key: usa
+      say: de Estados Unidos
+    - key: germany
+      say: de Alemania
+    - key: turkey
+      say: de Turquía
+    - key: canada
+      say: de Canadá
+    - key: australia
+      say: de Australia
+  - key: birthplace
+    kind: text
+  - key: city
+    kind: text
+  - key: since
+    kind: year
+  - key: status
+    kind: choice
+    options:
+    - key: single_m
+      say: soltero
+    - key: single_f
+      say: soltera
+    - key: married_m
+      say: casado
+    - key: married_f
+      say: casada
+    - key: divorced_m
+      say: divorciado
+    - key: divorced_f
+      say: divorciada
+    - key: widowed_m
+      say: viudo
+    - key: widowed_f
+      say: viuda
+  - key: children
+    kind: choice
+    options:
+    - key: '0'
+      say: no tengo hijos
+    - key: '1'
+      say: tengo un hijo
+    - key: '2'
+      say: tengo dos hijos
+    - key: '3'
+      say: tengo tres hijos
+    - key: '4'
+      say: tengo cuatro hijos
+    - key: '5'
+      say: tengo cinco hijos
+    - key: '6'
+      say: tengo seis hijos
+  - key: work
+    kind: choice
+    options:
+    - key: job
+      say: trabajo
+    - key: search
+      say: busco trabajo
+    - key: course
+      say: hago un curso
+    - key: home
+      say: en casa
+    - key: training
+      say: hago una formación
+  - key: job
+    kind: text
+    when:
+      work: job
+  - key: home_job
+    kind: text
+    optional: true
+  - key: languages
+    kind: multi
+    options:
+    - key: arabic
+      say: árabe
+    - key: berber
+      say: bereber
+    - key: kurdish
+      say: kurdo
+    - key: english
+      say: inglés
+    - key: french
+      say: francés
+    - key: dutch
+      say: neerlandés
+    - key: german
+      say: alemán
+    - key: turkish
+      say: turco
+    - key: persian
+      say: persa
+    - key: somali
+      say: somalí
+    - key: tigrinya
+      say: tigriña
+    - key: italian
+      say: italiano
+    - key: portuguese
+      say: portugués
+  - key: spanish_since
+    kind: year
+  - key: hobby
+    kind: choice
+    optional: true
+    options:
+    - key: cooking
+      say: me gusta cocinar
+    - key: football
+      say: me gusta jugar al fútbol
+    - key: reading
+      say: me gusta leer
+    - key: walking
+      say: me gusta pasear
+    - key: family
+      say: me gusta estar con mi familia
+    - key: music
+      say: me gusta escuchar música
+    - key: sport
+      say: me gusta hacer deporte
+  - key: goal
+    kind: choice
+    optional: true
+    options:
+    - key: work
+      say: porque quiero trabajar bien aquí
+    - key: training
+      say: porque quiero hacer una formación profesional
+    - key: study
+      say: porque quiero estudiar aquí
+    - key: children
+      say: porque quiero ayudar a mis hijos en el colegio
+    - key: life
+      say: porque quiero hablar con la gente de aquí
+  lines:
+  - key: name
+    text: Buenos días, me llamo {name}.
+  - key: origin
+    text: Soy {country} y nací en {birthplace}.
+  - key: living
+    text: Vivo en España desde {since}. Ahora vivo en {city}.
+  - key: family
+    text: Estoy {status} y {children}.
+  - key: job
+    text: Trabajo como {job}.
+    when:
+      work: job
+  - key: search
+    text: Ahora estoy buscando trabajo.
+    when:
+      work: search
+  - key: course
+    text: Ahora hago un curso de español.
+    when:
+      work: course
+  - key: home
+    text: Ahora estoy en casa y cuido de mi familia.
+    when:
+      work: home
+  - key: training
+    text: Ahora hago una formación profesional.
+    when:
+      work: training
+  - key: before
+    text: En mi país trabajaba como {home_job}.
+    when:
+      home_job: filled
+  - key: languages
+    text: Hablo {languages}, y aprendo español desde {spanish_since}.
+  - key: free
+    text: En mi tiempo libre {hobby}.
+    when:
+      hobby: filled
+  - key: goal
+    text: El español es muy importante para mí, {goal}.
+    when:
+      goal: filled
+  task: Preséntese, por favor.
+  again: ¿Puede repetir la pregunta, por favor?
+  timing:
+    talk_min: 45
+    talk_max: 120
+    answer_max: 45
+  linkers: [porque, por eso, además, pero, aunque, cuando, si]
+  followups:
+  - key: f1
+    level: A2
+    question: ¿Cuánto tiempo lleva aprendiendo español?
+    answer: Aprendo español desde {spanish_since}. Al principio era difícil, pero ahora ya entiendo mucho.
+  - key: f2
+    level: A2
+    question: ¿Le gusta vivir en {city}?
+    answer: Sí, me gusta vivir en {city}, porque la gente es amable. Pero los pisos, por desgracia, son muy caros.
+  - key: f3
+    level: A2
+    question: ¿Qué le gusta hacer en su tiempo libre?
+    answer: En mi tiempo libre {hobby}. Los fines de semana también me gusta quedar con amigos.
+    when:
+      hobby: filled
+  - key: f4
+    level: B1
+    question: ¿Por qué aprende español?
+    answer: Aprendo español porque vivo aquí y quiero trabajar bien. Además, quiero entender todas las cartas sin ayuda.
+  - key: f5
+    level: B1
+    question: ¿Qué le gustaría hacer en el futuro en su trabajo?
+    answer: En el futuro me gustaría encontrar un buen trabajo. Para eso necesito hablar bien español, por eso estudio mucho.
+  - key: f6
+    level: B1
+    question: ¿Qué es diferente en España comparado con su país?
+    answer: En España la gente come y cena muy tarde, y para muchas cosas se necesita cita previa. En mi país la vida es diferente, pero la familia también es muy importante.
+- key: hablar-2
+  kind: photo
+  task: ¿Qué ve en la foto? Cuéntemelo, por favor.
+  again: ¿Puede repetir la pregunta, por favor?
+  timing:
+    talk_min: 60
+    talk_max: 150
+    answer_max: 45
+  linkers: &id001 [porque, por eso, además, pero, aunque, si, cuando, para que, que]
+  steps: [describe, experience, home]
+  phrases:
+  - key: see
+    step: describe
+    text: En la foto veo …
+  - key: place
+    step: describe
+    text: En el centro … / A la izquierda … / A la derecha …
+  - key: back
+    step: describe
+    text: Delante … / Al fondo …
+  - key: guess
+    step: describe
+    text: Creo que … / Quizás …
+  - key: me
+    step: experience
+    text: Yo también … / En mi caso …
+  - key: home
+    step: home
+    text: En mi país … En cambio, en España …
+  - key: word
+    step: describe
+    text: No sé cómo se dice, pero …
+  topics:
+  - key: market
+    picture: a busy weekly farmers market in a German town square, a woman with a shopping bag buying tomatoes and peppers at a vegetable stall, a smiling market seller behind crates of fruit and vegetables, more stalls and shoppers in the background, morning sun
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo un mercado en la calle.
+    - key: d2
+      step: describe
+      text: A la derecha hay una mujer con un gorro que mira las verduras.
+    - key: d3
+      step: describe
+      text: Delante se ven muchas cajas con tomates, pimientos y lechugas.
+    - key: d4
+      step: describe
+      text: Al fondo hay más puestos y muchísima gente.
+    - key: d5
+      step: describe
+      text: Creo que es sábado por la mañana, porque el mercado está muy lleno.
+    - key: e1
+      step: experience
+      text: A mí también me gusta ir al mercado, porque la verdura es fresca.
+    - key: e2
+      step: experience
+      text: Pero normalmente compro en el supermercado, porque es más rápido.
+    - key: h1
+      step: home
+      text: En mi país hay mercado casi todos los días.
+    - key: h2
+      step: home
+      text: Allí también se habla del precio. En España eso no se hace.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Dónde prefiere hacer la compra?
+      answer: Prefiero comprar en el supermercado, porque está cerca de mi casa.
+    - key: q2
+      level: A2
+      text: ¿Qué compra en el mercado?
+      answer: Allí compro fruta y verdura, y a veces también queso.
+    - key: q3
+      level: A2
+      text: ¿Qué es diferente en su país cuando hace la compra?
+      answer: En mi país las tiendas están abiertas más tiempo, a menudo hasta muy tarde por la noche.
+    - key: q4
+      level: B1
+      text: ¿Qué le parece mejor, el mercado o el supermercado? ¿Por qué?
+      answer: Me parece mejor el mercado, porque la fruta es más fresca. Pero el supermercado es más barato y abre más horas.
+    - key: q5
+      level: B1
+      text: Hoy mucha gente compra por internet. ¿Qué piensa usted de eso?
+      answer: La ropa me gusta comprarla por internet, porque es práctico. Pero la comida prefiero comprarla en la tienda, porque quiero verla.
+  - key: doctor
+    picture: waiting room of a doctor's practice, a young mother sitting on a chair holding a sick little girl on her lap, an old man sitting next to them reading a magazine, empty chairs, plants
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo la sala de espera de un médico.
+    - key: d2
+      step: describe
+      text: A la izquierda hay una madre sentada con su hija pequeña en las piernas.
+    - key: d3
+      step: describe
+      text: Están leyendo juntas. La niña parece cansada, quizás está enferma.
+    - key: d4
+      step: describe
+      text: A la derecha hay un hombre mayor con barba que lee el periódico.
+    - key: d5
+      step: describe
+      text: Al fondo se ven una ventana y muchas plantas. La sala está tranquila.
+    - key: e1
+      step: experience
+      text: Yo también tengo que esperar mucho a menudo en el médico.
+    - key: e2
+      step: experience
+      text: Por eso siempre pido cita antes, por teléfono o por internet.
+    - key: h1
+      step: home
+      text: En mi país la gente va muchas veces directamente al hospital.
+    - key: h2
+      step: home
+      text: En España primero se va al médico de cabecera, y él te manda después al especialista.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Con qué frecuencia va usted al médico?
+      answer: No voy mucho, quizás dos o tres veces al año.
+    - key: q2
+      level: A2
+      text: ¿Qué hace cuando su hijo está enfermo?
+      answer: Entonces llamo al pediatra y pido una cita. Y aviso en el trabajo.
+    - key: q3
+      level: A2
+      text: ¿Qué se hace en su país cuando alguien está enfermo?
+      answer: En mi país muchos medicamentos se compran directamente en la farmacia, también sin receta.
+    - key: q4
+      level: B1
+      text: ¿Qué se puede hacer para no esperar tanto en el médico?
+      answer: Hay que pedir la cita pronto. Y si uno solo necesita una receta, puede llamar antes.
+    - key: q5
+      level: B1
+      text: ¿Qué sistema le parece mejor, el de España o el de su país?
+      answer: El sistema español me parece bueno, porque todo está organizado. Pero para una cita con el especialista a menudo hay que esperar mucho.
+  - key: school
+    picture: a parent-teacher meeting, a teacher and a mother and a father sitting together at one small table in an empty classroom, the teacher shows them an open notebook, their son sits next to his parents
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo una clase en una escuela.
+    - key: d2
+      step: describe
+      text: Delante, a la izquierda, hay un hombre con gafas sentado a una mesa, quizás es un padre.
+    - key: d3
+      step: describe
+      text: En el centro una mujer mayor escribe algo en un cuaderno y un profesor la ayuda.
+    - key: d4
+      step: describe
+      text: Al fondo hay niños sentados y una profesora está de pie junto a la pizarra.
+    - key: d5
+      step: describe
+      text: Creo que hoy es un día de puertas abiertas y los padres visitan la clase.
+    - key: e1
+      step: experience
+      text: Mis hijos también van al colegio aquí, y yo voy a todas las reuniones de padres.
+    - key: e2
+      step: experience
+      text: Al principio fue difícil para mí, porque no lo entendía todo.
+    - key: h1
+      step: home
+      text: En mi país los padres no hablan tanto con los profesores.
+    - key: h2
+      step: home
+      text: Aquí en España el contacto entre el colegio y los padres es muy importante.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Qué hacen sus hijos después del colegio?
+      answer: Primero hacen los deberes, y después juegan al fútbol en un club.
+    - key: q2
+      level: A2
+      text: ¿Cómo iba usted al colegio en su país?
+      answer: Iba a pie, porque el colegio estaba muy cerca.
+    - key: q3
+      level: A2
+      text: ¿Qué es importante para usted en el colegio?
+      answer: Para mí es importante que los niños aprendan bien español y encuentren amigos.
+    - key: q4
+      level: B1
+      text: ¿Qué deberían hacer los padres para que sus hijos vayan bien en el colegio?
+      answer: Creo que los padres deberían preguntar todos los días cómo ha ido el colegio y ayudar con los deberes.
+    - key: q5
+      level: B1
+      text: ¿Los niños en España deben aprender también su lengua materna? ¿Por qué?
+      answer: Sí, me parece importante, porque así pueden hablar con sus abuelos y no olvidan su cultura.
+  - key: work
+    picture: two colleagues in work clothes having a coffee break at a table in a small factory canteen, one man laughing and one woman holding a cup, a clock on the wall, lockers in the background
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo a dos compañeras de trabajo en la pausa.
+    - key: d2
+      step: describe
+      text: Están sentadas a una mesa y toman café.
+    - key: d3
+      step: describe
+      text: A la izquierda una mujer lleva ropa de trabajo naranja, quizás trabaja en una fábrica.
+    - key: d4
+      step: describe
+      text: Las dos se ríen, creo que se están contando algo divertido.
+    - key: d5
+      step: describe
+      text: Al fondo se ven un reloj y muchas estanterías con tazas.
+    - key: e1
+      step: experience
+      text: En mi pausa a mí también me gusta tomar un café con mis compañeros.
+    - key: e2
+      step: experience
+      text: Así conozco mejor a mis compañeros y hablo mucho español.
+    - key: h1
+      step: home
+      text: En mi país las pausas son a menudo más largas y la gente come junta.
+    - key: h2
+      step: home
+      text: En España la pausa es más corta, pero está bien organizada.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Qué hace en su pausa?
+      answer: En mi pausa como algo y tomo un té con mis compañeros.
+    - key: q2
+      level: A2
+      text: ¿Cuánto dura su pausa?
+      answer: Mi pausa dura media hora, de dos a dos y media.
+    - key: q3
+      level: A2
+      text: ¿Le gusta trabajar con otras personas?
+      answer: Sí, mucho, porque juntos trabajamos más rápido y nos reímos más.
+    - key: q4
+      level: B1
+      text: ¿Por qué es importante llevarse bien con los compañeros?
+      answer: Me parece muy importante, porque nos vemos todos los días. Si hay buen ambiente, el trabajo es más agradable.
+    - key: q5
+      level: B1
+      text: ¿Qué haría usted si tuviera un problema con un compañero?
+      answer: Primero hablaría con él con calma. Si eso no ayuda, hablaría con mi jefe.
+  - key: moving
+    picture: a family moving into a new apartment, a father and a mother carrying cardboard boxes into the house, a small girl carrying a little box, a moving van parked in front of the house
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo a una familia delante de una casa.
+    - key: d2
+      step: describe
+      text: El padre lleva una caja grande, creo que la familia se muda.
+    - key: d3
+      step: describe
+      text: A su lado van la madre y su hija, cogidas una a la otra.
+    - key: d4
+      step: describe
+      text: Todos parecen felices y se ríen.
+    - key: d5
+      step: describe
+      text: Al fondo se ven una casa de ladrillo rojo y una valla. Hace sol.
+    - key: e1
+      step: experience
+      text: En España ya me he mudado dos veces.
+    - key: e2
+      step: experience
+      text: Fue mucho trabajo, pero unos amigos de mi curso me ayudaron.
+    - key: h1
+      step: home
+      text: En mi país toda la familia ayuda en una mudanza.
+    - key: h2
+      step: home
+      text: En España mucha gente paga a una empresa o alquila una furgoneta.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Vive usted en un piso o en una casa?
+      answer: Vivo en un piso, en la tercera planta. Tiene tres habitaciones y un balcón.
+    - key: q2
+      level: A2
+      text: ¿Quién le ayudó con la mudanza?
+      answer: Me ayudaron mis vecinos y dos amigos del curso de español.
+    - key: q3
+      level: A2
+      text: ¿Qué le gusta de su piso?
+      answer: Me gusta que el piso tiene mucha luz y que el colegio está cerca.
+    - key: q4
+      level: B1
+      text: ¿Por qué es tan difícil encontrar piso en España?
+      answer: Hay pocos pisos y los alquileres son altos. Además, muchos propietarios quieren ver un contrato de trabajo fijo.
+    - key: q5
+      level: B1
+      text: ¿Prefiere vivir en la ciudad o en el campo? ¿Por qué?
+      answer: Prefiero vivir en la ciudad, porque hay autobuses y los colegios y los médicos están cerca.
+  - key: office
+    picture: a waiting area in a public office, people sitting on chairs holding number tickets, a big screen on the wall with numbers, a woman at a small table filling in a form
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo una sala grande, quizás en una oficina pública.
+    - key: d2
+      step: describe
+      text: Muchas personas están sentadas en sillas y esperan.
+    - key: d3
+      step: describe
+      text: Delante hay una pantalla grande con muchos números.
+    - key: d4
+      step: describe
+      text: A la izquierda hay una mujer que señala la pantalla y explica algo.
+    - key: d5
+      step: describe
+      text: Creo que la gente espera hasta que sale su número.
+    - key: e1
+      step: experience
+      text: Yo también he ido muchas veces al ayuntamiento y a la oficina de extranjería.
+    - key: e2
+      step: experience
+      text: Allí casi siempre hay que esperar mucho, por eso llevo algo para leer.
+    - key: h1
+      step: home
+      text: En mi país a menudo no hay citas, la gente simplemente hace cola.
+    - key: h2
+      step: home
+      text: En España se necesita cita previa y muchos formularios para casi todo.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Ha ido alguna vez al ayuntamiento?
+      answer: Sí, fui al ayuntamiento porque tenía que empadronarme en mi nueva dirección.
+    - key: q2
+      level: A2
+      text: ¿Qué lleva a una cita en una oficina pública?
+      answer: Llevo mi pasaporte, mi permiso de residencia y todas las cartas.
+    - key: q3
+      level: A2
+      text: ¿Cómo pide cita en una oficina pública?
+      answer: Normalmente pido la cita por internet. A veces también llamo por teléfono.
+    - key: q4
+      level: B1
+      text: ¿Qué le parece difícil de las oficinas públicas en España?
+      answer: Las cartas son a menudo difíciles de entender, porque el lenguaje es muy complicado. Por eso a veces pregunto en una oficina de ayuda.
+    - key: q5
+      level: B1
+      text: ¿Qué se puede hacer cuando no se entiende una carta oficial?
+      answer: Se puede ir a una oficina de ayuda o preguntar a los amigos. También se puede llamar y pedir una explicación.
+  - key: bus
+    picture: inside a crowded city bus in the morning, people standing and holding handles, a young man standing up to give his seat to an old woman with a walking stick, the street seen through the windows
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo un autobús. Está muy lleno.
+    - key: d2
+      step: describe
+      text: Muchas personas van sentadas, pero muchas también tienen que ir de pie.
+    - key: d3
+      step: describe
+      text: En el centro hay una mujer mayor con un pañuelo rojo. Está sonriendo.
+    - key: d4
+      step: describe
+      text: Creo que la mayoría va al trabajo o al centro.
+    - key: d5
+      step: describe
+      text: Por las ventanas se ven los edificios de la ciudad.
+    - key: e1
+      step: experience
+      text: Yo voy todos los días en autobús a mi curso de español.
+    - key: e2
+      step: experience
+      text: Por la mañana el autobús también va muy lleno, por eso a veces salgo antes.
+    - key: h1
+      step: home
+      text: En mi país mucha gente va en autobuses pequeños o en taxi.
+    - key: h2
+      step: home
+      text: En España los autobuses tienen un horario y se necesita un billete.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Cómo va a su curso de español?
+      answer: Voy en autobús. El viaje dura veinte minutos.
+    - key: q2
+      level: A2
+      text: ¿Tiene un abono mensual?
+      answer: Sí, tengo un abono mensual. Es más barato que comprar muchos billetes.
+    - key: q3
+      level: A2
+      text: ¿También va en bicicleta?
+      answer: En verano me gusta ir en bicicleta, pero en invierno prefiero el autobús.
+    - key: q4
+      level: B1
+      text: ¿Qué es mejor, un coche propio o el transporte público? ¿Por qué?
+      answer: En la ciudad me parece mejor el transporte público, porque no hay que buscar aparcamiento. Pero en el campo a menudo se necesita un coche.
+    - key: q5
+      level: B1
+      text: ¿Qué se debería hacer en el autobús si una persona mayor no tiene asiento?
+      answer: Hay que levantarse y ofrecerle el asiento. Es un gesto de respeto, y en mi país también se hace.
+  - key: park
+    picture: a family picnic in a green city park on a sunny day, a father playing football with his son, a mother and a grandmother sitting on a blanket with food and drinks, trees in the background
+    lines:
+    - key: d1
+      step: describe
+      text: En la foto veo a cuatro personas que hacen un pícnic en el parque.
+    - key: d2
+      step: describe
+      text: Están sentadas en una manta sobre la hierba y comen juntas.
+    - key: d3
+      step: describe
+      text: En la manta hay muchos platos con fruta, verdura y bebidas.
+    - key: d4
+      step: describe
+      text: 'Creo que es una familia: los abuelos y sus hijos.'
+    - key: d5
+      step: describe
+      text: Al fondo se ven árboles grandes y otras personas en bancos. Hace buen tiempo.
+    - key: e1
+      step: experience
+      text: En verano a mí también me gusta ir al parque con mi familia los fines de semana.
+    - key: e2
+      step: experience
+      text: Llevamos comida y los niños juegan al fútbol.
+    - key: h1
+      step: home
+      text: En mi país la gente hace a menudo barbacoas al aire libre con toda la familia.
+    - key: h2
+      step: home
+      text: En España no se puede hacer barbacoa en todas partes, solo en algunos sitios.
+    questions:
+    - key: q1
+      level: A2
+      text: ¿Qué hace los fines de semana?
+      answer: Los fines de semana duermo mucho, y después salgo a pasear con mi familia.
+    - key: q2
+      level: A2
+      text: ¿Hay un parque cerca de su casa?
+      answer: Sí, hay un parque grande a diez minutos de mi casa.
+    - key: q3
+      level: A2
+      text: ¿Qué le gusta comer en un pícnic?
+      answer: En un pícnic me gusta comer pan, queso, fruta y ensalada.
+    - key: q4
+      level: B1
+      text: ¿Por qué es importante pasar tiempo con la familia?
+      answer: Me parece importante, porque durante la semana hay poco tiempo. El fin de semana podemos hablar y descansar juntos.
+    - key: q5
+      level: B1
+      text: ¿Qué prefiere, el tiempo libre en la ciudad o en la naturaleza?
+      answer: Prefiero la naturaleza, porque es tranquila y el aire es limpio. Pero en invierno me gusta ir a un museo.
+- key: hablar-3
+  kind: plan
+  timing:
+    turn_max: 40
+  linkers: *id001
+  again: ¿Puedes repetirlo, por favor?
+  functions: [propose, agree, disagree, ask, decide]
+  phrases:
+  - key: propose1
+    function: propose
+    text: ¿Qué te parece …? / ¿Y si …?
+  - key: propose2
+    function: propose
+    text: Propongo que …
+  - key: propose3
+    function: propose
+    text: Podríamos …
+  - key: agree1
+    function: agree
+    text: ¡Buena idea! / De acuerdo. / Me parece bien.
+  - key: agree2
+    function: agree
+    text: Sí, me viene bien.
+  - key: disagree1
+    function: disagree
+    text: No me parece tan buena idea, porque …
+  - key: disagree2
+    function: disagree
+    text: Mejor …, porque …
+  - key: ask1
+    function: ask
+    text: ¿Qué opinas? / ¿Se te ocurre algo?
+  - key: ask2
+    function: ask
+    text: ¿Te viene bien?
+  - key: decide1
+    function: decide
+    text: 'Entonces lo hacemos así: …'
+  tasks:
+  - key: party
+    situation: Su profesora del curso se va el mes que viene. Usted y su compañero o compañera quieren organizar una pequeña fiesta de despedida para ella.
+    points: ['¿Cuándo?', '¿Dónde?', '¿Comida y bebida?', '¿Regalo?', '¿Quién hace qué?']
+    turns:
+    - key: t1
+      partner: Nuestra profesora se va pronto. ¿Le hacemos una pequeña fiesta? ¿Cuándo te viene mejor?
+      answer: ¡Sí, buena idea! ¿Qué te parece el jueves después de la clase? Entonces todos tienen tiempo.
+    - key: t2
+      partner: A mí me va bien. ¿Y dónde lo celebramos? Yo propongo el aula. ¿Qué opinas?
+      answer: Me parece bien, porque el aula no cuesta nada y todos ya están allí.
+    - key: t3
+      partner: Perfecto. ¿Qué hacemos con la comida y la bebida?
+      answer: Todos podríamos traer algo. Yo, por ejemplo, hago una ensalada, y alguien trae zumo y agua.
+    - key: t4
+      partner: Buena idea. ¿Necesitamos también un regalo? ¿Se te ocurre algo?
+      answer: Sí, propongo que le regalemos un libro, porque le gusta leer.
+    - key: t5
+      partner: Mmm, no sé si le va a gustar. ¿Tienes otra idea?
+      answer: Entonces mejor flores y una tarjeta. Todos escriben algo bonito en la tarjeta.
+    - key: t6
+      partner: Sí, qué bonito. ¿Quién hace qué? Yo puedo hacer un pastel.
+      answer: Genial. Entonces yo compro las flores y la tarjeta. ¿Te parece bien?
+    - key: t7
+      partner: Sí, claro. ¿Puedes resumir al final lo que hemos planeado?
+      answer: Bueno, lo celebramos el jueves en el aula. Todos traen algo de comer, yo compro flores y una tarjeta, y tú haces un pastel.
+  - key: move
+    situation: Un amigo de su curso de español se muda a un piso nuevo. Usted y su compañero o compañera quieren ayudarle con la mudanza.
+    points: ['¿Cuándo?', '¿Cuántas personas?', '¿Coche o furgoneta?', '¿Comida?', '¿Quién hace qué?']
+    turns:
+    - key: t1
+      partner: Karim se muda la semana que viene. ¿Le ayudamos juntos? ¿Cuándo tienes tiempo?
+      answer: Sí, claro. El sábado estoy libre. ¿Qué te parece el sábado por la mañana?
+    - key: t2
+      partner: El sábado está bien, pero por la mañana solo puedo a partir de las diez. ¿Te va bien?
+      answer: Sí, a las diez también está bien. Entonces empezamos a las diez.
+    - key: t3
+      partner: ¿Cuántas personas necesitamos? ¿Qué opinas?
+      answer: Creo que necesitamos por lo menos cuatro personas, porque tiene muchos muebles pesados.
+    - key: t4
+      partner: ¿Y cómo llevamos los muebles? ¿En mi coche?
+      answer: El coche es demasiado pequeño, por eso deberíamos alquilar una furgoneta. No es tan caro si lo pagamos entre todos.
+    - key: t5
+      partner: Buena idea. ¿Qué hacemos con la comida? Una mudanza da hambre.
+      answer: A mediodía podríamos pedir pizza. Es fácil, y a todos les gusta la pizza.
+    - key: t6
+      partner: De acuerdo. ¿Quién hace qué? Yo puedo recoger la furgoneta.
+      answer: Genial. Entonces yo pregunto a dos amigos del curso si pueden ayudar.
+    - key: t7
+      partner: ¿Puedes resumir al final lo que hemos planeado?
+      answer: Bueno, ayudamos a Karim el sábado a las diez. Somos cuatro personas, tú recoges la furgoneta, yo pregunto a los amigos, y a mediodía pedimos pizza.
+  - key: trip
+    situation: Quiere hacer una excursión con su curso de español el fin de semana. Planee la excursión con su compañero o compañera.
+    points: ['¿Adónde?', '¿Cuándo?', '¿Cómo vamos?', '¿Comida?', '¿Precio?']
+    turns:
+    - key: t1
+      partner: ¿Hacemos una excursión con el curso? ¿Adónde podríamos ir?
+      answer: ¡Sí, me encantaría! ¿Qué te parece una excursión a un lago? Allí podemos pasear y hacer un pícnic.
+    - key: t2
+      partner: Mmm, ¿y si hace mal tiempo? Entonces no es tan bonito.
+      answer: Es verdad. Si llueve, podríamos ir a un museo.
+    - key: t3
+      partner: Buena idea. ¿Cuándo vamos? ¿El sábado o el domingo?
+      answer: Mejor el domingo, porque el sábado trabajan muchos del curso.
+    - key: t4
+      partner: Vale. ¿Y cómo vamos? ¿En coche?
+      answer: No todos tienen coche, por eso es mejor ir en tren. Con un billete de grupo también es más barato.
+    - key: t5
+      partner: ¿Y qué hacemos con la comida?
+      answer: Cada uno trae algo para el pícnic. Así no tenemos que ir a un restaurante.
+    - key: t6
+      partner: ¿Cuánto puede costar la excursión? Algunos no tienen mucho dinero.
+      answer: Creo que no más de diez euros por persona. Eso está bien para todos.
+    - key: t7
+      partner: ¿Puedes resumir al final lo que hemos planeado?
+      answer: Bueno, vamos el domingo en tren al lago. Si llueve, vamos al museo. Cada uno trae comida, y cuesta como máximo diez euros.
+  - key: visit
+    situation: Una compañera de trabajo está en el hospital después de una operación. Usted y su compañero o compañera quieren visitarla juntos.
+    points:
+    - ¿Cuándo?
+    - ¿Qué llevamos?
+    - ¿Cómo vamos?
+    - ¿Quién más viene?
+    - ¿Cuánto tiempo nos quedamos?
+    turns:
+    - key: t1
+      partner: ¿Te has enterado? María está en el hospital después de su operación. ¿La visitamos juntos? ¿Cuándo te viene bien?
+      answer: Sí, es una buena idea. ¿Qué te parece el miércoles después del trabajo? Entonces todavía es hora de visita.
+    - key: t2
+      partner: El miércoles me va bien. ¿Qué le llevamos? Yo pensaba en flores.
+      answer: Las flores son bonitas, pero en algunos hospitales no se permiten. Mejor una revista y un poco de fruta.
+    - key: t3
+      partner: Es verdad, no había pensado en eso. ¿Y cómo vamos al hospital?
+      answer: Propongo que vayamos en tranvía, porque cerca del hospital casi no hay aparcamiento.
+    - key: t4
+      partner: Vale. ¿Preguntamos también a los otros compañeros?
+      answer: Creo que no demasiada gente a la vez. Quizás solo a Ahmed, porque trabaja directamente con María.
+    - key: t5
+      partner: Buena idea. ¿Cuánto tiempo nos quedamos?
+      answer: No demasiado, quizás media hora. Después de una operación uno se cansa enseguida.
+    - key: t6
+      partner: Tienes razón. ¿Quién compra la fruta y la revista?
+      answer: Lo hago yo, el supermercado está justo al lado de mi trabajo. ¿Puedes avisar a Ahmed?
+    - key: t7
+      partner: Sí, claro. ¿Puedes resumir al final lo que hemos planeado?
+      answer: Bueno, visitamos a María el miércoles después del trabajo, vamos en tranvía, Ahmed viene con nosotros, yo compro fruta y una revista, y nos quedamos una media hora.
+  - key: study
+    situation: Pronto es el examen de español B1. Usted y su compañero o compañera quieren formar un grupo de estudio con otras personas del curso.
+    points:
+    - ¿Cuándo y con qué frecuencia?
+    - ¿Dónde?
+    - ¿Qué practicamos?
+    - ¿Quién participa?
+    - ¿Qué necesitamos?
+    turns:
+    - key: t1
+      partner: El examen es ya dentro de dos meses. ¿Formamos un grupo de estudio? ¿Cuándo tendrías tiempo?
+      answer: ¡Sí, por supuesto! Tengo tiempo los martes y los jueves después del curso. ¿Qué te parece dos veces por semana?
+    - key: t2
+      partner: Dos veces por semana está bien. Pero ¿dónde quedamos? En mi casa hay demasiado ruido.
+      answer: Podríamos ir a la biblioteca. Allí hay una sala de estudio, y es gratis.
+    - key: t3
+      partner: Genial. ¿Qué vamos a practicar juntos?
+      answer: Creo que deberíamos practicar sobre todo la conversación, porque uno solo no la puede entrenar bien. Los correos los podemos escribir en casa.
+    - key: t4
+      partner: Mmm, pero yo también tengo problemas con la comprensión auditiva. ¿Podemos practicar eso también?
+      answer: Sí, claro. Entonces los jueves escuchamos ejercicios juntos y después hablamos de ellos.
+    - key: t5
+      partner: ¿Quién más puede participar? ¿Qué opinas?
+      answer: Propongo que preguntemos a Samira y a Pavel. Con cuatro personas se pueden practicar bien las conversaciones.
+    - key: t6
+      partner: Bien. ¿Qué tenemos que traer?
+      answer: Cada uno trae su libro del curso y un cuaderno. Yo traigo además los exámenes de práctica de internet.
+    - key: t7
+      partner: ¿Puedes resumir al final lo que hemos planeado?
+      answer: Bueno, quedamos los martes y los jueves después del curso en la biblioteca. Practicamos la conversación y la comprensión auditiva, preguntamos a Samira y a Pavel, y cada uno trae su libro.
+  - key: yard
+    situation: En su edificio viven muchas familias, pero casi no se conocen. Usted y su compañero o compañera quieren organizar una fiesta en el patio para todos los vecinos.
+    points: ['¿Cuándo?', '¿Invitación?', '¿Comida y bebida?', '¿Música y juegos?', '¿Recoger?']
+    turns:
+    - key: t1
+      partner: No conozco a casi ningún vecino de nuestro edificio. ¿Hacemos una fiesta en el patio? ¿Cuándo sería un buen día?
+      answer: ¡Me parece genial! ¿Qué te parece un sábado de junio? Entonces casi siempre hace buen tiempo.
+    - key: t2
+      partner: Junio está bien. ¿Cómo invitamos a los vecinos?
+      answer: Podríamos poner un cartel en el portal y dejar una invitación en cada buzón.
+    - key: t3
+      partner: ¿Y la comida? ¿Lo compramos todo?
+      answer: Es demasiado caro. Propongo que cada familia traiga algo. Así hay comida de muchos países.
+    - key: t4
+      partner: Qué bien. ¿Necesitamos también música? Yo puedo traer mi altavoz grande.
+      answer: Sí, pero no muy alta, porque algunos vecinos ya son mayores. Para los niños podríamos preparar juegos.
+    - key: t5
+      partner: Buena idea. ¿Y quién recoge al final?
+      answer: Lo mejor es que recojamos todos juntos. Si cada uno ayuda un poco, terminamos rápido.
+    - key: t6
+      partner: ¿Tenemos que preguntar al dueño del edificio?
+      answer: Sí, tenemos que hacerlo sin falta. Mañana le escribo un correo.
+    - key: t7
+      partner: ¿Puedes resumir al final lo que hemos planeado?
+      answer: Bueno, hacemos la fiesta un sábado de junio. Invitamos con carteles, cada familia trae comida, hay música tranquila y juegos para los niños, todos recogemos juntos, y yo pregunto al dueño.
+- key: escribir
+  kind: letter
+  timing:
+    minutes: 30
+  words: 60
+  linkers: [porque, por eso, además, pero, aunque, si, cuando, para que]
+  keys: [á, é, í, ó, ú, ñ, ü, ¿, ¡]
+  openings: [Estimado, Estimada, Estimados, Estimadas, Querido, Querida, Hola, Buenos días]
+  closings: [Un cordial saludo, Atentamente, Un saludo, Saludos, Un abrazo, Un beso]
+  informal: [tú, te, ti, tu, tus, contigo]
+  functions: [open, reason, request, close]
+  phrases:
+  - key: open1
+    function: open
+    text: 'Estimada señora …: / Estimado señor …:'
+  - key: open2
+    function: open
+    text: 'Querida …: / Querido …: / Hola, …:'
+  - key: reason1
+    function: reason
+    text: Le escribo porque …
+  - key: reason2
+    function: reason
+    text: Lo siento, pero no puedo …, porque …
+  - key: reason3
+    function: reason
+    text: Muchas gracias por …
+  - key: request1
+    function: request
+    text: ¿Podría …, por favor?
+  - key: request2
+    function: request
+    text: Me gustaría pedirle …
+  - key: request3
+    function: request
+    text: Podríamos … / ¿Tienes tiempo …?
+  - key: close1
+    function: close
+    text: Espero su respuesta. / Muchas gracias de antemano.
+  - key: close2
+    function: close
+    text: Un cordial saludo / Un abrazo
+  tasks:
+  - key: birthday
+    register: informal
+    situation: Su amiga Sara le ha invitado a su fiesta de cumpleaños el sábado, pero usted no puede ir. Escriba un correo a Sara.
+    points:
+    - Gracias por la invitación
+    - Motivo por el que no puede ir
+    - Felicitación
+    - Propuesta para quedar otro día
+    letter:
+    - key: l1
+      point: 0
+      text: 'Querida Sara:'
+    - key: l2
+      point: 1
+      text: Muchas gracias por invitarme a tu fiesta de cumpleaños. Me ha hecho mucha ilusión.
+    - key: l3
+      point: 2
+      text: Lo siento, pero el sábado no puedo ir, porque mi hermana se casa ese día.
+    - key: l4
+      point: 3
+      text: ¡Te deseo un feliz cumpleaños y que lo pases muy bien en la fiesta!
+    - key: l5
+      point: 4
+      text: ¿Tienes tiempo la semana que viene? Podríamos ir juntas a tomar un café, y así te llevo tu regalo.
+    - key: l6
+      point: 0
+      text: Un abrazo,
+    - key: l7
+      point: 0
+      text: Amina
+  - key: heating
+    register: formal
+    situation: En su piso no funciona la calefacción. Escriba un correo al propietario, el señor García.
+    points:
+    - Motivo de su correo
+    - ¿Desde cuándo hay un problema?
+    - ¿Por qué es urgente?
+    - ¿Cuándo está usted en casa?
+    letter:
+    - key: l1
+      point: 0
+      text: 'Estimado señor García:'
+    - key: l2
+      point: 1
+      text: Le escribo porque la calefacción de mi piso no funciona.
+    - key: l3
+      point: 2
+      text: Desde el lunes todos los radiadores están fríos.
+    - key: l4
+      point: 3
+      text: Es urgente, porque hace mucho frío en el piso y mi hija pequeña ya está resfriada.
+    - key: l5
+      point: 4
+      text: ¿Podría enviar pronto a un técnico, por favor? Estoy en casa todos los días a partir de las dos de la tarde.
+    - key: l6
+      point: 0
+      text: Muchas gracias de antemano.
+    - key: l7
+      point: 0
+      text: Un cordial saludo,
+    - key: l8
+      point: 0
+      text: Ahmad Hassan
+  - key: school
+    register: formal
+    situation: Su hijo Yusuf está enfermo y no puede ir al colegio esta semana. Escriba un correo a su tutora, la señora Ruiz.
+    points:
+    - Motivo de su correo
+    - ¿Cuánto tiempo va a faltar su hijo?
+    - Deberes
+    - Petición de una reunión
+    letter:
+    - key: l1
+      point: 0
+      text: 'Estimada señora Ruiz:'
+    - key: l2
+      point: 1
+      text: Le escribo para informarle de que mi hijo Yusuf está enfermo. Tiene mucha fiebre.
+    - key: l3
+      point: 2
+      text: El médico dice que tiene que quedarse en casa hasta el viernes.
+    - key: l4
+      point: 3
+      text: ¿Podría escribirme qué deberes tiene que hacer, por favor? Así puede estudiar en casa.
+    - key: l5
+      point: 4
+      text: Además, me gustaría hablar con usted sobre sus notas. ¿Cuándo tendría tiempo la semana que viene para una reunión?
+    - key: l6
+      point: 0
+      text: Un cordial saludo,
+    - key: l7
+      point: 0
+      text: Leila Haddad
+  - key: sick
+    register: formal
+    situation: Está usted enfermo y mañana no puede ir al trabajo. Escriba un correo a su jefa, la señora Navarro.
+    points:
+    - Motivo de su correo
+    - ¿Cuánto tiempo va a faltar?
+    - Baja del médico
+    - ¿Quién hace su trabajo?
+    letter:
+    - key: l1
+      point: 0
+      text: 'Estimada señora Navarro:'
+    - key: l2
+      point: 1
+      text: Le escribo para informarle de que estoy enfermo. Desde ayer por la noche tengo fiebre y dolor de garganta.
+    - key: l3
+      point: 2
+      text: Mañana no puedo ir al trabajo, y probablemente pasado mañana tampoco.
+    - key: l4
+      point: 3
+      text: Esta tarde voy al médico. Después le envío enseguida la baja.
+    - key: l5
+      point: 4
+      text: Mi compañero, el señor Romero, sabe qué pedidos están pendientes. Él puede hacer mi trabajo esta semana.
+    - key: l6
+      point: 0
+      text: Un cordial saludo,
+    - key: l7
+      point: 0
+      text: Karim Mansour
+  - key: noise
+    register: formal
+    situation: Los vecinos de arriba hacen mucho ruido por la noche desde hace semanas. Escriba un correo al administrador de la finca.
+    points:
+    - Motivo de su correo
+    - ¿Desde cuándo hay un problema?
+    - ¿Qué consecuencias tiene para su familia?
+    - Petición de ayuda
+    letter:
+    - key: l1
+      point: 0
+      text: 'Estimados señores:'
+    - key: l2
+      point: 1
+      text: Vivo en la calle Mayor, 14, en la segunda planta, y quiero quejarme del ruido en nuestro edificio.
+    - key: l3
+      point: 2
+      text: Desde hace unas tres semanas los vecinos de arriba ponen música alta casi todas las noches hasta las dos.
+    - key: l4
+      point: 3
+      text: Por eso mis hijos no pueden dormir y por la mañana están muy cansados en el colegio.
+    - key: l5
+      point: 4
+      text: Ya he hablado con los vecinos, pero no ha cambiado nada. ¿Podrían escribir una carta a los vecinos, por favor?
+    - key: l6
+      point: 0
+      text: Muchas gracias de antemano.
+    - key: l7
+      point: 0
+      text: Un cordial saludo,
+    - key: l8
+      point: 0
+      text: Fatima Rahimi
+  - key: help
+    register: informal
+    situation: Usted se muda el mes que viene. Escriba un correo a su amigo Pablo y pídale ayuda.
+    points:
+    - ¿Cuándo es la mudanza?
+    - ¿Por qué se muda?
+    - ¿Para qué necesita ayuda?
+    - Agradecimiento e invitación a comer
+    letter:
+    - key: l1
+      point: 0
+      text: 'Querido Pablo:'
+    - key: l2
+      point: 1
+      text: '¿Qué tal estás? Tengo una buena noticia: el sábado 15 de marzo me mudo.'
+    - key: l3
+      point: 2
+      text: Mi piso nuevo es más grande y está más cerca de mi trabajo, por eso estoy muy contento.
+    - key: l4
+      point: 3
+      text: ¿Puedes ayudarme a llevar los muebles? He alquilado una furgoneta, pero el sofá y el armario pesan mucho.
+    - key: l5
+      point: 4
+      text: Para daros las gracias, después preparo una comida siria para todos. ¡Estás invitado!
+    - key: l6
+      point: 0
+      text: Un abrazo,
+    - key: l7
+      point: 0
+      text: Rami
+  - key: dentist
+    register: formal
+    situation: La semana que viene tiene una cita con su dentista, el doctor Molina, pero no puede ir. Escriba un correo a la clínica.
+    points:
+    - Motivo de su correo
+    - ¿Por qué no puede ir?
+    - Disculpa
+    - Petición de una cita nueva
+    letter:
+    - key: l1
+      point: 0
+      text: 'Estimados señores:'
+    - key: l2
+      point: 1
+      text: Tengo una cita con el doctor Molina el martes 12 de mayo a las diez. Lamentablemente tengo que cancelarla.
+    - key: l3
+      point: 2
+      text: He empezado un trabajo nuevo y ese día tengo que ir a un curso de formación.
+    - key: l4
+      point: 3
+      text: Siento mucho avisar con tan poco tiempo.
+    - key: l5
+      point: 4
+      text: ¿Podrían darme otra cita, por favor? Me viene mejor por la tarde, a partir de las cuatro.
+    - key: l6
+      point: 0
+      text: Un cordial saludo,
+    - key: l7
+      point: 0
+      text: Amal Nasser
+  - key: dinner
+    register: informal
+    situation: Su compañera Lucía le ha invitado a cenar el sábado y usted quiere ir. Escriba un correo a Lucía.
+    points:
+    - Gracias por la invitación
+    - ¿Qué lleva usted?
+    - ¿Quién más va?
+    - Pregunta por la dirección
+    letter:
+    - key: l1
+      point: 0
+      text: 'Querida Lucía:'
+    - key: l2
+      point: 1
+      text: ¡Muchas gracias por invitarme a cenar el sábado! Voy con mucho gusto.
+    - key: l3
+      point: 2
+      text: ¿Quieres que lleve algo? Puedo hacer, por ejemplo, un postre, porque me gusta mucho la repostería.
+    - key: l4
+      point: 3
+      text: ¿Quién más viene? ¿Vienen también los otros compañeros de nuestro equipo?
+    - key: l5
+      point: 4
+      text: ¿Me puedes mandar tu dirección, por favor? Nunca he estado en tu casa y no conozco el camino.
+    - key: l6
+      point: 0
+      text: Hasta el sábado y un abrazo,
+    - key: l7
+      point: 0
+      text: Nour
+- key: leer
+  kind: reading
+  timing:
+    minutes: 45
+  score:
+    A2: 11
+    B1: 18
+  labels: &id002
+    richtig: Verdadero
+    falsch: Falso
+    none: x
+  sections:
+  - key: parte1
+    instruction: Está usted en el ayuntamiento y lee el directorio. Lea las preguntas 1 a 5 y el texto. ¿A qué planta va? Marque a, b o c.
+    texts:
+    - key: t
+      title: Ayuntamiento – Directorio
+      body: |-
+        Planta baja: Información · Empadronamiento (alta y cambio de domicilio) · Objetos perdidos
+        1.ª planta: Bodas civiles · Tráfico y aparcamiento
+        2.ª planta: Servicios Sociales · Ayudas al alquiler
+        3.ª planta: Oficina para personas migrantes (información sobre permisos de residencia y nacionalidad)
+        4.ª planta: Juventud · Inscripción en escuelas infantiles · Educación
+    items:
+    - key: '1'
+      type: choice
+      prompt: Se ha mudado y tiene que comunicar su nueva dirección.
+      options: [Planta baja, 3.ª planta, otra planta]
+      answer: a
+    - key: '2'
+      type: choice
+      prompt: Su permiso de residencia caduca pronto y necesita información.
+      options: [2.ª planta, 4.ª planta, otra planta]
+      answer: c
+    - key: '3'
+      type: choice
+      prompt: Ha perdido su bolso en el autobús.
+      options: [1.ª planta, Planta baja, otra planta]
+      answer: b
+    - key: '4'
+      type: choice
+      prompt: Su hijo tiene dos años y quiere llevarlo a una escuela infantil.
+      options: [4.ª planta, 2.ª planta, otra planta]
+      answer: a
+    - key: '5'
+      type: choice
+      prompt: Tiene poco dinero y necesita ayuda para pagar el alquiler.
+      options: [1.ª planta, 3.ª planta, otra planta]
+      answer: c
+  - key: parte2
+    instruction: Lea primero las situaciones 6 a 10 y busque después en los anuncios a hasta h. ¿Qué anuncio corresponde a cada situación? Para una situación no hay solución. En ese caso marque x.
+    texts:
+    - key: a
+      body: Vendo cochecito de bebé en buen estado, azul, con protector de lluvia. ¡Solo 40 euros! Recogida en el centro de Valencia. Tel. 655 447 120
+    - key: b
+      body: 'Piso de 3 habitaciones en Valencia, barrio de Benimaclet, 78 m², balcón, 2.ª planta. Colegio y guardería a solo 5 minutos a pie. Alquiler: 890 € + gastos. Visitas: tel. 655 190 334'
+    - key: c
+      body: Estudio para estudiantes, amueblado, al lado de la universidad. Libre ya. 520 € con gastos incluidos.
+    - key: d
+      body: 'Restaurante Bella busca cocinero o cocinera a jornada completa. Horario: de lunes a viernes, de 8 a 16 h. Se valora la experiencia.'
+    - key: e
+      body: ¡Curso de español los sábados y domingos! Nivel A2 a B1, grupos pequeños, de 10 a 14 h. Escuela municipal de idiomas, inscripción por internet.
+    - key: f
+      body: 'Cochecitos y sillas de coche nuevos: gran selección, las mejores marcas, asesoramiento en la tienda. Mundo Bebé, calle Colón, 12.'
+    - key: g
+      body: ¿Problemas con tu bici? Reparamos todo tipo de bicicletas, rápido y barato. Taller La Rueda, de lunes a sábado, de 9 a 18 h.
+    - key: h
+      body: 'Curso de español por la tarde para personas que trabajan: lunes y miércoles, de 18 a 20 h. Escuela municipal de idiomas.'
+    items:
+    - key: '6'
+      type: match
+      prompt: Busca para su familia un piso de tres habitaciones cerca de un colegio.
+      answer: b
+    - key: '7'
+      type: match
+      prompt: Quiere aprender español el fin de semana, porque entre semana trabaja.
+      answer: e
+    - key: '8'
+      type: match
+      prompt: Necesita un cochecito de segunda mano que no cueste mucho.
+      answer: a
+    - key: '9'
+      type: match
+      prompt: Es cocinero y busca un trabajo solo por la noche.
+      answer: x
+    - key: '10'
+      type: match
+      prompt: Su bicicleta está rota y quiere repararla.
+      answer: g
+  - key: parte3
+    instruction: Lea las noticias y los avisos y haga las tareas 11 a 16.
+    texts:
+    - key: library
+      title: La biblioteca municipal tiene un nuevo horario
+      body: 'A partir del 1 de marzo, la biblioteca municipal abre más horas. De lunes a viernes se pueden pedir libros hasta las 20 h, y los sábados hasta las 16 h. También hay una nueva sala de estudio en la primera planta: allí los estudiantes pueden estudiar y usar internet gratis. Para usar la sala de estudio se necesita el carné de la biblioteca. El carné cuesta 15 euros al año para los adultos y es gratis para niños y jóvenes.'
+    - key: water
+      title: Aviso del administrador de la finca
+      body: 'Estimados vecinos: El martes 14 de mayo se cortará el agua en nuestro edificio de 8 a 12 h, porque se van a reparar las tuberías del sótano. Por favor, llenen antes algunas botellas de agua. Ese día las lavadoras del sótano solo se podrán usar a partir de las 14 h. Si tienen preguntas, pueden llamarnos al 655 334 455. Administración de Fincas Soler'
+    - key: bus
+      title: Más autobuses para ir al trabajo
+      body: A partir de junio, la línea 45 entre la Estación del Norte y el polígono industrial pasará cada diez minutos y no cada veinte, como hasta ahora. Muchos trabajadores se habían quejado, porque por la mañana los autobuses iban tan llenos que no todos podían subir. El ayuntamiento paga los autobuses adicionales primero durante un año. Después decidirá si el servicio continúa.
+    items:
+    - key: '11'
+      type: truefalse
+      prompt: Ahora la biblioteca abre más tiempo por la tarde.
+      text: library
+      answer: richtig
+    - key: '12'
+      type: choice
+      prompt: La sala de estudio …
+      options:
+      - solo la pueden usar los niños.
+      - se puede usar con el carné de la biblioteca.
+      - cuesta 15 euros por visita.
+      text: library
+      answer: b
+    - key: '13'
+      type: truefalse
+      prompt: El 14 de mayo no hay agua en todo el día.
+      text: water
+      answer: falsch
+    - key: '14'
+      type: choice
+      prompt: Los vecinos deben …
+      options:
+      - ayudar con la reparación en el sótano.
+      - usar las lavadoras por la mañana.
+      - llenar antes botellas con agua.
+      text: water
+      answer: c
+    - key: '15'
+      type: truefalse
+      prompt: A partir de junio los autobuses de la línea 45 pasan con más frecuencia.
+      text: bus
+      answer: richtig
+    - key: '16'
+      type: choice
+      prompt: Los autobuses adicionales …
+      options:
+      - son primero solo para un año.
+      - pasan solo por la mañana.
+      - los pagan las empresas del polígono.
+      text: bus
+      answer: a
+  - key: parte4
+    instruction: Lea primero las frases 17 a 19 y busque después la información en el texto. ¿Son verdaderas o falsas?
+    texts:
+    - key: leaflet
+      title: Jarabe para la tos Pulmofit – Información para el paciente
+      body: Pulmofit ayuda contra la tos seca. Los adultos y los niños a partir de 12 años toman 10 ml tres veces al día. Los niños de entre 6 y 12 años toman 5 ml tres veces al día. Pulmofit no es adecuado para niños menores de 6 años. Tome el jarabe después de comer con un poco de agua. Si la tos no mejora después de una semana o si tiene fiebre, vaya a su médico. Pulmofit puede producir sueño. Por eso, no conduzca después de tomarlo. Las mujeres embarazadas deben hablar con su médico antes de tomarlo. Guarde el frasco a temperatura ambiente y fuera del alcance de los niños. Una vez abierto, el jarabe se conserva tres meses.
+    items:
+    - key: '17'
+      type: truefalse
+      prompt: Un niño de ocho años puede tomar 5 ml tres veces al día.
+      answer: richtig
+    - key: '18'
+      type: truefalse
+      prompt: El jarabe se toma antes de comer.
+      answer: falsch
+    - key: '19'
+      type: truefalse
+      prompt: Después de tomarlo no se debe conducir.
+      answer: richtig
+  - key: parte5
+    instruction: Lea el texto. ¿Qué palabra va en los huecos 20 a 25? Marque a, b o c.
+    texts:
+    - key: letter
+      body: |-
+        Estimados señores:
+
+        Desde enero hago el curso de español B1 los lunes por la tarde. Lamentablemente tengo que dejar el curso (20) ___ final de mes, (21) ___ he encontrado un trabajo nuevo. A partir de abril trabajo por turnos y por eso ya no puedo ir por la tarde.
+
+        Quería preguntarles (22) ___ en verano puedo hacer un curso por la mañana. Además, tengo una pregunta sobre el precio: ¿me (23) ___ ustedes el dinero de abril? Ya he pagado el curso hasta junio.
+
+        Por favor, (24) ___ una confirmación. Muchas gracias por su ayuda.
+
+        Un cordial (25) ___,
+        Samir Khalil
+    items:
+    - key: '20'
+      type: choice
+      prompt: (20)
+      options: [en, a, desde]
+      answer: b
+    - key: '21'
+      type: choice
+      prompt: (21)
+      options: [aunque, porque, para]
+      answer: b
+    - key: '22'
+      type: choice
+      prompt: (22)
+      options: [que, cuando, si]
+      answer: c
+    - key: '23'
+      type: choice
+      prompt: (23)
+      options: [devuelven, devuelve, devolver]
+      answer: a
+    - key: '24'
+      type: choice
+      prompt: (24)
+      options: [envíame, envíen, envíenme]
+      answer: c
+    - key: '25'
+      type: choice
+      prompt: (25)
+      options: [saludo, saludos, saludar]
+      answer: a
+- key: escuchar
+  kind: listening
+  timing:
+    minutes: 25
+  score:
+    A2: 9
+    B1: 15
+  labels: *id002
+  sections:
+  - key: parte1
+    instruction: 'Va a escuchar cuatro mensajes. Para cada mensaje hay una tarea. Elija la solución correcta: a, b o c. Escucha cada texto una vez.'
+    texts:
+    - key: doctor
+      body: Consulta de la doctora Beltrán, buenos días. Nuestra consulta está cerrada por vacaciones del 2 al 16 de agosto. En casos urgentes, vaya por favor a la consulta del doctor Ortega, en la calle Goya, 12, teléfono 655 77 88 99. A partir del 17 de agosto volvemos a estar a su disposición.
+    - key: station
+      body: 'Atención, vía 4: el tren regional con destino Castellón, con salida a las 14 horas y 12 minutos, sale hoy excepcionalmente de la vía 7. Por favor, tengan en cuenta el cambio de vía.'
+    - key: kita
+      body: Hola, señora Rahimi, soy Petra López, de la escuela infantil El Sol. Su hija Lina tiene fiebre desde hace una hora. Ahora está durmiendo, pero por favor, venga a recogerla hoy antes, si puede ser hasta la una. Si no puede venir, llámenos, por favor. ¡Gracias!
+    - key: store
+      body: 'Estimados clientes, solo hoy: todos los abrigos y las chaquetas de la segunda planta cuestan un 30 por ciento menos. Y para los más pequeños hay un teatro de marionetas a las cinco de la tarde en la planta baja. ¡Les deseamos buenas compras!'
+    items:
+    - key: '1'
+      type: choice
+      prompt: ¿Qué debe hacer en un caso urgente?
+      options: [Llamar otra vez el 17 de agosto., Ir al doctor Ortega., Ir al hospital.]
+      text: doctor
+      answer: b
+    - key: '2'
+      type: choice
+      prompt: ¿De dónde sale hoy el tren a Castellón?
+      options: [De la vía 7., De la vía 4., De la vía 12.]
+      text: station
+      answer: a
+    - key: '3'
+      type: choice
+      prompt: ¿Qué debe hacer la señora Rahimi?
+      options:
+      - Ir al médico con Lina.
+      - Recoger a Lina hasta la una.
+      - Llamar mañana a la escuela infantil.
+      text: kita
+      answer: b
+    - key: '4'
+      type: choice
+      prompt: ¿Qué es hoy más barato?
+      options:
+      - La ropa de niños en la planta baja.
+      - Los zapatos.
+      - Los abrigos y las chaquetas.
+      text: store
+      answer: c
+  - key: parte2
+    instruction: 'Va a escuchar cinco informaciones de la radio. Para cada texto hay una tarea. Elija la solución correcta: a, b o c. Escucha cada texto una vez.'
+    texts:
+    - key: weather
+      body: 'Y ahora, el tiempo para mañana: por la mañana todavía hace sol. A partir del mediodía llegan nubes del oeste, y por la tarde llueve en toda la Comunidad Valenciana. Las temperaturas están entre 12 y 15 grados.'
+    - key: traffic
+      body: 'Información de tráfico: en la autovía A-3, cerca de Valencia, hay diez kilómetros de atasco después de un accidente. La policía recomienda salir de la autovía y usar otra carretera.'
+    - key: festival
+      body: El sábado, la ciudad celebra la Fiesta de las Culturas en el Parque Central. De 11 a 20 horas hay música, baile y comida de muchos países. La entrada es gratuita, y los niños pueden participar gratis en un concurso de dibujo.
+    - key: ticket
+      body: A partir del 1 de enero, el precio del abono mensual en nuestra ciudad sube de 40 a 45 euros. Para los estudiantes y los jubilados, el precio no cambia. Así lo comunicó ayer la empresa de transportes.
+    - key: show
+      body: 'Esta noche, a las ocho, en nuestro programa «Vivir en España»: ¿Cómo encuentro un piso? Una experta de la asociación de inquilinos responde a sus preguntas. Llame al 900 123 456, la llamada es gratuita.'
+    items:
+    - key: '5'
+      type: choice
+      prompt: ¿Qué tiempo hace mañana por la tarde?
+      options: [Hace sol., Llueve., Hace viento y frío.]
+      text: weather
+      answer: b
+    - key: '6'
+      type: choice
+      prompt: ¿Qué recomienda la policía?
+      options: [Esperar en la A-3., Conducir despacio., Usar otra carretera.]
+      text: traffic
+      answer: c
+    - key: '7'
+      type: choice
+      prompt: La Fiesta de las Culturas …
+      options:
+      - cuesta dinero para los niños.
+      - es el sábado en el Parque Central.
+      - empieza por la noche.
+      text: festival
+      answer: b
+    - key: '8'
+      type: choice
+      prompt: ¿Para quién es más caro el abono mensual?
+      options: [Para la mayoría de los viajeros., Para los estudiantes., Para los jubilados.]
+      text: ticket
+      answer: a
+    - key: '9'
+      type: choice
+      prompt: ¿De qué trata el programa de esta noche?
+      options: [Del trabajo., De la salud., De la búsqueda de piso.]
+      text: show
+      answer: c
+  - key: parte3
+    instruction: 'Va a escuchar cuatro conversaciones. Para cada conversación hay dos tareas. ¿La frase es verdadera o falsa? ¿Y qué solución es correcta: a, b o c? Escucha cada conversación una vez.'
+    texts:
+    - key: neighbours
+      body: |-
+        Señora Blanco: ¡Hola, señor Demir! Ayer recogió usted un paquete para mí, ¿verdad?
+        Señor Demir: Sí, por la tarde. Un momento, voy a buscarlo. Pesa bastante.
+        Señora Blanco: ¡Muchas gracias! Son libros para mi hijo. ¿Puedo ayudarle yo también en algo?
+        Señor Demir: La semana que viene estoy de vacaciones. ¿Podría usted regar mis plantas?
+        Señora Blanco: Claro, con mucho gusto. Deme la llave y ya está.
+    - key: jobcenter
+      body: |-
+        Señora Castro: Buenos días, señor Haddad. Usted busca trabajo como electricista, ¿no?
+        Señor Haddad: Sí. En Siria trabajé diez años como electricista, pero aquí mi título todavía no está reconocido.
+        Señora Castro: Entonces primero debería traducir sus títulos y después pedir el reconocimiento. Le doy la dirección de la oficina de información.
+        Señor Haddad: ¿Cuánto tiempo tarda?
+        Señora Castro: Normalmente, varios meses. Mientras tanto, puede trabajar como ayudante en una empresa.
+    - key: teacher
+      body: |-
+        Señor Prieto: Buenos días, señora Nowak, soy el señor Prieto, el tutor de Emil. Le llamo porque esta semana Emil no ha hecho los deberes tres veces.
+        Señora Nowak: Vaya, no lo sabía. Siempre me dice que no tiene deberes.
+        Señor Prieto: Quizás podemos vernos y hablar de ello. ¿Le viene bien el jueves a las cuatro?
+        Señora Nowak: El jueves trabajo hasta las cinco. ¿Puede ser el viernes?
+        Señor Prieto: Sí, el viernes a las dos está bien.
+    - key: practice
+      body: |-
+        Señora Lobo: Consulta de la doctora Lobo, buenos días.
+        Señor Karimi: Buenos días, me llamo Ali Karimi. Desde hace tres días me duele mucho la espalda. ¿Puedo ir hoy?
+        Señora Lobo: Hoy es difícil, estamos completos. Pero puede venir sin cita, de 8 a 10. Entonces quizás tenga que esperar.
+        Señor Karimi: No hay problema. ¿Tengo que llevar algo?
+        Señora Lobo: Sí, su tarjeta sanitaria, por favor.
+    items:
+    - key: '10'
+      type: truefalse
+      prompt: El señor Demir ha recogido un paquete para su vecina.
+      text: neighbours
+      answer: richtig
+    - key: '11'
+      type: choice
+      prompt: ¿Qué debe hacer la señora Blanco la semana que viene?
+      options: [Comprar libros., Regar las plantas., Recoger un paquete.]
+      text: neighbours
+      answer: b
+    - key: '12'
+      type: truefalse
+      prompt: El señor Haddad puede trabajar como electricista enseguida.
+      text: jobcenter
+      answer: falsch
+    - key: '13'
+      type: choice
+      prompt: ¿Qué debe hacer primero el señor Haddad?
+      options: [Traducir sus títulos., Llamar a una empresa., Hacer un curso de español.]
+      text: jobcenter
+      answer: a
+    - key: '14'
+      type: truefalse
+      prompt: El profesor llama por los deberes de Emil.
+      text: teacher
+      answer: richtig
+    - key: '15'
+      type: choice
+      prompt: ¿Cuándo se van a ver?
+      options: [El jueves a las cuatro., El jueves a las cinco., El viernes a las dos.]
+      text: teacher
+      answer: c
+    - key: '16'
+      type: truefalse
+      prompt: El señor Karimi recibe hoy una cita a una hora fija.
+      text: practice
+      answer: falsch
+    - key: '17'
+      type: choice
+      prompt: ¿Qué debe llevar el señor Karimi?
+      options: [Una receta., Un informe médico., Su tarjeta sanitaria.]
+      text: practice
+      answer: c
+  - key: parte4
+    instruction: Va a escuchar una encuesta en la radio. ¿Qué frase corresponde a cada persona? Elija una frase de a hasta e para las tareas 18 a 20. Escucha el texto una vez.
+    texts:
+    - key: survey
+      body: |-
+        Presentadora: En nuestro programa preguntamos hoy: ¿Deben tener los niños un móvil ya en la escuela primaria?
+        Ana: Mi hija tiene nueve años y todavía no tiene móvil. Creo que los niños deben jugar fuera y hablar con sus amigos. Puede tener un móvil a los doce.
+        Tomás: Mi hijo va solo al colegio en autobús. Con el móvil puede llamarme si el autobús no llega. Eso me da seguridad.
+        Leyla: Un móvil sí, pero uno sencillo, sin internet. Los juegos y los vídeos no son buenos para los niños pequeños.
+    items:
+    - key: '18'
+      type: choice
+      prompt: Ana
+      options:
+      - Un móvil es útil para que padres e hijos puedan llamarse.
+      - Los niños deben tener un móvil más tarde.
+      - Los niños necesitan un móvil para los deberes.
+      - Un móvil sin internet está bien para los niños.
+      - El colegio debe prohibir los móviles.
+      text: survey
+      answer: b
+    - key: '19'
+      type: choice
+      prompt: Tomás
+      options:
+      - Un móvil es útil para que padres e hijos puedan llamarse.
+      - Los niños deben tener un móvil más tarde.
+      - Los niños necesitan un móvil para los deberes.
+      - Un móvil sin internet está bien para los niños.
+      - El colegio debe prohibir los móviles.
+      text: survey
+      answer: a
+    - key: '20'
+      type: choice
+      prompt: Leyla
+      options:
+      - Un móvil es útil para que padres e hijos puedan llamarse.
+      - Los niños deben tener un móvil más tarde.
+      - Los niños necesitan un móvil para los deberes.
+      - Un móvil sin internet está bien para los niños.
+      - El colegio debe prohibir los móviles.
+      text: survey
+      answer: d

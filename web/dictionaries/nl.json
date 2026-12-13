@@ -241,7 +241,7 @@
       "other": "{n} om te herhalen"
     },
     "upToDate": "Klaar ✓",
-    "exam": "Oefenen voor het examen"
+    "exam": "Spreken, schrijven, lezen, luisteren"
   },
   "waitlist": {
     "email": "je e-mailadres",
@@ -260,7 +260,7 @@
     "payingSoon": "Betalen in de app komt binnenkort. Laat je e-mail achter, dan hoor je het als eerste.",
     "contents": "In dit pakket",
     "empty": "De inhoud komt eraan.",
-    "locked": "Hoort bij het DTZ-pakket",
+    "locked": "Hoort bij het volledige pakket",
     "examIn": "Je examen is over {days} dagen.",
     "examToday": "Je examen is vandaag. Succes!",
     "lockedLine": "Deze opdracht zit in het pakket. De eerste opdracht van elk onderdeel blijft gratis.",
@@ -466,13 +466,13 @@
     "noListen": "Je browser kan je spraak niet herkennen: luister je opname terug en vergelijk.",
     "noMic": "Geen microfoon: je oefent zonder opname.",
     "selfCheck": "Controleer jezelf",
-    "checkLinked": "Ik gaf redenen (weil, denn, deshalb …)",
+    "checkLinked": "Ik gaf redenen ({words} …)",
     "checkFluent": "Ik bleef praten, zonder lange stiltes",
     "tryAgain": "Opnieuw proberen",
     "speechNoteTitle": "Over de spraakherkenning",
     "speechNote": [
       "Je browser luistert mee om te laten zien welke woorden hij verstond. Dat werkt het best in Chrome of Edge (op een iPhone: Safari). Firefox kan het niet; dan krijg je alleen je opname.",
-      "Het is een ruwe indruk, geen cijfer. Een accent wordt minder goed verstaan dan een Duitse stem, en de computer mist soms woorden die je wel goed zei.",
+      "Het is een ruwe indruk, geen cijfer. Een accent wordt minder goed verstaan dan de stem van een moedertaalspreker, en de computer mist soms woorden die je wel goed zei.",
       "Twijfel je? Luister je opname terug en druk bij het voorbeeld op 🔊: zo hoort het echt te klinken."
     ],
     "chooseTask": "Kies een opdracht",
@@ -501,8 +501,8 @@
     "noClosing": "Geen groet aan het eind (bijvoorbeeld: {example})",
     "lengthOk": "Lengte: {n} woorden",
     "lengthShort": "Kort: {n} woorden. Richtlijn: ongeveer {guide}.",
-    "registerOk": "Formeel geschreven (geen du)",
-    "registerBad": "Formele e-mail: schrijf Sie in plaats van {words}",
+    "registerOk": "Formeel geschreven",
+    "registerBad": "Formele e-mail, maar deze woorden zijn persoonlijk: {words}",
     "pointsCheck": "Staan alle punten erin?",
     "editAgain": "Verder schrijven",
     "tipsTitle": "Tips",
@@ -544,7 +544,7 @@
     "setTitle": "Set {n}",
     "frameShort": "Je raamwerk",
     "howItWorks": "Hoe werkt dit?",
-    "trialTitle": "Probeer het nu: beschrijf deze foto in het Duits",
+    "trialTitle": "Probeer het nu: beschrijf deze foto hardop",
     "trialHint": "Zoals in het examen: je praat een minuut over de foto, daarna stelt de examinator twee vragen. Daarna hoor je jezelf terug en zie je het voorbeeldantwoord. Gratis, zonder account.",
     "trialStart": "🎤 Begin met praten",
     "trialLearn": "Eerst het voorbeeld zien",
