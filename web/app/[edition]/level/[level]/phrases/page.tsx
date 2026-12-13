@@ -5,11 +5,15 @@ import { breadcrumbLd, Crumbs, JsonLd, LevelLinks, levelName } from "@/component
 import { PrintButton } from "@/components/PrintButton";
 import { PhraseRows, PrintedFrom, topicText, topicTrail } from "@/components/TopicPages";
 import { editionLanguages, publicLevelPhrases } from "@/lib/catalog";
-import type { Edition } from "@/lib/editions";
+import { type Edition, EDITIONS } from "@/lib/editions";
 import { shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../../../dictionaries";
 
 /** The free phrases of one level (/almanya/level/a1/phrases), by topic: for whoever searches "German phrases A1 pdf". */
+export function generateStaticParams({ params }: { params: { edition: string } }) {
+  return (EDITIONS[params.edition]?.stories.levels ?? []).map((l) => ({ level: l.toLowerCase() }));
+}
+
 type Props = PageProps<"/[edition]/level/[level]/phrases">;
 
 const href = (edition: Edition, level: string) => `/${edition.slug}/level/${level.toLowerCase()}/phrases`;
