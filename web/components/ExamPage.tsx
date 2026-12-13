@@ -44,7 +44,8 @@ export default function ExamPage({ examId }: { examId: string }) {
       case "letter": return fill(dict.exam.countLetters, { n: part.tasks.length });
       default: {
         const sets = setsOf(part);
-        return fill(dict.exam.countSets, { n: sets.length, items: sets[0].reduce((n, s) => n + s.items.length, 0) });
+        const items = sets[0].reduce((n, s) => n + s.items.length, 0);
+        return sets.length > 1 ? fill(dict.exam.countSets, { n: sets.length, items }) : fill(dict.exam.itemCount, { n: items });
       }
     }
   }
