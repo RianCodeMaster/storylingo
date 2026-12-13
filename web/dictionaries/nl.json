@@ -283,6 +283,36 @@
     "yearly": "{price} per jaar · {monthly} per maand",
     "best": "Voordeligst"
   },
+  "topicPages": {
+    "langAdj": {
+      "de": "Duitse",
+      "es": "Spaanse",
+      "nl": "Nederlandse"
+    },
+    "when": {
+      "health": "bij de dokter",
+      "work": "op het werk",
+      "office": "bij de gemeente en andere instanties",
+      "shopping": "in de winkel",
+      "housing": "over wonen en huren",
+      "travel": "voor onderweg en op reis",
+      "social": "om kennis te maken",
+      "everyday": "voor elke dag"
+    },
+    "title": "{adj} zinnen {topic}, met vertaling en uitspraak",
+    "description": "{count} {adj} zinnen {topic}, zoals “{example}” Met vertaling en geluid, van A1 tot B1. Gratis, zonder account.",
+    "intro": "De zinnen die je het meest nodig hebt, van makkelijk naar moeilijker. Druk op 🔊, luister, en zeg ze hardop na.",
+    "words": "Woorden die erbij horen",
+    "practise": "Oefen deze zinnen in de app",
+    "practiseSub": "Je hoort ze, zegt ze hardop en krijgt ze terug vlak voor je ze vergeet.",
+    "total": "In de app staan {total} zinnen over dit onderwerp.",
+    "others": "Andere onderwerpen",
+    "overview": "Zinnen per onderwerp",
+    "overviewTitle": "{adj} zinnen voor elke situatie, met vertaling en uitspraak",
+    "overviewDescription": "Handige {adj} zinnen per onderwerp: bij de dokter, op het werk, in de winkel, onderweg en meer. Met vertaling en geluid. Gratis, zonder account.",
+    "count": "{count} zinnen",
+    "listen": "Luister"
+  },
   "seo": {
     "lang": {
       "de": "Duits",

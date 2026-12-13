@@ -283,6 +283,36 @@
     "yearly": "{price} per year · {monthly} per month",
     "best": "Best value"
   },
+  "topicPages": {
+    "langAdj": {
+      "de": "German",
+      "es": "Spanish",
+      "nl": "Dutch"
+    },
+    "when": {
+      "health": "at the doctor's",
+      "work": "at work",
+      "office": "for offices and paperwork",
+      "shopping": "for shopping",
+      "housing": "for renting and housing",
+      "travel": "for travel and getting around",
+      "social": "for meeting people",
+      "everyday": "for every day"
+    },
+    "title": "{adj} phrases {topic}, with translation and audio",
+    "description": "{count} {adj} phrases {topic}, such as “{example}” With translation and audio, from A1 to B1. Free, no account needed.",
+    "intro": "The phrases you need most, from easy to harder. Tap 🔊, listen, and say them out loud.",
+    "words": "Words that go with them",
+    "practise": "Practise these phrases in the app",
+    "practiseSub": "You hear them, say them out loud, and they come back just before you forget them.",
+    "total": "The app has {total} phrases on this topic.",
+    "others": "Other topics",
+    "overview": "Phrases by topic",
+    "overviewTitle": "{adj} phrases for every situation, with translation and audio",
+    "overviewDescription": "Useful {adj} phrases by topic: at the doctor's, at work, shopping, travel and more. With translation and audio. Free, no account needed.",
+    "count": "{count} phrases",
+    "listen": "Listen"
+  },
   "seo": {
     "lang": {
       "de": "German",

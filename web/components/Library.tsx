@@ -5,7 +5,7 @@ import { loginHref } from "@/lib/account";
 import { examsOf } from "@/lib/exam";
 import { Brand } from "@/components/Brand";
 import { legalTitle } from "@/components/Legal";
-import { publicStories, type PublicCard, type PublicScene, type PublicStory } from "@/lib/catalog";
+import { publicStories, publicTopics, type PublicCard, type PublicScene, type PublicStory } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
 import type { Dictionary } from "@/lib/i18n";
 import { direction } from "@/lib/locales";
@@ -111,6 +111,9 @@ export async function LevelLinks({ edition, dict }: { edition: Edition; dict: Di
         ))}
       </div>
       <Link href={`/${edition.slug}/read`}>{dict.seo.allStories} →</Link>
+      {(await publicTopics(edition.slug)).length > 0 && (
+        <Link href={`/${edition.slug}/topic`}>{dict.topicPages.overview} →</Link>
+      )}
       {examsOf(edition).some((e) => e.id === "dtz") && DTZ_SEO[edition.base] && (
         <Link href={`/${edition.slug}/dtz`}>{DTZ_SEO[edition.base].overview} →</Link>
       )}

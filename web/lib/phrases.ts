@@ -2,6 +2,7 @@ import { type AssetRef, assetUrl, type One, one } from "./assets";
 import type { Edition } from "./editions";
 import type { SrsRow } from "./srs";
 import { supabase } from "./supabase";
+import { isTopic, type Topic, TOPICS } from "./topics";
 
 /**
  * The two card sections of an edition, built the same way: the phrases (chunks people say, pipeline/phrases.py) and
@@ -24,10 +25,7 @@ export interface PhraseCard {
   srs?: SrsRow; // practised before (practising again): its state; new cards start empty
 }
 
-/** The topics of daily life a phrase can belong to, the same for every language (pipeline/phrases.py TOPICS). */
-export const TOPICS = ["health", "work", "office", "shopping", "housing", "travel", "social", "everyday"] as const;
-export type Topic = (typeof TOPICS)[number];
-export const isTopic = (t: string | null | undefined): t is Topic => !!t && (TOPICS as readonly string[]).includes(t);
+export { isTopic, type Topic, TOPICS };
 
 /** Per level: how many phrases there are and how many this learner has practised. */
 export type PhraseProgress = Record<string, { total: number; learned: number }>;

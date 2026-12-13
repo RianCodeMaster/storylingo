@@ -18,6 +18,7 @@ zijn dat ruim 90 verhaalpagina's, en elk nieuw verhaal komt er vanzelf bij.
 | `/<editie>/read` | alle verhalen per niveau | "Duitse verhalen met vertaling" |
 | `/<editie>/level/a1` … | wat het niveau betekent, en zijn verhalen | "Duits A1 verhalen" |
 | `/<editie>/read/<slug>` | één verhaal: samenvatting, woorden, alle scènes met vertaling | de titel, het onderwerp |
+| `/<editie>/topic`, `/topic/<onderwerp>` | de gratis zinnen per situatie (dokter, werk, winkel …) met vertaling en geluid, de woorden erbij en een knop naar de oefening | "Spaanse zinnen bij de dokter", "جمل ألمانية عند الطبيب" |
 | `/<editie>/dtz`, `/dtz/<onderdeel>`, `/dtz/<onderdeel>/<item>` | de DTZ: elk onderdeel, elke foto, elk planningsgesprek en elke voorbeeldbrief, met vertaling en een knop naar de oefening | "dtz bildbeschreibung", "dtz brief schreiben", "امتحان dtz b1" (docs/seo-zoekwoorden.md) |
 | `/sitemap.xml`, `/robots.txt` | de lijst voor zoekmachines | — |
 
@@ -70,3 +71,10 @@ het best: `/almanya/level/a1` 68 vertoningen op plek 7,6 en `/espana/level/a1` p
 "قصص المانية مستوى a1", "verhaal in het spaans", "spanish a1 story". Daarom staan die woorden, met "beginner" erbij, in de
 titel, en begint op de niveaupagina meteen een verhaal met vertaling. De DTZ-pagina's staan nog laag (plek 11 tot 64):
 daar helpen vooral links van andere sites.
+
+## Zinnen per onderwerp (13 december 2026)
+
+`web/app/[edition]/topic`: per editie een overzicht en een pagina per onderwerp, gemaakt uit de zinnen en woorden in de
+database (`publicTopics` in `web/lib/catalog.ts`). Nieuwe zinnen of een nieuwe taal verschijnen vanzelf. De pagina's tonen
+alleen wat ook in de app gratis is (docs/plus.md); de rest wordt geteld, niet getoond. Een onderwerp met minder dan 8
+gratis zinnen krijgt nog geen pagina.

@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { cacheLife } from "next/cache";
 import { type Edition, EDITIONS, showsEverything } from "./editions";
+import { TOPICS, type Topic } from "./topics";
 
 /**
  * The stories as search engines and first-time visitors see them: on the server, at build time and then cached,
@@ -146,6 +147,70 @@ export function editionLanguages(edition: Edition, path: string, has: (e: Editio
     if (e.target === edition.target && !out[e.base] && has(e)) out[e.base] = `/${e.slug}${path}`;
   }
   return out;
+}
+
+export interface PublicPhrase {
+  level: string;
+  text: string;
+  meaning: string | null;
+  audio: string | null;
+  example: string | null; // words: a short sentence with the word, and in the base language
+  exampleMeaning: string | null;
+}
+
+export interface PublicTopic {
+  topic: Topic;
+  phrases: PublicPhrase[];
+  words: PublicPhrase[];
+  total: number; // all phrases of this topic, also the ones behind Plus
+}
+
+/**
+ * What an edition shows for free per topic of daily life, easiest first: phrases and the words that go with them. The
+ * database hands out only the free part (docs/plus.md). Topics with too little for a page of their own are left out.
+ */
+export async function publicTopics(editionSlug: string): Promise<PublicTopic[]> {
+  "use cache";
+  cacheLife("hours");
+  const edition = EDITIONS[editionSlug];
+  if (!edition) return [];
+  type Row = {
+    level: string; position: number; topics: string[]; example?: string | null;
+    lexemes: { text: string; lexeme_glosses: { gloss: string; example?: string | null }[]; audio: Asset };
+  };
+  const load = async (section: "phrases" | "words") => {
+    const extra = section === "words" ? ", example" : "";
+    const { data, error } = await server()
+      .from(section)
+      .select(`level, position, topics${extra}, lexemes!inner ( text, language_code, lexeme_glosses ( gloss${extra} ), audio:assets!audio_asset_id ( id, storage_path ) )`)
+      .eq("lexemes.language_code", edition.target)
+      .eq("lexemes.lexeme_glosses.base_language", edition.base)
+      .in("level", edition.stories.levels)
+      .order("level")
+      .order("position")
+      .returns<Row[]>();
+    if (error) throw error;
+    return data;
+  };
+  const [phrases, words, counts] = await Promise.all([
+    load("phrases"), load("words"), server().from("phrase_topic_counts").select("level, topic, total").eq("language_code", edition.target),
+  ]);
+  if (counts.error) throw counts.error;
+  // A card can have two topics; the cards whose main topic this is come first within their level.
+  const about = (rows: Row[], topic: Topic): PublicPhrase[] =>
+    rows
+      .filter((r) => r.topics.includes(topic))
+      .sort((a, b) => a.level.localeCompare(b.level) || +(a.topics[0] !== topic) - +(b.topics[0] !== topic) || a.position - b.position)
+      .map(({ level, example, lexemes: l }) => ({
+        level, text: l.text, meaning: l.lexeme_glosses[0]?.gloss ?? null, audio: fileUrl(l.audio),
+        example: example ?? null, exampleMeaning: l.lexeme_glosses[0]?.example ?? null,
+      }));
+  return TOPICS.map((topic) => ({
+    topic,
+    phrases: about(phrases, topic),
+    words: about(words, topic),
+    total: counts.data.filter((c) => c.topic === topic && edition.stories.levels.includes(c.level)).reduce((n, c) => n + c.total, 0),
+  })).filter((t) => t.phrases.length >= 8);
 }
 
 export interface TeacherPage {

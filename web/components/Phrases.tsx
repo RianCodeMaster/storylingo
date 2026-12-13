@@ -276,7 +276,7 @@ export default function Phrases({ section = "phrases" }: { section?: Section }) 
   // One main button: what is due sticks only if it is repeated now, so that comes first; then new cards; then the next
   // level; then what was learned, once more. The box never runs empty.
   type Action = { label: string; run: () => void };
-  const learn: Action | null = fresh.length ? { label: fresh.length < BATCH ? T.more : T.learn, run: () => setBatch(fresh.slice(0, BATCH)) } : null;
+  const learn: Action | null = fresh.length ? { label: fresh.length < BATCH ? T.newOnes : T.learn, run: () => setBatch(fresh.slice(0, BATCH)) } : null;
   const onward: Action | null = !fresh.length && !lockedPart && next ? { label: `${fill(dict.level.readyButton, { level: next })} →`, run: () => chooseLevel(next) } : null;
   const again: Action | null = done > 0 ? { label: `🔁 ${dict.exam.again}`, run: () => void practiseAgain() } : null;
   const review: Action | null = due > 0 ? { label: `🔁 ${dict.tiles.words} (${due})`, run: () => router.push(`${home}/review`) } : null;

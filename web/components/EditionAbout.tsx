@@ -1,5 +1,6 @@
 import { StoryList } from "@/components/Library";
-import { publicStories } from "@/lib/catalog";
+import { TopicLinks } from "@/components/TopicPages";
+import { publicStories, publicTopics } from "@/lib/catalog";
 import type { Edition } from "@/lib/editions";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -10,6 +11,7 @@ import type { Dictionary } from "@/lib/i18n";
  */
 export async function EditionAbout({ edition, dict, title, text }: { edition: Edition; dict: Dictionary; title: string; text: string }) {
   const free = (await publicStories(edition.slug)).filter((s) => s.free).slice(0, 6);
+  const topics = await publicTopics(edition.slug);
   return (
     <section className="about read">
       <h1>{title}</h1>
@@ -22,6 +24,12 @@ export async function EditionAbout({ edition, dict, title, text }: { edition: Ed
         <section>
           <h2 className="section-title">{dict.landing.storiesTitle}</h2>
           <StoryList edition={edition} dict={dict} stories={free} />
+        </section>
+      )}
+      {topics.length > 0 && (
+        <section>
+          <h2 className="section-title">{dict.topicPages.overview}</h2>
+          <TopicLinks edition={edition} dict={dict} topics={topics} />
         </section>
       )}
       <section>
