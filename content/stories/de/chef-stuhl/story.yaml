@@ -1,0 +1,513 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: chef-stuhl
+status: draft
+tags: [algemeen, werk]
+brief:
+  language: de
+  level: A1
+  theme: On the first day at work everyone thinks Emre is the boss, because they sit on the boss's chair and say yes to everything
+  scenes: 5
+  targets:
+  - text: kommt
+    gloss: comes
+    concept: come
+    kind: word
+  - text: spricht
+    gloss: speaks
+    concept: speak
+    kind: word
+  - text: mag
+    gloss: houdt van / vindt lekker
+    concept: like
+    kind: word
+  narrator: charlie
+story:
+  title: Emre ist der Chef
+  summary: On the first day at work Emre sits on the boss's chair by accident and answers every question with the same two
+    words, so everybody loves the new boss — and the real boss is happy too.
+  gestures:
+  - concept: come
+    description: Stomp toward the class in slow-motion giant steps while waving both arms in big circles and shouting 'Hallo!'
+    emoji: 🚶
+  - concept: speak
+    description: Put your hand next to your mouth and flap it like a chattering beak while saying 'blah blah blah'.
+    emoji: 🗣️
+  - concept: like
+    description: Pat your heart with both hands, make a big happy smile, and wiggle like a happy octopus.
+    emoji: 🥰
+  scenes:
+  - key: s1
+    text: Emre hat eine neue Arbeit. Heute ist der erste Tag. Er kommt um fünf Uhr. Das Büro ist leer. Emre sitzt auf einem
+      sehr großen Stuhl.
+    image_prompt: Emre, a young man with short dark hair, a neat short beard, a light blue shirt and a brown backpack, sits
+      on a huge black leather office chair in a big empty office early in the morning; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Hat Emre eine neue Arbeit?
+      options: [Ja, Nein]
+      answer: Ja
+    - key: s1q2
+      kind: either_or
+      prompt: Kommt er um fünf Uhr oder um neun Uhr?
+      options: [um neun Uhr, um fünf Uhr]
+      answer: um fünf Uhr
+      target: kommt
+    - key: s1q3
+      kind: yes_no
+      prompt: Ist das Büro voll?
+      options: [Ja, Nein]
+      answer: Nein
+    glossary:
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: neue
+      lemma: neu
+      level: A1
+    - word: Arbeit
+      lemma: die Arbeit
+      level: A1
+    - word: Heute
+      lemma: heute
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: Tag
+      lemma: der Tag
+      level: A1
+    - word: Er
+      lemma: er
+      level: A1
+    - word: kommt
+      lemma: kommen
+      level: A1
+    - word: um
+      lemma: um
+      level: A1
+    - word: Uhr
+      lemma: die Uhr
+      level: A1
+    - word: Büro
+      lemma: das Büro
+      level: A1
+    - word: leer
+      lemma: leer
+      level: A2
+    - word: sitzt
+      lemma: sitzen
+      level: A2
+    - word: auf
+      lemma: auf
+      level: A1
+    - word: sehr
+      lemma: sehr
+      level: A1
+    - word: großen
+      lemma: groß
+      level: A1
+    - word: Stuhl
+      lemma: der Stuhl
+      level: A1
+    voice:
+    - text: Emre hat eine neue Arbeit.
+      emotion: neutral
+    - text: Heute ist der erste Tag.
+      emotion: neutral
+    - text: Er kommt um fünf Uhr.
+      emotion: surprised
+    - text: Das Büro ist leer.
+      emotion: whisper
+    - text: Emre sitzt auf einem sehr großen Stuhl.
+      emotion: amused
+  - key: s2
+    text: 'Eine Frau kommt ins Büro. Sie sagt: „Guten Morgen, Chef!“ Emre spricht nur ein bisschen Deutsch. Er sagt: „Ja,
+      gut.“'
+    image_prompt: A friendly woman in a purple jacket stands at an office door and waves politely to Emre, a young man with
+      short dark hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair
+      and smiles nervously; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: Wer kommt ins Büro?
+      options: [eine Frau, ein Hund, der Nachbar]
+      answer: eine Frau
+      target: kommt
+    - key: s2q2
+      kind: yes_no
+      prompt: Spricht Emre sehr gut Deutsch?
+      options: [Ja, Nein]
+      answer: Nein
+      target: spricht
+    - key: s2q3
+      kind: who_what
+      prompt: Was sagt Emre?
+      options: ['Nein, danke', 'Ja, gut', Bis morgen]
+      answer: Ja, gut
+    glossary:
+    - word: Frau
+      lemma: die Frau
+      level: A1
+    - word: kommt
+      lemma: kommen
+      level: A1
+    - word: ins
+      lemma: in
+      level: A1
+    - word: Büro
+      lemma: das Büro
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: sagt
+      lemma: sagen
+      level: A1
+    - word: Guten
+      lemma: gut
+      level: A1
+    - word: Morgen
+      lemma: der Morgen
+      level: A1
+    - word: Chef
+      lemma: der Chef
+      level: A2
+    - word: spricht
+      lemma: sprechen
+      level: A1
+    - word: nur
+      lemma: nur
+      level: A1
+    - word: bisschen
+      lemma: bisschen
+      level: A2
+    - word: Deutsch
+      lemma: das Deutsch
+      level: A1
+    - word: Er
+      lemma: er
+      level: A1
+    - word: gut
+      lemma: gut
+      level: A1
+    voice:
+    - text: Eine Frau kommt ins Büro.
+      emotion: surprised
+    - text: 'Sie sagt: „Guten Morgen, Chef!“'
+      emotion: surprised
+    - text: Emre spricht nur ein bisschen Deutsch.
+      emotion: neutral
+    - text: 'Er sagt: „Ja, gut.“'
+      emotion: amused
+  - key: s3
+    text: 'Alle haben Fragen. „Chef, essen wir heute Pizza?“ „Ja, gut.“ „Chef, gehen wir früh nach Hause?“ „Ja, gut.“ Eine
+      Kollegin spricht sehr laut: „Er ist ein super Chef!“'
+    image_prompt: Cheering office workers with pizza boxes stand around Emre, a young man with short dark hair, a neat short
+      beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair; cartoon style.
+    questions:
+    - key: s3q1
+      kind: either_or
+      prompt: Wollen alle Pizza essen oder Suppe essen?
+      options: [Suppe essen, Pizza essen]
+      answer: Pizza essen
+    - key: s3q2
+      kind: yes_no
+      prompt: Sagt Emre nein?
+      options: [Ja, Nein]
+      answer: Nein
+    - key: s3q3
+      kind: who_what
+      prompt: Wer spricht sehr laut?
+      options: [Emre, eine Kollegin, der Hund]
+      answer: eine Kollegin
+      target: spricht
+    glossary:
+    - word: Alle
+      lemma: alle
+      level: A2
+    - word: haben
+      lemma: haben
+      level: A1
+    - word: Fragen
+      lemma: die Frage
+      level: A1
+    - word: Chef
+      lemma: der Chef
+      level: A2
+    - word: essen
+      lemma: essen
+      level: A1
+    - word: wir
+      lemma: wir
+      level: A1
+    - word: heute
+      lemma: heute
+      level: A1
+    - word: Pizza
+      lemma: die Pizza
+      level: A1
+    - word: gut
+      lemma: gut
+      level: A1
+    - word: gehen
+      lemma: gehen
+      level: A1
+    - word: früh
+      lemma: früh
+      level: A1
+    - word: nach
+      lemma: nach
+      level: A1
+    - word: Hause
+      lemma: das Haus
+      level: A1
+    - word: Kollegin
+      lemma: die Kollegin
+      level: A2
+    - word: spricht
+      lemma: sprechen
+      level: A1
+    - word: sehr
+      lemma: sehr
+      level: A1
+    - word: laut
+      lemma: laut
+      level: A2
+    - word: Er
+      lemma: er
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: super
+      lemma: super
+      level: A2
+    voice:
+    - text: Alle haben Fragen.
+      emotion: neutral
+    - text: „Chef, essen wir heute Pizza?“
+      emotion: amused
+    - text: „Ja, gut.“
+      emotion: amused
+    - text: „Chef, gehen wir früh nach Hause?“
+      emotion: amused
+    - text: „Ja, gut.“
+      emotion: amused
+    - text: 'Eine Kollegin spricht sehr laut: „Er ist ein super Chef!“'
+      emotion: surprised
+  - key: s4
+    text: 'Dann kommt der echte Chef. Er spricht noch lauter: „Das ist mein Stuhl!“ Emre ist rot wie eine Tomate.'
+    image_prompt: A big bald boss with a moustache and a dark suit points angrily at Emre, a young man with short dark hair,
+      a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair with a bright red
+      face; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: Wer kommt dann?
+      options: [der Nachbar, der echte Chef, der Arzt]
+      answer: der echte Chef
+      target: kommt
+    - key: s4q2
+      kind: either_or
+      prompt: Spricht der echte Chef laut oder leise?
+      options: [laut, leise]
+      answer: laut
+      target: spricht
+    - key: s4q3
+      kind: yes_no
+      prompt: Ist Emre rot?
+      options: [Ja, Nein]
+      answer: Ja
+    glossary:
+    - word: Dann
+      lemma: dann
+      level: A1
+    - word: kommt
+      lemma: kommen
+      level: A1
+    - word: echte
+      lemma: echt
+      level: B1
+    - word: Chef
+      lemma: der Chef
+      level: A2
+    - word: Er
+      lemma: er
+      level: A1
+    - word: spricht
+      lemma: sprechen
+      level: A1
+    - word: noch
+      lemma: noch
+      level: A2
+    - word: lauter
+      lemma: laut
+      level: A2
+    - word: Das
+      lemma: das
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: mein
+      lemma: mein
+      level: A1
+    - word: Stuhl
+      lemma: der Stuhl
+      level: A1
+    - word: rot
+      lemma: rot
+      level: A1
+    - word: wie
+      lemma: wie
+      level: A1
+    - word: Tomate
+      lemma: die Tomate
+      level: A2
+    voice:
+    - text: Dann kommt der echte Chef.
+      emotion: surprised
+    - text: 'Er spricht noch lauter: „Das ist mein Stuhl!“'
+      emotion: angry
+    - text: Emre ist rot wie eine Tomate.
+      emotion: amused
+  - key: s5
+    text: Aber der echte Chef ist nicht böse. Er mag Pizza. Er mag Kaffee. Aber er mag keine Arbeit! Jetzt macht er den Kaffee,
+      und Emre sitzt wieder auf dem großen Stuhl. „Ja, gut“, sagt Emre.
+    image_prompt: A big bald boss with a moustache and a dark suit happily serves a cup of coffee to Emre, a young man with
+      short dark hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair;
+      cartoon style.
+    questions:
+    - key: s5q1
+      kind: yes_no
+      prompt: Mag der echte Chef Pizza?
+      options: [Ja, Nein]
+      answer: Ja
+      target: mag
+    - key: s5q2
+      kind: who_what
+      prompt: Was mag der Chef nicht?
+      options: [Kaffee, Arbeit, Pizza]
+      answer: Arbeit
+      target: mag
+    - key: s5q3
+      kind: who_what
+      prompt: Wer macht jetzt den Kaffee?
+      options: [Emre, der echte Chef, die Frau]
+      answer: der echte Chef
+    glossary:
+    - word: Aber
+      lemma: aber
+      level: A1
+    - word: echte
+      lemma: echt
+      level: B1
+    - word: Chef
+      lemma: der Chef
+      level: A2
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: nicht
+      lemma: nicht
+      level: A1
+    - word: böse
+      lemma: böse
+      level: A2
+    - word: Er
+      lemma: er
+      level: A1
+    - word: mag
+      lemma: mögen
+      level: A2
+    - word: Pizza
+      lemma: die Pizza
+      level: A1
+    - word: Kaffee
+      lemma: der Kaffee
+      level: A1
+    - word: keine
+      lemma: kein
+      level: A1
+    - word: Arbeit
+      lemma: die Arbeit
+      level: A1
+    - word: Jetzt
+      lemma: jetzt
+      level: A1
+    - word: macht
+      lemma: machen
+      level: A1
+    - word: und
+      lemma: und
+      level: A1
+    - word: sitzt
+      lemma: sitzen
+      level: A2
+    - word: wieder
+      lemma: wieder
+      level: A1
+    - word: auf
+      lemma: auf
+      level: A1
+    - word: großen
+      lemma: groß
+      level: A1
+    - word: Stuhl
+      lemma: der Stuhl
+      level: A1
+    - word: gut
+      lemma: gut
+      level: A1
+    - word: sagt
+      lemma: sagen
+      level: A1
+    voice:
+    - text: Aber der echte Chef ist nicht böse.
+      emotion: surprised
+    - text: Er mag Pizza.
+      emotion: amused
+    - text: Er mag Kaffee.
+      emotion: amused
+    - text: Aber er mag keine Arbeit!
+      emotion: amused
+    - text: Jetzt macht er den Kaffee, und Emre sitzt wieder auf dem großen Stuhl.
+      emotion: amused
+    - text: „Ja, gut“, sagt Emre.
+      emotion: amused
+  core_words:
+  - lemma: die Arbeit
+    image_prompt: a person working at a desk with papers
+  - lemma: das Büro
+    image_prompt: a small office room with desks and computers
+  - lemma: der Stuhl
+    image_prompt: a large office chair
+  - lemma: der Chef
+    image_prompt: a person in a business suit standing in an office
+  - lemma: sprechen
+    image_prompt: two people talking face to face
+  - lemma: böse
+    image_prompt: a person with an angry red face and crossed arms
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 504
+  glossary_output_tokens: 12474
+  core_version: core-v1
+  core_input_tokens: 1297
+  core_output_tokens: 1515
+  voice_version: voice-v1
+  voice_input_tokens: 486
+  voice_output_tokens: 1096
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1141
+  localize_ar_output_tokens: 5873
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1141
+  localize_nl_output_tokens: 5404
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1141
+  localize_en_output_tokens: 3942

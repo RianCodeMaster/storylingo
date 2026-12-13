@@ -1,0 +1,128 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: 'سميرة تريد الحليب فقط، لكنها تشتري خبزًا وطماطم ودراجة وصندوقًا غامضًا — وتنسى الحليب، حتى يقول الصندوق: موو!'
+summary_source: 0a38e93c591b8bad
+gestures:
+  want: اِحضن كعكة خيالية كبيرة إلى صدرك، وانحنِ للأمام بعينين جائعتين ووافق برأسك بقوة، كأنك تريدها حقًا.
+  buy: مدّ يدك المفتوحة كأنها منضدة متجر، واضرب عليها عملة بيدك الأخرى، ثم عانق الشيء الذي اشتريته.
+  have: احضن صندوقًا خياليًا كبيرًا إلى صدرك وأومئ بفخر كأنك تملكه.
+targets:
+  wil:
+    gloss: تريد
+    note: في الهولندية 'wil' يأتي غالبًا في الموضع الثاني؛ في العربية 'تريد' فعل مضارع.
+  koopt:
+    gloss: تشتري
+    note: في الهولندية نضيف -t للفعل مع هو/هي؛ في العربية نستخدم تاء المضارع.
+  heeft:
+    gloss: لديها/تملك
+    note: فعل شاذ يعني 'يملك'؛ في العربية نقول 'لديها/عندها'.
+scenes:
+- key: s1
+  source: 39bc2b38521648a2
+  translation: سميرة تريد قهوة بالحليب. لديها قهوة، لكن ليس لديها حليب. تذهب إلى السوبرماركت. تريد الحليب فقط.
+  glosses:
+    wil: تريد
+    koffie: قهوة
+    met: مع/بالـ
+    melk: حليب
+    Ze: هي
+    heeft: لديها
+    maar: لكن
+    geen: ليس لديها
+    gaat: تذهب
+    naar: إلى
+    supermarkt: السوبرماركت
+    alleen: فقط
+- key: s2
+  source: 5b8d41eb34c838ab
+  translation: في السوبرماركت كل شيء رخيص. تشتري سميرة عشرين رغيفًا. تشتري خمسين حبة طماطم. وتشتري أيضًا دراجة.
+  glosses:
+    In: في
+    supermarkt: السوبرماركت
+    is: هو/يكون
+    alles: كل شيء
+    goedkoop: رخيص
+    koopt: تشتري
+    broden: أرغفة خبز
+    tomaten: طماطم
+    ook: أيضًا
+    fiets: دراجة
+- key: s3
+  source: 8c17ef616f2731d1
+  translation: عربة التسوق ممتلئة. إنها عالية مثل بيت! سميرة لا ترى شيئًا. تشتري أيضًا صندوقًا كبيرًا جدًا. ماذا يوجد في الصندوق؟
+    سميرة لا تعرف.
+  glosses:
+    winkelwagen: عربة التسوق
+    is: تكون
+    vol: ممتلئ
+    Hij: هي
+    zo: بهذا المقدار
+    hoog: عالٍ
+    als: مثل
+    huis: بيت
+    ziet: ترى
+    niets: لا شيء
+    Ze: هي
+    koopt: تشتري
+    ook: أيضًا
+    nog: كذلك
+    heel: جدًا
+    grote: كبير
+    doos: صندوق
+    Wat: ماذا
+    zit: يوجد
+    er: فيه
+    in: في
+    weet: تعرف
+    het: ذلك
+    niet: لا
+- key: s4
+  source: b5637e0a4254925e
+  translation: سميرة في البيت. لديها عشرون رغيفًا وخمسون حبة طماطم ودراجة. لكن ليس لديها حليب! تبكي سميرة. قهوتها باردة.
+  glosses:
+    is: تكون
+    thuis: في البيت
+    Ze: هي
+    heeft: لديها
+    broden: أرغفة خبز
+    tomaten: طماطم
+    en: و
+    fiets: دراجة
+    Maar: لكن
+    geen: بدون
+    melk: حليب
+    huilt: تبكي
+    Haar: لها
+    koffie: قهوة
+    koud: باردة
+- key: s5
+  source: 077ffbf589246120
+  translation: 'ثم يقول الصندوق: «موو!» تفتح سميرة الصندوق. يوجد في داخله بقرة! الآن لديها حليب لمئة سنة. لكن البقرة تريد
+    قهوة أيضًا.'
+  glosses:
+    Dan: ثم
+    zegt: يقول
+    doos: الصندوق
+    doet: تفتح
+    open: مفتوحًا
+    Er: هناك
+    zit: يوجد
+    koe: بقرة
+    in: في الداخل
+    Nu: الآن
+    heeft: لديها
+    melk: حليب
+    voor: لمدة
+    jaar: سنة
+    Maar: لكن
+    wil: تريد
+    ook: أيضًا
+    koffie: قهوة
+words:
+  de koffie: القهوة
+  de melk: الحليب
+  de supermarkt: السوبرماركت
+  de winkelwagen: عربة التسوق
+  de doos: الصندوق
+  de koe: البقرة

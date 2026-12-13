@@ -1,0 +1,146 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Op zijn eerste werkdag gaat Samir per ongeluk op de stoel van de baas zitten en antwoordt hij alles met 'Ja, heel
+  goed', waardoor iedereen de nieuwe baas geweldig vindt — en de echte baas ook tevreden is.
+summary_source: af116104c42ba712
+gestures:
+  arrive: Zwaai één arm als een openschuivende busdeur en stamp je voet naar voren met een grote 'ta-da!'-blik.
+  be: Wijs met beide duimen naar jezelf en strek daarna je armen wijd uit om te laten zien hoe enorm groot iets is.
+  like: Klop met beide handen op je hart, lach breed en wiebel als een blije octopus.
+targets:
+  llega:
+    gloss: komt aan / arriveert
+    note: Spaans zegt 'llega' zonder 'hij'; Nederlands heeft vaak 'hij komt aan' nodig.
+  es:
+    gloss: is
+    note: Spaans laat het onderwerp vaak weg; Nederlands zegt vaker 'het is'.
+  le gusta:
+    gloss: houdt van / vindt leuk
+    note: Letterlijk 'het is hem/haar aangenaam'; Nederlands zegt 'hij/zij houdt van'.
+scenes:
+- key: s1
+  source: 17db71ae80d373e3
+  translation: Samir heeft een nieuwe baan. Vandaag is het de eerste dag. Hij komt om vijf uur 's ochtends aan. Er is niemand
+    op kantoor. Samir zit op een heel grote stoel.
+  glosses:
+    tiene: heeft
+    trabajo: de baan
+    nuevo: nieuw
+    Hoy: vandaag
+    es: is
+    primer: eerste
+    día: de dag
+    Llega: komt aan
+    a: om
+    de: van
+    mañana: de ochtend
+    "No": geen
+    hay: er is
+    nadie: niemand
+    en: op
+    oficina: het kantoor
+    está: is
+    silla: de stoel
+    muy: heel
+    grande: groot
+- key: s2
+  source: 63cddcc4a36b1abb
+  translation: 'Een vrouw komt op kantoor. Ze zegt: ''Goedemorgen, baas!'' Samir spreekt een beetje Spaans. Hij zegt alleen:
+    ''Ja, heel goed.'''
+  glosses:
+    mujer: de vrouw
+    llega: komt aan
+    a: naar
+    oficina: het kantoor
+    Dice: zegt
+    Buenos: goede
+    días: dagen
+    jefe: de baas
+    habla: spreekt
+    poco: een beetje
+    de: van
+    español: Spaans
+    Solo: alleen maar
+    Sí: ja
+    muy: heel
+    bien: goed
+- key: s3
+  source: 5bfaf7e0ff5e50e9
+  translation: 'Iedereen heeft vragen. ''Baas, eten we vandaag pizza?'' ''Ja, heel goed.'' ''Baas, gaan we vroeg naar huis?''
+    ''Ja, heel goed.'' Iedereen zegt: ''De nieuwe baas is fantastisch!'''
+  glosses:
+    Todos: iedereen
+    tienen: hebben
+    preguntas: vragen
+    Jefe: baas
+    comemos: eten we
+    pizza: pizza
+    hoy: vandaag
+    Sí: ja
+    muy: heel
+    bien: goed
+    vamos: gaan we
+    a: naar
+    casa: het huis
+    temprano: vroeg
+    dicen: zeggen
+    nuevo: nieuwe
+    es: is
+    fantástico: fantastisch
+- key: s4
+  source: 80bbebedf5496c39
+  translation: 'Dan komt de echte baas binnen. Hij zegt heel hard: ''Dat is mijn stoel!'' Samir is rood als een tomaat.'
+  glosses:
+    Entonces: dan
+    llega: komt aan
+    jefe: de baas
+    de: van
+    verdad: waarheid
+    Dice: zegt
+    muy: heel
+    alto: hard
+    Esa: die
+    es: is
+    silla: de stoel
+    está: is
+    rojo: rood
+    como: als
+    tomate: de tomaat
+- key: s5
+  source: 9553145f10623891
+  translation: Maar de echte baas is niet boos. Hij houdt van pizza. Hij houdt van koffie. Maar hij houdt niet van werken!
+    Nu zet hij de koffie, en Samir zit weer op de grote stoel. 'Ja, heel goed,' zegt Samir.
+  glosses:
+    Pero: maar
+    jefe: de baas
+    de: van
+    verdad: waarheid
+    "no": niet
+    está: is
+    enfadado: boos
+    Le: hem
+    gusta: bevalt
+    pizza: pizza
+    café: koffie
+    trabajar: werken
+    Ahora: nu
+    él: hij
+    hace: zet
+    "y": en
+    otra: andere
+    vez: keer
+    en: op
+    silla: de stoel
+    grande: groot
+    Sí: ja
+    muy: heel
+    bien: goed
+    dice: zegt
+words:
+  la oficina: het kantoor
+  la silla: de stoel
+  el jefe: de baas
+  el café: de koffie
+  el trabajo: het werk, de baan
+  enfadado: boos

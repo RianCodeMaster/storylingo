@@ -1,0 +1,464 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: sombrero-dolor
+status: draft
+tags: [algemeen]
+brief:
+  language: es
+  level: A1
+  theme: Mateo has a headache for days; the new hat turns out to be a baby's hat
+  scenes: 5
+  targets:
+  - text: tiene
+    gloss: heeft
+    concept: have
+    kind: word
+  - text: quiere
+    gloss: wil
+    concept: want
+    kind: word
+  - text: está
+    gloss: is (place, state)
+    concept: be_state
+    kind: word
+  narrator: jessica
+story:
+  title: Mateo tiene dolor de cabeza
+  summary: Mateo has had a headache for days and nothing helps, until the doctor sees that the new hat is made for a baby
+    — and then she wants the hat herself.
+  gestures:
+  - concept: have
+    description: Hug a big invisible box against your chest and pat it twice, nodding proudly like it is yours.
+    emoji: 📦
+  - concept: want
+    description: Hug a giant invisible paella, rub your tummy, and stretch both arms out toward it with a hungry smile.
+    emoji: 🤤
+  - concept: be_state
+    description: Point to the floor with both hands and freeze your face in a silly state, happy or furious, to show where
+      and how someone is.
+    emoji: 📍
+  scenes:
+  - key: s1
+    text: Mateo tiene dolor de cabeza. El lunes tiene dolor de cabeza. El martes tiene dolor de cabeza. También tiene un sombrero
+      nuevo. El sombrero es muy pequeño.
+    image_prompt: Mateo, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, sits at a kitchen table holding his head with both hands, in pain; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: ¿Tiene Mateo dolor de cabeza?
+      options: [Sí, "No"]
+      answer: Sí
+      target: tiene
+    - key: s1q2
+      kind: either_or
+      prompt: ¿Tiene Mateo un sombrero nuevo o una bicicleta nueva?
+      options: [una bicicleta nueva, un sombrero nuevo]
+      answer: un sombrero nuevo
+      target: tiene
+    - key: s1q3
+      kind: yes_no
+      prompt: ¿Es grande el sombrero?
+      options: [Sí, "No"]
+      answer: "No"
+    glossary:
+    - word: tiene
+      lemma: tener
+      level: A1
+    - word: dolor
+      lemma: el dolor
+      level: A2
+    - word: de
+      lemma: de
+      level: A1
+    - word: cabeza
+      lemma: la cabeza
+      level: A1
+    - word: lunes
+      lemma: el lunes
+      level: A1
+    - word: martes
+      lemma: el martes
+      level: A1
+    - word: También
+      lemma: también
+      level: A1
+    - word: sombrero
+      lemma: el sombrero
+      level: A2
+    - word: nuevo
+      lemma: nuevo
+      level: A1
+    - word: es
+      lemma: ser
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: pequeño
+      lemma: pequeño
+      level: A1
+    voice:
+    - text: Mateo tiene dolor de cabeza.
+      emotion: neutral
+    - text: El lunes tiene dolor de cabeza.
+      emotion: sleepy
+    - text: El martes tiene dolor de cabeza.
+      emotion: sleepy
+    - text: También tiene un sombrero nuevo.
+      emotion: surprised
+    - text: El sombrero es muy pequeño.
+      emotion: amused
+  - key: s2
+    text: Mateo va a la doctora. Camina muy despacio. La doctora tiene cien pastillas. Mateo no quiere las pastillas.
+    image_prompt: Mateo, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, stands in a doctor's office shaking his head, in front of a friendly female doctor with grey hair in a bun,
+      glasses and a white coat next to a huge mountain of pills; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: ¿Quién va a la doctora?
+      options: [Mateo, el bebé, el vecino]
+      answer: Mateo
+    - key: s2q2
+      kind: either_or
+      prompt: ¿La doctora tiene diez pastillas o cien pastillas?
+      options: [diez pastillas, cien pastillas]
+      answer: cien pastillas
+      target: tiene
+    - key: s2q3
+      kind: yes_no
+      prompt: ¿Mateo quiere las pastillas?
+      options: [Sí, "No"]
+      answer: "No"
+      target: quiere
+    glossary:
+    - word: va
+      lemma: ir
+      level: A1
+    - word: a
+      lemma: a
+      level: A1
+    - word: doctora
+      lemma: la doctora
+      level: A1
+    - word: Camina
+      lemma: caminar
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: despacio
+      lemma: despacio
+      level: A2
+    - word: tiene
+      lemma: tener
+      level: A1
+    - word: pastillas
+      lemma: la pastilla
+      level: A2
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: quiere
+      lemma: querer
+      level: A1
+    voice:
+    - text: Mateo va a la doctora.
+      emotion: neutral
+    - text: Camina muy despacio.
+      emotion: sleepy
+    - text: La doctora tiene cien pastillas.
+      emotion: surprised
+    - text: Mateo no quiere las pastillas.
+      emotion: angry
+  - key: s3
+    text: La doctora quiere ayudar. Mateo bebe diez litros de agua. Duerme tres días. ¡Pero todavía tiene dolor de cabeza!
+    image_prompt: Mateo, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, lies in bed with big tired eyes, surrounded by many empty water bottles; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: ¿Quiere ayudar la doctora?
+      options: [Sí, "No"]
+      answer: Sí
+      target: quiere
+    - key: s3q2
+      kind: who_what
+      prompt: ¿Qué bebe Mateo?
+      options: [agua, café, leche]
+      answer: agua
+    - key: s3q3
+      kind: either_or
+      prompt: ¿Duerme tres días o tres minutos?
+      options: [tres minutos, tres días]
+      answer: tres días
+    - key: s3q4
+      kind: yes_no
+      prompt: ¿Mateo todavía tiene dolor de cabeza?
+      options: [Sí, "No"]
+      answer: Sí
+      target: tiene
+    glossary:
+    - word: doctora
+      lemma: la doctora
+      level: A1
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: ayudar
+      lemma: ayudar
+      level: A1
+    - word: bebe
+      lemma: beber
+      level: A1
+    - word: litros
+      lemma: el litro
+      level: A2
+    - word: de
+      lemma: de
+      level: A1
+    - word: agua
+      lemma: el agua
+      level: A1
+    - word: Duerme
+      lemma: dormir
+      level: A1
+    - word: días
+      lemma: el día
+      level: A1
+    - word: Pero
+      lemma: pero
+      level: A1
+    - word: todavía
+      lemma: todavía
+      level: A2
+    - word: tiene
+      lemma: tener
+      level: A1
+    - word: dolor
+      lemma: el dolor
+      level: A2
+    - word: cabeza
+      lemma: la cabeza
+      level: A1
+    voice:
+    - text: La doctora quiere ayudar.
+      emotion: neutral
+    - text: Mateo bebe diez litros de agua.
+      emotion: surprised
+    - text: Duerme tres días.
+      emotion: sleepy
+    - text: ¡Pero todavía tiene dolor de cabeza!
+      emotion: surprised
+  - key: s4
+    text: 'La doctora mira el sombrero. En el sombrero pone: «Para un bebé». La doctora toma el sombrero. Mateo está feliz:
+      «¡Ya no tengo dolor de cabeza!»'
+    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat lifts a tiny blue hat off the
+      head of a laughing young man with short black hair and a green sweater; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: ¿Para quién es el sombrero?
+      options: [para la doctora, para un bebé, para la abuela]
+      answer: para un bebé
+    - key: s4q2
+      kind: either_or
+      prompt: ¿Mateo está triste o feliz?
+      options: [feliz, triste]
+      answer: feliz
+      target: está
+    - key: s4q3
+      kind: yes_no
+      prompt: ¿Mateo tiene dolor de cabeza ahora?
+      options: [Sí, "No"]
+      answer: "No"
+      target: tiene
+    glossary:
+    - word: doctora
+      lemma: la doctora
+      level: A1
+    - word: mira
+      lemma: mirar
+      level: A1
+    - word: sombrero
+      lemma: el sombrero
+      level: A2
+    - word: En
+      lemma: en
+      level: A1
+    - word: pone
+      lemma: poner
+      level: A2
+    - word: Para
+      lemma: para
+      level: A1
+    - word: bebé
+      lemma: el bebé
+      level: A1
+    - word: toma
+      lemma: tomar
+      level: A2
+    - word: está
+      lemma: estar
+      level: A1
+    - word: feliz
+      lemma: feliz
+      level: A1
+    - word: Ya
+      lemma: ya
+      level: A2
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: tengo
+      lemma: tener
+      level: A1
+    - word: dolor
+      lemma: el dolor
+      level: A2
+    - word: de
+      lemma: de
+      level: A1
+    - word: cabeza
+      lemma: la cabeza
+      level: A1
+    voice:
+    - text: La doctora mira el sombrero.
+      emotion: neutral
+    - text: 'En el sombrero pone: «Para un bebé».'
+      emotion: surprised
+    - text: La doctora toma el sombrero.
+      emotion: neutral
+    - text: 'Mateo está feliz: «¡Ya no tengo dolor de cabeza!»'
+      emotion: amused
+  - key: s5
+    text: 'Mateo va a casa sin sombrero. Está muy contento. Pero la doctora quiere el sombrero. Por la noche, la doctora está
+      en casa y dice: «¡Ay! ¡Tengo dolor de cabeza!»'
+    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat sits at home at night wearing
+      a tiny blue hat that is far too small, holding her head in pain; cartoon style.
+    questions:
+    - key: s5q1
+      kind: yes_no
+      prompt: ¿Está contento Mateo?
+      options: [Sí, "No"]
+      answer: Sí
+      target: está
+    - key: s5q2
+      kind: who_what
+      prompt: ¿Quién quiere el sombrero?
+      options: [Mateo, la doctora, el bebé]
+      answer: la doctora
+      target: quiere
+    - key: s5q3
+      kind: who_what
+      prompt: ¿Quién tiene dolor de cabeza por la noche?
+      options: [la doctora, Mateo, nadie]
+      answer: la doctora
+      target: tiene
+    glossary:
+    - word: va
+      lemma: ir
+      level: A1
+    - word: a
+      lemma: a
+      level: A1
+    - word: casa
+      lemma: la casa
+      level: A1
+    - word: sin
+      lemma: sin
+      level: A2
+    - word: sombrero
+      lemma: el sombrero
+      level: A2
+    - word: Está
+      lemma: estar
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: contento
+      lemma: contento
+      level: A2
+    - word: Pero
+      lemma: pero
+      level: A1
+    - word: doctora
+      lemma: la doctora
+      level: A1
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: Por
+      lemma: por
+      level: A1
+    - word: noche
+      lemma: la noche
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: "y"
+      lemma: "y"
+      level: A1
+    - word: dice
+      lemma: decir
+      level: A1
+    - word: Tengo
+      lemma: tener
+      level: A1
+    - word: dolor
+      lemma: el dolor
+      level: A2
+    - word: de
+      lemma: de
+      level: A1
+    - word: cabeza
+      lemma: la cabeza
+      level: A1
+    voice:
+    - text: Mateo va a casa sin sombrero.
+      emotion: neutral
+    - text: Está muy contento.
+      emotion: amused
+    - text: Pero la doctora quiere el sombrero.
+      emotion: angry
+    - text: 'Por la noche, la doctora está en casa y dice: «¡Ay!'
+      emotion: whisper
+    - text: ¡Tengo dolor de cabeza!»
+      emotion: surprised
+  core_words:
+  - lemma: el dolor
+    image_prompt: a person holding their head in pain
+  - lemma: la cabeza
+    image_prompt: a person pointing to their head
+  - lemma: el sombrero
+    image_prompt: a small hat
+  - lemma: la doctora
+    image_prompt: a female doctor in a white coat standing in a clinic
+  - lemma: la pastilla
+    image_prompt: a small white pill
+  - lemma: el bebé
+    image_prompt: a baby in a crib
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 489
+  glossary_output_tokens: 8868
+  core_version: core-v1
+  core_input_tokens: 1099
+  core_output_tokens: 657
+  voice_version: voice-v1
+  voice_input_tokens: 462
+  voice_output_tokens: 1287
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1064
+  localize_ar_output_tokens: 5713
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1064
+  localize_nl_output_tokens: 4611
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1064
+  localize_en_output_tokens: 3823

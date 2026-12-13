@@ -1,0 +1,123 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: روبِن يعاني من صداع لعدة أيام ولا شيء يساعده، حتى ترى الطبيبة أن القبعة الجديدة مصنوعة لرضيع — ثم تريد هي القبعة
+  لنفسها.
+summary_source: 617288c8ff48ea12
+gestures:
+  have: احضن صندوقًا خياليًا كبيرًا إلى صدرك وأومئ بفخر كأنك تملكه.
+  go_to: 'اخطُ خطوة كبيرة إلى الأمام بينما تمدّ ذراعيك إلى الأمام كقطار يغادر المحطة، وقل: تووت تووت!'
+  want: اِحضن كعكة خيالية كبيرة إلى صدرك، وانحنِ للأمام بعينين جائعتين ووافق برأسك بقوة، كأنك تريدها حقًا.
+targets:
+  heeft:
+    gloss: لديه/يملك
+    note: heeft من الفعل hebben وتعني «لديه»؛ في العربية نستخدم عند/لدي.
+  gaat naar:
+    gloss: يذهب إلى
+    note: في الهولندية gaat naar = يذهب إلى، مثل حرف الجر إلى في العربية.
+  wil:
+    gloss: يريد
+    note: wil = يريد؛ يأتي بعده مفعول أو فعل، مثل أريد في العربية.
+scenes:
+- key: s1
+  source: de7b03c164d9ccbf
+  translation: روبِن يعاني من صداع. يوم الاثنين لديه صداع. يوم الثلاثاء لديه صداع. روبن لديه أيضًا قبعة جديدة. القبعة صغيرة
+    جدًا.
+  glosses:
+    heeft: لديه
+    hoofdpijn: صداع
+    Op: في (يوم)
+    maandag: الاثنين
+    hij: هو
+    dinsdag: الثلاثاء
+    ook: أيضًا
+    nieuwe: جديدة
+    hoed: قبعة
+    is: هي/تكون
+    heel: جدًا
+    klein: صغيرة
+- key: s2
+  source: e11e0df378815a01
+  translation: يذهب روبن إلى الطبيبة. هو يمشي ببطء شديد. لدى الطبيبة مئة حبة دواء. روبن لا يريد الحبوب.
+  glosses:
+    gaat: يذهب
+    naar: إلى
+    dokter: الطبيبة
+    Hij: هو
+    loopt: يمشي
+    heel: جدًا
+    langzaam: ببطء
+    heeft: لدى
+    pillen: حبوب دواء
+    wil: يريد
+    niet: لا
+- key: s3
+  source: b220401be7c14283
+  translation: تريد الطبيبة أن تساعد. يشرب روبن عشرة لترات من الماء. يذهب إلى السرير وينام ثلاثة أيام. لكن ما زال لديه صداع!
+  glosses:
+    dokter: الطبيبة
+    wil: تريد
+    helpen: تساعد
+    drinkt: يشرب
+    liter: لتر
+    water: ماء
+    Hij: هو
+    gaat: يذهب
+    naar: إلى
+    bed: السرير
+    en: و
+    slaapt: ينام
+    dagen: أيام
+    Maar: لكن
+    heeft: لديه
+    nog: لا يزال
+    steeds: مستمرًا
+    hoofdpijn: صداع
+- key: s4
+  source: adefb8ac0e6db467
+  translation: 'ترى الطبيبة القبعة. على القبعة مكتوب: «من أجل رضيع». تأخذ الطبيبة القبعة. يضحك روبن: «لم يعد لدي صداع!»'
+  glosses:
+    dokter: الطبيبة
+    ziet: ترى
+    hoed: القبعة
+    Op: على
+    staat: مكتوب
+    Voor: من أجل
+    baby: رضيع
+    pakt: تأخذ
+    lacht: يضحك
+    Ik: أنا
+    heb: لدي
+    geen: لا (نافية)
+    hoofdpijn: صداع
+    meer: بعد
+- key: s5
+  source: 25d7c9046cde1b91
+  translation: 'يذهب روبن إلى البيت، بدون قبعة. ترى الطبيبة أن القبعة الصغيرة جميلة. هي تريد الاحتفاظ بالقبعة. في المساء تقول:
+    «آه! لدي صداع!»'
+  glosses:
+    gaat: يذهب
+    naar: إلى
+    huis: البيت
+    zonder: بدون
+    hoed: قبعة
+    dokter: الطبيبة
+    vindt: ترى
+    kleine: الصغيرة
+    mooi: جميلة
+    Zij: هي
+    wil: تريد
+    houden: تحتفظ بـ
+    ’s Avonds: في المساء
+    zegt: تقول
+    ze: هي
+    Ik: أنا
+    heb: لدي
+    hoofdpijn: صداع
+words:
+  de hoofdpijn: الصداع
+  de hoed: القبعة
+  de dokter: الطبيب/الطبيبة
+  de pil: حبة الدواء
+  klein: صغير
+  de baby: الرضيع

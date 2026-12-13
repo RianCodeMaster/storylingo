@@ -50,6 +50,7 @@ class Free(BaseModel):
     and phrases (in learning order). Never a limit per day: how long someone studies is up to them.
     """
     stories_per_level: int = 2
+    stories_also: list[str] = []   # stories (slugs) that are free besides those, whatever their place in the order
     phrases_per_level: int = 10
     phrases_per_topic: int = 5     # and per level the first of every topic (phrases.TOPICS): a taste of a topic video
     words_per_level: int = 50      # the word trainer (words.py), the same way: per level the first words,
@@ -87,6 +88,9 @@ class Product(BaseModel):
                 raise ValueError(f"edition '{slug}' does not exist (content/editions)")
             if known[slug].base not in self.texts:
                 raise ValueError(f"no texts in '{known[slug].base}', the base language of edition '{slug}'")
+        for slug in self.free.stories_also if self.free else []:
+            if not any((ROOT / "content" / "stories" / t / slug / "story.yaml").exists() for t in self.targets()):
+                raise ValueError(f"free story '{slug}' does not exist (content/stories/{self.targets()})")
         tracks = {t.slug for e in self.editions for t in known[e].tracks}
         if missing := set(self.tracks) - tracks:
             raise ValueError(f"tracks {sorted(missing)} are not tracks of {self.editions}")

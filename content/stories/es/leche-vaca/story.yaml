@@ -1,0 +1,459 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: leche-vaca
+status: draft
+tags: [algemeen]
+brief:
+  language: es
+  level: A1
+  theme: Nuria only needs milk, buys everything else, and finds a cow in a box
+  scenes: 5
+  targets:
+  - text: quiere
+    gloss: wil
+    concept: want
+    kind: word
+  - text: compra
+    gloss: buys
+    concept: buy
+    kind: word
+  - text: tiene
+    gloss: heeft
+    concept: have
+    kind: word
+  narrator: george
+story:
+  title: Nuria solo quiere leche
+  summary: Nuria only wants milk, but buys bread, tomatoes, a bicycle and a mysterious box — and forgets the milk, until the
+    box says moo.
+  gestures:
+  - concept: want
+    description: Hug a giant invisible paella, rub your tummy, and stretch both arms out toward it with a hungry smile.
+    emoji: 🤤
+  - concept: buy
+    description: Hold an invisible giant watermelon with both arms, then slap a coin into an imaginary shopkeeper's hand and
+      wink.
+    emoji: 🛒
+  - concept: have
+    description: Hug a big invisible box against your chest and pat it twice, nodding proudly like it is yours.
+    emoji: 📦
+  scenes:
+  - key: s1
+    text: Nuria quiere un café con leche. Tiene café, pero no tiene leche. Va al supermercado. Solo quiere leche.
+    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a kitchen holding
+      a cup of black coffee and looking sadly at an empty open fridge; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: ¿Nuria quiere un café con leche?
+      options: [Sí, "No"]
+      answer: Sí
+      target: quiere
+    - key: s1q2
+      kind: yes_no
+      prompt: ¿Nuria tiene leche?
+      options: [Sí, "No"]
+      answer: "No"
+      target: tiene
+    - key: s1q3
+      kind: either_or
+      prompt: ¿Solo quiere leche o solo quiere pan?
+      options: [solo quiere pan, solo quiere leche]
+      answer: solo quiere leche
+      target: quiere
+    glossary:
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: café
+      lemma: el café
+      level: A1
+    - word: con
+      lemma: con
+      level: A1
+    - word: leche
+      lemma: la leche
+      level: A1
+    - word: Tiene
+      lemma: tener
+      level: A1
+    - word: pero
+      lemma: pero
+      level: A1
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: Va
+      lemma: ir
+      level: A1
+    - word: al
+      lemma: a + el
+      level: A1
+    - word: supermercado
+      lemma: el supermercado
+      level: A1
+    - word: Solo
+      lemma: solo
+      level: A2
+    voice:
+    - text: Nuria quiere un café con leche.
+      emotion: neutral
+    - text: Tiene café, pero no tiene leche.
+      emotion: surprised
+    - text: Va al supermercado.
+      emotion: neutral
+    - text: Solo quiere leche.
+      emotion: amused
+  - key: s2
+    text: En el supermercado todo es barato. Nuria compra veinte panes. Compra cincuenta tomates. También compra una bicicleta.
+    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a supermarket with
+      a shopping cart full of loaves of bread and tomatoes and a bicycle on top; cartoon style.
+    questions:
+    - key: s2q1
+      kind: either_or
+      prompt: ¿Todo es caro o barato?
+      options: [barato, caro]
+      answer: barato
+    - key: s2q2
+      kind: yes_no
+      prompt: ¿Nuria compra veinte panes?
+      options: [Sí, "No"]
+      answer: Sí
+      target: compra
+    - key: s2q3
+      kind: who_what
+      prompt: ¿Qué compra también?
+      options: [un coche, una cama, una bicicleta]
+      answer: una bicicleta
+      target: compra
+    glossary:
+    - word: En
+      lemma: en
+      level: A1
+    - word: supermercado
+      lemma: el supermercado
+      level: A1
+    - word: todo
+      lemma: todo
+      level: A1
+    - word: es
+      lemma: ser
+      level: A1
+    - word: barato
+      lemma: barato
+      level: A2
+    - word: compra
+      lemma: comprar
+      level: A1
+    - word: panes
+      lemma: el pan
+      level: A1
+    - word: tomates
+      lemma: el tomate
+      level: A1
+    - word: También
+      lemma: también
+      level: A1
+    - word: bicicleta
+      lemma: la bicicleta
+      level: A1
+    voice:
+    - text: En el supermercado todo es barato.
+      emotion: surprised
+    - text: Nuria compra veinte panes.
+      emotion: surprised
+    - text: Compra cincuenta tomates.
+      emotion: surprised
+    - text: También compra una bicicleta.
+      emotion: amused
+  - key: s3
+    text: El carro está lleno. ¡Es alto como una casa! Nuria no ve nada. Compra también una caja muy grande. ¿Qué hay en la
+      caja? Nuria no lo sabe.
+    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, pushes a shopping cart piled
+      as high as a house with bread, tomatoes, a bicycle and one very big cardboard box; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: ¿Está vacío el carro?
+      options: [Sí, "No"]
+      answer: "No"
+    - key: s3q2
+      kind: either_or
+      prompt: ¿Nuria compra una caja pequeña o una caja grande?
+      options: [una caja grande, una caja pequeña]
+      answer: una caja grande
+      target: compra
+    - key: s3q3
+      kind: yes_no
+      prompt: ¿Nuria sabe qué hay en la caja?
+      options: [Sí, "No"]
+      answer: "No"
+    glossary:
+    - word: carro
+      lemma: el carro
+      level: A2
+    - word: está
+      lemma: estar
+      level: A1
+    - word: lleno
+      lemma: lleno
+      level: A2
+    - word: Es
+      lemma: ser
+      level: A1
+    - word: alto
+      lemma: alto
+      level: A1
+    - word: como
+      lemma: como
+      level: A1
+    - word: casa
+      lemma: la casa
+      level: A1
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: ve
+      lemma: ver
+      level: A1
+    - word: nada
+      lemma: nada
+      level: A1
+    - word: Compra
+      lemma: comprar
+      level: A1
+    - word: también
+      lemma: también
+      level: A1
+    - word: caja
+      lemma: la caja
+      level: A2
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: grande
+      lemma: grande
+      level: A1
+    - word: Qué
+      lemma: qué
+      level: A1
+    - word: hay
+      lemma: haber
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: lo
+      lemma: lo
+      level: A1
+    - word: sabe
+      lemma: saber
+      level: A1
+    voice:
+    - text: El carro está lleno.
+      emotion: neutral
+    - text: ¡Es alto como una casa!
+      emotion: surprised
+    - text: Nuria no ve nada.
+      emotion: whisper
+    - text: Compra también una caja muy grande.
+      emotion: surprised
+    - text: ¿Qué hay en la caja?
+      emotion: whisper
+    - text: Nuria no lo sabe.
+      emotion: whisper
+  - key: s4
+    text: Nuria está en casa. Tiene veinte panes, cincuenta tomates y una bicicleta. ¡Pero no tiene leche! Nuria llora. Su
+      café está frío.
+    image_prompt: Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, sits crying at a kitchen table
+      with a cup of coffee, surrounded by loaves of bread, tomatoes, a bicycle and a very big closed cardboard box; cartoon
+      style.
+    questions:
+    - key: s4q1
+      kind: yes_no
+      prompt: ¿Nuria tiene una bicicleta?
+      options: [Sí, "No"]
+      answer: Sí
+      target: tiene
+    - key: s4q2
+      kind: who_what
+      prompt: ¿Qué no tiene Nuria?
+      options: [pan, leche, tomates]
+      answer: leche
+      target: tiene
+    - key: s4q3
+      kind: either_or
+      prompt: ¿Su café está caliente o frío?
+      options: [caliente, frío]
+      answer: frío
+    glossary:
+    - word: está
+      lemma: estar
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: casa
+      lemma: la casa
+      level: A1
+    - word: Tiene
+      lemma: tener
+      level: A1
+    - word: panes
+      lemma: el pan
+      level: A1
+    - word: tomates
+      lemma: el tomate
+      level: A1
+    - word: "y"
+      lemma: "y"
+      level: A1
+    - word: bicicleta
+      lemma: la bicicleta
+      level: A1
+    - word: Pero
+      lemma: pero
+      level: A1
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: leche
+      lemma: la leche
+      level: A1
+    - word: llora
+      lemma: llorar
+      level: A2
+    - word: Su
+      lemma: su
+      level: A1
+    - word: café
+      lemma: el café
+      level: A1
+    - word: frío
+      lemma: frío
+      level: A1
+    voice:
+    - text: Nuria está en casa.
+      emotion: neutral
+    - text: Tiene veinte panes, cincuenta tomates y una bicicleta.
+      emotion: surprised
+    - text: ¡Pero no tiene leche!
+      emotion: angry
+    - text: Nuria llora.
+      emotion: whisper
+    - text: Su café está frío.
+      emotion: disgusted
+  - key: s5
+    text: 'Entonces la caja hace: «¡Muuu!» Nuria abre la caja. ¡Hay una vaca! Ahora Nuria tiene leche para cien años. Pero
+      la vaca también quiere café.'
+    image_prompt: A happy black and white cow looks out of a very big open cardboard box in a kitchen, drinking a cup of coffee,
+      next to Nuria, a young woman with curly black hair, a yellow sweater and blue jeans, who laughs; cartoon style.
+    questions:
+    - key: s5q1
+      kind: who_what
+      prompt: ¿Quién hace «muuu»?
+      options: [la caja, Nuria, la bicicleta]
+      answer: la caja
+    - key: s5q2
+      kind: yes_no
+      prompt: ¿Nuria tiene leche ahora?
+      options: [Sí, "No"]
+      answer: Sí
+      target: tiene
+    - key: s5q3
+      kind: who_what
+      prompt: ¿Qué quiere la vaca?
+      options: [agua, una bicicleta, café]
+      answer: café
+      target: quiere
+    glossary:
+    - word: Entonces
+      lemma: entonces
+      level: A2
+    - word: caja
+      lemma: la caja
+      level: A2
+    - word: hace
+      lemma: hacer
+      level: A1
+    - word: abre
+      lemma: abrir
+      level: A1
+    - word: Hay
+      lemma: haber
+      level: A1
+    - word: vaca
+      lemma: la vaca
+      level: A1
+    - word: Ahora
+      lemma: ahora
+      level: A1
+    - word: tiene
+      lemma: tener
+      level: A1
+    - word: leche
+      lemma: la leche
+      level: A1
+    - word: para
+      lemma: para
+      level: A1
+    - word: años
+      lemma: el año
+      level: A1
+    - word: Pero
+      lemma: pero
+      level: A1
+    - word: también
+      lemma: también
+      level: A1
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: café
+      lemma: el café
+      level: A1
+    voice:
+    - text: 'Entonces la caja hace: «¡Muuu!»'
+      emotion: surprised
+    - text: Nuria abre la caja.
+      emotion: whisper
+    - text: ¡Hay una vaca!
+      emotion: surprised
+    - text: Ahora Nuria tiene leche para cien años.
+      emotion: surprised
+    - text: Pero la vaca también quiere café.
+      emotion: amused
+  core_words:
+  - lemma: la leche
+    image_prompt: a bottle of milk and a glass of milk
+  - lemma: el supermercado
+    image_prompt: a small supermarket building with shopping carts outside
+  - lemma: el carro
+    image_prompt: a shopping cart full of groceries
+  - lemma: la bicicleta
+    image_prompt: a red bicycle
+  - lemma: la caja
+    image_prompt: a large cardboard box
+  - lemma: la vaca
+    image_prompt: a brown and white cow
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 487
+  glossary_output_tokens: 11719
+  core_version: core-v1
+  core_input_tokens: 1120
+  core_output_tokens: 482
+  voice_version: voice-v1
+  voice_input_tokens: 464
+  voice_output_tokens: 801
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1050
+  localize_ar_output_tokens: 5732
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1050
+  localize_nl_output_tokens: 4888
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1050
+  localize_en_output_tokens: 4928

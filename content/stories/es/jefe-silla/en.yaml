@@ -1,0 +1,146 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: On the first day at work Samir sits on the boss's chair by accident and answers every question with the same two
+  words, so everybody loves the new boss — and the real boss is happy too.
+summary_source: af116104c42ba712
+gestures:
+  arrive: Swing one arm like a bus door opening and step forward with a big 'ta-da!' face.
+  be: Point at yourself with both thumbs, then stretch your arms out wide to show how enormously big something is.
+  like: Pat your heart with both hands, make a big happy smile, and wiggle like a happy octopus.
+targets:
+  llega:
+    gloss: arrives
+    note: Spanish often drops the subject pronoun; English needs 'he/she'.
+  es:
+    gloss: is
+    note: Use 'es' for identity; English uses 'is'.
+  le gusta:
+    gloss: he/she likes it
+    note: Literally 'it pleases him/her'; the liked thing is the subject.
+scenes:
+- key: s1
+  source: 17db71ae80d373e3
+  translation: Samir has a new job. Today is his first day. He arrives at five in the morning. There is nobody in the office.
+    Samir is in a very big chair.
+  glosses:
+    tiene: has
+    trabajo: job
+    nuevo: new
+    Hoy: today
+    es: is
+    primer: first
+    día: day
+    Llega: arrives
+    a: at
+    de: of the
+    mañana: morning
+    "No": not
+    hay: there is
+    nadie: nobody
+    en: in
+    oficina: office
+    está: is
+    silla: chair
+    muy: very
+    grande: big
+- key: s2
+  source: 63cddcc4a36b1abb
+  translation: 'A woman arrives at the office. She says: ''Good morning, boss!'' Samir speaks a little Spanish. He only says:
+    ''Yes, very well.'''
+  glosses:
+    mujer: woman
+    llega: arrives
+    a: to
+    oficina: office
+    Dice: says
+    Buenos: good
+    días: morning (greeting)
+    jefe: boss
+    habla: speaks
+    poco: a little
+    de: of
+    español: Spanish
+    Solo: only
+    Sí: "yes"
+    muy: very
+    bien: well
+- key: s3
+  source: 5bfaf7e0ff5e50e9
+  translation: 'Everyone has questions. ''Boss, are we eating pizza today?'' ''Yes, very well.'' ''Boss, are we going home
+    early?'' ''Yes, very well.'' Everyone says: ''The new boss is fantastic!'''
+  glosses:
+    Todos: everyone
+    tienen: have
+    preguntas: questions
+    Jefe: boss
+    comemos: we eat
+    pizza: pizza
+    hoy: today
+    Sí: "yes"
+    muy: very
+    bien: well
+    vamos: we go
+    a: to
+    casa: home
+    temprano: early
+    dicen: say
+    nuevo: new
+    es: is
+    fantástico: fantastic
+- key: s4
+  source: 80bbebedf5496c39
+  translation: 'Then the real boss arrives. He says very loudly: ''That is my chair!'' Samir is red like a tomato.'
+  glosses:
+    Entonces: then
+    llega: arrives
+    jefe: boss
+    de: of
+    verdad: truth (real)
+    Dice: says
+    muy: very
+    alto: loudly
+    Esa: that
+    es: is
+    silla: chair
+    está: is
+    rojo: red
+    como: like
+    tomate: tomato
+- key: s5
+  source: 9553145f10623891
+  translation: But the real boss is not angry. He likes pizza. He likes coffee. But he does not like working! Now he makes
+    coffee, and Samir is in the big chair again. 'Yes, very well,' says Samir.
+  glosses:
+    Pero: but
+    jefe: boss
+    de: of
+    verdad: truth (real)
+    "no": not
+    está: is
+    enfadado: angry
+    Le: to him
+    gusta: pleases
+    pizza: pizza
+    café: coffee
+    trabajar: to work
+    Ahora: now
+    él: he
+    hace: makes
+    "y": and
+    otra: another
+    vez: time
+    en: in
+    silla: chair
+    grande: big
+    Sí: "yes"
+    muy: very
+    bien: well
+    dice: says
+words:
+  la oficina: the office
+  la silla: the chair
+  el jefe: the boss
+  el café: the coffee
+  el trabajo: the job, the work
+  enfadado: angry

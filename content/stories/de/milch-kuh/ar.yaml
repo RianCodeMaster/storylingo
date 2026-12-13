@@ -1,0 +1,126 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: 'تريد ليا الحليب فقط، لكنها تشتري الخبز والطماطم ودراجة وصندوقًا غامضًا — وتنسى الحليب، حتى يقول الصندوق: موو.'
+summary_source: 4774929fe48201d3
+gestures:
+  want: مدّ ذراعيك أمامك وافتح كفيك وأغلقهما بنهم، ولحس شفتيك.
+  buy: احمل سلة تسوق خيالية بيد وارمِ موزًا خياليًا في السلة باليد الأخرى مع قول «تشينغ!».
+  have: احتضن صندوقًا كبيرًا غير مرئي إلى صدرك وأومئ بفخر كأنك تملك العالم كله.
+targets:
+  will:
+    gloss: تريد
+    note: معناه «يريد/تريد» وليس المستقبل؛ بعده اسم أو فعل.
+  kauft:
+    gloss: تشتري
+    note: لا يتغير حسب جنس الفاعل، خلافًا للعربية.
+  hat:
+    gloss: لديها
+    note: يعني «لديها»؛ مثل «عندها» في العربية.
+scenes:
+- key: s1
+  source: 9cedc085b339507c
+  translation: تريد ليا قهوة بالحليب. لديها قهوة، لكن ليس لديها حليب. تذهب إلى السوبرماركت. تريد الحليب فقط.
+  glosses:
+    will: تريد
+    Kaffee: القهوة
+    mit: مع
+    Milch: الحليب
+    Sie: هي
+    hat: لديها
+    aber: لكن
+    keine: لا حليب
+    geht: تذهب
+    in: إلى
+    Supermarkt: السوبرماركت
+    nur: فقط
+- key: s2
+  source: b2c309977bcd58d7
+  translation: في السوبرماركت كل شيء رخيص. تشتري ليا 20 رغيفًا. تشتري 50 حبة طماطم. تشتري أيضًا دراجة.
+  glosses:
+    Im: في
+    Supermarkt: السوبرماركت
+    ist: هو
+    alles: كل شيء
+    billig: رخيص
+    kauft: تشتري
+    Brote: أرغفة
+    Sie: هي
+    Tomaten: طماطم
+    auch: أيضًا
+    Fahrrad: دراجة
+- key: s3
+  source: 3451c285489cd177
+  translation: عربة التسوق ممتلئة. إنها عالية مثل بيت! ليا لا ترى شيئًا. تشتري أيضًا صندوقًا كبيرًا جدًا. ماذا يوجد في الصندوق؟
+    ليا لا تعرف.
+  glosses:
+    Einkaufswagen: عربة التسوق
+    ist: يكون
+    voll: ممتلئ
+    Er: هو
+    so: بهذا
+    hoch: عالٍ
+    wie: مثل
+    Haus: بيت
+    sieht: ترى
+    nichts: لا شيء
+    Sie: هي
+    kauft: تشتري
+    auch: أيضًا
+    noch: كذلك
+    sehr: جدًا
+    große: كبيرة
+    Kiste: صندوق
+    Was: ماذا
+    in: في
+    weiß: تعرف
+    es: ذلك
+    nicht: لا
+- key: s4
+  source: f9f23d3d3e07db5d
+  translation: ليا في البيت. لديها 20 رغيفًا و50 حبة طماطم ودراجة. لكن ليس لديها حليب! تبكي ليا. قهوتها باردة.
+  glosses:
+    ist: توجد
+    zu: في
+    Hause: البيت
+    Sie: هي
+    hat: لديها
+    Brote: أرغفة
+    Tomaten: طماطم
+    und: و
+    Fahrrad: دراجة
+    Aber: لكن
+    keine: لا
+    Milch: الحليب
+    weint: تبكي
+    Ihr: لها
+    Kaffee: القهوة
+    kalt: باردة
+- key: s5
+  source: fceae8f24e2896e9
+  translation: 'فجأة يصدر الصندوق: «موو!» تفتح ليا الصندوق. في الصندوق بقرة! الآن لديها حليب يكفي 100 سنة. لكن البقرة تريد
+    قهوة أيضًا.'
+  glosses:
+    Da: فجأة
+    macht: تصدر
+    Kiste: الصندوق
+    auf: مفتوحًا
+    In: في
+    ist: توجد
+    Kuh: بقرة
+    Jetzt: الآن
+    hat: لديها
+    Milch: حليب
+    für: لمدة
+    Jahre: سنوات
+    Aber: لكن
+    will: تريد
+    auch: أيضًا
+    Kaffee: قهوة
+words:
+  die Milch: الحليب
+  der Supermarkt: السوبرماركت
+  der Einkaufswagen: عربة التسوق
+  das Fahrrad: الدراجة
+  die Kiste: الصندوق
+  die Kuh: البقرة

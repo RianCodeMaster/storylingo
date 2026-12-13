@@ -1,0 +1,133 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Nina vindt een grote woning voor tien euro zonder douche, maar in de badkamer woont een olifant die de douche blijkt
+  te zijn — en al snel wil het hele gebouw ook douchen.
+summary_source: 8a4095d0f7a1087b
+gestures:
+  search: Maak van je handen een verrekijker, draai je hoofd heen en weer en speur de kamer af.
+  there_is: Schiet je wijsvinger omhoog als een goocheltruc, houd je andere hand er open onder en zeg 'ta-da!'.
+  want: Strek beide armen voor je uit, open en sluit je handen gretig en lik je lippen.
+targets:
+  sucht:
+    gloss: zoekt
+    note: Duits 'sie sucht' = Nederlands 'zij zoekt'; de stam eindigt op -t.
+  es gibt:
+    gloss: er is / er zijn
+    note: Duits 'es gibt' + vierde naamval; Nederlands zegt 'er is/er zijn'.
+  will:
+    gloss: wil
+    note: Duits 'will' = Nederlands 'wil'; het is de 3e persoon enkelvoud van 'wollen'.
+scenes:
+- key: s1
+  source: c7d35640bafe82a5
+  translation: Nina zoekt een woning in Hamburg. Ze zoekt 's ochtends en ze zoekt 's nachts. Ze zoekt 300 dagen. Alle woningen
+    zijn heel duur.
+  glosses:
+    sucht: zoekt
+    Wohnung: woning
+    in: in
+    Sie: zij
+    am: '''s ochtends'
+    Morgen: ochtend
+    und: en
+    Nacht: nacht
+    Tage: dagen
+    Alle: alle
+    Wohnungen: woningen
+    sind: zijn
+    sehr: heel
+    teuer: duur
+- key: s2
+  source: 2c332c0d49a592c3
+  translation: 'Dan vindt ze een grote en mooie woning. Hij kost maar 10 euro! Nina wil de woning zien. Ze vraagt: ''Wat is
+    het probleem?'''
+  glosses:
+    Dann: dan
+    findet: vindt
+    sie: ze
+    große: grote
+    und: en
+    schöne: mooie
+    Wohnung: woning
+    kostet: kost
+    nur: maar
+    Euro: euro
+    will: wil
+    sehen: zien
+    fragt: vraagt
+    Was: wat
+    ist: is
+    Problem: probleem
+- key: s3
+  source: b1ab990c0fe7e3c0
+  translation: 'De man zegt: ''Er is een keuken. Er is een bed. Maar er is geen douche.'' Nina doet de deur naar de badkamer
+    open. In de badkamer staat een olifant!'
+  glosses:
+    Mann: man
+    sagt: zegt
+    Es: er
+    gibt: is
+    Küche: keuken
+    Bett: bed
+    Aber: maar
+    Dusche: douche
+    macht: maakt
+    Tür: deur
+    zum: naar de
+    Bad: badkamer
+    auf: open
+    Im: in de
+    steht: staat
+    Elefant: olifant
+- key: s4
+  source: 446f04b6d350c8a0
+  translation: De olifant heet Otto. Nina wil douchen. Otto drinkt veel water. Zijn slurf gaat omhoog en ... plats! Otto is
+    de douche!
+  glosses:
+    Elefant: olifant
+    heißt: heet
+    will: wil
+    duschen: douchen
+    trinkt: drinkt
+    viel: veel
+    Wasser: water
+    Seine: zijn
+    Nase: slurf
+    geht: gaat
+    hoch: omhoog
+    und: en
+    ist: is
+    Dusche: douche
+- key: s5
+  source: 52d0e5c9df6f8e7f
+  translation: 'Nu woont Nina met Otto. Ze doucht elke ochtend. Maar er is een nieuw probleem: alle buren komen met een handdoek.
+    Het hele huis wil douchen!'
+  glosses:
+    Jetzt: nu
+    wohnt: woont
+    mit: met
+    Sie: zij
+    duscht: doucht
+    jeden: elke
+    Morgen: ochtend
+    Aber: maar
+    es: er
+    gibt: is
+    neues: nieuw
+    Problem: probleem
+    Alle: alle
+    Nachbarn: buren
+    kommen: komen
+    Handtuch: handdoek
+    ganze: hele
+    Haus: huis
+    will: wil
+    duschen: douchen
+words:
+  die Wohnung: de woning
+  der Elefant: de olifant
+  die Dusche: de douche
+  das Bad: de badkamer
+  das Handtuch: de handdoek
+  der Nachbar: de buurman

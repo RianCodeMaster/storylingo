@@ -1,0 +1,118 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Jonas has had a headache for days and nothing helps, until the doctor sees that the new hat is made for a baby —
+  and then she wants the hat herself.
+summary_source: 74a3acbd964ce4fe
+gestures:
+  have: Hug an invisible giant box against your chest and nod proudly, like you own the whole world.
+  go: March in place with big stomping steps and swing one arm forward like a soldier walking to the supermarket.
+  want: Stretch both arms out in front of you, open and close your hands greedily, and lick your lips.
+targets:
+  hat:
+    gloss: has
+    note: German 'hat' = English 'has'; English 'hat' is clothing.
+  geht:
+    gloss: goes
+    note: '''geht'' is the third-person singular of ''gehen'' (to go).'
+  will:
+    gloss: wants
+    note: German 'will' means 'wants', not English 'will' for the future.
+scenes:
+- key: s1
+  source: 2c37939a7d33f7cf
+  translation: Jonas has a headache. On Monday he has a headache. On Tuesday he has a headache. Jonas also has a new hat.
+    The hat is very small.
+  glosses:
+    hat: has
+    Kopfschmerzen: headache
+    Am: "on"
+    Montag: Monday
+    er: he
+    Dienstag: Tuesday
+    auch: also
+    neuen: new
+    Hut: hat
+    ist: is
+    sehr: very
+    klein: small
+- key: s2
+  source: 7c50141cd3d924a9
+  translation: Jonas goes to the doctor. He goes very slowly. The doctor has 100 tablets. Jonas does not want the tablets.
+  glosses:
+    geht: goes
+    zur: to the
+    Ärztin: doctor
+    Er: he
+    sehr: very
+    langsam: slowly
+    hat: has
+    Tabletten: tablets
+    will: wants
+    nicht: not
+- key: s3
+  source: 8bca3e4bb99cfb5c
+  translation: The doctor wants to help. Jonas drinks ten liters of water. He sleeps for three days. But he still has a headache!
+  glosses:
+    Ärztin: doctor
+    will: wants
+    helfen: to help
+    trinkt: drinks
+    Liter: liters
+    Wasser: water
+    Er: he
+    schläft: sleeps
+    Tage: days
+    Aber: but
+    hat: has
+    immer: still
+    noch: still
+    Kopfschmerzen: headache
+- key: s4
+  source: 7374e1d9fdcad24b
+  translation: 'The doctor sees the hat. On the hat it says: ''For a baby''. The doctor takes the hat. Jonas laughs: ''I don''t
+    have a headache anymore!'''
+  glosses:
+    Ärztin: doctor
+    sieht: sees
+    Hut: hat
+    Auf: "on"
+    steht: says
+    Für: for
+    Baby: baby
+    nimmt: takes
+    lacht: laughs
+    Ich: I
+    habe: have
+    Kopfschmerzen: headache
+    mehr: anymore
+- key: s5
+  source: c7e88ae73624867f
+  translation: 'Jonas goes home without the hat. The doctor thinks the little hat is nice. She wants to have the hat. In the
+    evening she says: ''Ow! I have a headache!'''
+  glosses:
+    geht: goes
+    ohne: without
+    Hut: hat
+    nach: to
+    Hause: home
+    Ärztin: doctor
+    findet: thinks
+    kleinen: little
+    schön: nice
+    Sie: she
+    will: wants
+    haben: to have
+    Am: in the
+    Abend: evening
+    sagt: says
+    Ich: I
+    habe: have
+    Kopfschmerzen: headache
+words:
+  die Kopfschmerzen: the headaches
+  der Hut: the hat
+  die Ärztin: the female doctor
+  die Tablette: the tablet
+  das Wasser: the water
+  lachen: to laugh

@@ -1,0 +1,141 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: On his first day at work, Emre accidentally sits in the boss's chair and answers every question with "Yes, good,"
+  so everyone loves the new boss — and the real boss is happy too.
+summary_source: a98808651178750f
+gestures:
+  come: Stomp toward the class in slow-motion giant steps while waving both arms in big circles and shouting 'Hallo!'
+  speak: Put your hand next to your mouth and flap it like a chattering beak while saying 'blah blah blah'.
+  like: Pat your heart with both hands, make a big happy smile, and wiggle like a happy octopus.
+targets:
+  kommt:
+    gloss: comes
+    note: 'German changes the verb ending: er kommt = he comes; English only adds -s.'
+  spricht:
+    gloss: speaks
+    note: spricht is the er/sie/es form of sprechen; English says 'he speaks'.
+  mag:
+    gloss: likes
+    note: mag is the er/sie/es form of mögen; English uses 'likes'.
+scenes:
+- key: s1
+  source: 8f06457f8affb64f
+  translation: Emre has a new job. Today is the first day. He comes at five o'clock. The office is empty. Emre sits on a very
+    big chair.
+  glosses:
+    hat: has
+    neue: new
+    Arbeit: job
+    Heute: today
+    ist: is
+    Tag: day
+    Er: he
+    kommt: comes
+    um: at
+    Uhr: o'clock
+    Büro: office
+    leer: empty
+    sitzt: sits
+    auf: "on"
+    sehr: very
+    großen: big
+    Stuhl: chair
+- key: s2
+  source: 0c7783e79a669d56
+  translation: 'A woman comes into the office. She says: "Good morning, boss!" Emre speaks only a little German. He says:
+    "Yes, good."'
+  glosses:
+    Frau: woman
+    kommt: comes
+    ins: into the
+    Büro: office
+    Sie: she
+    sagt: says
+    Guten: good
+    Morgen: morning
+    Chef: boss
+    spricht: speaks
+    nur: only
+    bisschen: a little
+    Deutsch: German
+    Er: he
+    gut: good
+- key: s3
+  source: ba38a3ca545c5efd
+  translation: 'Everyone has questions. "Boss, are we eating pizza today?" "Yes, good." "Boss, are we going home early?" "Yes,
+    good." A colleague speaks very loudly: "He is a super boss!"'
+  glosses:
+    Alle: everyone
+    haben: have
+    Fragen: questions
+    Chef: boss
+    essen: eat
+    wir: we
+    heute: today
+    Pizza: pizza
+    gut: good
+    gehen: go
+    früh: early
+    nach: to
+    Hause: home
+    Kollegin: colleague
+    spricht: speaks
+    sehr: very
+    laut: loudly
+    Er: he
+    ist: is
+    super: great
+- key: s4
+  source: d4adf50e21f81aa3
+  translation: 'Then the real boss comes. He speaks even louder: "That is my chair!" Emre is red like a tomato.'
+  glosses:
+    Dann: then
+    kommt: comes
+    echte: real
+    Chef: boss
+    Er: he
+    spricht: speaks
+    noch: even
+    lauter: louder
+    Das: that
+    ist: is
+    mein: my
+    Stuhl: chair
+    rot: red
+    wie: like
+    Tomate: tomato
+- key: s5
+  source: e750055b30288a80
+  translation: But the real boss is not angry. He likes pizza. He likes coffee. But he doesn't like work! Now he makes the
+    coffee, and Emre sits again on the big chair. "Yes, good," says Emre.
+  glosses:
+    Aber: but
+    echte: real
+    Chef: boss
+    ist: is
+    nicht: not
+    böse: angry
+    Er: he
+    mag: likes
+    Pizza: pizza
+    Kaffee: coffee
+    keine: "no"
+    Arbeit: work
+    Jetzt: now
+    macht: makes
+    und: and
+    sitzt: sits
+    wieder: again
+    auf: "on"
+    großen: big
+    Stuhl: chair
+    gut: good
+    sagt: says
+words:
+  die Arbeit: the work
+  das Büro: the office
+  der Stuhl: the chair
+  der Chef: the boss
+  sprechen: to speak
+  böse: angry

@@ -1,0 +1,131 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Marina finds a big flat for ten euros with no shower, but an elephant lives in the bathroom and becomes the shower,
+  and soon the whole building wants one.
+summary_source: a3158e48b46b1c5f
+gestures:
+  live: Make a roof over your head with both hands, then point down at your feet twice to show where you live.
+  there_is: Sweep both arms wide open like a giant curtain, then point at the empty space with your mouth open in surprise.
+  want: Hug a giant invisible paella, rub your tummy, and stretch both arms out toward it with a hungry smile.
+targets:
+  vive:
+    gloss: lives
+    note: Unlike English, Spanish often leaves out 'he/she'; vive can mean 'he/she/it lives'.
+  hay:
+    gloss: there is/are
+    note: Use hay for both 'there is' and 'there are'; it does not change in the plural.
+  quiere:
+    gloss: wants
+    note: 'Querer changes e to ie: quiere means ''he/she wants''.'
+scenes:
+- key: s1
+  source: 830825236eacc1c3
+  translation: Marina is looking for a flat in Barcelona. She lives with her parents, her grandmother and six cats. She looks
+    for three hundred days. All the flats are very expensive.
+  glosses:
+    busca: looks for
+    piso: flat
+    en: in
+    Vive: lives
+    con: with
+    sus: her
+    padres: parents
+    su: her
+    abuela: grandmother
+    "y": and
+    gatos: cats
+    días: days
+    Todos: all
+    pisos: flats
+    son: are
+    muy: very
+    caros: expensive
+- key: s2
+  source: 3154e2fb44fc23db
+  translation: 'One day she sees a big, nice flat. It only costs ten euros! Marina wants to see the flat. She asks: “Is there
+    a problem?”'
+  glosses:
+    día: day
+    ve: sees
+    piso: flat
+    grande: big
+    "y": and
+    bonito: nice
+    Solo: only
+    cuesta: costs
+    euros: euros
+    quiere: wants
+    ver: to see
+    Pregunta: asks
+    Hay: is there
+    problema: problem
+- key: s3
+  source: 4fd8d8985bd6d6a6
+  translation: 'The man says: “There is a kitchen. There is a bed. But there is no shower.” Marina opens the bathroom door.
+    An elephant lives in the bathroom!'
+  glosses:
+    señor: man
+    dice: says
+    Hay: there is
+    cocina: kitchen
+    cama: bed
+    Pero: but
+    "no": not
+    ducha: shower
+    abre: opens
+    puerta: door
+    del: of the
+    baño: bathroom
+    En: in
+    vive: lives
+    elefante: elephant
+- key: s4
+  source: f34838f2528a64e7
+  translation: The elephant is called Ramón. Marina wants to take a shower. Ramón drinks a lot of water. He lifts his nose
+    and… splash! Ramón is the shower!
+  glosses:
+    elefante: elephant
+    se: itself
+    llama: calls
+    quiere: wants
+    ducharse: to shower
+    bebe: drinks
+    mucha: a lot of
+    agua: water
+    Levanta: lifts
+    nariz: nose
+    "y": and
+    es: is
+    ducha: shower
+- key: s5
+  source: fea0da6cec7a1e1d
+  translation: 'Now Marina lives with Ramón. She showers every morning. But there is a new problem: all the neighbors arrive
+    with a towel. The whole building wants to take a shower!'
+  glosses:
+    Ahora: now
+    vive: lives
+    con: with
+    Se: herself
+    ducha: showers
+    todas: every
+    mañanas: mornings
+    Pero: but
+    hay: there is
+    problema: problem
+    nuevo: new
+    todos: all
+    vecinos: neighbors
+    llegan: arrive
+    toalla: towel
+    Todo: whole
+    edificio: building
+    quiere: wants
+    ducharse: to shower
+words:
+  el piso: the flat
+  el elefante: the elephant
+  la ducha: the shower
+  el baño: the bathroom
+  la toalla: the towel
+  el vecino: the neighbor

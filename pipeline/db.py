@@ -265,15 +265,17 @@ def sync_products(products: dict) -> list[str]:
                 cur.execute("update stories set product = %s where id = %s", (owner, story_id))
                 changes.append(f"story {slug}: " + (f"now part of {owner}" if owner else f"no longer part of {current}"))
         # Which stories are free: in a language with a membership (not a draft), the first `stories_per_level` per
-        # level, in the order learners meet them (as the app lists them: by publication); elsewhere all of them.
+        # level, in the order learners meet them (as the app lists them: by publication), plus the ones the product
+        # names (`stories_also`); elsewhere all of them.
         limits = {t: p.free.stories_per_level for p in products.values()
                   if p.kind == "membership" and p.status != "draft" and p.free for t in p.targets()}
+        also = {s for p in products.values() if p.kind == "membership" and p.free for s in p.free.stories_also}
         cur.execute("""select id, slug, language_code, cefr_level, free from stories
                        where status = 'published' and product is null order by published_at, slug""")
         rank: dict[tuple[str, str], int] = {}
         for story_id, slug, language, level, current in cur.fetchall():
             n = rank[language, level] = rank.get((language, level), 0) + 1
-            free = language not in limits or n <= limits[language]
+            free = language not in limits or n <= limits[language] or slug in also
             if free != current:
                 cur.execute("update stories set free = %s where id = %s", (free, story_id))
                 changes.append(f"story {slug}: " + ("free" if free else "Plus"))

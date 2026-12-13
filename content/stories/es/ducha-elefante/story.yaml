@@ -1,0 +1,477 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: ducha-elefante
+status: draft
+tags: [algemeen]
+brief:
+  language: es
+  level: A1
+  theme: Marina rents a cheap flat without a shower; an elephant in the bathroom is the shower
+  scenes: 5
+  targets:
+  - text: vive
+    gloss: lives
+    concept: live
+    kind: word
+  - text: hay
+    gloss: er is / er zijn
+    concept: there_is
+    kind: word
+  - text: quiere
+    gloss: wil
+    concept: want
+    kind: word
+  narrator: charlie
+story:
+  title: Marina y la ducha gris
+  summary: Marina finds a big flat for ten euros without a shower, but an elephant lives in the bathroom and turns out to
+    be the shower — and soon the whole building wants one.
+  gestures:
+  - concept: live
+    description: Make a roof over your head with both hands, then point down at your feet twice to show where you live.
+    emoji: 🏠
+  - concept: there_is
+    description: Sweep both arms wide open like a giant curtain, then point at the empty space with your mouth open in surprise.
+    emoji: 👐
+  - concept: want
+    description: Hug a giant invisible paella, rub your tummy, and stretch both arms out toward it with a hungry smile.
+    emoji: 🤤
+  scenes:
+  - key: s1
+    text: Marina busca un piso en Barcelona. Vive con sus padres, su abuela y seis gatos. Busca trescientos días. Todos los
+      pisos son muy caros.
+    image_prompt: Marina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands tired in
+      a busy city street looking up at tall apartment buildings, holding a newspaper; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: ¿Marina vive con sus padres?
+      options: [Sí, "No"]
+      answer: Sí
+      target: vive
+    - key: s1q2
+      kind: either_or
+      prompt: ¿Marina busca un piso o un coche?
+      options: [un coche, un piso]
+      answer: un piso
+    - key: s1q3
+      kind: yes_no
+      prompt: ¿Son baratos los pisos?
+      options: [Sí, "No"]
+      answer: "No"
+    glossary:
+    - word: busca
+      lemma: buscar
+      level: A1
+    - word: piso
+      lemma: el piso
+      level: A2
+    - word: en
+      lemma: en
+      level: A1
+    - word: Vive
+      lemma: vivir
+      level: A1
+    - word: con
+      lemma: con
+      level: A1
+    - word: sus
+      lemma: su
+      level: A1
+    - word: padres
+      lemma: los padres
+      level: A1
+    - word: su
+      lemma: su
+      level: A1
+    - word: abuela
+      lemma: la abuela
+      level: A1
+    - word: "y"
+      lemma: "y"
+      level: A1
+    - word: gatos
+      lemma: el gato
+      level: A1
+    - word: días
+      lemma: el día
+      level: A1
+    - word: Todos
+      lemma: todo
+      level: A1
+    - word: pisos
+      lemma: el piso
+      level: A2
+    - word: son
+      lemma: ser
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: caros
+      lemma: caro
+      level: A2
+    voice:
+    - text: Marina busca un piso en Barcelona.
+      emotion: neutral
+    - text: Vive con sus padres, su abuela y seis gatos.
+      emotion: surprised
+    - text: Busca trescientos días.
+      emotion: surprised
+    - text: Todos los pisos son muy caros.
+      emotion: angry
+  - key: s2
+    text: 'Un día ve un piso grande y bonito. ¡Solo cuesta diez euros! Marina quiere ver el piso. Pregunta: «¿Hay un problema?»'
+    image_prompt: Marina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands amazed in
+      a big beautiful sunny empty living room, next to a nervous man in a grey suit; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: ¿Qué quiere ver Marina?
+      options: [el piso, la película, el mar]
+      answer: el piso
+      target: quiere
+    - key: s2q2
+      kind: either_or
+      prompt: ¿El piso cuesta diez euros o mil euros?
+      options: [mil euros, diez euros]
+      answer: diez euros
+    - key: s2q3
+      kind: yes_no
+      prompt: ¿Es pequeño el piso?
+      options: [Sí, "No"]
+      answer: "No"
+    glossary:
+    - word: día
+      lemma: el día
+      level: A1
+    - word: ve
+      lemma: ver
+      level: A1
+    - word: piso
+      lemma: el piso
+      level: A2
+    - word: grande
+      lemma: grande
+      level: A1
+    - word: "y"
+      lemma: "y"
+      level: A1
+    - word: bonito
+      lemma: bonito
+      level: A1
+    - word: Solo
+      lemma: solo
+      level: A2
+    - word: cuesta
+      lemma: costar
+      level: A2
+    - word: euros
+      lemma: el euro
+      level: A1
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: ver
+      lemma: ver
+      level: A1
+    - word: Pregunta
+      lemma: preguntar
+      level: A2
+    - word: Hay
+      lemma: haber
+      level: A1
+    - word: problema
+      lemma: el problema
+      level: A2
+    voice:
+    - text: Un día ve un piso grande y bonito.
+      emotion: amused
+    - text: ¡Solo cuesta diez euros!
+      emotion: surprised
+    - text: Marina quiere ver el piso.
+      emotion: neutral
+    - text: 'Pregunta: «¿Hay un problema?»'
+      emotion: whisper
+  - key: s3
+    text: 'El señor dice: «Hay una cocina. Hay una cama. Pero no hay ducha». Marina abre la puerta del baño. ¡En el baño vive
+      un elefante!'
+    image_prompt: Marina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, opens a bathroom
+      door with her mouth wide open; inside the small tiled bathroom stands a big friendly grey elephant; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: ¿Hay una ducha?
+      options: [Sí, "No"]
+      answer: "No"
+      target: hay
+    - key: s3q2
+      kind: either_or
+      prompt: ¿Hay una cama o hay un coche?
+      options: [hay una cama, hay un coche]
+      answer: hay una cama
+      target: hay
+    - key: s3q3
+      kind: who_what
+      prompt: ¿Quién vive en el baño?
+      options: [un gato, un elefante, el señor]
+      answer: un elefante
+      target: vive
+    glossary:
+    - word: señor
+      lemma: el señor
+      level: A1
+    - word: dice
+      lemma: decir
+      level: A1
+    - word: Hay
+      lemma: haber
+      level: A1
+    - word: cocina
+      lemma: la cocina
+      level: A1
+    - word: cama
+      lemma: la cama
+      level: A1
+    - word: Pero
+      lemma: pero
+      level: A2
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: ducha
+      lemma: la ducha
+      level: A2
+    - word: abre
+      lemma: abrir
+      level: A1
+    - word: puerta
+      lemma: la puerta
+      level: A1
+    - word: del
+      lemma: de
+      level: A1
+    - word: baño
+      lemma: el baño
+      level: A2
+    - word: En
+      lemma: en
+      level: A1
+    - word: vive
+      lemma: vivir
+      level: A1
+    - word: elefante
+      lemma: el elefante
+      level: A1
+    voice:
+    - text: 'El señor dice: «Hay una cocina.'
+      emotion: neutral
+    - text: Hay una cama.
+      emotion: neutral
+    - text: Pero no hay ducha».
+      emotion: surprised
+    - text: Marina abre la puerta del baño.
+      emotion: whisper
+    - text: ¡En el baño vive un elefante!
+      emotion: surprised
+  - key: s4
+    text: El elefante se llama Ramón. Marina quiere ducharse. Ramón bebe mucha agua. Levanta la nariz y… ¡plaf! ¡Ramón es
+      la ducha!
+    image_prompt: A big friendly grey elephant in a small tiled bathroom sprays water from its trunk like a shower over Marina,
+      a young woman with long brown hair in a ponytail, a red coat and white sneakers, who laughs under an umbrella of water
+      drops; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: ¿Cómo se llama el elefante?
+      options: [Marina, Ramón, Barcelona]
+      answer: Ramón
+    - key: s4q2
+      kind: either_or
+      prompt: ¿Marina quiere dormir o ducharse?
+      options: [dormir, ducharse]
+      answer: ducharse
+      target: quiere
+    - key: s4q3
+      kind: yes_no
+      prompt: ¿Ramón bebe mucha agua?
+      options: [Sí, "No"]
+      answer: Sí
+    glossary:
+    - word: elefante
+      lemma: el elefante
+      level: A1
+    - word: se
+      lemma: se
+      level: A1
+    - word: llama
+      lemma: llamarse
+      level: A1
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: ducharse
+      lemma: ducharse
+      level: A2
+    - word: bebe
+      lemma: beber
+      level: A1
+    - word: mucha
+      lemma: mucho
+      level: A1
+    - word: agua
+      lemma: el agua
+      level: A1
+    - word: Levanta
+      lemma: levantar
+      level: A2
+    - word: nariz
+      lemma: la nariz
+      level: A2
+    - word: "y"
+      lemma: "y"
+      level: A1
+    - word: es
+      lemma: ser
+      level: A1
+    - word: ducha
+      lemma: la ducha
+      level: A2
+    voice:
+    - text: El elefante se llama Ramón.
+      emotion: amused
+    - text: Marina quiere ducharse.
+      emotion: neutral
+    - text: Ramón bebe mucha agua.
+      emotion: surprised
+    - text: Levanta la nariz y…
+      emotion: whisper
+    - text: ¡plaf!
+      emotion: surprised
+    - text: ¡Ramón es la ducha!
+      emotion: surprised
+  - key: s5
+    text: 'Ahora Marina vive con Ramón. Se ducha todas las mañanas. Pero hay un problema nuevo: todos los vecinos llegan con
+      una toalla. ¡Todo el edificio quiere ducharse!'
+    image_prompt: A long line of happy neighbours with towels waits in a hallway in front of a bathroom door, where a big
+      grey elephant looks out with surprised eyes; cartoon style.
+    questions:
+    - key: s5q1
+      kind: either_or
+      prompt: ¿Marina vive ahora con Ramón o con su abuela?
+      options: [con Ramón, con su abuela]
+      answer: con Ramón
+      target: vive
+    - key: s5q2
+      kind: who_what
+      prompt: Hay un problema nuevo. ¿Quién llega?
+      options: [los gatos, los vecinos, los médicos]
+      answer: los vecinos
+      target: hay
+    - key: s5q3
+      kind: who_what
+      prompt: ¿Qué quiere todo el edificio?
+      options: [comer, dormir, ducharse]
+      answer: ducharse
+      target: quiere
+    glossary:
+    - word: Ahora
+      lemma: ahora
+      level: A1
+    - word: vive
+      lemma: vivir
+      level: A1
+    - word: con
+      lemma: con
+      level: A1
+    - word: Se
+      lemma: se
+      level: A1
+    - word: ducha
+      lemma: ducharse
+      level: A2
+    - word: todas
+      lemma: todo
+      level: A1
+    - word: mañanas
+      lemma: la mañana
+      level: A1
+    - word: Pero
+      lemma: pero
+      level: A2
+    - word: hay
+      lemma: haber
+      level: A1
+    - word: problema
+      lemma: el problema
+      level: A2
+    - word: nuevo
+      lemma: nuevo
+      level: A1
+    - word: todos
+      lemma: todo
+      level: A1
+    - word: vecinos
+      lemma: el vecino
+      level: A2
+    - word: llegan
+      lemma: llegar
+      level: A1
+    - word: toalla
+      lemma: la toalla
+      level: A2
+    - word: Todo
+      lemma: todo
+      level: A1
+    - word: edificio
+      lemma: el edificio
+      level: A2
+    - word: quiere
+      lemma: querer
+      level: A1
+    - word: ducharse
+      lemma: ducharse
+      level: A2
+    voice:
+    - text: Ahora Marina vive con Ramón.
+      emotion: amused
+    - text: Se ducha todas las mañanas.
+      emotion: neutral
+    - text: 'Pero hay un problema nuevo: todos los vecinos llegan con una toalla.'
+      emotion: surprised
+    - text: ¡Todo el edificio quiere ducharse!
+      emotion: amused
+  core_words:
+  - lemma: el piso
+    image_prompt: a simple apartment interior with a sofa, table and window
+  - lemma: el elefante
+    image_prompt: a large grey elephant with big ears and a long trunk
+  - lemma: la ducha
+    image_prompt: a shower head spraying water in a tiled bathroom
+  - lemma: el baño
+    image_prompt: a small bathroom with a toilet and sink
+  - lemma: la toalla
+    image_prompt: a folded blue towel hanging on a hook
+  - lemma: el vecino
+    image_prompt: two neighbors talking at an open apartment door
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 490
+  glossary_output_tokens: 11093
+  core_version: core-v1
+  core_input_tokens: 1220
+  core_output_tokens: 1230
+  voice_version: voice-v1
+  voice_input_tokens: 469
+  voice_output_tokens: 1160
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1086
+  localize_ar_output_tokens: 7518
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1086
+  localize_nl_output_tokens: 5297
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1086
+  localize_en_output_tokens: 4844

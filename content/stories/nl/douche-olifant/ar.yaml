@@ -1,0 +1,135 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: تجد إيفا بيتًا كبيرًا بعشرة يورو فقط دون دش، لكن فيلًا يعيش في الحمام ويكون هو الدش، وسرعان ما يريد الجميع الاستحمام.
+summary_source: b89596d361ae566c
+gestures:
+  live: اصنع سقفًا صغيرًا بيديك فوق رأسك ثم اربت على الأرض حيث تقف.
+  there_is: ارفع سبابتك في الهواء كأنك تفعل سحرًا وافتح يدك الأخرى تحتها وقل هيا.
+  want: اِحضن كعكة خيالية كبيرة إلى صدرك، وانحنِ للأمام بعينين جائعتين ووافق برأسك بقوة، كأنك تريدها حقًا.
+targets:
+  woont:
+    gloss: يسكن / تعيش
+    note: 'مثل العربية، الفعل يتغيّر مع الفاعل: zij woont = هي تسكن.'
+  er is:
+    gloss: يوجد / هناك
+    note: تعبير ثابت بمعنى «يوجد»، ويقابل «هناك» في العربية.
+  wil:
+    gloss: يريد / تريد
+    note: 'بعد wil يأتي الفعل في آخر الجملة: wil douchen = يريد أن يستحمّ.'
+scenes:
+- key: s1
+  source: bc0eeddd84fd749a
+  translation: تبحث إيفا عن بيت في أوترخت. هي تسكن عند والديها وجدتها وست قطط. تبحث ثلاثمئة يوم. كل البيوت غالية جدًا.
+  glosses:
+    zoekt: تبحث عن
+    huis: بيت
+    in: في
+    Ze: هي
+    woont: تسكن
+    bij: عند
+    haar: لها / خاصتها
+    ouders: والدان
+    oma: جدة
+    en: و
+    katten: قطط
+    dagen: أيام
+    Alle: كل
+    huizen: بيوت
+    zijn: تكون / هي
+    heel: جدًا
+    duur: غالية
+- key: s2
+  source: f1662ddfb31e945e
+  translation: 'ثم ترى بيتًا كبيرًا وجميلًا. إنه يكلف عشرة يورو فقط! تريد إيفا أن ترى البيت. تسأل: «هل هناك مشكلة؟»'
+  glosses:
+    Dan: ثم
+    ziet: ترى
+    ze: هي
+    groot: كبير
+    en: و
+    mooi: جميل
+    huis: بيت
+    Het: إنه / البيت
+    kost: يكلف
+    maar: فقط
+    euro: يورو
+    wil: تريد
+    zien: ترى / تراه
+    vraagt: تسأل
+    Is: هل
+    er: يوجد / هناك
+    probleem: مشكلة
+- key: s3
+  source: d168f5828e0f4206
+  translation: 'يقول الرجل: «هناك مطبخ. هناك سرير. لكن لا يوجد دش.» تفتح إيفا باب الحمام. في الحمام يسكن فيل!'
+  glosses:
+    man: الرجل
+    zegt: يقول
+    Er: يوجد / هناك
+    is: يوجد
+    keuken: مطبخ
+    bed: سرير
+    Maar: لكن
+    geen: لا / ليس
+    douche: دش
+    doet: تفتح
+    deur: باب
+    van: الخاص بـ
+    badkamer: حمام
+    open: مفتوحًا / تفتح
+    In: في
+    woont: يسكن
+    olifant: فيل
+- key: s4
+  source: 36d693f64f9d7a5b
+  translation: اسم الفيل أوتو. تريد إيفا أن تستحم. يشرب أوتو كثيرًا من الماء. خرطومه الطويل يرتفع إلى الأعلى و… بلوب! أوتو
+    هو الدش!
+  glosses:
+    olifant: الفيل
+    heet: يُسمّى
+    wil: تريد
+    douchen: تستحم
+    drinkt: يشرب
+    veel: كثيرًا
+    water: ماء
+    Zijn: له / ـه
+    lange: الطويل
+    neus: خرطوم / أنف
+    gaat: يذهب / يرتفع
+    naar: إلى
+    boven: الأعلى / فوق
+    en: و
+    is: هو
+    douche: الدش
+- key: s5
+  source: 727ce7e301a00881
+  translation: 'الآن تسكن إيفا عند أوتو. تستحم كل صباح. لكن هناك مشكلة جديدة: كل الجيران يأتون بمنشفة. الجميع يريد أن يستحم!'
+  glosses:
+    Nu: الآن
+    woont: تسكن
+    bij: عند
+    Ze: هي
+    doucht: تستحم
+    elke: كل
+    ochtend: صباح
+    Maar: لكن
+    er: يوجد / هناك
+    is: يوجد
+    nieuw: جديد
+    probleem: مشكلة
+    alle: كل
+    buren: الجيران
+    komen: يأتون
+    met: مع
+    handdoek: منشفة
+    Iedereen: الجميع
+    wil: يريد
+    douchen: يستحم / الاستحمام
+words:
+  het huis: البيت
+  de kat: القطة
+  de olifant: الفيل
+  de badkamer: الحمّام
+  de douche: الدش
+  de handdoek: المنشفة

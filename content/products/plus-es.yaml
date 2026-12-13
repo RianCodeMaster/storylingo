@@ -11,6 +11,8 @@ prices:
   - {amount: 7900, currency: eur, interval: year}
 free:
   stories_per_level: 2     # per level the first 2 stories (in the order the app shows them)
+  # and these too, whatever their place: A1 stories about what people search for (docs/seo-plan.md)
+  stories_also: [sombrero-dolor, ducha-elefante, leche-vaca, jefe-silla]
   phrases_per_level: 10    # per level the first 10 phrases
   phrases_per_topic: 5     # and per level the first 5 of every topic (gezondheid, werk, ...); no limit per day
   words_per_level: 50      # word trainer: per level the first 50 words

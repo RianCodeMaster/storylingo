@@ -1,0 +1,126 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: مارينا تجد شقة كبيرة بعشرة يورو من دون دش، لكن فيلًا يعيش في الحمام ويصبح هو الدش، وقريبًا يريد المبنى كله الاستحمام.
+summary_source: a3158e48b46b1c5f
+gestures:
+  live: اصنع سقفًا فوق رأسك بيديك، ثم أشر إلى قدميك مرتين لتظهر أين تعيش.
+  there_is: افتح ذراعيك على مصراعيهما كأنك تسحب ستارة كبيرة، ثم أشِر إلى الفراغ وفمك مفتوح من الدهشة.
+  want: احتضن بايلا خيالية كبيرة، افرك بطنك، ومدّ ذراعيك نحوها بابتسامة جائعة.
+targets:
+  vive:
+    gloss: يعيش/تسكن
+    note: مثل العربية، الفعل يتغير حسب الفاعل.
+  hay:
+    gloss: يوجد
+    note: كلمة ثابتة للمفرد والجمع، بينما العربية تفرّق أحيانًا بين يوجد/توجد.
+  quiere:
+    gloss: يريد/تريد
+    note: من querer؛ للغائب المفرد، مثل هو يريد أو هي تريد في العربية.
+scenes:
+- key: s1
+  source: 830825236eacc1c3
+  translation: مارينا تبحث عن شقة في برشلونة. تعيش مع والديها وجدتها وست قطط. تبحث لمدة ثلاثمئة يوم. كل الشقق غالية جدًا.
+  glosses:
+    busca: تبحث عن
+    piso: شقة
+    en: في
+    Vive: تعيش
+    con: مع
+    sus: الخاصة بها
+    padres: الوالدين
+    su: الخاصة بها
+    abuela: الجدة
+    "y": و
+    gatos: قطط
+    días: أيام
+    Todos: كل
+    pisos: الشقق
+    son: تكون
+    muy: جدًا
+    caros: غالية
+- key: s2
+  source: 3154e2fb44fc23db
+  translation: 'في يوم ترى شقة كبيرة وجميلة. تكلف فقط عشرة يورو! مارينا تريد رؤية الشقة. تسأل: «هل هناك مشكلة؟»'
+  glosses:
+    día: يوم
+    ve: ترى
+    piso: شقة
+    grande: كبيرة
+    "y": و
+    bonito: جميلة
+    Solo: فقط
+    cuesta: تكلف
+    euros: يورو
+    quiere: تريد
+    ver: رؤية
+    Pregunta: تسأل
+    Hay: يوجد
+    problema: مشكلة
+- key: s3
+  source: 4fd8d8985bd6d6a6
+  translation: 'يقول الرجل: «يوجد مطبخ. يوجد سرير. لكن لا يوجد دش». تفتح مارينا باب الحمام. في الحمام يعيش فيل!'
+  glosses:
+    señor: السيد
+    dice: يقول
+    Hay: يوجد
+    cocina: مطبخ
+    cama: سرير
+    Pero: لكن
+    "no": لا
+    ducha: دش
+    abre: تفتح
+    puerta: باب
+    del: الخاص بـ
+    baño: حمام
+    En: في
+    vive: يعيش
+    elefante: فيل
+- key: s4
+  source: f34838f2528a64e7
+  translation: الفيل اسمه رامون. مارينا تريد أن تستحم. رامون يشرب كثيرًا من الماء. يرفع أنفه و… بلاف! رامون هو الدش!
+  glosses:
+    elefante: فيل
+    se: نفسه
+    llama: يدعى
+    quiere: تريد
+    ducharse: تستحم
+    bebe: يشرب
+    mucha: كثيرًا من
+    agua: ماء
+    Levanta: يرفع
+    nariz: أنفه
+    "y": و
+    es: هو
+    ducha: الدش
+- key: s5
+  source: fea0da6cec7a1e1d
+  translation: 'الآن تعيش مارينا مع رامون. تستحم كل صباح. لكن هناك مشكلة جديدة: كل الجيران يأتون بمنشفة. المبنى كله يريد أن
+    يستحم!'
+  glosses:
+    Ahora: الآن
+    vive: تعيش
+    con: مع
+    Se: نفسها
+    ducha: تستحم
+    todas: كل
+    mañanas: الصباحات
+    Pero: لكن
+    hay: يوجد
+    problema: مشكلة
+    nuevo: جديد
+    todos: كل
+    vecinos: الجيران
+    llegan: يأتون
+    toalla: منشفة
+    Todo: كل
+    edificio: المبنى
+    quiere: يريد
+    ducharse: الاستحمام
+words:
+  el piso: الشقة
+  el elefante: الفيل
+  la ducha: الدش
+  el baño: الحمام
+  la toalla: المنشفة
+  el vecino: الجار

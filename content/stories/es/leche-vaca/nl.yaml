@@ -1,0 +1,124 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Nuria wil alleen melk, maar koopt brood, tomaten, een fiets en een mysterieuze doos — en vergeet de melk, tot de
+  doos 'boe' zegt.
+summary_source: 58e24cc072ba1589
+gestures:
+  want: Omhels een denkbeeldige reuzenpaella, wrijf over je buik en strek je armen hongerig uit.
+  buy: Doe alsof je een reusachtige watermeloen met beide armen vasthoudt, sla dan een munt in de hand van een denkbeeldige
+    marktkoopman en knipoog.
+  have: Druk een grote onzichtbare doos tegen je borst en klop er twee keer op, knikkend alsof hij van jou is.
+targets:
+  quiere:
+    gloss: wil
+    note: '''querer'' verandert e → ie in beklemtoonde vormen; Nederlands ''willen'' verandert anders.'
+  compra:
+    gloss: koopt
+    note: Regelmatig werkwoord op -ar; Nederlands 'kopen' is ook regelmatig.
+  tiene:
+    gloss: heeft
+    note: '''tener'' is onregelmatig; vergelijk Nederlands ''hebben''.'
+scenes:
+- key: s1
+  source: ed4a0f86c330720a
+  translation: Nuria wil een koffie met melk. Ze heeft koffie, maar geen melk. Ze gaat naar de supermarkt. Ze wil alleen melk.
+  glosses:
+    quiere: wil
+    café: koffie
+    con: met
+    leche: melk
+    Tiene: heeft
+    pero: maar
+    "no": niet
+    Va: gaat
+    al: naar de
+    supermercado: supermarkt
+    Solo: alleen
+- key: s2
+  source: 1f3ba9c83f434cd2
+  translation: In de supermarkt is alles goedkoop. Nuria koopt twintig broden. Ze koopt vijftig tomaten. Ze koopt ook een
+    fiets.
+  glosses:
+    En: in
+    supermercado: supermarkt
+    todo: alles
+    es: is
+    barato: goedkoop
+    compra: koopt
+    panes: broden
+    tomates: tomaten
+    También: ook
+    bicicleta: fiets
+- key: s3
+  source: 60d25b594e7f6946
+  translation: De winkelwagen is vol. Hij is hoog als een huis! Nuria ziet niets. Ze koopt ook een heel grote doos. Wat zit
+    er in de doos? Nuria weet het niet.
+  glosses:
+    carro: winkelwagen
+    está: is
+    lleno: vol
+    Es: is
+    alto: hoog
+    como: als
+    casa: huis
+    "no": niet
+    ve: ziet
+    nada: niets
+    Compra: koopt
+    también: ook
+    caja: doos
+    muy: heel
+    grande: groot
+    Qué: wat
+    hay: is er
+    en: in
+    lo: het
+    sabe: weet
+- key: s4
+  source: eb0d5aa12c7e50aa
+  translation: Nuria is thuis. Ze heeft twintig broden, vijftig tomaten en een fiets. Maar ze heeft geen melk! Nuria huilt.
+    Haar koffie is koud.
+  glosses:
+    está: is
+    en: in
+    casa: huis
+    Tiene: heeft
+    panes: broden
+    tomates: tomaten
+    "y": en
+    bicicleta: fiets
+    Pero: maar
+    "no": geen
+    leche: melk
+    llora: huilt
+    Su: haar
+    café: koffie
+    frío: koud
+- key: s5
+  source: 209c344980a75a10
+  translation: 'Dan zegt de doos: ''Boe!'' Nuria opent de doos. Er is een koe! Nu heeft Nuria melk voor honderd jaar. Maar
+    de koe wil ook koffie.'
+  glosses:
+    Entonces: dan
+    caja: doos
+    hace: maakt geluid
+    abre: opent
+    Hay: er is
+    vaca: koe
+    Ahora: nu
+    tiene: heeft
+    leche: melk
+    para: voor
+    años: jaar
+    Pero: maar
+    también: ook
+    quiere: wil
+    café: koffie
+words:
+  la leche: de melk
+  el supermercado: de supermarkt
+  la bicicleta: de fiets
+  la caja: de doos
+  la vaca: de koe
+  el carro: de winkelwagen

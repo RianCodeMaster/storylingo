@@ -1,0 +1,479 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: melk-koe
+status: draft
+tags: [algemeen, dagelijks]
+brief:
+  language: nl
+  level: A1
+  theme: Samira only needs milk, buys everything else, and finds a cow in a box
+  scenes: 5
+  targets:
+  - text: wil
+    gloss: wants
+    concept: want
+    kind: word
+  - text: koopt
+    gloss: buys
+    concept: buy
+    kind: word
+  - text: heeft
+    gloss: has
+    concept: have
+    kind: word
+  narrator: george
+story:
+  title: Samira wil alleen melk
+  summary: Samira only wants milk, but buys bread, tomatoes, a bicycle and a mysterious box — and forgets the milk, until
+    the box says moo.
+  gestures:
+  - concept: want
+    description: Hug an enormous invisible cake to your chest, lean forward with hungry eyes and nod hard, like you really,
+      really want it.
+    emoji: 🤲
+  - concept: buy
+    description: Hold out one flat hand like a shop counter and slap a coin into it with the other hand, then hug the imaginary
+      thing you bought.
+    emoji: 🛒
+  - concept: have
+    description: Hug a giant invisible box to your chest and nod proudly, as if you own it.
+    emoji: 🤗
+  scenes:
+  - key: s1
+    text: Samira wil koffie met melk. Ze heeft koffie, maar ze heeft geen melk. Ze gaat naar de supermarkt. Ze wil alleen
+      melk.
+    image_prompt: Samira, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a kitchen holding
+      a cup of black coffee and looking sadly at an empty open fridge; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Wil Samira koffie met melk?
+      options: [Ja, Nee]
+      answer: Ja
+      target: wil
+    - key: s1q2
+      kind: yes_no
+      prompt: Heeft Samira melk?
+      options: [Ja, Nee]
+      answer: Nee
+      target: heeft
+    - key: s1q3
+      kind: either_or
+      prompt: Wil ze alleen melk of alleen brood?
+      options: [alleen brood, alleen melk]
+      answer: alleen melk
+      target: wil
+    glossary:
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: koffie
+      lemma: de koffie
+      level: A1
+    - word: met
+      lemma: met
+      level: A1
+    - word: melk
+      lemma: de melk
+      level: A1
+    - word: Ze
+      lemma: zij
+      level: A1
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: maar
+      lemma: maar
+      level: A1
+    - word: geen
+      lemma: geen
+      level: A1
+    - word: gaat
+      lemma: gaan
+      level: A1
+    - word: naar
+      lemma: naar
+      level: A1
+    - word: supermarkt
+      lemma: de supermarkt
+      level: A2
+    - word: alleen
+      lemma: alleen
+      level: A2
+    voice:
+    - text: Samira wil koffie met melk.
+      emotion: neutral
+    - text: Ze heeft koffie, maar ze heeft geen melk.
+      emotion: surprised
+    - text: Ze gaat naar de supermarkt.
+      emotion: neutral
+    - text: Ze wil alleen melk.
+      emotion: whisper
+  - key: s2
+    text: In de supermarkt is alles goedkoop. Samira koopt twintig broden. Ze koopt vijftig tomaten. Ze koopt ook een fiets.
+    image_prompt: Samira, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a supermarket with
+      a shopping cart full of loaves of bread and tomatoes and a bicycle on top; cartoon style.
+    questions:
+    - key: s2q1
+      kind: either_or
+      prompt: Is alles duur of goedkoop?
+      options: [goedkoop, duur]
+      answer: goedkoop
+    - key: s2q2
+      kind: yes_no
+      prompt: Koopt Samira twintig broden?
+      options: [Ja, Nee]
+      answer: Ja
+      target: koopt
+    - key: s2q3
+      kind: who_what
+      prompt: Wat koopt Samira ook?
+      options: [een auto, een bed, een fiets]
+      answer: een fiets
+      target: koopt
+    glossary:
+    - word: In
+      lemma: in
+      level: A1
+    - word: supermarkt
+      lemma: de supermarkt
+      level: A2
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: alles
+      lemma: alles
+      level: A1
+    - word: goedkoop
+      lemma: goedkoop
+      level: A2
+    - word: koopt
+      lemma: kopen
+      level: A1
+    - word: broden
+      lemma: het brood
+      level: A1
+    - word: tomaten
+      lemma: de tomaat
+      level: A2
+    - word: ook
+      lemma: ook
+      level: A1
+    - word: fiets
+      lemma: de fiets
+      level: A1
+    voice:
+    - text: In de supermarkt is alles goedkoop.
+      emotion: amused
+    - text: Samira koopt twintig broden.
+      emotion: surprised
+    - text: Ze koopt vijftig tomaten.
+      emotion: surprised
+    - text: Ze koopt ook een fiets.
+      emotion: surprised
+  - key: s3
+    text: De winkelwagen is vol. Hij is zo hoog als een huis! Samira ziet niets. Ze koopt ook nog een heel grote doos. Wat
+      zit er in de doos? Samira weet het niet.
+    image_prompt: Samira, a young woman with curly black hair, a yellow sweater and blue jeans, pushes a shopping cart piled
+      as high as a house with bread, tomatoes, a bicycle and one very big cardboard box; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Is de winkelwagen leeg?
+      options: [Ja, Nee]
+      answer: Nee
+    - key: s3q2
+      kind: either_or
+      prompt: Koopt Samira een kleine doos of een grote doos?
+      options: [een grote doos, een kleine doos]
+      answer: een grote doos
+      target: koopt
+    - key: s3q3
+      kind: yes_no
+      prompt: Weet Samira wat er in de doos zit?
+      options: [Ja, Nee]
+      answer: Nee
+    glossary:
+    - word: winkelwagen
+      lemma: de winkelwagen
+      level: A2
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: vol
+      lemma: vol
+      level: A2
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: zo
+      lemma: zo
+      level: A1
+    - word: hoog
+      lemma: hoog
+      level: A2
+    - word: als
+      lemma: als
+      level: A1
+    - word: huis
+      lemma: het huis
+      level: A1
+    - word: ziet
+      lemma: zien
+      level: A1
+    - word: niets
+      lemma: niets
+      level: A1
+    - word: Ze
+      lemma: zij
+      level: A1
+    - word: koopt
+      lemma: kopen
+      level: A1
+    - word: ook
+      lemma: ook
+      level: A1
+    - word: nog
+      lemma: nog
+      level: A1
+    - word: heel
+      lemma: heel
+      level: A2
+    - word: grote
+      lemma: groot
+      level: A1
+    - word: doos
+      lemma: de doos
+      level: A2
+    - word: Wat
+      lemma: wat
+      level: A1
+    - word: zit
+      lemma: zitten
+      level: A1
+    - word: er
+      lemma: er
+      level: A2
+    - word: in
+      lemma: in
+      level: A1
+    - word: weet
+      lemma: weten
+      level: A1
+    - word: het
+      lemma: het
+      level: A1
+    - word: niet
+      lemma: niet
+      level: A1
+    voice:
+    - text: De winkelwagen is vol.
+      emotion: neutral
+    - text: Hij is zo hoog als een huis!
+      emotion: surprised
+    - text: Samira ziet niets.
+      emotion: amused
+    - text: Ze koopt ook nog een heel grote doos.
+      emotion: surprised
+    - text: Wat zit er in de doos?
+      emotion: whisper
+    - text: Samira weet het niet.
+      emotion: whisper
+  - key: s4
+    text: Samira is thuis. Ze heeft twintig broden, vijftig tomaten en een fiets. Maar ze heeft geen melk! Samira huilt. Haar
+      koffie is koud.
+    image_prompt: Samira, a young woman with curly black hair, a yellow sweater and blue jeans, sits crying at a kitchen table
+      with a cup of coffee, surrounded by loaves of bread, tomatoes, a bicycle and a very big closed cardboard box; cartoon
+      style.
+    questions:
+    - key: s4q1
+      kind: yes_no
+      prompt: Heeft Samira een fiets?
+      options: [Ja, Nee]
+      answer: Ja
+      target: heeft
+    - key: s4q2
+      kind: who_what
+      prompt: Wat heeft Samira niet?
+      options: [brood, melk, tomaten]
+      answer: melk
+      target: heeft
+    - key: s4q3
+      kind: either_or
+      prompt: Is haar koffie warm of koud?
+      options: [warm, koud]
+      answer: koud
+    glossary:
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: thuis
+      lemma: thuis
+      level: A1
+    - word: Ze
+      lemma: zij
+      level: A1
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: broden
+      lemma: het brood
+      level: A1
+    - word: tomaten
+      lemma: de tomaat
+      level: A2
+    - word: en
+      lemma: en
+      level: A1
+    - word: fiets
+      lemma: de fiets
+      level: A1
+    - word: Maar
+      lemma: maar
+      level: A1
+    - word: geen
+      lemma: geen
+      level: A1
+    - word: melk
+      lemma: de melk
+      level: A1
+    - word: huilt
+      lemma: huilen
+      level: A2
+    - word: Haar
+      lemma: haar
+      level: A1
+    - word: koffie
+      lemma: de koffie
+      level: A1
+    - word: koud
+      lemma: koud
+      level: A1
+    voice:
+    - text: Samira is thuis.
+      emotion: neutral
+    - text: Ze heeft twintig broden, vijftig tomaten en een fiets.
+      emotion: surprised
+    - text: Maar ze heeft geen melk!
+      emotion: angry
+    - text: Samira huilt.
+      emotion: whisper
+    - text: Haar koffie is koud.
+      emotion: disgusted
+  - key: s5
+    text: 'Dan zegt de doos: ‘Boe!’ Samira doet de doos open. Er zit een koe in! Nu heeft Samira melk voor honderd jaar. Maar
+      de koe wil ook koffie.'
+    image_prompt: A happy black and white cow looks out of a very big open cardboard box in a kitchen, drinking a cup of coffee,
+      next to Samira, a young woman with curly black hair, a yellow sweater and blue jeans, who laughs; cartoon style.
+    questions:
+    - key: s5q1
+      kind: who_what
+      prompt: Wie zegt ‘boe’?
+      options: [de doos, Samira, de fiets]
+      answer: de doos
+    - key: s5q2
+      kind: yes_no
+      prompt: Heeft Samira nu melk?
+      options: [Ja, Nee]
+      answer: Ja
+      target: heeft
+    - key: s5q3
+      kind: who_what
+      prompt: Wat wil de koe?
+      options: [water, een fiets, koffie]
+      answer: koffie
+      target: wil
+    glossary:
+    - word: Dan
+      lemma: dan
+      level: A1
+    - word: zegt
+      lemma: zeggen
+      level: A1
+    - word: doos
+      lemma: de doos
+      level: A2
+    - word: doet
+      lemma: doen
+      level: A1
+    - word: open
+      lemma: opendoen
+      level: A2
+    - word: Er
+      lemma: er
+      level: A2
+    - word: zit
+      lemma: zitten
+      level: A1
+    - word: koe
+      lemma: de koe
+      level: A1
+    - word: in
+      lemma: in
+      level: A1
+    - word: Nu
+      lemma: nu
+      level: A1
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: melk
+      lemma: de melk
+      level: A1
+    - word: voor
+      lemma: voor
+      level: A1
+    - word: jaar
+      lemma: het jaar
+      level: A1
+    - word: Maar
+      lemma: maar
+      level: A1
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: ook
+      lemma: ook
+      level: A1
+    - word: koffie
+      lemma: de koffie
+      level: A1
+    voice:
+    - text: 'Dan zegt de doos: ‘Boe!’'
+      emotion: surprised
+    - text: Samira doet de doos open.
+      emotion: whisper
+    - text: Er zit een koe in!
+      emotion: surprised
+    - text: Nu heeft Samira melk voor honderd jaar.
+      emotion: surprised
+    - text: Maar de koe wil ook koffie.
+      emotion: amused
+  core_words:
+  - lemma: de koffie
+    image_prompt: a cup of coffee on a desk
+  - lemma: de melk
+    image_prompt: a glass of milk
+  - lemma: de supermarkt
+    image_prompt: a bright supermarket aisle with shelves of food
+  - lemma: de winkelwagen
+    image_prompt: a shopping cart full of groceries
+  - lemma: de doos
+    image_prompt: a large cardboard box
+  - lemma: de koe
+    image_prompt: a single brown cow standing in a green field
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 499
+  glossary_output_tokens: 9001
+  core_version: core-v1
+  core_input_tokens: 1225
+  core_output_tokens: 582
+  voice_version: voice-v1
+  voice_input_tokens: 480
+  voice_output_tokens: 961
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1080
+  localize_ar_output_tokens: 5915

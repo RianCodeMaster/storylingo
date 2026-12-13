@@ -1,0 +1,144 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: في أول يوم عمل يجلس سمير بالخطأ على كرسي المدير ويجيب عن كل سؤال بالكلمتين نفسهما، فيحبّه الجميع كمدير جديد — والمدير
+  الحقيقي سعيد أيضًا.
+summary_source: af116104c42ba712
+gestures:
+  arrive: افتح ذراعك كأنها باب حافلة وادفع قدمك إلى الأمام مع تعبير مفاجأة سعيد على وجهك.
+  be: أشر إلى نفسك بإبهاميك، ثم ابسط ذراعيك بعرضهما لتبين أن شيئًا ضخم جدًا.
+  like: ربّت على قلبك بيديك، ابتسم ابتسامة كبيرة، وتمايل مثل أخطبوط سعيد.
+targets:
+  llega:
+    gloss: يصل
+    note: الفعل يتغير حسب الفاعل، كما في العربية.
+  es:
+    gloss: هو / يكون
+    note: في العربية لا نستخدم فعل «يكون» في الجملة الاسمية.
+  le gusta:
+    gloss: يعجبه / يحب
+    note: حرفيًا «يُعجب له»؛ العربية تقول «يحبه».
+scenes:
+- key: s1
+  source: 17db71ae80d373e3
+  translation: لسمير عمل جديد. اليوم هو أول يوم. يصل في الخامسة صباحًا. لا يوجد أحد في المكتب. سمير يجلس على كرسي كبير جدًا.
+  glosses:
+    tiene: لديه
+    trabajo: عمل
+    nuevo: جديد
+    Hoy: اليوم
+    es: هو
+    primer: أول
+    día: يوم
+    Llega: يصل
+    a: إلى
+    de: من
+    mañana: صباح
+    "No": لا
+    hay: يوجد
+    nadie: لا أحد
+    en: في
+    oficina: المكتب
+    está: يوجد / يجلس
+    silla: الكرسي
+    muy: جدًا
+    grande: كبير
+- key: s2
+  source: 63cddcc4a36b1abb
+  translation: 'تصل امرأة إلى المكتب. تقول: «صباح الخير، أيها المدير!» يتكلم سمير الإسبانية قليلًا. يقول فقط: «نعم، جيد جدًا».'
+  glosses:
+    mujer: امرأة
+    llega: تصل
+    a: إلى
+    oficina: المكتب
+    Dice: تقول
+    Buenos: طيّب
+    días: أيام
+    jefe: المدير
+    habla: يتكلم
+    poco: قليلًا
+    de: من
+    español: الإسبانية
+    Solo: فقط
+    Sí: نعم
+    muy: جدًا
+    bien: جيدًا
+- key: s3
+  source: 5bfaf7e0ff5e50e9
+  translation: 'لدى الجميع أسئلة. «أيها المدير، هل نأكل البيتزا اليوم؟» «نعم، جيد جدًا». «أيها المدير، هل نذهب إلى البيت مبكرًا؟»
+    «نعم، جيد جدًا». يقول الجميع: «المدير الجديد رائع!»'
+  glosses:
+    Todos: الجميع
+    tienen: لديهم
+    preguntas: أسئلة
+    Jefe: أيها المدير
+    comemos: نأكل
+    pizza: البيتزا
+    hoy: اليوم
+    Sí: نعم
+    muy: جدًا
+    bien: جيدًا
+    vamos: نذهب
+    a: إلى
+    casa: البيت
+    temprano: مبكرًا
+    dicen: يقولون
+    nuevo: الجديد
+    es: هو
+    fantástico: رائع
+- key: s4
+  source: 80bbebedf5496c39
+  translation: 'عندها يصل المدير الحقيقي. يقول بصوت عالٍ جدًا: «هذا كرسيي!» سمير يصبح أحمر مثل الطماطم.'
+  glosses:
+    Entonces: عندها
+    llega: يصل
+    jefe: المدير
+    de: من
+    verdad: الحقيقة
+    Dice: يقول
+    muy: جدًا
+    alto: بصوت عالٍ
+    Esa: تلك
+    es: هي
+    silla: الكرسي
+    está: يصبح
+    rojo: أحمر
+    como: مثل
+    tomate: الطماطم
+- key: s5
+  source: 9553145f10623891
+  translation: لكن المدير الحقيقي ليس غاضبًا. يحب البيتزا. يحب القهوة. لكنه لا يحب العمل! الآن هو يحضّر القهوة، وسمير يجلس
+    مرة أخرى على الكرسي الكبير. «نعم، جيد جدًا»، يقول سمير.
+  glosses:
+    Pero: لكن
+    jefe: المدير
+    de: من
+    verdad: الحقيقة
+    "no": لا
+    está: يكون
+    enfadado: غاضبًا
+    Le: له
+    gusta: يعجبه
+    pizza: البيتزا
+    café: القهوة
+    trabajar: العمل
+    Ahora: الآن
+    él: هو
+    hace: يحضّر
+    "y": و
+    otra: أخرى
+    vez: مرة
+    en: على
+    silla: الكرسي
+    grande: الكبير
+    Sí: نعم
+    muy: جدًا
+    bien: جيدًا
+    dice: يقول
+words:
+  la oficina: المكتب
+  la silla: الكرسي
+  el jefe: المدير
+  el café: القهوة
+  el trabajo: العمل
+  enfadado: غاضب

@@ -1,0 +1,477 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: milch-kuh
+status: draft
+tags: [algemeen, alltag]
+brief:
+  language: de
+  level: A1
+  theme: Lea only needs milk, buys everything else, and finds a cow in a box
+  scenes: 5
+  targets:
+  - text: will
+    gloss: wil
+    concept: want
+    kind: word
+  - text: kauft
+    gloss: buys
+    concept: buy
+    kind: word
+  - text: hat
+    gloss: heeft
+    concept: have
+    kind: word
+  narrator: george
+story:
+  title: Lea will nur Milch
+  summary: Lea only wants milk, but buys bread, tomatoes, a bicycle and a mysterious box — and forgets the milk, until the
+    box says moo.
+  gestures:
+  - concept: want
+    description: Stretch both arms out in front of you, open and close your hands greedily, and lick your lips.
+    emoji: 🍫
+  - concept: buy
+    description: Hold an invisible shopping basket with one hand and throw invisible bananas over your shoulder into it with
+      the other, saying 'cha-ching!'
+    emoji: 🛒
+  - concept: have
+    description: Hug an invisible giant box against your chest and nod proudly, like you own the whole world.
+    emoji: 🤲
+  scenes:
+  - key: s1
+    text: Lea will Kaffee mit Milch. Sie hat Kaffee, aber sie hat keine Milch. Sie geht in den Supermarkt. Sie will nur Milch.
+    image_prompt: Lea, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a kitchen holding a
+      cup of black coffee and looking sadly at an empty open fridge; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Will Lea Kaffee mit Milch?
+      options: [Ja, Nein]
+      answer: Ja
+      target: will
+    - key: s1q2
+      kind: yes_no
+      prompt: Hat Lea Milch?
+      options: [Ja, Nein]
+      answer: Nein
+      target: hat
+    - key: s1q3
+      kind: either_or
+      prompt: Will sie nur Milch oder nur Brot?
+      options: [nur Brot, nur Milch]
+      answer: nur Milch
+      target: will
+    glossary:
+    - word: will
+      lemma: wollen
+      level: A1
+    - word: Kaffee
+      lemma: der Kaffee
+      level: A1
+    - word: mit
+      lemma: mit
+      level: A1
+    - word: Milch
+      lemma: die Milch
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: aber
+      lemma: aber
+      level: A1
+    - word: keine
+      lemma: kein
+      level: A1
+    - word: geht
+      lemma: gehen
+      level: A1
+    - word: in
+      lemma: in
+      level: A1
+    - word: Supermarkt
+      lemma: der Supermarkt
+      level: A1
+    - word: nur
+      lemma: nur
+      level: A1
+    voice:
+    - text: Lea will Kaffee mit Milch.
+      emotion: neutral
+    - text: Sie hat Kaffee, aber sie hat keine Milch.
+      emotion: surprised
+    - text: Sie geht in den Supermarkt.
+      emotion: neutral
+    - text: Sie will nur Milch.
+      emotion: amused
+  - key: s2
+    text: Im Supermarkt ist alles billig. Lea kauft 20 Brote. Sie kauft 50 Tomaten. Sie kauft auch ein Fahrrad.
+    image_prompt: Lea, a young woman with curly black hair, a yellow sweater and blue jeans, stands in a supermarket with
+      a shopping cart full of loaves of bread and tomatoes and a bicycle on top; cartoon style.
+    questions:
+    - key: s2q1
+      kind: either_or
+      prompt: Ist alles teuer oder billig?
+      options: [billig, teuer]
+      answer: billig
+    - key: s2q2
+      kind: yes_no
+      prompt: Kauft Lea 20 Brote?
+      options: [Ja, Nein]
+      answer: Ja
+      target: kauft
+    - key: s2q3
+      kind: who_what
+      prompt: Was kauft Lea auch?
+      options: [ein Auto, ein Bett, ein Fahrrad]
+      answer: ein Fahrrad
+      target: kauft
+    glossary:
+    - word: Im
+      lemma: in
+      level: A1
+    - word: Supermarkt
+      lemma: der Supermarkt
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: alles
+      lemma: alles
+      level: A2
+    - word: billig
+      lemma: billig
+      level: A2
+    - word: kauft
+      lemma: kaufen
+      level: A1
+    - word: Brote
+      lemma: das Brot
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: Tomaten
+      lemma: die Tomate
+      level: A1
+    - word: auch
+      lemma: auch
+      level: A1
+    - word: Fahrrad
+      lemma: das Fahrrad
+      level: A1
+    voice:
+    - text: Im Supermarkt ist alles billig.
+      emotion: surprised
+    - text: Lea kauft 20 Brote.
+      emotion: surprised
+    - text: Sie kauft 50 Tomaten.
+      emotion: surprised
+    - text: Sie kauft auch ein Fahrrad.
+      emotion: surprised
+  - key: s3
+    text: Der Einkaufswagen ist voll. Er ist so hoch wie ein Haus! Lea sieht nichts. Sie kauft auch noch eine sehr große Kiste.
+      Was ist in der Kiste? Lea weiß es nicht.
+    image_prompt: Lea, a young woman with curly black hair, a yellow sweater and blue jeans, pushes a shopping cart piled
+      as high as a house with bread, tomatoes, a bicycle and one very big cardboard box; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Ist der Einkaufswagen leer?
+      options: [Ja, Nein]
+      answer: Nein
+    - key: s3q2
+      kind: either_or
+      prompt: Kauft Lea eine kleine Kiste oder eine große Kiste?
+      options: [eine große Kiste, eine kleine Kiste]
+      answer: eine große Kiste
+      target: kauft
+    - key: s3q3
+      kind: yes_no
+      prompt: Weiß Lea, was in der Kiste ist?
+      options: [Ja, Nein]
+      answer: Nein
+    glossary:
+    - word: Einkaufswagen
+      lemma: der Einkaufswagen
+      level: B1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: voll
+      lemma: voll
+      level: A2
+    - word: Er
+      lemma: er
+      level: A1
+    - word: so
+      lemma: so
+      level: A1
+    - word: hoch
+      lemma: hoch
+      level: A1
+    - word: wie
+      lemma: wie
+      level: A1
+    - word: Haus
+      lemma: das Haus
+      level: A1
+    - word: sieht
+      lemma: sehen
+      level: A1
+    - word: nichts
+      lemma: nichts
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: kauft
+      lemma: kaufen
+      level: A1
+    - word: auch
+      lemma: auch
+      level: A1
+    - word: noch
+      lemma: noch
+      level: A1
+    - word: sehr
+      lemma: sehr
+      level: A1
+    - word: große
+      lemma: groß
+      level: A1
+    - word: Kiste
+      lemma: die Kiste
+      level: A2
+    - word: Was
+      lemma: was
+      level: A1
+    - word: in
+      lemma: in
+      level: A1
+    - word: weiß
+      lemma: wissen
+      level: A1
+    - word: es
+      lemma: es
+      level: A1
+    - word: nicht
+      lemma: nicht
+      level: A1
+    voice:
+    - text: Der Einkaufswagen ist voll.
+      emotion: neutral
+    - text: Er ist so hoch wie ein Haus!
+      emotion: surprised
+    - text: Lea sieht nichts.
+      emotion: whisper
+    - text: Sie kauft auch noch eine sehr große Kiste.
+      emotion: surprised
+    - text: Was ist in der Kiste?
+      emotion: whisper
+    - text: Lea weiß es nicht.
+      emotion: whisper
+  - key: s4
+    text: Lea ist zu Hause. Sie hat 20 Brote, 50 Tomaten und ein Fahrrad. Aber sie hat keine Milch! Lea weint. Ihr Kaffee
+      ist kalt.
+    image_prompt: Lea, a young woman with curly black hair, a yellow sweater and blue jeans, sits crying at a kitchen table
+      with a cup of coffee, surrounded by loaves of bread, tomatoes, a bicycle and a very big closed cardboard box; cartoon
+      style.
+    questions:
+    - key: s4q1
+      kind: yes_no
+      prompt: Hat Lea ein Fahrrad?
+      options: [Ja, Nein]
+      answer: Ja
+      target: hat
+    - key: s4q2
+      kind: who_what
+      prompt: Was hat Lea nicht?
+      options: [Brot, Milch, Tomaten]
+      answer: Milch
+      target: hat
+    - key: s4q3
+      kind: either_or
+      prompt: Ist ihr Kaffee warm oder kalt?
+      options: [warm, kalt]
+      answer: kalt
+    glossary:
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: zu
+      lemma: zu
+      level: A1
+    - word: Hause
+      lemma: das Haus
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: Brote
+      lemma: das Brot
+      level: A1
+    - word: Tomaten
+      lemma: die Tomate
+      level: A1
+    - word: und
+      lemma: und
+      level: A1
+    - word: Fahrrad
+      lemma: das Fahrrad
+      level: A1
+    - word: Aber
+      lemma: aber
+      level: A1
+    - word: keine
+      lemma: kein
+      level: A1
+    - word: Milch
+      lemma: die Milch
+      level: A1
+    - word: weint
+      lemma: weinen
+      level: A2
+    - word: Ihr
+      lemma: ihr
+      level: A1
+    - word: Kaffee
+      lemma: der Kaffee
+      level: A1
+    - word: kalt
+      lemma: kalt
+      level: A1
+    voice:
+    - text: Lea ist zu Hause.
+      emotion: neutral
+    - text: Sie hat 20 Brote, 50 Tomaten und ein Fahrrad.
+      emotion: surprised
+    - text: Aber sie hat keine Milch!
+      emotion: angry
+    - text: Lea weint.
+      emotion: angry
+    - text: Ihr Kaffee ist kalt.
+      emotion: disgusted
+  - key: s5
+    text: 'Da macht die Kiste: „Muh!“ Lea macht die Kiste auf. In der Kiste ist eine Kuh! Jetzt hat Lea Milch für 100 Jahre.
+      Aber die Kuh will auch Kaffee.'
+    image_prompt: A happy black and white cow looks out of a very big open cardboard box in a kitchen, drinking a cup of coffee,
+      next to Lea, a young woman with curly black hair, a yellow sweater and blue jeans, who laughs; cartoon style.
+    questions:
+    - key: s5q1
+      kind: who_what
+      prompt: Wer macht „Muh“?
+      options: [die Kiste, Lea, das Fahrrad]
+      answer: die Kiste
+    - key: s5q2
+      kind: yes_no
+      prompt: Hat Lea jetzt Milch?
+      options: [Ja, Nein]
+      answer: Ja
+      target: hat
+    - key: s5q3
+      kind: who_what
+      prompt: Was will die Kuh?
+      options: [Wasser, ein Fahrrad, Kaffee]
+      answer: Kaffee
+      target: will
+    glossary:
+    - word: Da
+      lemma: da
+      level: A2
+    - word: macht
+      lemma: machen
+      level: A1
+    - word: Kiste
+      lemma: die Kiste
+      level: A2
+    - word: auf
+      lemma: auf
+      level: A1
+    - word: In
+      lemma: in
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: Kuh
+      lemma: die Kuh
+      level: A1
+    - word: Jetzt
+      lemma: jetzt
+      level: A1
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: Milch
+      lemma: die Milch
+      level: A1
+    - word: für
+      lemma: für
+      level: A1
+    - word: Jahre
+      lemma: das Jahr
+      level: A1
+    - word: Aber
+      lemma: aber
+      level: A1
+    - word: will
+      lemma: wollen
+      level: A1
+    - word: auch
+      lemma: auch
+      level: A1
+    - word: Kaffee
+      lemma: der Kaffee
+      level: A1
+    voice:
+    - text: 'Da macht die Kiste: „Muh!“'
+      emotion: surprised
+    - text: Lea macht die Kiste auf.
+      emotion: whisper
+    - text: In der Kiste ist eine Kuh!
+      emotion: surprised
+    - text: Jetzt hat Lea Milch für 100 Jahre.
+      emotion: surprised
+    - text: Aber die Kuh will auch Kaffee.
+      emotion: amused
+  core_words:
+  - lemma: die Milch
+    image_prompt: a glass of milk next to a milk carton
+  - lemma: der Supermarkt
+    image_prompt: a small supermarket building with shopping carts outside
+  - lemma: der Einkaufswagen
+    image_prompt: a shopping cart full of groceries
+  - lemma: das Fahrrad
+    image_prompt: a red bicycle leaning against a wall
+  - lemma: die Kiste
+    image_prompt: a large wooden box with a closed lid
+  - lemma: die Kuh
+    image_prompt: a small brown cow standing in a green field
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 491
+  glossary_output_tokens: 10012
+  core_version: core-v1
+  core_input_tokens: 1159
+  core_output_tokens: 1903
+  voice_version: voice-v1
+  voice_input_tokens: 474
+  voice_output_tokens: 879
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1065
+  localize_ar_output_tokens: 6408
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1065
+  localize_nl_output_tokens: 4947
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1065
+  localize_en_output_tokens: 4226

@@ -14,6 +14,7 @@ Per doeltaal staat het in het Plus-product (`content/products/plus-de.yaml`, `pl
 ```yaml
 free:
   stories_per_level: 2     # per niveau de eerste 2 verhalen
+  stories_also: [melk-koe] # en deze verhalen ook, waar ze ook staan (per niveau meer gratis zonder de rest te openen)
   phrases_per_level: 10    # per niveau de eerste 10 zinnen
   phrases_per_topic: 5     # en per niveau de eerste 5 van elk onderwerp (dokter, werk, …: om te proeven)
   words_per_level: 50      # woordenschat: per niveau de eerste 50 woorden
@@ -24,7 +25,7 @@ free:
 
 Een getal aanpassen en daarna `storylingo.py sync` (en `sync <een verhaal> --cloud` voor online). Welke verhalen gratis
 zijn, rekent sync uit: per taal en niveau de eerste, in de volgorde waarin de app ze toont. Een nieuw verhaal komt
-dus achteraan, en valt in Plus zodra er al genoeg gratis zijn.
+dus achteraan, en valt in Plus zodra er al genoeg gratis zijn, tenzij het in `stories_also` staat.
 
 Plus kost nu €8,49 per maand of €79 per jaar, inclusief btw (`prices` in hetzelfde bestand). Eén Plus geldt voor alle edities van
 die taal (Plus Duits voor almanya, duits en german). Pakketten zoals de DTZ-training staan daar los van.

@@ -1,0 +1,139 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: في أول يوم عمل، يجلس إمره بالخطأ على كرسي المدير ويجيب عن كل سؤال بالكلمتين نفسهما، فيحبّه الجميع كمدير جديد — والمدير
+  الحقيقي سعيد أيضًا.
+summary_source: a98808651178750f
+gestures:
+  come: 'اخطُ نحو الصف بخطوات عملاقة بطيئة جدًا، ولوّح بذراعيك بدائرتين كبيرتين واصرخ: «هالو!»'
+  speak: 'ضع يدك قرب فمك وحرّكها كمنقار يثرثر وأنت تقول: «بلاه بلاه بلاه».'
+  like: ربّت على قلبك بيديك، ابتسم ابتسامة كبيرة، وتمايل مثل أخطبوط سعيد.
+targets:
+  kommt:
+    gloss: يأتي
+    note: 'مثل العربية: الفعل يتغير مع الضمير؛ er kommt = هو يأتي.'
+  spricht:
+    gloss: يتكلم
+    note: فعل شاذ؛ er spricht مثل «هو يتكلم»، وتتغير الحركة مع الضمير.
+  mag:
+    gloss: يحب
+    note: فعل شاذ معناه «يحب»؛ يأتي بعده الاسم مباشرة، ويختلف عن «يأكل».
+scenes:
+- key: s1
+  source: 8f06457f8affb64f
+  translation: إمره لديه عمل جديد. اليوم هو أول يوم. يأتي في الساعة الخامسة. المكتب فارغ. إمره يجلس على كرسي كبير جدًا.
+  glosses:
+    hat: لديه
+    neue: جديد
+    Arbeit: عمل
+    Heute: اليوم
+    ist: هو
+    Tag: يوم
+    Er: هو
+    kommt: يأتي
+    um: في
+    Uhr: الساعة
+    Büro: المكتب
+    leer: فارغ
+    sitzt: يجلس
+    auf: على
+    sehr: جدًا
+    großen: كبير
+    Stuhl: الكرسي
+- key: s2
+  source: 0c7783e79a669d56
+  translation: 'تأتي امرأة إلى المكتب. تقول: «صباح الخير، يا مدير!» إمره يتكلم الألمانية قليلًا فقط. يقول: «نعم، جيد.»'
+  glosses:
+    Frau: امرأة
+    kommt: تأتي
+    ins: إلى
+    Büro: المكتب
+    Sie: هي
+    sagt: تقول
+    Guten: طيّب
+    Morgen: الصباح
+    Chef: المدير
+    spricht: يتكلم
+    nur: فقط
+    bisschen: قليلًا
+    Deutsch: الألمانية
+    Er: هو
+    gut: جيد
+- key: s3
+  source: ba38a3ca545c5efd
+  translation: 'الجميع لديهم أسئلة. «يا مدير، هل نأكل البيتزا اليوم؟» «نعم، جيد.» «يا مدير، هل نذهب مبكرًا إلى البيت؟» «نعم،
+    جيد.» إحدى الزميلات تتكلم بصوت عالٍ جدًا: «إنه مدير رائع!»'
+  glosses:
+    Alle: الجميع
+    haben: لديهم
+    Fragen: أسئلة
+    Chef: المدير
+    essen: نأكل
+    wir: نحن
+    heute: اليوم
+    Pizza: البيتزا
+    gut: جيد
+    gehen: نذهب
+    früh: مبكرًا
+    nach: إلى
+    Hause: البيت
+    Kollegin: زميلة
+    spricht: تتكلم
+    sehr: جدًا
+    laut: بصوت عالٍ
+    Er: هو
+    ist: هو
+    super: رائع
+- key: s4
+  source: d4adf50e21f81aa3
+  translation: 'ثم يأتي المدير الحقيقي. يتكلم بصوت أعلى: «هذا كرسيي!» إمره أحمر مثل الطماطم.'
+  glosses:
+    Dann: ثم
+    kommt: يأتي
+    echte: الحقيقي
+    Chef: المدير
+    Er: هو
+    spricht: يتكلم
+    noch: أكثر
+    lauter: أعلى
+    Das: هذا
+    ist: هو
+    mein: خاصتي
+    Stuhl: الكرسي
+    rot: أحمر
+    wie: مثل
+    Tomate: طماطم
+- key: s5
+  source: e750055b30288a80
+  translation: لكن المدير الحقيقي ليس غاضبًا. يحب البيتزا. يحب القهوة. لكنه لا يحب العمل! الآن هو يحضّر القهوة، وإمره يجلس
+    مرة أخرى على الكرسي الكبير. «نعم، جيد»، يقول إمره.
+  glosses:
+    Aber: لكن
+    echte: الحقيقي
+    Chef: المدير
+    ist: هو
+    nicht: ليس
+    böse: غاضب
+    Er: هو
+    mag: يحب
+    Pizza: البيتزا
+    Kaffee: القهوة
+    keine: لا
+    Arbeit: عمل
+    Jetzt: الآن
+    macht: يحضّر
+    und: و
+    sitzt: يجلس
+    wieder: مرة أخرى
+    auf: على
+    großen: الكبير
+    Stuhl: الكرسي
+    gut: جيد
+    sagt: يقول
+words:
+  die Arbeit: العمل
+  das Büro: المكتب
+  der Stuhl: الكرسي
+  der Chef: المدير / الرئيس
+  sprechen: يتكلم
+  böse: غاضب

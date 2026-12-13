@@ -1,0 +1,120 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: نوريا تريد الحليب فقط، لكنها تشتري الخبز والطماطم ودراجة وصندوقًا غامضًا — وتنسى الحليب، حتى يقول الصندوق «موو».
+summary_source: 58e24cc072ba1589
+gestures:
+  want: احتضن بايلا خيالية كبيرة، افرك بطنك، ومدّ ذراعيك نحوها بابتسامة جائعة.
+  buy: امسك بطيخة خيالية ضخمة بذراعيك، ثم اصفع عملة في يد بائع خيالي واغمز بعينك.
+  have: احضن صندوقًا كبيرًا غير مرئي إلى صدرك وربت عليه مرتين، وأومئ بفخر كأنه ملكك.
+targets:
+  quiere:
+    gloss: تريد
+    note: للشخص الثالث؛ في العربية أيضًا يتغيّر الفعل مع الشخص.
+  compra:
+    gloss: تشتري
+    note: فعل للشخص الثالث؛ العربية تغيّر الفعل مع الفاعل أيضًا.
+  tiene:
+    gloss: لديها
+    note: للشخص الثالث؛ العربية تقول «لديها» بدل فعل واحد.
+scenes:
+- key: s1
+  source: ed4a0f86c330720a
+  translation: نوريا تريد قهوة بالحليب. لديها قهوة، لكن ليس لديها حليب. تذهب إلى السوبرماركت. تريد الحليب فقط.
+  glosses:
+    quiere: تريد
+    café: قهوة
+    con: مع
+    leche: حليب
+    Tiene: لديها
+    pero: لكن
+    "no": لا
+    Va: تذهب
+    al: إلى الـ
+    supermercado: السوبرماركت
+    Solo: فقط
+- key: s2
+  source: 1f3ba9c83f434cd2
+  translation: في السوبرماركت كل شيء رخيص. تشتري نوريا عشرين رغيف خبز. تشتري خمسين حبة طماطم. تشتري أيضًا دراجة.
+  glosses:
+    En: في
+    supermercado: السوبرماركت
+    todo: كل شيء
+    es: يكون
+    barato: رخيص
+    compra: تشتري
+    panes: أرغفة خبز
+    tomates: طماطم
+    También: أيضًا
+    bicicleta: دراجة
+- key: s3
+  source: 60d25b594e7f6946
+  translation: عربة التسوق ممتلئة. إنها عالية مثل بيت! نوريا لا ترى شيئًا. تشتري أيضًا صندوقًا كبيرًا جدًا. ماذا يوجد في الصندوق؟
+    نوريا لا تعرف ذلك.
+  glosses:
+    carro: عربة التسوق
+    está: يكون
+    lleno: ممتلئ
+    Es: تكون
+    alto: طويل
+    como: مثل
+    casa: بيت
+    "no": لا
+    ve: ترى
+    nada: شيئًا
+    Compra: تشتري
+    también: أيضًا
+    caja: صندوق
+    muy: جدًا
+    grande: كبير
+    Qué: ماذا
+    hay: يوجد
+    en: في
+    lo: ذلك
+    sabe: تعرف
+- key: s4
+  source: eb0d5aa12c7e50aa
+  translation: نوريا في البيت. لديها عشرون رغيف خبز، وخمسون حبة طماطم، ودراجة. لكن ليس لديها حليب! نوريا تبكي. قهوتها باردة.
+  glosses:
+    está: توجد
+    en: في
+    casa: البيت
+    Tiene: لديها
+    panes: أرغفة خبز
+    tomates: طماطم
+    "y": و
+    bicicleta: دراجة
+    Pero: لكن
+    "no": لا
+    leche: حليب
+    llora: تبكي
+    Su: الخاص بها
+    café: قهوة
+    frío: بارد
+- key: s5
+  source: 209c344980a75a10
+  translation: 'حينها يُصدر الصندوق صوتًا: «مووو!». تفتح نوريا الصندوق. يوجد بقرة! الآن لديها حليب لمدة مئة سنة. لكن البقرة
+    تريد قهوة أيضًا.'
+  glosses:
+    Entonces: حينها
+    caja: الصندوق
+    hace: تُصدر
+    abre: تفتح
+    Hay: يوجد
+    vaca: بقرة
+    Ahora: الآن
+    tiene: لديها
+    leche: حليب
+    para: لمدة
+    años: سنوات
+    Pero: لكن
+    también: أيضًا
+    quiere: تريد
+    café: قهوة
+words:
+  la leche: الحليب
+  el supermercado: السوبرماركت
+  la bicicleta: الدراجة
+  la caja: الصندوق
+  la vaca: البقرة
+  el carro: عربة التسوق

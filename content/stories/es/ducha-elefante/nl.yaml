@@ -1,0 +1,131 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Marina vindt een groot appartement voor tien euro zonder douche, maar in de badkamer woont een olifant die de douche
+  blijkt te zijn, en al snel wil het hele gebouw bij hem douchen.
+summary_source: a3158e48b46b1c5f
+gestures:
+  live: Maak met beide handen een dak boven je hoofd en wijs twee keer naar je voeten om te tonen waar je woont.
+  there_is: Zwaai beide armen wijd open als een groot gordijn en wijs dan met open mond van verbazing naar de lege plek.
+  want: Omhels een denkbeeldige reuzenpaella, wrijf over je buik en strek je armen hongerig uit.
+targets:
+  vive:
+    gloss: woont (hij/zij)
+    note: 'Spaans vervoegt per persoon: vive = hij/zij woont; Nederlands gebruikt ook -t bij hij/zij.'
+  hay:
+    gloss: er is / er zijn
+    note: Hay blijft hetzelfde voor enkelvoud en meervoud; Nederlands kiest tussen 'er is' en 'er zijn'.
+  quiere:
+    gloss: wil (hij/zij)
+    note: Quiere = hij/zij wil, van 'querer'; de e in de stam verandert in ie.
+scenes:
+- key: s1
+  source: 830825236eacc1c3
+  translation: Marina zoekt een appartement in Barcelona. Ze woont met haar ouders, haar oma en zes katten. Ze zoekt driehonderd
+    dagen. Alle appartementen zijn heel duur.
+  glosses:
+    busca: zoekt
+    piso: appartement
+    en: in
+    Vive: woont
+    con: met
+    sus: haar/zijn
+    padres: ouders
+    su: haar
+    abuela: oma
+    "y": en
+    gatos: katten
+    días: dagen
+    Todos: alle
+    pisos: appartementen
+    son: zijn
+    muy: heel
+    caros: duur
+- key: s2
+  source: 3154e2fb44fc23db
+  translation: 'Op een dag ziet ze een groot en mooi appartement. Het kost maar tien euro! Marina wil het appartement zien.
+    Ze vraagt: ''Is er een probleem?'''
+  glosses:
+    día: dag
+    ve: ziet
+    piso: appartement
+    grande: groot
+    "y": en
+    bonito: mooi
+    Solo: alleen
+    cuesta: kost
+    euros: euro's
+    quiere: wil
+    ver: zien
+    Pregunta: vraagt
+    Hay: is er
+    problema: probleem
+- key: s3
+  source: 4fd8d8985bd6d6a6
+  translation: 'De man zegt: ''Er is een keuken. Er is een bed. Maar er is geen douche.'' Marina opent de deur van de badkamer.
+    In de badkamer woont een olifant!'
+  glosses:
+    señor: meneer
+    dice: zegt
+    Hay: er is
+    cocina: keuken
+    cama: bed
+    Pero: maar
+    "no": niet/geen
+    ducha: douche
+    abre: opent
+    puerta: deur
+    del: van de
+    baño: badkamer
+    En: in
+    vive: woont
+    elefante: olifant
+- key: s4
+  source: f34838f2528a64e7
+  translation: De olifant heet Ramón. Marina wil douchen. Ramón drinkt veel water. Hij heft zijn slurf op en... plaf! Ramón
+    is de douche!
+  glosses:
+    elefante: olifant
+    se: zich (bij naam)
+    llama: heet
+    quiere: wil
+    ducharse: douchen
+    bebe: drinkt
+    mucha: veel
+    agua: water
+    Levanta: heft op
+    nariz: slurf/neus
+    "y": en
+    es: is
+    ducha: douche
+- key: s5
+  source: fea0da6cec7a1e1d
+  translation: 'Nu woont Marina met Ramón. Ze doucht elke ochtend. Maar er is een nieuw probleem: alle buren komen met een
+    handdoek. Het hele gebouw wil douchen!'
+  glosses:
+    Ahora: nu
+    vive: woont
+    con: met
+    Se: zich
+    ducha: doucht
+    todas: alle
+    mañanas: ochtenden
+    Pero: maar
+    hay: er is
+    problema: probleem
+    nuevo: nieuw
+    todos: alle
+    vecinos: buren
+    llegan: komen
+    toalla: handdoek
+    Todo: het hele
+    edificio: gebouw
+    quiere: wil
+    ducharse: douchen
+words:
+  el piso: het appartement
+  el elefante: de olifant
+  la ducha: de douche
+  el baño: de badkamer
+  la toalla: de handdoek
+  el vecino: de buurman

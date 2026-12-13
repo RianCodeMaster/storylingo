@@ -1,0 +1,141 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Op zijn eerste werkdag zit Emre per ongeluk op de stoel van de baas en antwoordt hij elke vraag met dezelfde twee
+  woorden, waardoor iedereen de nieuwe baas geweldig vindt — en de echte baas is ook blij.
+summary_source: a98808651178750f
+gestures:
+  come: Stamp met reuzestappen in slow motion naar de klas, zwaai met beide armen in grote cirkels en roep 'Hallo!'
+  speak: Houd je hand naast je mond en laat hem als een kletsende snavel flapperen terwijl je 'blah blah blah' zegt.
+  like: Klop met beide handen op je hart, lach breed en wiebel als een blije octopus.
+targets:
+  kommt:
+    gloss: komt
+    note: 'Duits ''er kommt'' = Nederlands ''hij komt'': de hij-vorm krijgt -t.'
+  spricht:
+    gloss: spreekt
+    note: Duits 'er spricht' = Nederlands 'hij spreekt'; let op de klinkerwissel e→i.
+  mag:
+    gloss: houdt van
+    note: Duits 'er mag' = Nederlands 'hij houdt van'; 'mögen' is onregelmatig.
+scenes:
+- key: s1
+  source: 8f06457f8affb64f
+  translation: Emre heeft een nieuwe baan. Vandaag is de eerste dag. Hij komt om vijf uur. Het kantoor is leeg. Emre zit op
+    een heel grote stoel.
+  glosses:
+    hat: heeft
+    neue: nieuwe
+    Arbeit: baan
+    Heute: vandaag
+    ist: is
+    Tag: dag
+    Er: hij
+    kommt: komt
+    um: om
+    Uhr: uur
+    Büro: kantoor
+    leer: leeg
+    sitzt: zit
+    auf: op
+    sehr: heel
+    großen: grote
+    Stuhl: stoel
+- key: s2
+  source: 0c7783e79a669d56
+  translation: 'Een vrouw komt het kantoor binnen. Ze zegt: ''Goedemorgen, baas!'' Emre spreekt maar een beetje Duits. Hij
+    zegt: ''Ja, goed.'''
+  glosses:
+    Frau: vrouw
+    kommt: komt
+    ins: in het
+    Büro: kantoor
+    Sie: ze
+    sagt: zegt
+    Guten: goede
+    Morgen: morgen
+    Chef: baas
+    spricht: spreekt
+    nur: maar
+    bisschen: beetje
+    Deutsch: Duits
+    Er: hij
+    gut: goed
+- key: s3
+  source: ba38a3ca545c5efd
+  translation: 'Iedereen heeft vragen. ''Baas, eten we vandaag pizza?'' ''Ja, goed.'' ''Baas, gaan we vroeg naar huis?'' ''Ja,
+    goed.'' Een collega zegt heel hard: ''Hij is een superbaas!'''
+  glosses:
+    Alle: iedereen
+    haben: hebben
+    Fragen: vragen
+    Chef: baas
+    essen: eten
+    wir: we
+    heute: vandaag
+    Pizza: pizza
+    gut: goed
+    gehen: gaan
+    früh: vroeg
+    nach: naar
+    Hause: huis
+    Kollegin: collega
+    spricht: spreekt
+    sehr: heel
+    laut: hard
+    Er: hij
+    ist: is
+    super: super
+- key: s4
+  source: d4adf50e21f81aa3
+  translation: 'Dan komt de echte baas. Hij praat nog harder: ''Dat is mijn stoel!'' Emre wordt rood als een tomaat.'
+  glosses:
+    Dann: dan
+    kommt: komt
+    echte: echte
+    Chef: baas
+    Er: hij
+    spricht: praat
+    noch: nog
+    lauter: harder
+    Das: dat
+    ist: is
+    mein: mijn
+    Stuhl: stoel
+    rot: rood
+    wie: als
+    Tomate: tomaat
+- key: s5
+  source: e750055b30288a80
+  translation: Maar de echte baas is niet boos. Hij houdt van pizza. Hij houdt van koffie. Maar hij houdt niet van werken!
+    Nu zet hij koffie, en Emre zit weer op de grote stoel. 'Ja, goed,' zegt Emre.
+  glosses:
+    Aber: maar
+    echte: echte
+    Chef: baas
+    ist: is
+    nicht: niet
+    böse: boos
+    Er: hij
+    mag: houdt van
+    Pizza: pizza
+    Kaffee: koffie
+    keine: geen
+    Arbeit: werk
+    Jetzt: nu
+    macht: zet
+    und: en
+    sitzt: zit
+    wieder: weer
+    auf: op
+    großen: grote
+    Stuhl: stoel
+    gut: goed
+    sagt: zegt
+words:
+  die Arbeit: het werk
+  das Büro: het kantoor
+  der Stuhl: de stoel
+  der Chef: de baas
+  sprechen: spreken
+  böse: boos

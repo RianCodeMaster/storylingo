@@ -1,0 +1,124 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Mateo heeft dagenlang hoofdpijn en niets helpt, tot de dokter ziet dat de nieuwe hoed voor een baby is — en dan wil
+  ze de hoed zelf.
+summary_source: 6c18ed28b1c2a334
+gestures:
+  have: Druk een grote onzichtbare doos tegen je borst en klop er twee keer op, knikkend alsof hij van jou is.
+  want: Omhels een denkbeeldige reuzenpaella, wrijf over je buik en strek je armen hongerig uit.
+  be_state: Wijs met beide handen naar de grond en zet je gezicht vast in een gekke staat, blij of woedend, om te tonen waar
+    en hoe iemand is.
+targets:
+  tiene:
+    gloss: heeft
+    note: 'Onregelmatig: tener → tiene; Nederlands: heeft.'
+  quiere:
+    gloss: wil
+    note: 'Van querer; quier- in ik/hij-vorm; Nederlands: wil.'
+  está:
+    gloss: is (toestand/plaats)
+    note: 'Van estar; voor plaats of toestand; Nederlands: is.'
+scenes:
+- key: s1
+  source: 8e6b51c8ec53d5b6
+  translation: Mateo heeft hoofdpijn. Op maandag heeft hij hoofdpijn. Op dinsdag heeft hij hoofdpijn. Hij heeft ook een nieuwe
+    hoed. De hoed is heel klein.
+  glosses:
+    tiene: heeft
+    dolor: pijn
+    de: van
+    cabeza: hoofd
+    lunes: maandag
+    martes: dinsdag
+    También: ook
+    sombrero: hoed
+    nuevo: nieuw
+    es: is
+    muy: heel
+    pequeño: klein
+- key: s2
+  source: c5488e13d0661eb0
+  translation: Mateo gaat naar de dokter. Hij loopt heel langzaam. De dokter heeft honderd pillen. Mateo wil de pillen niet.
+  glosses:
+    va: gaat
+    a: naar
+    doctora: arts (v.)
+    Camina: loopt
+    muy: heel
+    despacio: langzaam
+    tiene: heeft
+    pastillas: pillen
+    "no": niet
+    quiere: wil
+- key: s3
+  source: 2c458b3e6c7f5deb
+  translation: De dokter wil helpen. Mateo drinkt tien liter water. Hij slaapt drie dagen. Maar hij heeft nog steeds hoofdpijn!
+  glosses:
+    doctora: arts (v.)
+    quiere: wil
+    ayudar: helpen
+    bebe: drinkt
+    litros: liter
+    de: van
+    agua: water
+    Duerme: slaapt
+    días: dagen
+    Pero: maar
+    todavía: nog steeds
+    tiene: heeft
+    dolor: pijn
+    cabeza: hoofd
+- key: s4
+  source: f78a9442a3dc3a95
+  translation: 'De dokter kijkt naar de hoed. Op de hoed staat: ‘Voor een baby.’ De dokter pakt de hoed. Mateo is blij: ‘Ik
+    heb nu geen hoofdpijn meer!’'
+  glosses:
+    doctora: arts (v.)
+    mira: kijkt naar
+    sombrero: hoed
+    En: op
+    pone: staat
+    Para: voor
+    bebé: baby
+    toma: pakt
+    está: is
+    feliz: blij
+    Ya: nu
+    "no": niet
+    tengo: heb
+    dolor: pijn
+    de: van
+    cabeza: hoofd
+- key: s5
+  source: 745b0129c5a4e7a3
+  translation: 'Mateo gaat zonder hoed naar huis. Hij is heel tevreden. Maar de dokter wil de hoed. ’s Nachts is de dokter
+    thuis en zegt: ‘O! Ik heb hoofdpijn!’'
+  glosses:
+    va: gaat
+    a: naar
+    casa: huis
+    sin: zonder
+    sombrero: hoed
+    Está: is
+    muy: heel
+    contento: tevreden
+    Pero: maar
+    doctora: arts (v.)
+    quiere: wil
+    Por: in (tijd)
+    noche: nacht
+    en: in
+    "y": en
+    dice: zegt
+    Tengo: heb
+    dolor: pijn
+    de: van
+    cabeza: hoofd
+words:
+  el dolor: de pijn
+  la cabeza: het hoofd
+  el sombrero: de hoed
+  la doctora: de arts (v.)
+  la pastilla: de pil
+  el bebé: de baby

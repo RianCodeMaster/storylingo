@@ -1,0 +1,131 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Lea only wants milk, but she buys bread, tomatoes, a bicycle and a mysterious box, and forgets the milk until the
+  box says moo.
+summary_source: 4774929fe48201d3
+gestures:
+  want: Stretch both arms out in front of you, open and close your hands greedily, and lick your lips.
+  buy: Hold an invisible shopping basket with one hand and throw invisible bananas over your shoulder into it with the other,
+    saying 'cha-ching!'
+  have: Hug an invisible giant box against your chest and nod proudly, like you own the whole world.
+targets:
+  will:
+    gloss: wants (to)
+    note: 'False friend: German ''will'' means ''wants'', not English future ''will''.'
+  kauft:
+    gloss: buys
+    note: German adds -t for he/she/it; English adds -s.
+  hat:
+    gloss: has
+    note: German 'hat' matches English 'has' for he/she/it.
+scenes:
+- key: s1
+  source: 9cedc085b339507c
+  translation: Lea wants coffee with milk. She has coffee, but she has no milk. She goes to the supermarket. She only wants
+    milk.
+  glosses:
+    will: wants
+    Kaffee: coffee
+    mit: with
+    Milch: milk
+    Sie: she
+    hat: has
+    aber: but
+    keine: "no"
+    geht: goes
+    in: into
+    Supermarkt: supermarket
+    nur: only
+- key: s2
+  source: b2c309977bcd58d7
+  translation: In the supermarket everything is cheap. Lea buys 20 loaves of bread. She buys 50 tomatoes. She also buys a
+    bicycle.
+  glosses:
+    Im: in the
+    Supermarkt: supermarket
+    ist: is
+    alles: everything
+    billig: cheap
+    kauft: buys
+    Brote: loaves of bread
+    Sie: she
+    Tomaten: tomatoes
+    auch: also
+    Fahrrad: bicycle
+- key: s3
+  source: 3451c285489cd177
+  translation: The shopping cart is full. It is as tall as a house! Lea sees nothing. She also buys a very big box. What is
+    in the box? Lea doesn't know.
+  glosses:
+    Einkaufswagen: shopping cart
+    ist: is
+    voll: full
+    Er: it
+    so: so
+    hoch: high
+    wie: as
+    Haus: house
+    sieht: sees
+    nichts: nothing
+    Sie: she
+    kauft: buys
+    auch: also
+    noch: also
+    sehr: very
+    große: big
+    Kiste: box
+    Was: what
+    in: in
+    weiß: knows
+    es: it
+    nicht: not
+- key: s4
+  source: f9f23d3d3e07db5d
+  translation: Lea is at home. She has 20 loaves of bread, 50 tomatoes and a bicycle. But she has no milk! Lea cries. Her
+    coffee is cold.
+  glosses:
+    ist: is
+    zu: at
+    Hause: home
+    Sie: she
+    hat: has
+    Brote: loaves of bread
+    Tomaten: tomatoes
+    und: and
+    Fahrrad: bicycle
+    Aber: but
+    keine: "no"
+    Milch: milk
+    weint: cries
+    Ihr: her
+    Kaffee: coffee
+    kalt: cold
+- key: s5
+  source: fceae8f24e2896e9
+  translation: 'Then the box says: ''Moo!'' Lea opens the box. In the box is a cow! Now Lea has milk for 100 years. But the
+    cow also wants coffee.'
+  glosses:
+    Da: then
+    macht: opens
+    Kiste: box
+    auf: open
+    In: in
+    ist: is
+    Kuh: cow
+    Jetzt: now
+    hat: has
+    Milch: milk
+    für: for
+    Jahre: years
+    Aber: but
+    will: wants
+    auch: also
+    Kaffee: coffee
+words:
+  die Milch: the milk
+  der Supermarkt: the supermarket
+  der Einkaufswagen: the shopping cart
+  das Fahrrad: the bicycle
+  die Kiste: the box
+  die Kuh: the cow

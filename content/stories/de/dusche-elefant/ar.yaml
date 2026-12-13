@@ -1,0 +1,128 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: نينا تجد شقة كبيرة بعشرة يورو دون دش، لكن في الحمام فيلًا، ثم يتبين أنه هو الدش، فيريد كل الجيران الاستحمام.
+summary_source: 8a4095d0f7a1087b
+gestures:
+  search: ضع يديك حول عينيك كمنظار وحرك رأسك يمينًا ويسارًا كأنك تفحص الغرفة.
+  there_is: ارفع سبابتك في الهواء كأنك تفعل سحرًا وافتح يدك الأخرى تحتها وقل هيا.
+  want: مدّ ذراعيك أمامك وافتح كفيك وأغلقهما بنهم، ولحس شفتيك.
+targets:
+  sucht:
+    gloss: تبحث عن
+    note: 'مثل العربية، يتغير الفعل حسب الفاعل: هي تبحث = sie sucht.'
+  es gibt:
+    gloss: يوجد
+    note: تعبير ثابت يأتي بعده اسم منصوب، ويقابل «يوجد» في العربية.
+  will:
+    gloss: تريد
+    note: 'الفعل الثاني يأتي في آخر الجملة: تريد أن تستحم = sie will duschen.'
+scenes:
+- key: s1
+  source: c7d35640bafe82a5
+  translation: نينا تبحث عن شقة في هامبورغ. تبحث في الصباح، وتبحث في الليل. تبحث 300 يوم. كل الشقق غالية جدًا.
+  glosses:
+    sucht: تبحث عن
+    Wohnung: شقة
+    in: في
+    Sie: هي
+    am: في
+    Morgen: الصباح
+    und: و
+    Nacht: الليل
+    Tage: أيام
+    Alle: كل
+    Wohnungen: الشقق
+    sind: تكون
+    sehr: جدًا
+    teuer: غالية
+- key: s2
+  source: 2c332c0d49a592c3
+  translation: 'ثم تجد شقة كبيرة وجميلة. ثمنها فقط 10 يورو! تريد نينا أن ترى الشقة. تسأل: «ما المشكلة؟»'
+  glosses:
+    Dann: ثم
+    findet: تجد
+    sie: هي
+    große: كبيرة
+    und: و
+    schöne: جميلة
+    Wohnung: شقة
+    kostet: ثمنها
+    nur: فقط
+    Euro: يورو
+    will: تريد
+    sehen: ترى
+    fragt: تسأل
+    Was: ما
+    ist: هو
+    Problem: المشكلة
+- key: s3
+  source: b1ab990c0fe7e3c0
+  translation: 'يقول الرجل: «يوجد مطبخ. يوجد سرير. لكن لا يوجد دش.» تفتح نينا باب الحمام. في الحمام يقف فيل!'
+  glosses:
+    Mann: الرجل
+    sagt: يقول
+    Es: يوجد
+    gibt: يوجد
+    Küche: مطبخ
+    Bett: سرير
+    Aber: لكن
+    Dusche: دش
+    macht: تفتح
+    Tür: الباب
+    zum: إلى
+    Bad: الحمام
+    auf: تفتح
+    Im: في
+    steht: يقف
+    Elefant: فيل
+- key: s4
+  source: 446f04b6d350c8a0
+  translation: اسم الفيل أوتو. تريد نينا أن تستحم. يشرب أوتو كثيرًا من الماء. يرتفع خرطومه و... بلاش! أوتو هو الدش!
+  glosses:
+    Elefant: الفيل
+    heißt: اسمه
+    will: تريد
+    duschen: تستحم
+    trinkt: يشرب
+    viel: كثيرًا
+    Wasser: ماء
+    Seine: خاصته
+    Nase: خرطومه
+    geht: يرتفع
+    hoch: إلى أعلى
+    und: و
+    ist: هو
+    Dusche: الدش
+- key: s5
+  source: 52d0e5c9df6f8e7f
+  translation: 'الآن تسكن نينا مع أوتو. تستحم كل صباح. لكن هناك مشكلة جديدة: كل الجيران يأتون ومعهم منشفة. البيت كله يريد
+    الاستحمام!'
+  glosses:
+    Jetzt: الآن
+    wohnt: تسكن
+    mit: مع
+    Sie: هي
+    duscht: تستحم
+    jeden: كل
+    Morgen: صباح
+    Aber: لكن
+    es: يوجد
+    gibt: يوجد
+    neues: جديدة
+    Problem: مشكلة
+    Alle: كل
+    Nachbarn: الجيران
+    kommen: يأتون
+    Handtuch: منشفة
+    ganze: كامل
+    Haus: البيت
+    will: تريد
+    duschen: تستحم
+words:
+  die Wohnung: الشقة
+  der Elefant: الفيل
+  die Dusche: الدش
+  das Bad: الحمام
+  das Handtuch: المنشفة
+  der Nachbar: الجار

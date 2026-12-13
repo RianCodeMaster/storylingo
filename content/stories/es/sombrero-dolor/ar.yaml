@@ -1,0 +1,120 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: لدى ماتيو صداع منذ أيام ولا شيء يساعده، حتى ترى الطبيبة أن القبعة الجديدة مصممة لطفل رضيع — ثم تريد القبعة لنفسها.
+summary_source: 6c18ed28b1c2a334
+gestures:
+  have: احضن صندوقًا كبيرًا غير مرئي إلى صدرك وربت عليه مرتين، وأومئ بفخر كأنه ملكك.
+  want: احتضن بايلا خيالية كبيرة، افرك بطنك، ومدّ ذراعيك نحوها بابتسامة جائعة.
+  be_state: أشر إلى الأرض بكلتا يديك وجمّد وجهك في تعبير مضحك، سعيد أو غاضب، لتُظهر أين وكيف يكون الشخص.
+targets:
+  tiene:
+    gloss: لديه
+    note: في الإسبانية فعل واحد للملكية، بينما العربية تستخدم «لدى/عند».
+  quiere:
+    gloss: يريد
+    note: 'يتصرف مع الفاعل مثل العربية: يريد/تريد.'
+  está:
+    gloss: يكون/يوجد
+    note: فعل للحالة أو المكان، قريب من «يكون» في العربية.
+scenes:
+- key: s1
+  source: 8e6b51c8ec53d5b6
+  translation: ماتيو لديه صداع. يوم الاثنين لديه صداع. يوم الثلاثاء لديه صداع. لديه أيضًا قبعة جديدة. القبعة صغيرة جدًا.
+  glosses:
+    tiene: لديه
+    dolor: ألم
+    de: في
+    cabeza: الرأس
+    lunes: الاثنين
+    martes: الثلاثاء
+    También: أيضًا
+    sombrero: قبعة
+    nuevo: جديد
+    es: يكون
+    muy: جدًا
+    pequeño: صغير
+- key: s2
+  source: c5488e13d0661eb0
+  translation: يذهب ماتيو إلى الطبيبة. يمشي ببطء شديد. لدى الطبيبة مئة حبة دواء. ماتيو لا يريد الحبوب.
+  glosses:
+    va: يذهب
+    a: إلى
+    doctora: الطبيبة
+    Camina: يمشي
+    muy: جدًا
+    despacio: ببطء
+    tiene: لديها
+    pastillas: حبوب
+    "no": لا
+    quiere: يريد
+- key: s3
+  source: 2c458b3e6c7f5deb
+  translation: تريد الطبيبة أن تساعد. يشرب ماتيو عشرة لترات من الماء. ينام ثلاثة أيام. لكن ما زال لديه صداع!
+  glosses:
+    doctora: الطبيبة
+    quiere: تريد
+    ayudar: المساعدة
+    bebe: يشرب
+    litros: لترات
+    de: من
+    agua: الماء
+    Duerme: ينام
+    días: أيامًا
+    Pero: لكن
+    todavía: ما زال
+    tiene: لديه
+    dolor: ألم
+    cabeza: الرأس
+- key: s4
+  source: f78a9442a3dc3a95
+  translation: 'تنظر الطبيبة إلى القبعة. على القبعة مكتوب: «لطفل رضيع». تأخذ الطبيبة القبعة. ماتيو سعيد: «لم يعد لديّ صداع!»'
+  glosses:
+    doctora: الطبيبة
+    mira: تنظر إلى
+    sombrero: القبعة
+    En: على
+    pone: مكتوب
+    Para: لـ
+    bebé: طفل رضيع
+    toma: تأخذ
+    está: يكون
+    feliz: سعيد
+    Ya: الآن
+    "no": لا
+    tengo: لديّ
+    dolor: ألم
+    de: في
+    cabeza: الرأس
+- key: s5
+  source: 745b0129c5a4e7a3
+  translation: 'يذهب ماتيو إلى البيت بدون قبعة. هو سعيد جدًا. لكن الطبيبة تريد القبعة. في الليل، الطبيبة في البيت وتقول: «آه!
+    لديّ صداع!»'
+  glosses:
+    va: يذهب
+    a: إلى
+    casa: البيت
+    sin: بدون
+    sombrero: قبعة
+    Está: يكون
+    muy: جدًا
+    contento: سعيد
+    Pero: لكن
+    doctora: الطبيبة
+    quiere: تريد
+    Por: في
+    noche: الليل
+    en: في
+    "y": و
+    dice: تقول
+    Tengo: لديّ
+    dolor: ألم
+    de: في
+    cabeza: الرأس
+words:
+  el dolor: الألم
+  la cabeza: الرأس
+  el sombrero: القبعة
+  la doctora: الطبيبة
+  la pastilla: القرص
+  el bebé: الطفل الرضيع

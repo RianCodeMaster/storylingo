@@ -1,0 +1,116 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: يعاني يوناس من صداع لأيام ولا شيء يساعده، حتى ترى الطبيبة أن القبعة الجديدة مصنوعة لطفل رضيع، ثم تريد القبعة لنفسها.
+summary_source: 74a3acbd964ce4fe
+gestures:
+  have: احتضن صندوقًا كبيرًا غير مرئي إلى صدرك وأومئ بفخر كأنك تملك العالم كله.
+  go: امشِ في مكانك بخطوات قوية وحرّك ذراعًا إلى الأمام كأنك تسير نحو السوبرماركت.
+  want: مدّ ذراعيك أمامك وافتح كفيك وأغلقهما بنهم، ولحس شفتيك.
+targets:
+  hat:
+    gloss: لديه
+    note: في الألمانية «hat» من haben، وفي العربية غالبًا «عنده/لديه».
+  geht:
+    gloss: يذهب
+    note: er geht = هو يذهب؛ ينتهي الفعل بحرف t مع er/sie/es.
+  will:
+    gloss: يريد
+    note: will فعل مساعد، وبعده مفعول أو فعل، والعربية «يريد».
+scenes:
+- key: s1
+  source: 2c37939a7d33f7cf
+  translation: يعاني يوناس من صداع. يوم الاثنين لديه صداع. يوم الثلاثاء لديه صداع. لدى يوناس أيضًا قبعة جديدة. القبعة صغيرة
+    جدًا.
+  glosses:
+    hat: لديه
+    Kopfschmerzen: صداع
+    Am: في
+    Montag: الاثنين
+    er: هو
+    Dienstag: الثلاثاء
+    auch: أيضًا
+    neuen: جديد
+    Hut: قبعة
+    ist: يكون
+    sehr: جدًا
+    klein: صغير
+- key: s2
+  source: 7c50141cd3d924a9
+  translation: يذهب يوناس إلى الطبيبة. هو يذهب ببطء شديد. لدى الطبيبة 100 قرص. يوناس لا يريد الأقراص.
+  glosses:
+    geht: يذهب
+    zur: إلى
+    Ärztin: الطبيبة
+    Er: هو
+    sehr: جدًا
+    langsam: ببطء
+    hat: لديها
+    Tabletten: أقراص
+    will: يريد
+    nicht: لا
+- key: s3
+  source: 8bca3e4bb99cfb5c
+  translation: تريد الطبيبة أن تساعد. يشرب يوناس عشرة لترات ماء. ينام ثلاثة أيام. لكنه لا يزال لديه صداع!
+  glosses:
+    Ärztin: الطبيبة
+    will: تريد
+    helfen: تساعد
+    trinkt: يشرب
+    Liter: لتر
+    Wasser: ماء
+    Er: هو
+    schläft: ينام
+    Tage: أيام
+    Aber: لكن
+    hat: لديه
+    immer: لا يزال
+    noch: بعد
+    Kopfschmerzen: صداع
+- key: s4
+  source: 7374e1d9fdcad24b
+  translation: 'ترى الطبيبة القبعة. على القبعة مكتوب: «لرضيع». تأخذ الطبيبة القبعة. يضحك يوناس: «لم يعد لدي صداع!»'
+  glosses:
+    Ärztin: الطبيبة
+    sieht: ترى
+    Hut: القبعة
+    Auf: على
+    steht: مكتوب
+    Für: لـ
+    Baby: رضيع
+    nimmt: تأخذ
+    lacht: يضحك
+    Ich: أنا
+    habe: لدي
+    Kopfschmerzen: صداع
+    mehr: بعد
+- key: s5
+  source: c7e88ae73624867f
+  translation: 'يذهب يوناس إلى المنزل بدون قبعة. ترى الطبيبة أن القبعة الصغيرة جميلة. هي تريد القبعة. في المساء تقول: «آه!
+    لدي صداع!»'
+  glosses:
+    geht: يذهب
+    ohne: بدون
+    Hut: قبعة
+    nach: إلى
+    Hause: المنزل
+    Ärztin: الطبيبة
+    findet: تجد
+    kleinen: الصغيرة
+    schön: جميلة
+    Sie: هي
+    will: تريد
+    haben: تملك
+    Am: في
+    Abend: المساء
+    sagt: تقول
+    Ich: أنا
+    habe: لدي
+    Kopfschmerzen: صداع
+words:
+  die Kopfschmerzen: الصداع
+  der Hut: القبعة
+  die Ärztin: الطبيبة
+  die Tablette: القرص
+  das Wasser: الماء
+  lachen: يضحك

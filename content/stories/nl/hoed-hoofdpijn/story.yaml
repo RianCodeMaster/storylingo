@@ -1,0 +1,464 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: hoed-hoofdpijn
+status: draft
+tags: [algemeen, dagelijks]
+brief:
+  language: nl
+  level: A1
+  theme: Ruben has a headache for days; the new hat turns out to be a baby's hat
+  scenes: 5
+  targets:
+  - text: heeft
+    gloss: has
+    concept: have
+    kind: word
+  - text: gaat naar
+    gloss: goes to
+    concept: go_to
+    kind: phrase
+  - text: wil
+    gloss: wants
+    concept: want
+    kind: word
+  narrator: jessica
+story:
+  title: Ruben heeft hoofdpijn
+  summary: Ruben has had a headache for days and nothing helps, until the doctor sees that the new hat is made for a baby
+    — and then she wants the hat herself.
+  gestures:
+  - concept: have
+    description: Hug a giant invisible box to your chest and nod proudly, as if you own it.
+    emoji: 🤗
+  - concept: go_to
+    description: Stomp one big step forward while both arms shoot out in front of you like a train leaving the station, and
+      say 'toot toot!'
+    emoji: 🚂
+  - concept: want
+    description: Hug an enormous invisible cake to your chest, lean forward with hungry eyes and nod hard, like you really,
+      really want it.
+    emoji: 🤲
+  scenes:
+  - key: s1
+    text: Ruben heeft hoofdpijn. Op maandag heeft hij hoofdpijn. Op dinsdag heeft hij hoofdpijn. Ruben heeft ook een nieuwe
+      hoed. De hoed is heel klein.
+    image_prompt: Ruben, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, sits at a kitchen table holding his head with both hands, in pain; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Heeft Ruben hoofdpijn?
+      options: [Ja, Nee]
+      answer: Ja
+      target: heeft
+    - key: s1q2
+      kind: either_or
+      prompt: Heeft Ruben een nieuwe hoed of een nieuwe fiets?
+      options: [een nieuwe fiets, een nieuwe hoed]
+      answer: een nieuwe hoed
+      target: heeft
+    - key: s1q3
+      kind: yes_no
+      prompt: Is de hoed groot?
+      options: [Ja, Nee]
+      answer: Nee
+    glossary:
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: hoofdpijn
+      lemma: de hoofdpijn
+      level: A2
+    - word: Op
+      lemma: op
+      level: A1
+    - word: maandag
+      lemma: de maandag
+      level: A1
+    - word: hij
+      lemma: hij
+      level: A1
+    - word: dinsdag
+      lemma: de dinsdag
+      level: A1
+    - word: ook
+      lemma: ook
+      level: A1
+    - word: nieuwe
+      lemma: nieuw
+      level: A1
+    - word: hoed
+      lemma: de hoed
+      level: A1
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: heel
+      lemma: heel
+      level: A1
+    - word: klein
+      lemma: klein
+      level: A1
+    voice:
+    - text: Ruben heeft hoofdpijn.
+      emotion: neutral
+    - text: Op maandag heeft hij hoofdpijn.
+      emotion: sleepy
+    - text: Op dinsdag heeft hij hoofdpijn.
+      emotion: sleepy
+    - text: Ruben heeft ook een nieuwe hoed.
+      emotion: surprised
+    - text: De hoed is heel klein.
+      emotion: amused
+  - key: s2
+    text: Ruben gaat naar de dokter. Hij loopt heel langzaam. De dokter heeft honderd pillen. Ruben wil de pillen niet.
+    image_prompt: Ruben, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, stands in a doctor's office shaking his head, in front of a friendly female doctor with grey hair in a bun,
+      glasses and a white coat next to a huge mountain of pills; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: Wie gaat naar de dokter?
+      options: [Ruben, de baby, de buurman]
+      answer: Ruben
+      target: gaat naar
+    - key: s2q2
+      kind: either_or
+      prompt: Heeft de dokter tien pillen of honderd pillen?
+      options: [tien pillen, honderd pillen]
+      answer: honderd pillen
+      target: heeft
+    - key: s2q3
+      kind: yes_no
+      prompt: Wil Ruben de pillen?
+      options: [Ja, Nee]
+      answer: Nee
+      target: wil
+    glossary:
+    - word: gaat
+      lemma: gaan
+      level: A1
+    - word: naar
+      lemma: naar
+      level: A1
+    - word: dokter
+      lemma: de dokter
+      level: A1
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: loopt
+      lemma: lopen
+      level: A1
+    - word: heel
+      lemma: heel
+      level: A1
+    - word: langzaam
+      lemma: langzaam
+      level: A2
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: pillen
+      lemma: de pil
+      level: A2
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: niet
+      lemma: niet
+      level: A1
+    voice:
+    - text: Ruben gaat naar de dokter.
+      emotion: neutral
+    - text: Hij loopt heel langzaam.
+      emotion: sleepy
+    - text: De dokter heeft honderd pillen.
+      emotion: surprised
+    - text: Ruben wil de pillen niet.
+      emotion: disgusted
+  - key: s3
+    text: De dokter wil helpen. Ruben drinkt tien liter water. Hij gaat naar bed en slaapt drie dagen. Maar hij heeft nog
+      steeds hoofdpijn!
+    image_prompt: Ruben, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, lies in bed with big tired eyes, surrounded by many empty water bottles; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Wil de dokter helpen?
+      options: [Ja, Nee]
+      answer: Ja
+      target: wil
+    - key: s3q2
+      kind: who_what
+      prompt: Wat drinkt Ruben?
+      options: [water, koffie, melk]
+      answer: water
+    - key: s3q3
+      kind: either_or
+      prompt: Gaat Ruben naar bed of naar zijn werk?
+      options: [naar bed, naar zijn werk]
+      answer: naar bed
+      target: gaat naar
+    - key: s3q4
+      kind: yes_no
+      prompt: Heeft Ruben nog steeds hoofdpijn?
+      options: [Ja, Nee]
+      answer: Ja
+      target: heeft
+    glossary:
+    - word: dokter
+      lemma: de dokter
+      level: A1
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: helpen
+      lemma: helpen
+      level: A1
+    - word: drinkt
+      lemma: drinken
+      level: A1
+    - word: liter
+      lemma: de liter
+      level: A2
+    - word: water
+      lemma: het water
+      level: A1
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: gaat
+      lemma: gaan
+      level: A1
+    - word: naar
+      lemma: naar
+      level: A1
+    - word: bed
+      lemma: het bed
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: slaapt
+      lemma: slapen
+      level: A1
+    - word: dagen
+      lemma: de dag
+      level: A1
+    - word: Maar
+      lemma: maar
+      level: A1
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: nog
+      lemma: nog
+      level: A1
+    - word: steeds
+      lemma: steeds
+      level: B1
+    - word: hoofdpijn
+      lemma: de hoofdpijn
+      level: A2
+    voice:
+    - text: De dokter wil helpen.
+      emotion: neutral
+    - text: Ruben drinkt tien liter water.
+      emotion: surprised
+    - text: Hij gaat naar bed en slaapt drie dagen.
+      emotion: sleepy
+    - text: Maar hij heeft nog steeds hoofdpijn!
+      emotion: surprised
+  - key: s4
+    text: 'De dokter ziet de hoed. Op de hoed staat: ‘Voor een baby’. De dokter pakt de hoed. Ruben lacht: ‘Ik heb geen hoofdpijn
+      meer!’'
+    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat lifts a tiny blue hat off the
+      head of a laughing young man with short black hair and a green sweater; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: Voor wie is de hoed?
+      options: [voor de dokter, voor een baby, voor oma]
+      answer: voor een baby
+    - key: s4q2
+      kind: who_what
+      prompt: Wie pakt de hoed?
+      options: [Ruben, de dokter, een baby]
+      answer: de dokter
+    - key: s4q3
+      kind: yes_no
+      prompt: Heeft Ruben nu nog hoofdpijn?
+      options: [Ja, Nee]
+      answer: Nee
+      target: heeft
+    glossary:
+    - word: dokter
+      lemma: de dokter
+      level: A1
+    - word: ziet
+      lemma: zien
+      level: A1
+    - word: hoed
+      lemma: de hoed
+      level: A1
+    - word: Op
+      lemma: op
+      level: A1
+    - word: staat
+      lemma: staan
+      level: A1
+    - word: Voor
+      lemma: voor
+      level: A1
+    - word: baby
+      lemma: de baby
+      level: A1
+    - word: pakt
+      lemma: pakken
+      level: A2
+    - word: lacht
+      lemma: lachen
+      level: A2
+    - word: Ik
+      lemma: ik
+      level: A1
+    - word: heb
+      lemma: hebben
+      level: A1
+    - word: geen
+      lemma: geen
+      level: A1
+    - word: hoofdpijn
+      lemma: de hoofdpijn
+      level: A2
+    - word: meer
+      lemma: meer
+      level: A1
+    voice:
+    - text: De dokter ziet de hoed.
+      emotion: neutral
+    - text: 'Op de hoed staat: ‘Voor een baby’.'
+      emotion: surprised
+    - text: De dokter pakt de hoed.
+      emotion: amused
+    - text: 'Ruben lacht: ‘Ik heb geen hoofdpijn meer!’'
+      emotion: amused
+  - key: s5
+    text: 'Ruben gaat naar huis, zonder hoed. De dokter vindt de kleine hoed mooi. Zij wil de hoed houden. ’s Avonds zegt
+      ze: ‘Au! Ik heb hoofdpijn!’'
+    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat sits at home at night wearing
+      a tiny blue hat that is far too small, holding her head in pain; cartoon style.
+    questions:
+    - key: s5q1
+      kind: either_or
+      prompt: Gaat Ruben met hoed of zonder hoed naar huis?
+      options: [zonder hoed, met hoed]
+      answer: zonder hoed
+      target: gaat naar
+    - key: s5q2
+      kind: who_what
+      prompt: Wie wil de hoed houden?
+      options: [Ruben, de dokter, de baby]
+      answer: de dokter
+      target: wil
+    - key: s5q3
+      kind: who_what
+      prompt: Wie heeft ’s avonds hoofdpijn?
+      options: [de dokter, Ruben, niemand]
+      answer: de dokter
+      target: heeft
+    glossary:
+    - word: gaat
+      lemma: gaan
+      level: A1
+    - word: naar
+      lemma: naar
+      level: A1
+    - word: huis
+      lemma: het huis
+      level: A1
+    - word: zonder
+      lemma: zonder
+      level: A2
+    - word: hoed
+      lemma: de hoed
+      level: A1
+    - word: dokter
+      lemma: de dokter
+      level: A1
+    - word: vindt
+      lemma: vinden
+      level: A2
+    - word: kleine
+      lemma: klein
+      level: A1
+    - word: mooi
+      lemma: mooi
+      level: A1
+    - word: Zij
+      lemma: zij
+      level: A1
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: houden
+      lemma: houden
+      level: A2
+    - word: ’s Avonds
+      lemma: '''s avonds'
+      level: A2
+    - word: zegt
+      lemma: zeggen
+      level: A1
+    - word: ze
+      lemma: ze
+      level: A1
+    - word: Ik
+      lemma: ik
+      level: A1
+    - word: heb
+      lemma: hebben
+      level: A1
+    - word: hoofdpijn
+      lemma: de hoofdpijn
+      level: A2
+    voice:
+    - text: Ruben gaat naar huis, zonder hoed.
+      emotion: neutral
+    - text: De dokter vindt de kleine hoed mooi.
+      emotion: amused
+    - text: Zij wil de hoed houden.
+      emotion: angry
+    - text: '’s Avonds zegt ze: ‘Au!'
+      emotion: surprised
+    - text: Ik heb hoofdpijn!’
+      emotion: surprised
+  core_words:
+  - lemma: de hoofdpijn
+    image_prompt: a person holding their head with a pained expression
+  - lemma: de hoed
+    image_prompt: a red hat
+  - lemma: de dokter
+    image_prompt: a doctor in a white coat with a stethoscope
+  - lemma: de pil
+    image_prompt: a single round pill
+  - lemma: klein
+    image_prompt: a tiny hat held between two fingers
+  - lemma: de baby
+    image_prompt: a baby in a diaper
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 478
+  glossary_output_tokens: 6392
+  core_version: core-v1
+  core_input_tokens: 1153
+  core_output_tokens: 685
+  voice_version: voice-v1
+  voice_input_tokens: 456
+  voice_output_tokens: 1558
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1059
+  localize_ar_output_tokens: 8260

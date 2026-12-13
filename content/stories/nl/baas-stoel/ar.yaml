@@ -1,0 +1,143 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: في أول يوم عمل يجلس يوسف على كرسي المدير بالخطأ ويجيب على كل سؤال بالكلمتين نفسهما، فيحب الجميع المدير الجديد — والمدير
+  الحقيقي سعيد أيضًا.
+summary_source: d0545a1f0aa12f75
+gestures:
+  sit: انزل فجأة كأنك تجلس على كرسي غير مرئي، وحرّك مؤخرتك مرتين، وضمّ يديك كأنك تقرأ كتابًا.
+  stand: اقفز واقفًا بشكل مستقيم جدًا كتمثال، وذراعاك ملتصقتان بجانبيك، وارفع ذقنك، وتجمّد لثانيتين.
+  like: ربّت على قلبك بيديك، ابتسم ابتسامة كبيرة، وتمايل مثل أخطبوط سعيد.
+targets:
+  zit:
+    gloss: يجلس
+    note: 'الفعل بعد الفاعل مثل العربية: Youssef zit = يوسف يجلس.'
+  staat:
+    gloss: يقف
+    note: 'تأتي بعد الفاعل: een vrouw staat = امرأة تقف.'
+  houdt van:
+    gloss: يحب
+    note: 'van يأتي بعد الفعل: ik houd van pizza = أحب البيتزا.'
+scenes:
+- key: s1
+  source: 9f66c790c69809e5
+  translation: لدى يوسف وظيفة جديدة. اليوم هو اليوم الأول. يأتي في الساعة الخامسة. لا يوجد أحد في المكتب. يوسف يجلس على كرسي
+    كبير جدًا.
+  glosses:
+    heeft: لديه
+    nieuwe: جديدة
+    baan: وظيفة
+    Vandaag: اليوم
+    is: يكون
+    eerste: الأول
+    dag: يوم
+    Hij: هو
+    komt: يأتي
+    om: في (للوقت)
+    uur: ساعة
+    Er: هناك
+    niemand: لا أحد
+    op: في
+    kantoor: المكتب
+    zit: يجلس
+    heel: جدًا
+    grote: كبير
+    stoel: الكرسي
+- key: s2
+  source: 4dfe806b2808fa62
+  translation: 'امرأة تقف عند الباب. تقول: «صباح الخير، يا مدير!» يتحدث يوسف الهولندية قليلًا. يقول فقط: «نعم، جيد.»'
+  glosses:
+    vrouw: امرأة
+    staat: تقف
+    bij: عند
+    deur: الباب
+    Ze: هي
+    zegt: تقول
+    baas: المدير
+    spreekt: يتحدث
+    beetje: قليلًا
+    Nederlands: الهولندية
+    Hij: هو
+    alleen: فقط
+    goed: جيد
+- key: s3
+  source: abe1be3603f9cb9c
+  translation: 'الجميع يقف عند كرسيه. «يا مدير، هل نأكل البيتزا اليوم؟» «نعم، جيد.» «يا مدير، هل نذهب إلى البيت مبكرًا؟» «نعم،
+    جيد.» الجميع يهتف: «يا له من مدير جيد!»'
+  glosses:
+    Iedereen: الجميع
+    staat: يقف
+    bij: عند
+    zijn: خاصته
+    stoel: الكرسي
+    Baas: المدير
+    eten: نأكل
+    we: نحن
+    vandaag: اليوم
+    pizza: البيتزا
+    goed: جيد
+    gaan: نذهب
+    vroeg: مبكرًا
+    naar: إلى
+    huis: البيت
+    roept: يهتف
+    Wat: يا له من
+    goede: جيد
+- key: s4
+  source: 400cac2d1ff8d6b5
+  translation: 'ثم يقف المدير الحقيقي في المكتب. ينادي: «من يجلس هناك على كرسيي؟» يوسف أحمر مثل الطماطم.'
+  glosses:
+    Dan: ثم
+    staat: يقف
+    echte: الحقيقي
+    baas: المدير
+    in: في
+    kantoor: المكتب
+    Hij: هو
+    roept: ينادي
+    Wie: من
+    zit: يجلس
+    daar: هناك
+    op: على
+    mijn: خاصتي
+    stoel: الكرسي
+    is: هو
+    zo: بهذا المقدار
+    rood: أحمر
+    als: مثل
+    tomaat: الطماطم
+- key: s5
+  source: f1fc76ae96d7303a
+  translation: لكن المدير الحقيقي ليس غاضبًا. يحب البيتزا. يحب القهوة. يحب النوم. لكن العمل؟ لا! الآن يحضّر هو القهوة، ويوسف
+    يجلس مرة أخرى على الكرسي الكبير. «نعم، جيد»، يقول يوسف.
+  glosses:
+    Maar: لكن
+    echte: الحقيقي
+    baas: المدير
+    is: هو
+    niet: ليس
+    boos: غاضب
+    Hij: هو
+    houdt: يحب
+    van: (houdt van = يحب)
+    pizza: البيتزا
+    koffie: القهوة
+    slapen: النوم
+    werken: العمل
+    Nu: الآن
+    maakt: يحضّر
+    en: و
+    zit: يجلس
+    weer: مرة أخرى
+    op: على
+    grote: الكبير
+    stoel: الكرسي
+    goed: جيد
+    zegt: يقول
+words:
+  de stoel: الكرسي
+  het kantoor: المكتب
+  de baas: المدير
+  de koffie: القهوة
+  de baan: الوظيفة
+  boos: غاضب

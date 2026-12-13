@@ -1,0 +1,527 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: jefe-silla
+status: draft
+tags: [algemeen]
+brief:
+  language: es
+  level: A1
+  theme: On the first day at work everyone thinks Samir is the boss, because they sit on the boss's chair and say yes to everything
+  scenes: 5
+  targets:
+  - text: llega
+    gloss: arrives
+    concept: arrive
+    kind: word
+  - text: es
+    gloss: is
+    concept: be
+    kind: word
+  - text: le gusta
+    gloss: houdt van / vindt leuk
+    concept: like
+    kind: phrase
+  narrator: charlie
+story:
+  title: Samir es el jefe
+  summary: On the first day at work Samir sits on the boss's chair by accident and answers every question with the same two
+    words, so everybody loves the new boss — and the real boss is happy too.
+  gestures:
+  - concept: arrive
+    description: Swing one arm like a bus door opening and stamp your foot forward with a big 'ta-da!' on your face.
+    emoji: 🚪
+  - concept: be
+    description: Point at yourself with both thumbs, then stretch your arms out wide to show how enormously big something
+      is.
+    emoji: 🧍
+  - concept: like
+    description: Pat your heart with both hands, make a big happy smile, and wiggle like a happy octopus.
+    emoji: 🥰
+  scenes:
+  - key: s1
+    text: Samir tiene un trabajo nuevo. Hoy es el primer día. Llega a las cinco de la mañana. No hay nadie en la oficina.
+      Samir está en una silla muy grande.
+    image_prompt: Samir, a young man with short dark hair, a neat short beard, a light blue shirt and a brown backpack, sits
+      on a huge black leather office chair in a big empty office early in the morning; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: ¿Samir tiene un trabajo nuevo?
+      options: [Sí, "No"]
+      answer: Sí
+    - key: s1q2
+      kind: either_or
+      prompt: ¿Samir llega a las cinco o a las nueve?
+      options: [a las nueve, a las cinco]
+      answer: a las cinco
+      target: llega
+    - key: s1q3
+      kind: yes_no
+      prompt: ¿Hay mucha gente en la oficina?
+      options: [Sí, "No"]
+      answer: "No"
+    glossary:
+    - word: tiene
+      lemma: tener
+      level: A1
+    - word: trabajo
+      lemma: el trabajo
+      level: A1
+    - word: nuevo
+      lemma: nuevo
+      level: A1
+    - word: Hoy
+      lemma: hoy
+      level: A1
+    - word: es
+      lemma: ser
+      level: A1
+    - word: primer
+      lemma: primero
+      level: A1
+    - word: día
+      lemma: el día
+      level: A1
+    - word: Llega
+      lemma: llegar
+      level: A1
+    - word: a
+      lemma: a
+      level: A1
+    - word: de
+      lemma: de
+      level: A1
+    - word: mañana
+      lemma: la mañana
+      level: A1
+    - word: "No"
+      lemma: "no"
+      level: A1
+    - word: hay
+      lemma: haber
+      level: A1
+    - word: nadie
+      lemma: nadie
+      level: A2
+    - word: en
+      lemma: en
+      level: A1
+    - word: oficina
+      lemma: la oficina
+      level: A1
+    - word: está
+      lemma: estar
+      level: A1
+    - word: silla
+      lemma: la silla
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: grande
+      lemma: grande
+      level: A1
+    voice:
+    - text: Samir tiene un trabajo nuevo.
+      emotion: neutral
+    - text: Hoy es el primer día.
+      emotion: neutral
+    - text: Llega a las cinco de la mañana.
+      emotion: surprised
+    - text: No hay nadie en la oficina.
+      emotion: whisper
+    - text: Samir está en una silla muy grande.
+      emotion: amused
+  - key: s2
+    text: 'Una mujer llega a la oficina. Dice: «¡Buenos días, jefe!» Samir habla un poco de español. Solo dice: «Sí, muy bien».'
+    image_prompt: A friendly woman in a purple jacket stands at an office door and waves politely to Samir, a young man with
+      short dark hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair
+      and smiles nervously; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: ¿Quién llega a la oficina?
+      options: [una mujer, un perro, el vecino]
+      answer: una mujer
+      target: llega
+    - key: s2q2
+      kind: yes_no
+      prompt: ¿Samir habla muy bien español?
+      options: [Sí, "No"]
+      answer: "No"
+    - key: s2q3
+      kind: who_what
+      prompt: ¿Qué dice Samir?
+      options: ['No, gracias', 'Sí, muy bien', Hasta mañana]
+      answer: Sí, muy bien
+    glossary:
+    - word: mujer
+      lemma: la mujer
+      level: A1
+    - word: llega
+      lemma: llegar
+      level: A1
+    - word: a
+      lemma: a
+      level: A1
+    - word: oficina
+      lemma: la oficina
+      level: A1
+    - word: Dice
+      lemma: decir
+      level: A1
+    - word: Buenos
+      lemma: bueno
+      level: A1
+    - word: días
+      lemma: el día
+      level: A1
+    - word: jefe
+      lemma: el jefe
+      level: A2
+    - word: habla
+      lemma: hablar
+      level: A1
+    - word: poco
+      lemma: poco
+      level: A1
+    - word: de
+      lemma: de
+      level: A1
+    - word: español
+      lemma: el español
+      level: A2
+    - word: Solo
+      lemma: solo
+      level: A1
+    - word: Sí
+      lemma: sí
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: bien
+      lemma: bien
+      level: A1
+    voice:
+    - text: Una mujer llega a la oficina.
+      emotion: neutral
+    - text: 'Dice: «¡Buenos días, jefe!»'
+      emotion: surprised
+    - text: Samir habla un poco de español.
+      emotion: neutral
+    - text: 'Solo dice: «Sí, muy bien».'
+      emotion: amused
+  - key: s3
+    text: 'Todos tienen preguntas. «Jefe, ¿comemos pizza hoy?» «Sí, muy bien». «Jefe, ¿vamos a casa temprano?» «Sí, muy bien».
+      Todos dicen: «¡El jefe nuevo es fantástico!»'
+    image_prompt: Cheering office workers with pizza boxes stand around Samir, a young man with short dark hair, a neat short
+      beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair; cartoon style.
+    questions:
+    - key: s3q1
+      kind: either_or
+      prompt: ¿Todos quieren comer pizza o sopa?
+      options: [sopa, pizza]
+      answer: pizza
+    - key: s3q2
+      kind: yes_no
+      prompt: ¿Samir dice que no?
+      options: [Sí, "No"]
+      answer: "No"
+    - key: s3q3
+      kind: who_what
+      prompt: ¿Cómo es el jefe nuevo?
+      options: [aburrido, fantástico, pequeño]
+      answer: fantástico
+      target: es
+    glossary:
+    - word: Todos
+      lemma: todo
+      level: A1
+    - word: tienen
+      lemma: tener
+      level: A1
+    - word: preguntas
+      lemma: la pregunta
+      level: A2
+    - word: Jefe
+      lemma: el jefe
+      level: A2
+    - word: comemos
+      lemma: comer
+      level: A1
+    - word: pizza
+      lemma: la pizza
+      level: A1
+    - word: hoy
+      lemma: hoy
+      level: A1
+    - word: Sí
+      lemma: sí
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: bien
+      lemma: bien
+      level: A1
+    - word: vamos
+      lemma: ir
+      level: A1
+    - word: a
+      lemma: a
+      level: A1
+    - word: casa
+      lemma: la casa
+      level: A1
+    - word: temprano
+      lemma: temprano
+      level: A1
+    - word: dicen
+      lemma: decir
+      level: A1
+    - word: nuevo
+      lemma: nuevo
+      level: A1
+    - word: es
+      lemma: ser
+      level: A1
+    - word: fantástico
+      lemma: fantástico
+      level: A2
+    voice:
+    - text: Todos tienen preguntas.
+      emotion: neutral
+    - text: «Jefe, ¿comemos pizza hoy?»
+      emotion: amused
+    - text: «Sí, muy bien».
+      emotion: neutral
+    - text: «Jefe, ¿vamos a casa temprano?»
+      emotion: amused
+    - text: «Sí, muy bien».
+      emotion: neutral
+    - text: 'Todos dicen: «¡El jefe nuevo es fantástico!»'
+      emotion: surprised
+  - key: s4
+    text: 'Entonces llega el jefe de verdad. Dice muy alto: «¡Esa es mi silla!» Samir está rojo como un tomate.'
+    image_prompt: A big bald boss with a moustache and a dark suit points angrily at Samir, a young man with short dark hair,
+      a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair with a bright red
+      face; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: ¿Quién llega entonces?
+      options: [el vecino, el jefe de verdad, el médico]
+      answer: el jefe de verdad
+      target: llega
+    - key: s4q2
+      kind: who_what
+      prompt: ¿De quién es la silla?
+      options: [de Samir, del jefe de verdad, de la mujer]
+      answer: del jefe de verdad
+      target: es
+    - key: s4q3
+      kind: either_or
+      prompt: ¿Samir está rojo o verde?
+      options: [verde, rojo]
+      answer: rojo
+    glossary:
+    - word: Entonces
+      lemma: entonces
+      level: A1
+    - word: llega
+      lemma: llegar
+      level: A1
+    - word: jefe
+      lemma: el jefe
+      level: A2
+    - word: de
+      lemma: de
+      level: A1
+    - word: verdad
+      lemma: la verdad
+      level: A2
+    - word: Dice
+      lemma: decir
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: alto
+      lemma: alto
+      level: A2
+    - word: Esa
+      lemma: ese
+      level: A2
+    - word: es
+      lemma: ser
+      level: A1
+    - word: silla
+      lemma: la silla
+      level: A1
+    - word: está
+      lemma: estar
+      level: A1
+    - word: rojo
+      lemma: rojo
+      level: A1
+    - word: como
+      lemma: como
+      level: A1
+    - word: tomate
+      lemma: el tomate
+      level: A1
+    voice:
+    - text: Entonces llega el jefe de verdad.
+      emotion: surprised
+    - text: 'Dice muy alto: «¡Esa es mi silla!»'
+      emotion: angry
+    - text: Samir está rojo como un tomate.
+      emotion: amused
+  - key: s5
+    text: Pero el jefe de verdad no está enfadado. Le gusta la pizza. Le gusta el café. ¡Pero no le gusta trabajar! Ahora
+      él hace el café, y Samir está otra vez en la silla grande. «Sí, muy bien», dice Samir.
+    image_prompt: A big bald boss with a moustache and a dark suit happily serves a cup of coffee to Samir, a young man with
+      short dark hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair;
+      cartoon style.
+    questions:
+    - key: s5q1
+      kind: yes_no
+      prompt: ¿Al jefe de verdad le gusta la pizza?
+      options: [Sí, "No"]
+      answer: Sí
+      target: le gusta
+    - key: s5q2
+      kind: who_what
+      prompt: ¿Qué no le gusta al jefe?
+      options: [el café, trabajar, la pizza]
+      answer: trabajar
+      target: le gusta
+    - key: s5q3
+      kind: who_what
+      prompt: ¿Quién hace el café ahora?
+      options: [Samir, el jefe de verdad, la mujer]
+      answer: el jefe de verdad
+    glossary:
+    - word: Pero
+      lemma: pero
+      level: A1
+    - word: jefe
+      lemma: el jefe
+      level: A2
+    - word: de
+      lemma: de
+      level: A1
+    - word: verdad
+      lemma: la verdad
+      level: A2
+    - word: "no"
+      lemma: "no"
+      level: A1
+    - word: está
+      lemma: estar
+      level: A1
+    - word: enfadado
+      lemma: enfadado
+      level: A2
+    - word: Le
+      lemma: le
+      level: A2
+    - word: gusta
+      lemma: gustar
+      level: A1
+    - word: pizza
+      lemma: la pizza
+      level: A1
+    - word: café
+      lemma: el café
+      level: A1
+    - word: trabajar
+      lemma: trabajar
+      level: A1
+    - word: Ahora
+      lemma: ahora
+      level: A1
+    - word: él
+      lemma: él
+      level: A1
+    - word: hace
+      lemma: hacer
+      level: A1
+    - word: "y"
+      lemma: "y"
+      level: A1
+    - word: otra
+      lemma: otro
+      level: A1
+    - word: vez
+      lemma: la vez
+      level: A2
+    - word: en
+      lemma: en
+      level: A1
+    - word: silla
+      lemma: la silla
+      level: A1
+    - word: grande
+      lemma: grande
+      level: A1
+    - word: Sí
+      lemma: sí
+      level: A1
+    - word: muy
+      lemma: muy
+      level: A1
+    - word: bien
+      lemma: bien
+      level: A1
+    - word: dice
+      lemma: decir
+      level: A1
+    voice:
+    - text: Pero el jefe de verdad no está enfadado.
+      emotion: surprised
+    - text: Le gusta la pizza.
+      emotion: amused
+    - text: Le gusta el café.
+      emotion: amused
+    - text: ¡Pero no le gusta trabajar!
+      emotion: amused
+    - text: Ahora él hace el café, y Samir está otra vez en la silla grande.
+      emotion: amused
+    - text: «Sí, muy bien», dice Samir.
+      emotion: amused
+  core_words:
+  - lemma: la oficina
+    image_prompt: a simple office room with desks and chairs
+  - lemma: la silla
+    image_prompt: a large office chair
+  - lemma: el jefe
+    image_prompt: a boss standing in an office
+  - lemma: enfadado
+    image_prompt: a person with an angry red face and crossed arms
+  - lemma: el trabajo
+    image_prompt: a person working at a desk with papers
+  - lemma: el café
+    image_prompt: a cup of coffee on a desk
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 530
+  glossary_output_tokens: 9466
+  core_version: core-v1
+  core_input_tokens: 1315
+  core_output_tokens: 587
+  voice_version: voice-v1
+  voice_input_tokens: 514
+  voice_output_tokens: 1566
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1200
+  localize_ar_output_tokens: 4697
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1200
+  localize_nl_output_tokens: 6285
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1200
+  localize_en_output_tokens: 4947

@@ -1,0 +1,133 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Nina finds a big flat for ten euros without a shower, but an elephant lives in the bathroom and turns out to be the
+  shower — and soon the whole building wants one.
+summary_source: 8a4095d0f7a1087b
+gestures:
+  search: Cup both hands around your eyes like binoculars, turn your head left and right and scan the room.
+  there_is: Pop your index finger up in the air like a magic trick and open your other hand flat under it, saying 'ta-da!'.
+  want: Stretch both arms out in front of you, open and close your hands greedily, and lick your lips.
+targets:
+  sucht:
+    gloss: looks for
+    note: 'German verbs change endings: ich suche, sie sucht, like English he/she looks.'
+  es gibt:
+    gloss: there is / are
+    note: Fixed phrase; English uses 'there is/are', not word-for-word 'it gives'.
+  will:
+    gloss: wants to
+    note: 'The second verb goes to the end: Sie will duschen = she wants to shower.'
+scenes:
+- key: s1
+  source: c7d35640bafe82a5
+  translation: Nina is looking for an apartment in Hamburg. She looks in the morning, and she looks at night. She looks for
+    300 days. All the apartments are very expensive.
+  glosses:
+    sucht: looks for
+    Wohnung: apartment
+    in: in
+    Sie: she
+    am: in the
+    Morgen: morning
+    und: and
+    Nacht: night
+    Tage: days
+    Alle: all
+    Wohnungen: apartments
+    sind: are
+    sehr: very
+    teuer: expensive
+- key: s2
+  source: 2c332c0d49a592c3
+  translation: 'Then she finds a big, beautiful apartment. It costs only 10 euros! Nina wants to see the apartment. She asks:
+    ''What is the problem?'''
+  glosses:
+    Dann: then
+    findet: finds
+    sie: she
+    große: big
+    und: and
+    schöne: beautiful
+    Wohnung: apartment
+    kostet: costs
+    nur: only
+    Euro: euros
+    will: wants to
+    sehen: see
+    fragt: asks
+    Was: what
+    ist: is
+    Problem: problem
+- key: s3
+  source: b1ab990c0fe7e3c0
+  translation: 'The man says: ''There is a kitchen. There is a bed. But there is no shower.'' Nina opens the door to the bathroom.
+    An elephant is standing in the bathroom!'
+  glosses:
+    Mann: man
+    sagt: says
+    Es: there
+    gibt: is (there is)
+    Küche: kitchen
+    Bett: bed
+    Aber: but
+    Dusche: shower
+    macht: opens
+    Tür: door
+    zum: to the
+    Bad: bathroom
+    auf: open
+    Im: in the
+    steht: stands
+    Elefant: elephant
+- key: s4
+  source: 446f04b6d350c8a0
+  translation: The elephant is called Otto. Nina wants to shower. Otto drinks a lot of water. His nose goes up and ... splash!
+    Otto is the shower!
+  glosses:
+    Elefant: elephant
+    heißt: is called
+    will: wants to
+    duschen: shower
+    trinkt: drinks
+    viel: a lot of
+    Wasser: water
+    Seine: his
+    Nase: nose
+    geht: goes
+    hoch: up
+    und: and
+    ist: is
+    Dusche: shower
+- key: s5
+  source: 52d0e5c9df6f8e7f
+  translation: 'Now Nina lives with Otto. She showers every morning. But there is a new problem: all the neighbors come with
+    a towel. The whole building wants to shower!'
+  glosses:
+    Jetzt: now
+    wohnt: lives
+    mit: with
+    Sie: she
+    duscht: showers
+    jeden: every
+    Morgen: morning
+    Aber: but
+    es: there
+    gibt: is (there is)
+    neues: new
+    Problem: problem
+    Alle: all
+    Nachbarn: neighbors
+    kommen: come
+    Handtuch: towel
+    ganze: whole
+    Haus: building
+    will: wants to
+    duschen: shower
+words:
+  die Wohnung: the apartment
+  der Elefant: the elephant
+  die Dusche: the shower
+  das Bad: the bathroom
+  das Handtuch: the towel
+  der Nachbar: the neighbor

@@ -1,0 +1,118 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Jonas heeft al dagen hoofdpijn en niets helpt, tot de arts ziet dat de nieuwe hoed voor een baby is — en dan wil
+  zij de hoed zelf.
+summary_source: 74a3acbd964ce4fe
+gestures:
+  have: Druk een onzichtbare grote doos tegen je borst en knik trots, alsof je de hele wereld bezit.
+  go: Stamp met grote stappen op je plaats en zwaai één arm naar voren als een soldaat die naar de supermarkt loopt.
+  want: Strek beide armen voor je uit, open en sluit je handen gretig en lik je lippen.
+targets:
+  hat:
+    gloss: heeft
+    note: Duits 'hat' = Nederlands 'heeft'; bij er/sie/es eindigt haben op -t.
+  geht:
+    gloss: gaat
+    note: Duits 'geht' = Nederlands 'gaat'; bij er/sie/es komt -t.
+  will:
+    gloss: wil
+    note: Duits 'will' = Nederlands 'wil'; modaal zonder -t bij er/sie/es.
+scenes:
+- key: s1
+  source: 2c37939a7d33f7cf
+  translation: Jonas heeft hoofdpijn. Op maandag heeft hij hoofdpijn. Op dinsdag heeft hij hoofdpijn. Jonas heeft ook een
+    nieuwe hoed. De hoed is heel klein.
+  glosses:
+    hat: heeft
+    Kopfschmerzen: hoofdpijn
+    Am: op
+    Montag: maandag
+    er: hij
+    Dienstag: dinsdag
+    auch: ook
+    neuen: nieuwe
+    Hut: hoed
+    ist: is
+    sehr: heel
+    klein: klein
+- key: s2
+  source: 7c50141cd3d924a9
+  translation: Jonas gaat naar de arts. Hij gaat heel langzaam. De arts heeft honderd tabletten. Jonas wil de tabletten niet.
+  glosses:
+    geht: gaat
+    zur: naar de
+    Ärztin: de arts
+    Er: hij
+    sehr: heel
+    langsam: langzaam
+    hat: heeft
+    Tabletten: tabletten
+    will: wil
+    nicht: niet
+- key: s3
+  source: 8bca3e4bb99cfb5c
+  translation: De arts wil helpen. Jonas drinkt tien liter water. Hij slaapt drie dagen. Maar hij heeft nog steeds hoofdpijn!
+  glosses:
+    Ärztin: de arts
+    will: wil
+    helfen: helpen
+    trinkt: drinkt
+    Liter: liter
+    Wasser: water
+    Er: hij
+    schläft: slaapt
+    Tage: dagen
+    Aber: maar
+    hat: heeft
+    immer: steeds
+    noch: nog
+    Kopfschmerzen: hoofdpijn
+- key: s4
+  source: 7374e1d9fdcad24b
+  translation: 'De arts ziet de hoed. Op de hoed staat: ''Voor een baby''. De arts pakt de hoed. Jonas lacht: ''Ik heb geen
+    hoofdpijn meer!'''
+  glosses:
+    Ärztin: de arts
+    sieht: ziet
+    Hut: hoed
+    Auf: op
+    steht: staat
+    Für: voor
+    Baby: baby
+    nimmt: pakt
+    lacht: lacht
+    Ich: ik
+    habe: heb
+    Kopfschmerzen: hoofdpijn
+    mehr: meer
+- key: s5
+  source: c7e88ae73624867f
+  translation: 'Jonas gaat zonder hoed naar huis. De arts vindt de kleine hoed mooi. Zij wil de hoed hebben. ''s Avonds zegt
+    ze: ''Au! Ik heb hoofdpijn!'''
+  glosses:
+    geht: gaat
+    ohne: zonder
+    Hut: hoed
+    nach: naar
+    Hause: huis
+    Ärztin: de arts
+    findet: vindt
+    kleinen: kleine
+    schön: mooi
+    Sie: zij
+    will: wil
+    haben: hebben
+    Am: op
+    Abend: avond
+    sagt: zegt
+    Ich: ik
+    habe: heb
+    Kopfschmerzen: hoofdpijn
+words:
+  die Kopfschmerzen: de hoofdpijn
+  der Hut: de hoed
+  die Ärztin: de vrouwelijke arts
+  die Tablette: de tablet
+  das Wasser: het water
+  lachen: lachen

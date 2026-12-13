@@ -1,0 +1,526 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: baas-stoel
+status: draft
+tags: [algemeen, dagelijks]
+brief:
+  language: nl
+  level: A1
+  theme: On the first day at work everyone thinks Youssef is the boss, because they sit on the boss's chair and say yes to
+    everything
+  scenes: 5
+  targets:
+  - text: zit
+    gloss: sits
+    concept: sit
+    kind: word
+  - text: staat
+    gloss: stands
+    concept: stand
+    kind: word
+  - text: houdt van
+    gloss: loves / likes
+    concept: like
+    kind: phrase
+  narrator: charlie
+story:
+  title: Youssef is de baas
+  summary: On the first day at work Youssef sits on the boss's chair by accident and answers every question with the same
+    two words, so everybody loves the new boss — and the real boss is happy too.
+  gestures:
+  - concept: sit
+    description: Squat down suddenly onto an invisible chair, wiggle your bottom twice and fold your hands like you are reading
+      a book.
+    emoji: 🪑
+  - concept: stand
+    description: Jump up very straight like a statue, arms glued to your sides, chin high, and freeze for two seconds.
+    emoji: 🧍
+  - concept: like
+    description: Pat your heart with both hands, make a big happy smile, and wiggle like a happy octopus.
+    emoji: 🥰
+  scenes:
+  - key: s1
+    text: Youssef heeft een nieuwe baan. Vandaag is de eerste dag. Hij komt om vijf uur. Er is niemand op kantoor. Youssef
+      zit op een heel grote stoel.
+    image_prompt: Youssef, a young man with short dark hair, a neat short beard, a light blue shirt and a brown backpack,
+      sits on a huge black leather office chair in a big empty office early in the morning; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Heeft Youssef een nieuwe baan?
+      options: [Ja, Nee]
+      answer: Ja
+    - key: s1q2
+      kind: either_or
+      prompt: Komt hij om vijf uur of om negen uur?
+      options: [om negen uur, om vijf uur]
+      answer: om vijf uur
+    - key: s1q3
+      kind: who_what
+      prompt: Waar zit Youssef?
+      options: [op een tafel, op een grote stoel, op de fiets]
+      answer: op een grote stoel
+      target: zit
+    glossary:
+    - word: heeft
+      lemma: hebben
+      level: A1
+    - word: nieuwe
+      lemma: nieuw
+      level: A1
+    - word: baan
+      lemma: de baan
+      level: A2
+    - word: Vandaag
+      lemma: vandaag
+      level: A1
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: eerste
+      lemma: eerste
+      level: A1
+    - word: dag
+      lemma: de dag
+      level: A1
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: komt
+      lemma: komen
+      level: A1
+    - word: om
+      lemma: om
+      level: A1
+    - word: uur
+      lemma: het uur
+      level: A1
+    - word: Er
+      lemma: er
+      level: A1
+    - word: niemand
+      lemma: niemand
+      level: A2
+    - word: op
+      lemma: op
+      level: A1
+    - word: kantoor
+      lemma: het kantoor
+      level: A2
+    - word: zit
+      lemma: zitten
+      level: A1
+    - word: heel
+      lemma: heel
+      level: A2
+    - word: grote
+      lemma: groot
+      level: A1
+    - word: stoel
+      lemma: de stoel
+      level: A1
+    voice:
+    - text: Youssef heeft een nieuwe baan.
+      emotion: amused
+    - text: Vandaag is de eerste dag.
+      emotion: surprised
+    - text: Hij komt om vijf uur.
+      emotion: surprised
+    - text: Er is niemand op kantoor.
+      emotion: surprised
+    - text: Youssef zit op een heel grote stoel.
+      emotion: amused
+  - key: s2
+    text: 'Een vrouw staat bij de deur. Ze zegt: ‘Goedemorgen, baas!’ Youssef spreekt een beetje Nederlands. Hij zegt alleen:
+      ‘Ja, goed.’'
+    image_prompt: A friendly woman in a purple jacket stands at an office door and waves politely to Youssef, a young man
+      with short dark hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather
+      chair and smiles nervously; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: Wie staat bij de deur?
+      options: [een vrouw, een hond, de buurman]
+      answer: een vrouw
+      target: staat
+    - key: s2q2
+      kind: yes_no
+      prompt: Spreekt Youssef heel goed Nederlands?
+      options: [Ja, Nee]
+      answer: Nee
+    - key: s2q3
+      kind: who_what
+      prompt: Wat zegt Youssef?
+      options: ['Nee, dank je', 'Ja, goed', Tot morgen]
+      answer: Ja, goed
+    glossary:
+    - word: vrouw
+      lemma: de vrouw
+      level: A1
+    - word: staat
+      lemma: staan
+      level: A1
+    - word: bij
+      lemma: bij
+      level: A1
+    - word: deur
+      lemma: de deur
+      level: A1
+    - word: Ze
+      lemma: zij
+      level: A1
+    - word: zegt
+      lemma: zeggen
+      level: A1
+    - word: baas
+      lemma: de baas
+      level: A2
+    - word: spreekt
+      lemma: spreken
+      level: A1
+    - word: beetje
+      lemma: beetje
+      level: A2
+    - word: Nederlands
+      lemma: het Nederlands
+      level: A1
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: alleen
+      lemma: alleen
+      level: A2
+    - word: goed
+      lemma: goed
+      level: A1
+    voice:
+    - text: Een vrouw staat bij de deur.
+      emotion: surprised
+    - text: 'Ze zegt: ‘Goedemorgen, baas!’'
+      emotion: amused
+    - text: Youssef spreekt een beetje Nederlands.
+      emotion: neutral
+    - text: 'Hij zegt alleen: ‘Ja, goed.’'
+      emotion: amused
+  - key: s3
+    text: 'Iedereen staat bij zijn stoel. ‘Baas, eten we vandaag pizza?’ ‘Ja, goed.’ ‘Baas, gaan we vroeg naar huis?’ ‘Ja,
+      goed.’ Iedereen roept: ‘Wat een goede baas!’'
+    image_prompt: Cheering office workers with pizza boxes stand around Youssef, a young man with short dark hair, a neat
+      short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Staat iedereen bij zijn stoel?
+      options: [Ja, Nee]
+      answer: Ja
+      target: staat
+    - key: s3q2
+      kind: either_or
+      prompt: Wil iedereen pizza eten of soep eten?
+      options: [soep eten, pizza eten]
+      answer: pizza eten
+    - key: s3q3
+      kind: yes_no
+      prompt: Zegt Youssef nee?
+      options: [Ja, Nee]
+      answer: Nee
+    glossary:
+    - word: Iedereen
+      lemma: iedereen
+      level: A2
+    - word: staat
+      lemma: staan
+      level: A1
+    - word: bij
+      lemma: bij
+      level: A1
+    - word: zijn
+      lemma: zijn
+      level: A1
+    - word: stoel
+      lemma: de stoel
+      level: A1
+    - word: Baas
+      lemma: de baas
+      level: A2
+    - word: eten
+      lemma: eten
+      level: A1
+    - word: we
+      lemma: wij
+      level: A1
+    - word: vandaag
+      lemma: vandaag
+      level: A1
+    - word: pizza
+      lemma: de pizza
+      level: A1
+    - word: goed
+      lemma: goed
+      level: A1
+    - word: gaan
+      lemma: gaan
+      level: A1
+    - word: vroeg
+      lemma: vroeg
+      level: A2
+    - word: naar
+      lemma: naar
+      level: A1
+    - word: huis
+      lemma: het huis
+      level: A1
+    - word: roept
+      lemma: roepen
+      level: A2
+    - word: Wat
+      lemma: wat
+      level: A1
+    - word: goede
+      lemma: goed
+      level: A1
+    voice:
+    - text: Iedereen staat bij zijn stoel.
+      emotion: surprised
+    - text: ‘Baas, eten we vandaag pizza?’
+      emotion: amused
+    - text: ‘Ja, goed.’
+      emotion: amused
+    - text: ‘Baas, gaan we vroeg naar huis?’
+      emotion: whisper
+    - text: ‘Ja, goed.’
+      emotion: neutral
+    - text: 'Iedereen roept: ‘Wat een goede baas!’'
+      emotion: amused
+  - key: s4
+    text: 'Dan staat de echte baas in het kantoor. Hij roept: ‘Wie zit daar op mijn stoel?’ Youssef is zo rood als een tomaat.'
+    image_prompt: A big bald boss with a moustache and a dark suit points angrily at Youssef, a young man with short dark
+      hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather chair with a bright
+      red face; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: Wie staat nu in het kantoor?
+      options: [de buurman, de echte baas, de dokter]
+      answer: de echte baas
+      target: staat
+    - key: s4q2
+      kind: who_what
+      prompt: Wie zit op de stoel van de baas?
+      options: [Youssef, de vrouw, niemand]
+      answer: Youssef
+      target: zit
+    - key: s4q3
+      kind: either_or
+      prompt: Is Youssef rood of groen?
+      options: [groen, rood]
+      answer: rood
+    glossary:
+    - word: Dan
+      lemma: dan
+      level: A1
+    - word: staat
+      lemma: staan
+      level: A1
+    - word: echte
+      lemma: echt
+      level: A2
+    - word: baas
+      lemma: de baas
+      level: A2
+    - word: in
+      lemma: in
+      level: A1
+    - word: kantoor
+      lemma: het kantoor
+      level: A2
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: roept
+      lemma: roepen
+      level: A2
+    - word: Wie
+      lemma: wie
+      level: A1
+    - word: zit
+      lemma: zitten
+      level: A1
+    - word: daar
+      lemma: daar
+      level: A1
+    - word: op
+      lemma: op
+      level: A1
+    - word: mijn
+      lemma: mijn
+      level: A1
+    - word: stoel
+      lemma: de stoel
+      level: A1
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: zo
+      lemma: zo
+      level: A1
+    - word: rood
+      lemma: rood
+      level: A1
+    - word: als
+      lemma: als
+      level: A1
+    - word: tomaat
+      lemma: de tomaat
+      level: A1
+    voice:
+    - text: Dan staat de echte baas in het kantoor.
+      emotion: surprised
+    - text: 'Hij roept: ‘Wie zit daar op mijn stoel?’'
+      emotion: angry
+    - text: Youssef is zo rood als een tomaat.
+      emotion: amused
+  - key: s5
+    text: Maar de echte baas is niet boos. Hij houdt van pizza. Hij houdt van koffie. Hij houdt van slapen. Maar werken? Nee!
+      Nu maakt hij de koffie, en Youssef zit weer op de grote stoel. ‘Ja, goed’, zegt Youssef.
+    image_prompt: A big bald boss with a moustache and a dark suit happily serves a cup of coffee to Youssef, a young man
+      with short dark hair, a neat short beard, a light blue shirt and a brown backpack, who sits on a huge black leather
+      chair; cartoon style.
+    questions:
+    - key: s5q1
+      kind: yes_no
+      prompt: Is de echte baas boos?
+      options: [Ja, Nee]
+      answer: Nee
+    - key: s5q2
+      kind: yes_no
+      prompt: Houdt de baas van pizza?
+      options: [Ja, Nee]
+      answer: Ja
+      target: houdt van
+    - key: s5q3
+      kind: who_what
+      prompt: Wie maakt nu de koffie?
+      options: [Youssef, de echte baas, de vrouw]
+      answer: de echte baas
+    - key: s5q4
+      kind: yes_no
+      prompt: Zit Youssef weer op de grote stoel?
+      options: [Ja, Nee]
+      answer: Ja
+      target: zit
+    glossary:
+    - word: Maar
+      lemma: maar
+      level: A1
+    - word: echte
+      lemma: echt
+      level: A2
+    - word: baas
+      lemma: de baas
+      level: A2
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: niet
+      lemma: niet
+      level: A1
+    - word: boos
+      lemma: boos
+      level: A2
+    - word: Hij
+      lemma: hij
+      level: A1
+    - word: houdt
+      lemma: houden
+      level: A2
+    - word: van
+      lemma: van
+      level: A1
+    - word: pizza
+      lemma: de pizza
+      level: A1
+    - word: koffie
+      lemma: de koffie
+      level: A1
+    - word: slapen
+      lemma: slapen
+      level: A1
+    - word: werken
+      lemma: werken
+      level: A1
+    - word: Nu
+      lemma: nu
+      level: A1
+    - word: maakt
+      lemma: maken
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: zit
+      lemma: zitten
+      level: A1
+    - word: weer
+      lemma: weer
+      level: A2
+    - word: op
+      lemma: op
+      level: A1
+    - word: grote
+      lemma: groot
+      level: A1
+    - word: stoel
+      lemma: de stoel
+      level: A1
+    - word: goed
+      lemma: goed
+      level: A1
+    - word: zegt
+      lemma: zeggen
+      level: A1
+    voice:
+    - text: Maar de echte baas is niet boos.
+      emotion: surprised
+    - text: Hij houdt van pizza.
+      emotion: amused
+    - text: Hij houdt van koffie.
+      emotion: amused
+    - text: Hij houdt van slapen.
+      emotion: sleepy
+    - text: Maar werken?
+      emotion: whisper
+    - text: Nee!
+      emotion: angry
+    - text: Nu maakt hij de koffie, en Youssef zit weer op de grote stoel.
+      emotion: surprised
+    - text: ‘Ja, goed’, zegt Youssef.
+      emotion: amused
+  core_words:
+  - lemma: de stoel
+    image_prompt: a large office chair
+  - lemma: het kantoor
+    image_prompt: a small office room with a desk and chair
+  - lemma: de baas
+    image_prompt: a man standing with a red hat, looking like a boss
+  - lemma: de baan
+    image_prompt: a smiling person shaking hands with a boss in an office
+  - lemma: de koffie
+    image_prompt: a cup of coffee on a desk
+  - lemma: boos
+    image_prompt: a person with an angry red face and crossed arms
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 530
+  glossary_output_tokens: 10205
+  core_version: core-v1
+  core_input_tokens: 1397
+  core_output_tokens: 566
+  voice_version: voice-v1
+  voice_input_tokens: 521
+  voice_output_tokens: 1162
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1186
+  localize_ar_output_tokens: 5273

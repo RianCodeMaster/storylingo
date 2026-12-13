@@ -93,6 +93,12 @@
     "tags": [],
     "free": {
       "stories_per_level": 2,
+      "stories_also": [
+        "hut-kopfschmerzen",
+        "dusche-elefant",
+        "milch-kuh",
+        "chef-stuhl"
+      ],
       "phrases_per_level": 10,
       "phrases_per_topic": 5,
       "words_per_level": 50,
@@ -174,6 +180,12 @@
     "tags": [],
     "free": {
       "stories_per_level": 2,
+      "stories_also": [
+        "sombrero-dolor",
+        "ducha-elefante",
+        "leche-vaca",
+        "jefe-silla"
+      ],
       "phrases_per_level": 10,
       "phrases_per_topic": 5,
       "words_per_level": 50,
@@ -250,6 +262,12 @@
     "tags": [],
     "free": {
       "stories_per_level": 2,
+      "stories_also": [
+        "hoed-hoofdpijn",
+        "douche-olifant",
+        "melk-koe",
+        "baas-stoel"
+      ],
       "phrases_per_level": 10,
       "phrases_per_topic": 5,
       "words_per_level": 50,

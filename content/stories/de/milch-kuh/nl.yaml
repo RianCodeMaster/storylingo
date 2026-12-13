@@ -1,0 +1,130 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Lea wil alleen melk, maar koopt brood, tomaten, een fiets en een mysterieuze kist, en vergeet de melk, tot de kist
+  'boe' zegt.
+summary_source: 4774929fe48201d3
+gestures:
+  want: Strek beide armen voor je uit, open en sluit je handen gretig en lik je lippen.
+  buy: Houd een onzichtbaar winkelmandje in één hand en gooi met de andere onzichtbare bananen over je schouder erin, terwijl
+    je 'cha-ching!' zegt.
+  have: Druk een onzichtbare grote doos tegen je borst en knik trots, alsof je de hele wereld bezit.
+targets:
+  will:
+    gloss: wil
+    note: Duits 'will' lijkt op Nederlands 'wil'; let op de vorm van 'wollen'.
+  kauft:
+    gloss: koopt
+    note: Duits 'kauft' heeft -t net als Nederlands 'koopt', maar de stam is 'kauf-'.
+  hat:
+    gloss: heeft
+    note: Duits 'hat' lijkt op Nederlands 'heeft'; 'haben' betekent 'hebben'.
+scenes:
+- key: s1
+  source: 9cedc085b339507c
+  translation: Lea wil koffie met melk. Ze heeft koffie, maar ze heeft geen melk. Ze gaat naar de supermarkt. Ze wil alleen
+    melk.
+  glosses:
+    will: wil
+    Kaffee: koffie
+    mit: met
+    Milch: melk
+    Sie: zij
+    hat: heeft
+    aber: maar
+    keine: geen
+    geht: gaat
+    in: naar
+    Supermarkt: supermarkt
+    nur: alleen maar
+- key: s2
+  source: b2c309977bcd58d7
+  translation: In de supermarkt is alles goedkoop. Lea koopt 20 broden. Ze koopt 50 tomaten. Ze koopt ook een fiets.
+  glosses:
+    Im: in de
+    Supermarkt: supermarkt
+    ist: is
+    alles: alles
+    billig: goedkoop
+    kauft: koopt
+    Brote: broden
+    Sie: zij
+    Tomaten: tomaten
+    auch: ook
+    Fahrrad: fiets
+- key: s3
+  source: 3451c285489cd177
+  translation: De winkelwagen is vol. Hij is zo hoog als een huis! Lea ziet niets. Ze koopt ook nog een heel grote kist. Wat
+    zit er in de kist? Lea weet het niet.
+  glosses:
+    Einkaufswagen: winkelwagen
+    ist: is
+    voll: vol
+    Er: hij
+    so: zo
+    hoch: hoog
+    wie: als
+    Haus: huis
+    sieht: ziet
+    nichts: niets
+    Sie: zij
+    kauft: koopt
+    auch: ook
+    noch: nog
+    sehr: heel
+    große: grote
+    Kiste: kist
+    Was: wat
+    in: in
+    weiß: weet
+    es: het
+    nicht: niet
+- key: s4
+  source: f9f23d3d3e07db5d
+  translation: Lea is thuis. Ze heeft 20 broden, 50 tomaten en een fiets. Maar ze heeft geen melk! Lea huilt. Haar koffie
+    is koud.
+  glosses:
+    ist: is
+    zu: thuis (in vaste uitdrukking)
+    Hause: huis (in 'zu Hause')
+    Sie: zij
+    hat: heeft
+    Brote: broden
+    Tomaten: tomaten
+    und: en
+    Fahrrad: fiets
+    Aber: maar
+    keine: geen
+    Milch: melk
+    weint: huilt
+    Ihr: haar
+    Kaffee: koffie
+    kalt: koud
+- key: s5
+  source: fceae8f24e2896e9
+  translation: 'Dan doet de kist: ''Boe!'' Lea doet de kist open. In de kist is een koe! Nu heeft Lea melk voor 100 jaar.
+    Maar de koe wil ook koffie.'
+  glosses:
+    Da: dan
+    macht: doet
+    Kiste: kist
+    auf: open
+    In: in
+    ist: is
+    Kuh: koe
+    Jetzt: nu
+    hat: heeft
+    Milch: melk
+    für: voor
+    Jahre: jaren
+    Aber: maar
+    will: wil
+    auch: ook
+    Kaffee: koffie
+words:
+  die Milch: de melk
+  der Supermarkt: de supermarkt
+  der Einkaufswagen: de winkelwagen
+  das Fahrrad: de fiets
+  die Kiste: de kist
+  die Kuh: de koe

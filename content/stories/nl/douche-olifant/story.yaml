@@ -1,0 +1,499 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: douche-olifant
+status: draft
+tags: [algemeen, dagelijks]
+brief:
+  language: nl
+  level: A1
+  theme: Eva rents a cheap flat without a shower; an elephant in the bathroom is the shower
+  scenes: 5
+  targets:
+  - text: woont
+    gloss: lives
+    concept: live
+    kind: word
+  - text: er is
+    gloss: there is
+    concept: there_is
+    kind: phrase
+  - text: wil
+    gloss: wants
+    concept: want
+    kind: word
+  narrator: charlie
+story:
+  title: Eva en de grijze douche
+  summary: Eva finds a big flat for ten euros without a shower, but an elephant lives in the bathroom and turns out to be
+    the shower — and soon the whole building wants one.
+  gestures:
+  - concept: live
+    description: Make a little roof over your head with both hands, then pat the floor where you stand.
+    emoji: 🏠
+  - concept: there_is
+    description: Pop your index finger up in the air like a magic trick and open your other hand flat under it, saying 'ta-da!'.
+    emoji: ✨
+  - concept: want
+    description: Hug an enormous invisible cake to your chest, lean forward with hungry eyes and nod hard, like you really,
+      really want it.
+    emoji: 🤲
+  scenes:
+  - key: s1
+    text: Eva zoekt een huis in Utrecht. Ze woont bij haar ouders, haar oma en zes katten. Ze zoekt driehonderd dagen. Alle
+      huizen zijn heel duur.
+    image_prompt: Eva, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands tired in a
+      busy city street looking up at tall apartment buildings, holding a newspaper; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Woont Eva bij haar ouders?
+      options: [Ja, Nee]
+      answer: Ja
+      target: woont
+    - key: s1q2
+      kind: either_or
+      prompt: Zoekt Eva een huis of een auto?
+      options: [een auto, een huis]
+      answer: een huis
+    - key: s1q3
+      kind: yes_no
+      prompt: Zijn de huizen goedkoop?
+      options: [Ja, Nee]
+      answer: Nee
+    glossary:
+    - word: zoekt
+      lemma: zoeken
+      level: A1
+    - word: huis
+      lemma: het huis
+      level: A1
+    - word: in
+      lemma: in
+      level: A1
+    - word: Ze
+      lemma: zij
+      level: A1
+    - word: woont
+      lemma: wonen
+      level: A1
+    - word: bij
+      lemma: bij
+      level: A1
+    - word: haar
+      lemma: haar
+      level: A1
+    - word: ouders
+      lemma: de ouder
+      level: A1
+    - word: oma
+      lemma: de oma
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: katten
+      lemma: de kat
+      level: A1
+    - word: dagen
+      lemma: de dag
+      level: A1
+    - word: Alle
+      lemma: alle
+      level: A1
+    - word: huizen
+      lemma: het huis
+      level: A1
+    - word: zijn
+      lemma: zijn
+      level: A1
+    - word: heel
+      lemma: heel
+      level: A1
+    - word: duur
+      lemma: duur
+      level: A1
+    voice:
+    - text: Eva zoekt een huis in Utrecht.
+      emotion: neutral
+    - text: Ze woont bij haar ouders, haar oma en zes katten.
+      emotion: amused
+    - text: Ze zoekt driehonderd dagen.
+      emotion: surprised
+    - text: Alle huizen zijn heel duur.
+      emotion: angry
+  - key: s2
+    text: 'Dan ziet ze een groot en mooi huis. Het kost maar tien euro! Eva wil het huis zien. Ze vraagt: ‘Is er een probleem?’'
+    image_prompt: Eva, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands amazed in a
+      big beautiful sunny empty living room, next to a nervous man in a grey suit; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: Wat wil Eva zien?
+      options: [het huis, de film, de zee]
+      answer: het huis
+      target: wil
+    - key: s2q2
+      kind: either_or
+      prompt: Kost het huis tien euro of duizend euro?
+      options: [duizend euro, tien euro]
+      answer: tien euro
+    - key: s2q3
+      kind: yes_no
+      prompt: Is het huis klein?
+      options: [Ja, Nee]
+      answer: Nee
+    glossary:
+    - word: Dan
+      lemma: dan
+      level: A1
+    - word: ziet
+      lemma: zien
+      level: A1
+    - word: ze
+      lemma: zij
+      level: A1
+    - word: groot
+      lemma: groot
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: mooi
+      lemma: mooi
+      level: A1
+    - word: huis
+      lemma: het huis
+      level: A1
+    - word: Het
+      lemma: het
+      level: A1
+    - word: kost
+      lemma: kosten
+      level: A1
+    - word: maar
+      lemma: maar
+      level: A1
+    - word: euro
+      lemma: de euro
+      level: A1
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: zien
+      lemma: zien
+      level: A1
+    - word: vraagt
+      lemma: vragen
+      level: A1
+    - word: Is
+      lemma: zijn
+      level: A1
+    - word: er
+      lemma: er
+      level: A1
+    - word: probleem
+      lemma: het probleem
+      level: A2
+    voice:
+    - text: Dan ziet ze een groot en mooi huis.
+      emotion: surprised
+    - text: Het kost maar tien euro!
+      emotion: surprised
+    - text: Eva wil het huis zien.
+      emotion: neutral
+    - text: 'Ze vraagt: ‘Is er een probleem?’'
+      emotion: whisper
+  - key: s3
+    text: 'De man zegt: ‘Er is een keuken. Er is een bed. Maar er is geen douche.’ Eva doet de deur van de badkamer open.
+      In de badkamer woont een olifant!'
+    image_prompt: Eva, a young woman with long brown hair in a ponytail, a red coat and white sneakers, opens a bathroom door
+      with her mouth wide open; inside the small tiled bathroom stands a big friendly grey elephant; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Er is een keuken. Is er een douche?
+      options: [Ja, Nee]
+      answer: Nee
+      target: er is
+    - key: s3q2
+      kind: either_or
+      prompt: Er is een bed of er is een auto?
+      options: [er is een bed, er is een auto]
+      answer: er is een bed
+      target: er is
+    - key: s3q3
+      kind: who_what
+      prompt: Wie woont in de badkamer?
+      options: [een kat, een olifant, de man]
+      answer: een olifant
+      target: woont
+    glossary:
+    - word: man
+      lemma: de man
+      level: A1
+    - word: zegt
+      lemma: zeggen
+      level: A1
+    - word: Er
+      lemma: er
+      level: A1
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: keuken
+      lemma: de keuken
+      level: A1
+    - word: bed
+      lemma: het bed
+      level: A1
+    - word: Maar
+      lemma: maar
+      level: A1
+    - word: geen
+      lemma: geen
+      level: A1
+    - word: douche
+      lemma: de douche
+      level: A2
+    - word: doet
+      lemma: doen
+      level: A1
+    - word: deur
+      lemma: de deur
+      level: A1
+    - word: van
+      lemma: van
+      level: A1
+    - word: badkamer
+      lemma: de badkamer
+      level: A1
+    - word: open
+      lemma: open
+      level: A1
+    - word: In
+      lemma: in
+      level: A1
+    - word: woont
+      lemma: wonen
+      level: A1
+    - word: olifant
+      lemma: de olifant
+      level: A1
+    voice:
+    - text: 'De man zegt: ‘Er is een keuken.'
+      emotion: neutral
+    - text: Er is een bed.
+      emotion: neutral
+    - text: Maar er is geen douche.’
+      emotion: surprised
+    - text: Eva doet de deur van de badkamer open.
+      emotion: whisper
+    - text: In de badkamer woont een olifant!
+      emotion: surprised
+  - key: s4
+    text: De olifant heet Otto. Eva wil douchen. Otto drinkt veel water. Zijn lange neus gaat naar boven en… plons! Otto is
+      de douche!
+    image_prompt: A big friendly grey elephant in a small tiled bathroom sprays water from its trunk like a shower over Eva,
+      a young woman with long brown hair in a ponytail, a red coat and white sneakers, who laughs under an umbrella of water
+      drops; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: Hoe heet de olifant?
+      options: [Eva, Otto, Utrecht]
+      answer: Otto
+    - key: s4q2
+      kind: either_or
+      prompt: Wil Eva slapen of douchen?
+      options: [slapen, douchen]
+      answer: douchen
+      target: wil
+    - key: s4q3
+      kind: yes_no
+      prompt: Drinkt Otto veel water?
+      options: [Ja, Nee]
+      answer: Ja
+    glossary:
+    - word: olifant
+      lemma: de olifant
+      level: A1
+    - word: heet
+      lemma: heten
+      level: A1
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: douchen
+      lemma: douchen
+      level: A2
+    - word: drinkt
+      lemma: drinken
+      level: A1
+    - word: veel
+      lemma: veel
+      level: A1
+    - word: water
+      lemma: het water
+      level: A1
+    - word: Zijn
+      lemma: zijn
+      level: A1
+    - word: lange
+      lemma: lang
+      level: A1
+    - word: neus
+      lemma: de neus
+      level: A1
+    - word: gaat
+      lemma: gaan
+      level: A1
+    - word: naar
+      lemma: naar
+      level: A1
+    - word: boven
+      lemma: boven
+      level: A1
+    - word: en
+      lemma: en
+      level: A1
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: douche
+      lemma: de douche
+      level: A2
+    voice:
+    - text: De olifant heet Otto.
+      emotion: neutral
+    - text: Eva wil douchen.
+      emotion: amused
+    - text: Otto drinkt veel water.
+      emotion: disgusted
+    - text: Zijn lange neus gaat naar boven en…
+      emotion: whisper
+    - text: plons!
+      emotion: surprised
+    - text: Otto is de douche!
+      emotion: amused
+  - key: s5
+    text: 'Nu woont Eva bij Otto. Ze doucht elke ochtend. Maar er is een nieuw probleem: alle buren komen met een handdoek.
+      Iedereen wil douchen!'
+    image_prompt: A long line of happy neighbours with towels waits in a hallway in front of a bathroom door, where a big
+      grey elephant looks out with surprised eyes; cartoon style.
+    questions:
+    - key: s5q1
+      kind: either_or
+      prompt: Woont Eva nu bij Otto of bij haar oma?
+      options: [bij Otto, bij haar oma]
+      answer: bij Otto
+      target: woont
+    - key: s5q2
+      kind: who_what
+      prompt: Er is een nieuw probleem. Wie komen er?
+      options: [de katten, de buren, de dokters]
+      answer: de buren
+      target: er is
+    - key: s5q3
+      kind: who_what
+      prompt: Wat wil iedereen?
+      options: [eten, slapen, douchen]
+      answer: douchen
+      target: wil
+    glossary:
+    - word: Nu
+      lemma: nu
+      level: A1
+    - word: woont
+      lemma: wonen
+      level: A1
+    - word: bij
+      lemma: bij
+      level: A1
+    - word: Ze
+      lemma: zij
+      level: A1
+    - word: doucht
+      lemma: douchen
+      level: A2
+    - word: elke
+      lemma: elk
+      level: A2
+    - word: ochtend
+      lemma: de ochtend
+      level: A1
+    - word: Maar
+      lemma: maar
+      level: A1
+    - word: er
+      lemma: er
+      level: A1
+    - word: is
+      lemma: zijn
+      level: A1
+    - word: nieuw
+      lemma: nieuw
+      level: A1
+    - word: probleem
+      lemma: het probleem
+      level: A2
+    - word: alle
+      lemma: alle
+      level: A1
+    - word: buren
+      lemma: de buur
+      level: A2
+    - word: komen
+      lemma: komen
+      level: A1
+    - word: met
+      lemma: met
+      level: A1
+    - word: handdoek
+      lemma: de handdoek
+      level: A2
+    - word: Iedereen
+      lemma: iedereen
+      level: A2
+    - word: wil
+      lemma: willen
+      level: A1
+    - word: douchen
+      lemma: douchen
+      level: A2
+    voice:
+    - text: Nu woont Eva bij Otto.
+      emotion: neutral
+    - text: Ze doucht elke ochtend.
+      emotion: amused
+    - text: 'Maar er is een nieuw probleem: alle buren komen met een handdoek.'
+      emotion: surprised
+    - text: Iedereen wil douchen!
+      emotion: amused
+  core_words:
+  - lemma: het huis
+    image_prompt: a small house with a door and windows
+  - lemma: de kat
+    image_prompt: a cat sitting on a table
+  - lemma: de olifant
+    image_prompt: a large gray elephant standing in a room
+  - lemma: de badkamer
+    image_prompt: a simple bathroom with a sink and bathtub
+  - lemma: de douche
+    image_prompt: a shower with water coming from above
+  - lemma: de handdoek
+    image_prompt: a folded towel hanging on a hook
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 487
+  glossary_output_tokens: 9777
+  core_version: core-v1
+  core_input_tokens: 1303
+  core_output_tokens: 601
+  voice_version: voice-v1
+  voice_input_tokens: 471
+  voice_output_tokens: 1277
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1102
+  localize_ar_output_tokens: 6892

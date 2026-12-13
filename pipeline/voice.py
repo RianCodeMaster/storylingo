@@ -18,7 +18,9 @@ with exactly one emotion per sentence, in order."""
 
 
 def sentences(text: str) -> list[str]:
-    return [s for s in re.split(r"(?<=[.!?…])\s+", text.strip()) if s]
+    """One line per sentence; a spoken line ends at its closing quote when a new sentence or speaker follows."""
+    after_quote = r"(?<=[.!?…][’“”»])\s+(?=[A-ZÀ-Þ‘„“«¡¿])"
+    return [s for s in re.split(r"(?<=[.!?…])\s+|" + after_quote, text.strip()) if s]
 
 
 def add_voice(story: Story) -> dict:

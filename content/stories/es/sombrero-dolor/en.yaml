@@ -1,0 +1,123 @@
+# What a learner with this base language reads around the story. Made by `storylingo.py localize`; corrections by
+# hand are welcome (then: storylingo.py sync). Each scene names its story.yaml scene (key) and what it was
+# translated from (source): when that scene changes, localize translates it again.
+summary: Mateo has had a headache for days and nothing helps, until the doctor sees that the new hat is made for a baby —
+  and then she wants the hat herself.
+summary_source: 6c18ed28b1c2a334
+gestures:
+  have: Hug a big invisible box against your chest and pat it twice, nodding proudly like it is yours.
+  want: Hug a giant invisible paella, rub your tummy, and stretch both arms out toward it with a hungry smile.
+  be_state: Point to the floor with both hands and freeze your face in a silly state to show where and how someone is.
+targets:
+  tiene:
+    gloss: has
+    note: Spanish verbs change with the person; tiene means 'he/she has'.
+  quiere:
+    gloss: wants
+    note: Spanish verbs change with the person; quiere means 'he/she wants'.
+  está:
+    gloss: is
+    note: Use está for places and temporary states; English 'is' covers more.
+scenes:
+- key: s1
+  source: 8e6b51c8ec53d5b6
+  translation: Mateo has a headache. On Monday he has a headache. On Tuesday he has a headache. He also has a new hat. The
+    hat is very small.
+  glosses:
+    tiene: has
+    dolor: pain
+    de: of
+    cabeza: head
+    lunes: Monday
+    martes: Tuesday
+    También: also
+    sombrero: hat
+    nuevo: new
+    es: is
+    muy: very
+    pequeño: small
+- key: s2
+  source: c5488e13d0661eb0
+  translation: Mateo goes to the doctor. He walks very slowly. The doctor has one hundred pills. Mateo does not want the pills.
+  glosses:
+    va: goes
+    a: to
+    doctora: doctor
+    Camina: walks
+    muy: very
+    despacio: slowly
+    tiene: has
+    pastillas: pills
+    "no": not
+    quiere: wants
+- key: s3
+  source: 2c458b3e6c7f5deb
+  translation: The doctor wants to help. Mateo drinks ten liters of water. He sleeps for three days. But he still has a headache!
+  glosses:
+    doctora: doctor
+    quiere: wants
+    ayudar: to help
+    bebe: drinks
+    litros: liters
+    de: of
+    agua: water
+    Duerme: sleeps
+    días: days
+    Pero: but
+    todavía: still
+    tiene: has
+    dolor: pain
+    cabeza: head
+- key: s4
+  source: f78a9442a3dc3a95
+  translation: 'The doctor looks at the hat. On the hat it says: ''For a baby.'' The doctor takes the hat. Mateo is happy:
+    ''I don''t have a headache anymore!'''
+  glosses:
+    doctora: doctor
+    mira: looks at
+    sombrero: hat
+    En: "on"
+    pone: says
+    Para: for
+    bebé: baby
+    toma: takes
+    está: is
+    feliz: happy
+    Ya: now
+    "no": not
+    tengo: I have
+    dolor: pain
+    de: of
+    cabeza: head
+- key: s5
+  source: 745b0129c5a4e7a3
+  translation: 'Mateo goes home without a hat. He is very happy. But the doctor wants the hat. At night, the doctor is at
+    home and says: ''Oh! I have a headache!'''
+  glosses:
+    va: goes
+    a: to
+    casa: home
+    sin: without
+    sombrero: hat
+    Está: is
+    muy: very
+    contento: happy
+    Pero: but
+    doctora: doctor
+    quiere: wants
+    Por: at
+    noche: night
+    en: at
+    "y": and
+    dice: says
+    Tengo: I have
+    dolor: pain
+    de: of
+    cabeza: head
+words:
+  el dolor: the pain
+  la cabeza: the head
+  el sombrero: the hat
+  la doctora: the female doctor
+  la pastilla: the pill
+  el bebé: the baby

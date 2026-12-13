@@ -1,8 +1,8 @@
 # Vier nieuwe A1-verhalen (concept, 13 december 2026)
 
-De tekst van vier verhalen, elk in het Nederlands, Duits en Spaans. Nog niet in de app: eerst leest de eigenaar ze (en de
-docent Spaans de Spaanse). Daarna komen vragen, vertalingen, tekeningen en stemmen. De geoefende woorden staan per
-verhaal vet genoemd en komen elk minstens drie keer voor.
+Goedgekeurd door de eigenaar op 13 dec 2026. De verhalen staan nu als concept in `content/stories/<taal>/`; pas ze daar aan,
+dit bestand is alleen om te lezen. Nog te doen: tekeningen, stemmen (ElevenLabs, 18.604 tekens voor alle twaalf), nalezen
+door een moedertaalspreker, `publish`. Gratis door `stories_also` in `content/products/plus-*.yaml`.
 
 ## 1. De hoed (bij de dokter)
 
@@ -21,7 +21,7 @@ Oefent: **heeft**, **gaat naar**, **wil**
 Oefent: **hat**, **geht**, **will**
 
 1. Jonas hat Kopfschmerzen. Am Montag hat er Kopfschmerzen. Am Dienstag hat er Kopfschmerzen. Jonas hat auch einen neuen Hut. Der Hut ist sehr klein.
-2. Jonas geht zum Arzt. Er geht sehr langsam. Die Ärztin hat 100 Tabletten. Jonas will die Tabletten nicht.
+2. Jonas geht zur Ärztin. Er geht sehr langsam. Die Ärztin hat 100 Tabletten. Jonas will die Tabletten nicht.
 3. Die Ärztin will helfen. Jonas trinkt zehn Liter Wasser. Er schläft drei Tage. Aber er hat immer noch Kopfschmerzen!
 4. Die Ärztin sieht den Hut. Auf dem Hut steht: „Für ein Baby“. Die Ärztin nimmt den Hut. Jonas lacht: „Ich habe keine Kopfschmerzen mehr!“
 5. Jonas geht ohne Hut nach Hause. Die Ärztin findet den kleinen Hut schön. Sie will den Hut haben. Am Abend sagt sie: „Au! Ich habe Kopfschmerzen!“

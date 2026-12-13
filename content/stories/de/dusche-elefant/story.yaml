@@ -1,0 +1,483 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: dusche-elefant
+status: draft
+tags: [algemeen, alltag]
+brief:
+  language: de
+  level: A1
+  theme: Nina rents a cheap flat without a shower; an elephant in the bathroom is the shower
+  scenes: 5
+  targets:
+  - text: sucht
+    gloss: looks for
+    concept: search
+    kind: word
+  - text: es gibt
+    gloss: er is / er zijn
+    concept: there_is
+    kind: phrase
+  - text: will
+    gloss: wil
+    concept: want
+    kind: word
+  narrator: charlie
+story:
+  title: Nina und die graue Dusche
+  summary: Nina finds a big flat for ten euros without a shower, but an elephant lives in the bathroom and turns out to be
+    the shower — and soon the whole building wants one.
+  gestures:
+  - concept: search
+    description: Cup both hands around your eyes like binoculars, turn your head left and right and scan the room.
+    emoji: 🔍
+  - concept: there_is
+    description: Pop your index finger up in the air like a magic trick and open your other hand flat under it, saying 'ta-da!'.
+    emoji: ✨
+  - concept: want
+    description: Stretch both arms out in front of you, open and close your hands greedily, and lick your lips.
+    emoji: 🍫
+  scenes:
+  - key: s1
+    text: Nina sucht eine Wohnung in Hamburg. Sie sucht am Morgen, und sie sucht in der Nacht. Sie sucht 300 Tage. Alle Wohnungen
+      sind sehr teuer.
+    image_prompt: Nina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands tired in a
+      busy city street looking up at tall apartment buildings, holding a newspaper; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Sucht Nina eine Wohnung?
+      options: [Ja, Nein]
+      answer: Ja
+      target: sucht
+    - key: s1q2
+      kind: either_or
+      prompt: Sucht Nina 3 Tage oder 300 Tage?
+      options: [3 Tage, 300 Tage]
+      answer: 300 Tage
+      target: sucht
+    - key: s1q3
+      kind: yes_no
+      prompt: Sind die Wohnungen billig?
+      options: [Ja, Nein]
+      answer: Nein
+    glossary:
+    - word: sucht
+      lemma: suchen
+      level: A1
+    - word: Wohnung
+      lemma: die Wohnung
+      level: A1
+    - word: in
+      lemma: in
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: am
+      lemma: an
+      level: A1
+    - word: Morgen
+      lemma: der Morgen
+      level: A1
+    - word: und
+      lemma: und
+      level: A1
+    - word: Nacht
+      lemma: die Nacht
+      level: A1
+    - word: Tage
+      lemma: der Tag
+      level: A1
+    - word: Alle
+      lemma: all
+      level: A1
+    - word: Wohnungen
+      lemma: die Wohnung
+      level: A1
+    - word: sind
+      lemma: sein
+      level: A1
+    - word: sehr
+      lemma: sehr
+      level: A1
+    - word: teuer
+      lemma: teuer
+      level: A1
+    voice:
+    - text: Nina sucht eine Wohnung in Hamburg.
+      emotion: neutral
+    - text: Sie sucht am Morgen, und sie sucht in der Nacht.
+      emotion: sleepy
+    - text: Sie sucht 300 Tage.
+      emotion: surprised
+    - text: Alle Wohnungen sind sehr teuer.
+      emotion: angry
+  - key: s2
+    text: 'Dann findet sie eine große und schöne Wohnung. Sie kostet nur 10 Euro! Nina will die Wohnung sehen. Sie fragt:
+      „Was ist das Problem?“'
+    image_prompt: Nina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, stands amazed in
+      a big beautiful sunny empty living room, next to a nervous man in a grey suit; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: Was findet Nina?
+      options: [eine Wohnung, einen Hund, ein Auto]
+      answer: eine Wohnung
+    - key: s2q2
+      kind: either_or
+      prompt: Kostet die Wohnung 10 Euro oder 1000 Euro?
+      options: [1000 Euro, 10 Euro]
+      answer: 10 Euro
+    - key: s2q3
+      kind: yes_no
+      prompt: Will Nina die Wohnung sehen?
+      options: [Ja, Nein]
+      answer: Ja
+      target: will
+    glossary:
+    - word: Dann
+      lemma: dann
+      level: A1
+    - word: findet
+      lemma: finden
+      level: A1
+    - word: sie
+      lemma: sie
+      level: A1
+    - word: große
+      lemma: groß
+      level: A1
+    - word: und
+      lemma: und
+      level: A1
+    - word: schöne
+      lemma: schön
+      level: A1
+    - word: Wohnung
+      lemma: die Wohnung
+      level: A1
+    - word: kostet
+      lemma: kosten
+      level: A1
+    - word: nur
+      lemma: nur
+      level: A1
+    - word: Euro
+      lemma: der Euro
+      level: A1
+    - word: will
+      lemma: wollen
+      level: A2
+    - word: sehen
+      lemma: sehen
+      level: A1
+    - word: fragt
+      lemma: fragen
+      level: A1
+    - word: Was
+      lemma: was
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: Problem
+      lemma: das Problem
+      level: A2
+    voice:
+    - text: Dann findet sie eine große und schöne Wohnung.
+      emotion: surprised
+    - text: Sie kostet nur 10 Euro!
+      emotion: surprised
+    - text: Nina will die Wohnung sehen.
+      emotion: neutral
+    - text: 'Sie fragt: „Was ist das Problem?“'
+      emotion: whisper
+  - key: s3
+    text: 'Der Mann sagt: „Es gibt eine Küche. Es gibt ein Bett. Aber es gibt keine Dusche.“ Nina macht die Tür zum Bad auf.
+      Im Bad steht ein Elefant!'
+    image_prompt: Nina, a young woman with long brown hair in a ponytail, a red coat and white sneakers, opens a bathroom
+      door with her mouth wide open; inside the small tiled bathroom stands a big friendly grey elephant; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Gibt es eine Dusche?
+      options: [Ja, Nein]
+      answer: Nein
+      target: es gibt
+    - key: s3q2
+      kind: either_or
+      prompt: Gibt es ein Bett oder ein Auto?
+      options: [ein Bett, ein Auto]
+      answer: ein Bett
+      target: es gibt
+    - key: s3q3
+      kind: who_what
+      prompt: Wer steht im Bad?
+      options: [eine Katze, ein Elefant, der Mann]
+      answer: ein Elefant
+    glossary:
+    - word: Mann
+      lemma: der Mann
+      level: A1
+    - word: sagt
+      lemma: sagen
+      level: A1
+    - word: Es
+      lemma: es
+      level: A1
+    - word: gibt
+      lemma: geben
+      level: A1
+    - word: Küche
+      lemma: die Küche
+      level: A1
+    - word: Bett
+      lemma: das Bett
+      level: A1
+    - word: Aber
+      lemma: aber
+      level: A1
+    - word: Dusche
+      lemma: die Dusche
+      level: A2
+    - word: macht
+      lemma: machen
+      level: A1
+    - word: Tür
+      lemma: die Tür
+      level: A1
+    - word: zum
+      lemma: zu
+      level: A1
+    - word: Bad
+      lemma: das Bad
+      level: A2
+    - word: auf
+      lemma: auf
+      level: A1
+    - word: Im
+      lemma: in
+      level: A1
+    - word: steht
+      lemma: stehen
+      level: A1
+    - word: Elefant
+      lemma: der Elefant
+      level: A2
+    voice:
+    - text: 'Der Mann sagt: „Es gibt eine Küche.'
+      emotion: neutral
+    - text: Es gibt ein Bett.
+      emotion: sleepy
+    - text: Aber es gibt keine Dusche.“
+      emotion: surprised
+    - text: Nina macht die Tür zum Bad auf.
+      emotion: whisper
+    - text: Im Bad steht ein Elefant!
+      emotion: surprised
+  - key: s4
+    text: Der Elefant heißt Otto. Nina will duschen. Otto trinkt viel Wasser. Seine Nase geht hoch und … platsch! Otto ist
+      die Dusche!
+    image_prompt: A big friendly grey elephant in a small tiled bathroom sprays water from its trunk like a shower over Nina,
+      a young woman with long brown hair in a ponytail, a red coat and white sneakers, who laughs under an umbrella of water
+      drops; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: Wie heißt der Elefant?
+      options: [Nina, Otto, Hamburg]
+      answer: Otto
+    - key: s4q2
+      kind: either_or
+      prompt: Will Nina schlafen oder duschen?
+      options: [schlafen, duschen]
+      answer: duschen
+      target: will
+    - key: s4q3
+      kind: yes_no
+      prompt: Trinkt Otto viel Wasser?
+      options: [Ja, Nein]
+      answer: Ja
+    glossary:
+    - word: Elefant
+      lemma: der Elefant
+      level: A2
+    - word: heißt
+      lemma: heißen
+      level: A1
+    - word: will
+      lemma: wollen
+      level: A2
+    - word: duschen
+      lemma: duschen
+      level: A2
+    - word: trinkt
+      lemma: trinken
+      level: A1
+    - word: viel
+      lemma: viel
+      level: A1
+    - word: Wasser
+      lemma: das Wasser
+      level: A1
+    - word: Seine
+      lemma: sein
+      level: A1
+    - word: Nase
+      lemma: die Nase
+      level: A1
+    - word: geht
+      lemma: gehen
+      level: A1
+    - word: hoch
+      lemma: hoch
+      level: A2
+    - word: und
+      lemma: und
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: Dusche
+      lemma: die Dusche
+      level: A2
+    voice:
+    - text: Der Elefant heißt Otto.
+      emotion: amused
+    - text: Nina will duschen.
+      emotion: neutral
+    - text: Otto trinkt viel Wasser.
+      emotion: amused
+    - text: Seine Nase geht hoch und …
+      emotion: surprised
+    - text: platsch!
+      emotion: surprised
+    - text: Otto ist die Dusche!
+      emotion: surprised
+  - key: s5
+    text: 'Jetzt wohnt Nina mit Otto. Sie duscht jeden Morgen. Aber es gibt ein neues Problem: Alle Nachbarn kommen mit einem
+      Handtuch. Das ganze Haus will duschen!'
+    image_prompt: A long line of happy neighbours with towels waits in a hallway in front of a bathroom door, where a big
+      grey elephant looks out with surprised eyes; cartoon style.
+    questions:
+    - key: s5q1
+      kind: either_or
+      prompt: Wohnt Nina jetzt mit Otto oder mit ihrer Oma?
+      options: [mit Otto, mit ihrer Oma]
+      answer: mit Otto
+    - key: s5q2
+      kind: who_what
+      prompt: Es gibt ein neues Problem. Wer kommt?
+      options: [die Katzen, die Nachbarn, die Ärzte]
+      answer: die Nachbarn
+      target: es gibt
+    - key: s5q3
+      kind: who_what
+      prompt: Was will das ganze Haus?
+      options: [essen, schlafen, duschen]
+      answer: duschen
+      target: will
+    glossary:
+    - word: Jetzt
+      lemma: jetzt
+      level: A1
+    - word: wohnt
+      lemma: wohnen
+      level: A1
+    - word: mit
+      lemma: mit
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: duscht
+      lemma: duschen
+      level: A2
+    - word: jeden
+      lemma: jeder
+      level: A2
+    - word: Morgen
+      lemma: der Morgen
+      level: A1
+    - word: Aber
+      lemma: aber
+      level: A1
+    - word: es
+      lemma: es
+      level: A1
+    - word: gibt
+      lemma: geben
+      level: A1
+    - word: neues
+      lemma: neu
+      level: A1
+    - word: Problem
+      lemma: das Problem
+      level: A2
+    - word: Alle
+      lemma: all
+      level: A1
+    - word: Nachbarn
+      lemma: der Nachbar
+      level: A2
+    - word: kommen
+      lemma: kommen
+      level: A1
+    - word: Handtuch
+      lemma: das Handtuch
+      level: A2
+    - word: ganze
+      lemma: ganz
+      level: A2
+    - word: Haus
+      lemma: das Haus
+      level: A1
+    - word: will
+      lemma: wollen
+      level: A2
+    - word: duschen
+      lemma: duschen
+      level: A2
+    voice:
+    - text: Jetzt wohnt Nina mit Otto.
+      emotion: neutral
+    - text: Sie duscht jeden Morgen.
+      emotion: amused
+    - text: 'Aber es gibt ein neues Problem: Alle Nachbarn kommen mit einem Handtuch.'
+      emotion: surprised
+    - text: Das ganze Haus will duschen!
+      emotion: angry
+  core_words:
+  - lemma: die Wohnung
+    image_prompt: a small empty apartment room with a window
+  - lemma: der Elefant
+    image_prompt: a friendly gray elephant standing in a bathroom
+  - lemma: die Dusche
+    image_prompt: a bathroom shower with water falling
+  - lemma: das Bad
+    image_prompt: a small bathroom with a shower and sink
+  - lemma: das Handtuch
+    image_prompt: a folded bath towel on a towel rack
+  - lemma: der Nachbar
+    image_prompt: a neighbor standing at an apartment door holding a towel
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 479
+  glossary_output_tokens: 12585
+  core_version: core-v1
+  core_input_tokens: 1274
+  core_output_tokens: 869
+  voice_version: voice-v1
+  voice_input_tokens: 462
+  voice_output_tokens: 977
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1083
+  localize_ar_output_tokens: 6801
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1083
+  localize_nl_output_tokens: 4730
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1083
+  localize_en_output_tokens: 6337

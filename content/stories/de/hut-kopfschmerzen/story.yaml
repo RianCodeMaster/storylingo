@@ -1,0 +1,448 @@
+# A story, in its target language. Edit freely, then: storylingo.py sync  (and media / localize / check as it says).
+# Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
+# history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
+slug: hut-kopfschmerzen
+status: draft
+tags: [algemeen, alltag]
+brief:
+  language: de
+  level: A1
+  theme: Jonas has a headache for days; the new hat turns out to be a baby's hat
+  scenes: 5
+  targets:
+  - text: hat
+    gloss: heeft
+    concept: have
+    kind: word
+  - text: geht
+    gloss: goes
+    concept: go
+    kind: word
+  - text: will
+    gloss: wil
+    concept: want
+    kind: word
+  narrator: jessica
+story:
+  title: Jonas hat Kopfschmerzen
+  summary: Jonas has had a headache for days and nothing helps, until the doctor sees that the new hat is made for a baby
+    — and then she wants the hat herself.
+  gestures:
+  - concept: have
+    description: Hug an invisible giant box against your chest and nod proudly, like you own the whole world.
+    emoji: 🤲
+  - concept: go
+    description: March in place with big stomping steps and swing one arm forward like a soldier walking to the supermarket.
+    emoji: 🚶
+  - concept: want
+    description: Stretch both arms out in front of you, open and close your hands greedily, and lick your lips.
+    emoji: 🍫
+  scenes:
+  - key: s1
+    text: Jonas hat Kopfschmerzen. Am Montag hat er Kopfschmerzen. Am Dienstag hat er Kopfschmerzen. Jonas hat auch einen
+      neuen Hut. Der Hut ist sehr klein.
+    image_prompt: Jonas, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, sits at a kitchen table holding his head with both hands, in pain; cartoon style.
+    questions:
+    - key: s1q1
+      kind: yes_no
+      prompt: Hat Jonas Kopfschmerzen?
+      options: [Ja, Nein]
+      answer: Ja
+      target: hat
+    - key: s1q2
+      kind: either_or
+      prompt: Hat Jonas einen neuen Hut oder ein neues Fahrrad?
+      options: [ein neues Fahrrad, einen neuen Hut]
+      answer: einen neuen Hut
+      target: hat
+    - key: s1q3
+      kind: yes_no
+      prompt: Ist der Hut groß?
+      options: [Ja, Nein]
+      answer: Nein
+    glossary:
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: Kopfschmerzen
+      lemma: die Kopfschmerzen
+      level: A1
+    - word: Am
+      lemma: an
+      level: A1
+    - word: Montag
+      lemma: der Montag
+      level: A1
+    - word: er
+      lemma: er
+      level: A1
+    - word: Dienstag
+      lemma: der Dienstag
+      level: A1
+    - word: auch
+      lemma: auch
+      level: A1
+    - word: neuen
+      lemma: neu
+      level: A1
+    - word: Hut
+      lemma: der Hut
+      level: A1
+    - word: ist
+      lemma: sein
+      level: A1
+    - word: sehr
+      lemma: sehr
+      level: A1
+    - word: klein
+      lemma: klein
+      level: A1
+    voice:
+    - text: Jonas hat Kopfschmerzen.
+      emotion: neutral
+    - text: Am Montag hat er Kopfschmerzen.
+      emotion: sleepy
+    - text: Am Dienstag hat er Kopfschmerzen.
+      emotion: angry
+    - text: Jonas hat auch einen neuen Hut.
+      emotion: amused
+    - text: Der Hut ist sehr klein.
+      emotion: surprised
+  - key: s2
+    text: Jonas geht zur Ärztin. Er geht sehr langsam. Die Ärztin hat 100 Tabletten. Jonas will die Tabletten nicht.
+    image_prompt: Jonas, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, stands in a doctor's office shaking his head, in front of a friendly female doctor with grey hair in a bun,
+      glasses and a white coat next to a huge mountain of pills; cartoon style.
+    questions:
+    - key: s2q1
+      kind: who_what
+      prompt: Wer geht zur Ärztin?
+      options: [Jonas, das Baby, der Nachbar]
+      answer: Jonas
+      target: geht
+    - key: s2q2
+      kind: either_or
+      prompt: Hat die Ärztin 10 Tabletten oder 100 Tabletten?
+      options: [10 Tabletten, 100 Tabletten]
+      answer: 100 Tabletten
+      target: hat
+    - key: s2q3
+      kind: yes_no
+      prompt: Will Jonas die Tabletten?
+      options: [Ja, Nein]
+      answer: Nein
+      target: will
+    glossary:
+    - word: geht
+      lemma: gehen
+      level: A1
+    - word: zur
+      lemma: zu
+      level: A1
+    - word: Ärztin
+      lemma: die Ärztin
+      level: A1
+    - word: Er
+      lemma: er
+      level: A1
+    - word: sehr
+      lemma: sehr
+      level: A1
+    - word: langsam
+      lemma: langsam
+      level: A1
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: Tabletten
+      lemma: die Tablette
+      level: A2
+    - word: will
+      lemma: wollen
+      level: A1
+    - word: nicht
+      lemma: nicht
+      level: A1
+    voice:
+    - text: Jonas geht zur Ärztin.
+      emotion: neutral
+    - text: Er geht sehr langsam.
+      emotion: sleepy
+    - text: Die Ärztin hat 100 Tabletten.
+      emotion: surprised
+    - text: Jonas will die Tabletten nicht.
+      emotion: angry
+  - key: s3
+    text: Die Ärztin will helfen. Jonas trinkt zehn Liter Wasser. Er schläft drei Tage. Aber er hat immer noch Kopfschmerzen!
+    image_prompt: Jonas, a young man with short black hair, a green sweater and a tiny blue hat that is far too small for
+      his head, lies in bed with big tired eyes, surrounded by many empty water bottles; cartoon style.
+    questions:
+    - key: s3q1
+      kind: yes_no
+      prompt: Will die Ärztin helfen?
+      options: [Ja, Nein]
+      answer: Ja
+      target: will
+    - key: s3q2
+      kind: who_what
+      prompt: Was trinkt Jonas?
+      options: [Wasser, Kaffee, Milch]
+      answer: Wasser
+    - key: s3q3
+      kind: either_or
+      prompt: Schläft Jonas drei Tage oder drei Minuten?
+      options: [drei Minuten, drei Tage]
+      answer: drei Tage
+    - key: s3q4
+      kind: yes_no
+      prompt: Hat Jonas immer noch Kopfschmerzen?
+      options: [Ja, Nein]
+      answer: Ja
+      target: hat
+    glossary:
+    - word: Ärztin
+      lemma: die Ärztin
+      level: A1
+    - word: will
+      lemma: wollen
+      level: A1
+    - word: helfen
+      lemma: helfen
+      level: A1
+    - word: trinkt
+      lemma: trinken
+      level: A1
+    - word: Liter
+      lemma: der Liter
+      level: A2
+    - word: Wasser
+      lemma: das Wasser
+      level: A1
+    - word: Er
+      lemma: er
+      level: A1
+    - word: schläft
+      lemma: schlafen
+      level: A1
+    - word: Tage
+      lemma: der Tag
+      level: A1
+    - word: Aber
+      lemma: aber
+      level: A1
+    - word: hat
+      lemma: haben
+      level: A1
+    - word: immer
+      lemma: immer
+      level: A1
+    - word: noch
+      lemma: noch
+      level: A1
+    - word: Kopfschmerzen
+      lemma: die Kopfschmerzen
+      level: A1
+    voice:
+    - text: Die Ärztin will helfen.
+      emotion: neutral
+    - text: Jonas trinkt zehn Liter Wasser.
+      emotion: surprised
+    - text: Er schläft drei Tage.
+      emotion: sleepy
+    - text: Aber er hat immer noch Kopfschmerzen!
+      emotion: surprised
+  - key: s4
+    text: 'Die Ärztin sieht den Hut. Auf dem Hut steht: „Für ein Baby“. Die Ärztin nimmt den Hut. Jonas lacht: „Ich habe keine
+      Kopfschmerzen mehr!“'
+    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat lifts a tiny blue hat off the
+      head of a laughing young man with short black hair and a green sweater; cartoon style.
+    questions:
+    - key: s4q1
+      kind: who_what
+      prompt: Für wen ist der Hut?
+      options: [für die Ärztin, für ein Baby, für Oma]
+      answer: für ein Baby
+    - key: s4q2
+      kind: who_what
+      prompt: Wer nimmt den Hut?
+      options: [Jonas, die Ärztin, ein Baby]
+      answer: die Ärztin
+    - key: s4q3
+      kind: yes_no
+      prompt: Hat Jonas jetzt noch Kopfschmerzen?
+      options: [Ja, Nein]
+      answer: Nein
+      target: hat
+    glossary:
+    - word: Ärztin
+      lemma: die Ärztin
+      level: A1
+    - word: sieht
+      lemma: sehen
+      level: A1
+    - word: Hut
+      lemma: der Hut
+      level: A1
+    - word: Auf
+      lemma: auf
+      level: A1
+    - word: steht
+      lemma: stehen
+      level: A1
+    - word: Für
+      lemma: für
+      level: A1
+    - word: Baby
+      lemma: das Baby
+      level: A1
+    - word: nimmt
+      lemma: nehmen
+      level: A1
+    - word: lacht
+      lemma: lachen
+      level: A1
+    - word: Ich
+      lemma: ich
+      level: A1
+    - word: habe
+      lemma: haben
+      level: A1
+    - word: Kopfschmerzen
+      lemma: die Kopfschmerzen
+      level: A1
+    - word: mehr
+      lemma: mehr
+      level: A1
+    voice:
+    - text: Die Ärztin sieht den Hut.
+      emotion: neutral
+    - text: 'Auf dem Hut steht: „Für ein Baby“.'
+      emotion: surprised
+    - text: Die Ärztin nimmt den Hut.
+      emotion: neutral
+    - text: 'Jonas lacht: „Ich habe keine Kopfschmerzen mehr!“'
+      emotion: amused
+  - key: s5
+    text: 'Jonas geht ohne Hut nach Hause. Die Ärztin findet den kleinen Hut schön. Sie will den Hut haben. Am Abend sagt
+      sie: „Au! Ich habe Kopfschmerzen!“'
+    image_prompt: A friendly female doctor with grey hair in a bun, glasses and a white coat sits at home at night wearing
+      a tiny blue hat that is far too small, holding her head in pain; cartoon style.
+    questions:
+    - key: s5q1
+      kind: either_or
+      prompt: Geht Jonas mit Hut oder ohne Hut nach Hause?
+      options: [ohne Hut, mit Hut]
+      answer: ohne Hut
+      target: geht
+    - key: s5q2
+      kind: who_what
+      prompt: Wer will den Hut haben?
+      options: [Jonas, die Ärztin, das Baby]
+      answer: die Ärztin
+      target: will
+    - key: s5q3
+      kind: who_what
+      prompt: Wer hat am Abend Kopfschmerzen?
+      options: [die Ärztin, Jonas, niemand]
+      answer: die Ärztin
+      target: hat
+    glossary:
+    - word: geht
+      lemma: gehen
+      level: A1
+    - word: ohne
+      lemma: ohne
+      level: A1
+    - word: Hut
+      lemma: der Hut
+      level: A1
+    - word: nach
+      lemma: nach
+      level: A1
+    - word: Hause
+      lemma: das Haus
+      level: A1
+    - word: Ärztin
+      lemma: die Ärztin
+      level: A1
+    - word: findet
+      lemma: finden
+      level: A1
+    - word: kleinen
+      lemma: klein
+      level: A1
+    - word: schön
+      lemma: schön
+      level: A1
+    - word: Sie
+      lemma: sie
+      level: A1
+    - word: will
+      lemma: wollen
+      level: A1
+    - word: haben
+      lemma: haben
+      level: A1
+    - word: Am
+      lemma: an
+      level: A1
+    - word: Abend
+      lemma: der Abend
+      level: A1
+    - word: sagt
+      lemma: sagen
+      level: A1
+    - word: Ich
+      lemma: ich
+      level: A1
+    - word: habe
+      lemma: haben
+      level: A1
+    - word: Kopfschmerzen
+      lemma: die Kopfschmerzen
+      level: A1
+    voice:
+    - text: Jonas geht ohne Hut nach Hause.
+      emotion: neutral
+    - text: Die Ärztin findet den kleinen Hut schön.
+      emotion: amused
+    - text: Sie will den Hut haben.
+      emotion: whisper
+    - text: 'Am Abend sagt sie: „Au!'
+      emotion: surprised
+    - text: Ich habe Kopfschmerzen!“
+      emotion: angry
+  core_words:
+  - lemma: die Kopfschmerzen
+    image_prompt: a person holding their head with both hands in pain
+  - lemma: der Hut
+    image_prompt: a very small hat
+  - lemma: die Ärztin
+    image_prompt: a female doctor in a white coat with a stethoscope
+  - lemma: die Tablette
+    image_prompt: a single white tablet pill
+  - lemma: das Wasser
+    image_prompt: a glass of water
+  - lemma: lachen
+    image_prompt: a person laughing with mouth open
+generation:
+  written_by: claude
+  glossary_version: glossary-v2
+  glossary_input_tokens: 478
+  glossary_output_tokens: 7991
+  core_version: core-v1
+  core_input_tokens: 1089
+  core_output_tokens: 773
+  voice_version: voice-v1
+  voice_input_tokens: 456
+  voice_output_tokens: 1292
+  localize_ar_version: localize-v2
+  localize_ar_input_tokens: 1034
+  localize_ar_output_tokens: 6409
+  localize_nl_version: localize-v2
+  localize_nl_input_tokens: 1034
+  localize_nl_output_tokens: 5235
+  localize_en_version: localize-v2
+  localize_en_input_tokens: 1034
+  localize_en_output_tokens: 4679

@@ -17,6 +17,7 @@ export interface Price {
 /** What is free without the membership (Plus) of a language: per level. Never a limit per day: how long someone studies is up to them. */
 export interface Limits {
   stories_per_level: number;
+  stories_also: string[]; // stories (slugs) that are free besides those
   phrases_per_level: number;
   phrases_per_topic: number; // and per level the first of every topic
   words_per_level: number; // the word trainer, like the phrases
