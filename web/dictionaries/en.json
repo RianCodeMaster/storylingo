@@ -548,8 +548,15 @@
     "trialHint": "As in the exam: you talk about the photo for a minute, then the examiner asks two questions. Afterwards you hear yourself back and see the model answer. Free, no account.",
     "trialStart": "🎤 Start talking",
     "trialLearn": "See the model first",
-    "trialNext": "That was your first exam task. You can try the other parts for free too.",
-    "trialNextBtn": "Continue the training"
+    "trialNext": "You can try the other parts for free too.",
+    "trialNextBtn": "Continue the training",
+    "tapTitle": "What does this sentence mean?",
+    "tapHint": "No account and no microphone needed. Tap 🔊 to listen.",
+    "tapCount": "Sentence {n} of {total}",
+    "tapNext": "Next",
+    "tapResult": "{n} of {total} right",
+    "tapResultHint": "With these sentences you can describe this photo in the exam. Now try saying them yourself.",
+    "tapSay": "Say them"
   },
   "plan": {
     "title": "My study plan",

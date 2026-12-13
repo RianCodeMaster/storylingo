@@ -10,6 +10,7 @@ import HowItWorks from "./HowItWorks";
 import ActionBar from "./ActionBar";
 import ModeChoice from "./ModeChoice";
 import PhotoExam from "./PhotoExam";
+import PhotoTap, { tapLines } from "./PhotoTap";
 import Shadowing from "./Shadowing";
 import Steps from "./Steps";
 import { Spoken } from "./takes";
@@ -17,7 +18,7 @@ import { LockMark, useExamAccess } from "./ExamAccess";
 import { TrialNext } from "./ExamTrial";
 import { useCountExamStart } from "./RecordExamStart";
 
-type Step = "start" | "exam" | "model" | "practise" | "answers" | "done";
+type Step = "tap" | "tapped" | "start" | "exam" | "model" | "practise" | "answers" | "done";
 
 /**
  * Exam part "talk about a photo" (DTZ Sprechen Teil 2, docs/dtz.md), in two pages. The part's page (PhotoList): the
@@ -69,15 +70,17 @@ function Frame({ part, texts }: { part: PhotoPart; texts: PhotoTexts }) {
 }
 
 /**
- * `trial`: the way in for ads (components/ExamTrial.tsx). It opens straight on exam mode with one button to start
- * talking; "back" there leads to the model instead of the list of photos, and after trying comes what is next.
+ * `trial`: the way in for ads (components/ExamTrial.tsx). It opens on a few taps without a microphone (PhotoTap),
+ * shows the result with what is next (the offer, reminders), and only then invites to say those same sentences out
+ * loud or to try exam mode; "back" there leads to the model instead of the list of photos.
  */
 export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; part: PhotoPart; topic: Topic; trial?: boolean }) {
-  const { dict, edition, home } = useI18n();
+  const { dict, edition, fill, home } = useI18n();
   const router = useRouter();
   const texts = exam.texts[edition.base].parts[part.key] as PhotoTexts;
   const T = texts.topics[topic.key];
-  const [step, setStep] = useState<Step>(trial ? "exam" : "start");
+  const [step, setStep] = useState<Step>(trial ? "tap" : "start");
+  const [right, setRight] = useState(0); // how many taps of the easy start were right
   const [shown, setShown] = useState<Set<string>>(new Set()); // questions whose model answer is open
   const back = () => router.push(examHref(home, exam.id, part.key));
   // Practising the model sentence by sentence to the end counts as its own row (<part>:practised), like :spoke.
@@ -85,8 +88,37 @@ export function PhotoItem({ exam, part, topic, trial = false }: { exam: Exam; pa
 
   useEffect(() => stopSpeaking, []);
 
+  if (step === "tap") {
+    return (
+      <PhotoTap
+        exam={exam} part={part} texts={texts} topic={topic}
+        onDone={(n) => {
+          setRight(n);
+          setStep("tapped");
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
+  if (step === "tapped") {
+    return (
+      <>
+        <section className="card">
+          <strong>🎉 {fill(dict.exam.tapResult, { n: right, total: tapLines(topic).length })}</strong>
+          <p>{dict.exam.tapResultHint}</p>
+        </section>
+        <TrialNext examId={exam.id} />
+        <ActionBar>
+          <button type="button" className="wizard-back" onClick={() => setStep("exam")}>🎓 {dict.exam.examMode}</button>
+          <button type="button" className="primary action-main" onClick={() => setStep("practise")}>
+            🎤 {dict.exam.tapSay}
+          </button>
+        </ActionBar>
+      </>
+    );
+  }
   if (step === "practise" || step === "answers") {
-    const texts_ = step === "practise" ? topic.lines.map((l) => l.text) : topic.questions.map((q) => q.answer);
+    const texts_ = step === "practise" ? (trial ? tapLines(topic) : topic.lines).map((l) => l.text) : topic.questions.map((q) => q.answer);
     return (
       <Shadowing
         lines={texts_.map((text) => ({ text, start: 0, end: 0, audioUrl: null }))}

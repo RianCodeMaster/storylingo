@@ -27,10 +27,12 @@ voor almanya) en draai `storylingo.py sync` en `storylingo.py check`. Daarna moe
 
 Advertenties voor examentraining gaan naar `/<editie>/exam/<examen>/try` (bijvoorbeeld `/almanya/exam/dtz/try`),
 niet naar de uitlegpagina voor Google. Wie een advertentie aantikt, geeft een pagina een paar seconden: daar staat
-daarom meteen de eerste gratis foto van het examen met één grote knop om te gaan praten, zoals in het examen. Pas na
-het proberen komt wat er verder is (de rest van de training, en het pakket). In de funnel telt zo'n bezoeker pas als
-"exam" wanneer hij op een knop drukt (praten of eerst het voorbeeld zien), niet bij aankomst: zo zie je per campagne
-hoeveel advertentiebezoekers echt beginnen. Wie daarna ook echt tot de uitslag praat, krijgt een tweede regel
+daarom meteen de eerste gratis foto van het examen met vier zinnen om te horen en op de betekenis te tikken, zonder
+microfoon. Direct daarna komen de uitslag, het pakket met de prijs en de herinneringen per e-mail, en de uitnodiging om
+dezelfde zinnen zelf te zeggen. (Tot 13 december 2026 moest iedereen meteen praten; toen begon maar 43% en praatte 10%
+tot het eind.) In de funnel telt zo'n bezoeker pas als "exam" bij de eerste tik, niet bij aankomst: zo zie je per
+campagne hoeveel advertentiebezoekers echt beginnen. Alle vier zinnen getikt: `sprechen-2:tapped`; het aanbod met de
+prijs gezien: `offer:try`. Wie daarna ook echt tot de uitslag praat, krijgt een tweede regel
 (`sprechen-2:spoke`; wie het voorbeeld zin voor zin tot het eind oefent: `sprechen-2:practised`). In
 `storylingo.py funnel` staan die onder "Exam parts opened": zo zie je of mensen afhaken bij de microfoon of pas later.
 Wie een betaalde opdracht opent en het aanbod met het slotje ziet, krijgt de regel `offer`: zo zie je hoeveel mensen

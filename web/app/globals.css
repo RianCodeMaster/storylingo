@@ -1848,6 +1848,14 @@ button.secondary:hover { border-color: var(--primary); }
 
 /* After the first try on the ads page (components/ExamTrial.tsx): what comes next, with room between its lines. */
 .trial-next { display: flex; flex-direction: column; gap: 0.75rem; }
+.trial-perks { margin: 0; padding-inline-start: 20px; text-align: start; }
+
+/* The easy start there (components/PhotoTap.tsx): photo, sentence and both answers fit on one phone screen. */
+.photo-tap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.photo-tap .exam-photo { max-height: 25vh; object-fit: cover; margin: 8px 0; }
+.photo-tap .story-text { margin: 0 0 10px; line-height: 1.4; }
+.photo-tap-options { display: flex; flex-direction: column; gap: 10px; }
+.photo-tap-options button { width: 100%; line-height: 1.4; text-align: start; }
 
 /* Exam reminders (components/ExamReminders.tsx): a form card, or a folded card that is a button. */
 .reminders-card { display: flex; flex-direction: column; gap: 0.75rem; }

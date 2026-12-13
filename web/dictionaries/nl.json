@@ -548,8 +548,15 @@
     "trialHint": "Zoals in het examen: je praat een minuut over de foto, daarna stelt de examinator twee vragen. Daarna hoor je jezelf terug en zie je het voorbeeldantwoord. Gratis, zonder account.",
     "trialStart": "🎤 Begin met praten",
     "trialLearn": "Eerst het voorbeeld zien",
-    "trialNext": "Dit was je eerste examenopdracht. De andere onderdelen kun je ook gratis proberen.",
-    "trialNextBtn": "Verder met de training"
+    "trialNext": "De andere onderdelen kun je ook gratis proberen.",
+    "trialNextBtn": "Verder met de training",
+    "tapTitle": "Wat betekent deze zin?",
+    "tapHint": "Geen account en geen microfoon nodig. Tik op 🔊 om te luisteren.",
+    "tapCount": "Zin {n} van {total}",
+    "tapNext": "Verder",
+    "tapResult": "{n} van {total} goed",
+    "tapResultHint": "Met deze zinnen kun je deze foto op het examen beschrijven. Probeer ze nu zelf te zeggen.",
+    "tapSay": "Zelf zeggen"
   },
   "plan": {
     "title": "Mijn studieplan",
