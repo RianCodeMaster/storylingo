@@ -543,7 +543,6 @@
     "weeksLeft": "Nog {n} weken tot je examen ({date})",
     "oneWeek": "Nog 1 week tot je examen ({date})",
     "past": "Je examendatum is vandaag of voorbij. Succes! Kies een nieuwe datum als je verder wilt oefenen.",
-    "thisWeek": "Deze week",
     "minutes": "{n} min",
     "done": "{done} van {total} gedaan deze week",
     "change": "Plan aanpassen",
@@ -566,8 +565,7 @@
         "name": "De laatste weken",
         "text": "Elke week alle delen als oefenexamen, ook lezen en luisteren. De basis houd je bij met herhalen."
       }
-    },
-    "open": "bekijk je week"
+    }
   },
   "partners": {
     "metaTitle": "Partnerprogramma voor docenten en taalscholen – Qissio",

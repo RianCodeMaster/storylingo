@@ -124,7 +124,7 @@ export default function StudyPlan({ exam }: { exam: Exam }) {
             </p>
           )}
           <p className="small muted">
-            {dict.plan.thisWeek} · {fill(dict.plan.done, { done, total: rows.length })}
+            {fill(dict.plan.done, { done, total: rows.length })}
           </p>
           {rows.map((r) => (
             <div key={r.key} className="study-row">

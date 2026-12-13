@@ -543,7 +543,6 @@
     "weeksLeft": "{n} weeks until your exam ({date})",
     "oneWeek": "1 week until your exam ({date})",
     "past": "Your exam date is today or has passed. Good luck! Choose a new date if you want to keep practising.",
-    "thisWeek": "This week",
     "minutes": "{n} min",
     "done": "{done} of {total} done this week",
     "change": "Change the plan",
@@ -566,8 +565,7 @@
         "name": "The last weeks",
         "text": "Every week all parts in exam mode and the reading and listening mock exams. Keep up the basics with review."
       }
-    },
-    "open": "see your week"
+    }
   },
   "partners": {
     "metaTitle": "Partner programme for teachers and language schools – Qissio",
