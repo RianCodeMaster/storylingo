@@ -945,7 +945,7 @@ parts:
   keys: [á, é, í, ó, ú, ñ, ü, ¿, ¡]
   openings: [Estimado, Estimada, Estimados, Estimadas, Querido, Querida, Hola, Buenos días]
   closings: [Un cordial saludo, Atentamente, Un saludo, Saludos, Un abrazo, Un beso]
-  informal: [tú, te, ti, tu, tus, contigo]
+  informal: [tú, te, ti, tu, tus, contigo, puedes, podrías, tienes, quieres]
   functions: [open, reason, request, close]
   phrases:
   - key: open1
