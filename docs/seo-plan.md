@@ -53,8 +53,7 @@ ze, en ze kosten vertrouwen. Links in blogreacties zijn bijna altijd `nofollow`.
 | 13 dec 2026 | asyl.net | nog niet |
 | 13 dec 2026 | Humanitas Groningen (mbv@humanitas-groningen.nl) | nog niet |
 
-Volgende adressen: Flüchtlingsrat NRW info@frnrw.de; Welcome to Nijmegen info@yallafoundation.nl; Essen en Netzwerk
-Deutschkurse via hun contactpagina.
+Volgende adressen: de lijst van twintig in `docs/organisaties.md`.
 
 ### Bericht (Duits)
 
