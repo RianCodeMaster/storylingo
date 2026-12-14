@@ -2,7 +2,7 @@
 # Keys (s2, s2q3) name a scene or question for good: keep them when you change a text, so learners keep their
 # history. A new scene or question may leave its key out; sync gives it one. status: draft or published.
 slug: dusche-elefant
-status: draft
+status: published
 tags: [algemeen, alltag]
 brief:
   language: de
