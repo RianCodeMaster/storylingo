@@ -409,7 +409,7 @@
     "plansTitle": "Gratis beginnen",
     "freeTitle": "Gratis",
     "freePerks": [
-      "{stories} verhalen per niveau",
+      "Minstens {stories} verhalen per niveau",
       "{phrases} handige zinnen per niveau",
       "{words} woorden per niveau, en onbeperkt herhalen"
     ],

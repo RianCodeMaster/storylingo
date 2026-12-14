@@ -409,7 +409,7 @@
     "plansTitle": "Free to start",
     "freeTitle": "Free",
     "freePerks": [
-      "{stories} stories per level",
+      "At least {stories} stories per level",
       "{phrases} useful phrases per level",
       "{words} words per level, and unlimited review"
     ],
