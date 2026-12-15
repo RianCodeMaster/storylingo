@@ -52,6 +52,11 @@ ze, en ze kosten vertrouwen. Links in blogreacties zijn bijna altijd `nofollow`.
 | 13 dec 2026 | IBIS e.V. | nog niet |
 | 13 dec 2026 | asyl.net | nog niet |
 | 13 dec 2026 | Humanitas Groningen (mbv@humanitas-groningen.nl) | nog niet |
+| 15 dec 2026 | Agentur für Arbeit Reutlingen | nog niet |
+| 15 dec 2026 | Flüchtlingshilfe Bad Vilbel | nog niet |
+| 15 dec 2026 | Welcome to Nijmegen (info@yallafoundation.nl) | nog niet |
+| 15 dec 2026 | SOB Amsterdam | nog niet |
+| 15 dec 2026 | Welcome Center Ulm (IHK Ulm) | nog niet |
 
 Volgende adressen: de lijst van twintig in `docs/organisaties.md`.
 

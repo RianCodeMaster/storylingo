@@ -1,7 +1,7 @@
 # Twintig organisaties om te mailen (15 december 2026)
 
 Elke pagina is op 15 december geopend: hij bestaat, is openbaar en noemt oefensites van anderen, tenzij hieronder iets
-anders staat. Nog niets hiervan is verstuurd. Al eerder gemaild en dus niet in deze lijst: IBIS, asyl.net, Humanitas
+anders staat. Nummer 1 tot en met 5 zijn op 15 december verstuurd (`docs/mails-ronde2.md`). Al eerder gemaild en dus niet in deze lijst: IBIS, asyl.net, Humanitas
 Groningen. De basisteksten staan in `docs/seo-plan.md`; elke mail noemt de eigen pagina van de ontvanger.
 
 Hooguit drie tot vijf per dag, elk apart, en geen herhaalmail. In elke mail staat eerlijk dat er ook een betaald deel is.
