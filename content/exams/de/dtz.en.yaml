@@ -638,6 +638,96 @@ parts:
           "23": "„damit“: so that. She takes the course with a goal: to be able to take the B1 exam."
           "24": "„Außerdem“: also, besides. After weil and obwohl the verb would have to go to the end."
           "25": "„würde … freuen“: the polite form „Ich würde mich freuen“ (I would be glad)."
+      teil1-3:
+        title: "Directory"
+        instruction: "You are at the hospital and read the directory. Which floor do you go to? Choose a, b or c."
+        items:
+          "1": "Your sister has just had a baby: the „Geburtsstation“ (maternity ward) is on the 2nd floor."
+          "2": "Earache belongs to the „Hals-Nasen-Ohren-Klinik“ (ear, nose and throat), on the 4th floor."
+          "3": "You get coffee in the „Cafeteria“ on the ground floor (Erdgeschoss). That is not a or b, so: another floor."
+          "4": "You get „Bescheinigungen“ (certificates) from the „Verwaltung“, on the 5th floor."
+          "5": "Exercises with a therapist are „Physiotherapie“, on the 3rd floor. That is not a or b, so: another floor."
+      teil2-3:
+        title: "Small ads"
+        instruction: "First read the questions, then look in the ads a to h. Which ad fits which situation? For one situation none fits; then choose x."
+        items:
+          "6": "Ad a: „Mathe-Nachhilfe“ is maths tutoring, for years 5 to 10 and „ab 15 Uhr“, so in the afternoon."
+          "7": "Ad c: swimming lessons „für Erwachsene“ (adults), in the evening from 7.30 pm and „auch für Anfänger“. Ad b is for children."
+          "8": "Ad d: work „von 5 bis 8 Uhr“, so before the course at 9. The hotel in e needs someone from 10 am to 3 pm."
+          "9": "No ad fits: the computer course in f is on Tuesday, not on Saturday. So x."
+          "10": "Ad g: „gebrauchte Räder … viele Kinderräder ab 25 Euro“. Ad h sells new bicycles."
+      teil3-3:
+        title: "Short news"
+        instruction: "Read the news and notices and answer questions 11 to 16."
+        items:
+          "11": "False: it is free only „zweimal im Jahr“, twice a year. After that it costs 30 euros."
+          "12": "a: the city collects furniture „nur noch nach Anmeldung“, so you make an appointment first."
+          "13": "False: „Eine Kinderbetreuung können wir leider nicht anbieten.“ There is no childcare."
+          "14": "c: who needs an interpreter („einen Dolmetscher“) has to tell the school by Monday („bis Montag Bescheid sagen“)."
+          "15": "True: adults pay „nur noch 6 statt 9 Euro“, only 6 instead of 9 euros."
+          "16": "b: on the first Sunday „alle Besucher“ can visit the museum „kostenlos“. You need not register for the tour."
+      teil4-3:
+        title: "A longer text"
+        instruction: "First read questions 17 to 19, then look for the information in the text. Are the sentences true or false?"
+        items:
+          "17": "False: the membership lasts „mindestens zwölf Monate“. Only after that can you cancel every month."
+          "18": "True: „Handtücher können Sie bei uns für einen Euro ausleihen.“ You can borrow a towel for one euro."
+          "19": "True: who is ill for more than four weeks can „unterbrechen“ (pause) the membership."
+      teil5-3:
+        title: "Letter with gaps"
+        instruction: "Read the text. Which word fits in gaps 20 to 25? Choose a, b or c."
+        items:
+          "20": "„im Internet“: that is how German always says it (in + dem = im)."
+          "21": "„funktioniert“: „das Gerät“ (the device) takes the form ending in -t."
+          "22": "„aber“ (but): she tried, but without success. „sondern“ only comes after a negation."
+          "23": "„zurückgeben“ is to give back. „ausgeben“ is to spend and „aufgeben“ is to give up."
+          "24": "„wohin“ (where to): you send the parcel to a place."
+          "25": "„hoffen auf“: in German you hope „auf“ something."
+      teil1-4:
+        title: "Directory"
+        instruction: "You are at the adult education centre and read the directory. Which floor do you go to? Choose a, b or c."
+        items:
+          "1": "You learn to write a CV (Lebenslauf) in the „Bewerbungstraining“, on the 2nd floor."
+          "2": "Questions about the exam: the „Prüfungsbüro“ is on the 1st floor. That is not a or b, so: another floor."
+          "3": "You can study quietly in the „Lernräume“, on the 5th floor."
+          "4": "Gymnastics for your back belongs to „Sport“ and „Gesundheit“, on the 4th floor."
+          "5": "„Nähkurse“ are sewing courses, on the 3rd floor. That is not a or b, so: another floor."
+      teil2-4:
+        title: "Small ads"
+        instruction: "First read the questions, then look in the ads a to h. Which ad fits which situation? For one situation none fits; then choose x."
+        items:
+          "6": "Ad a: they take good furniture „als Spende“ (as a donation) and collect it for free. Ad b sells new sofas."
+          "7": "Ad c: a „Haushaltshilfe“ who cleans, shops and cooks for older people."
+          "8": "Ad d: a holiday flat by the Baltic Sea for five people, still free in August. Ad e is in the mountains."
+          "9": "Ad f: an „Ausbildung“ (vocational training) in caring for older people. Ad g offers rooms for residents."
+          "10": "No ad fits: ad h is a place for bicycles, not for a car. So x."
+      teil3-4:
+        title: "Short news"
+        instruction: "Read the news and notices and answer questions 11 to 16."
+        items:
+          "11": "False: that was before. „Jetzt reicht eine einzige Anmeldung“: now one registration is enough."
+          "12": "a: „Wer keinen Computer hat, bekommt Hilfe im Familienbüro.“"
+          "13": "True: from 9 to 20 March everyone has to take the stairs („die Treppe benutzen“)."
+          "14": "c: „Er trägt Ihnen … Einkäufe und Kinderwagen nach oben.“ He carries shopping and prams upstairs."
+          "15": "False: „Eine Strafe muss dabei niemand bezahlen.“ Nobody has to pay a fine."
+          "16": "b: „Kleine Fehler reparieren Mechaniker sofort und kostenlos.“ Parents pay for new lamps themselves."
+      teil4-4:
+        title: "A longer text"
+        instruction: "First read questions 17 to 19, then look for the information in the text. Are the sentences true or false?"
+        items:
+          "17": "True: the first time, let the machine run „ohne Wäsche“, so without clothes."
+          "18": "False: leave the door open after washing so that the machine can dry („damit die Maschine trocknen kann“)."
+          "19": "False: „E3“ means that no water comes into the machine („kommt kein Wasser in die Maschine“)."
+      teil5-4:
+        title: "Letter with gaps"
+        instruction: "Read the text. Which word fits in gaps 20 to 25? Choose a, b or c."
+        items:
+          "20": "„vom 5. März“: an e-mail of a certain date is „vom“ (von + dem)."
+          "21": "„sich interessieren für“: you are interested „für“ something."
+          "22": "„die“: it refers to „die Wohnung“ (feminine): the flat that is too small."
+          "23": "„arbeite“: „ich“ takes the form ending in -e."
+          "24": "„wie hoch“: that is how you ask how high the costs are."
+          "25": "„den ganzen Tag“ (all day): a length of time takes the accusative."
   hoeren:
     title: "Listening: announcements, radio and conversations"
     short: "Listening"
@@ -719,3 +809,75 @@ parts:
           "18": "Karin works in a supermarket herself and wants her free Sunday with her family: shops should stay closed."
           "19": "Mehmet works all week until the evening: shopping on Sunday would be practical for working people."
           "20": "Sabine: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ An open Sunday now and then is fine."
+      teil1-3:
+        title: "Announcements"
+        instruction: "You hear four announcements. Each has one question. Choose a, b or c. You hear each text once."
+        items:
+          "1": "„Bitte bringen Sie Ihre letzten drei Gehaltsabrechnungen und Ihren Ausweis mit“: her payslips and her ID."
+          "2": "„Reisende nach Hannover können den Regionalexpress auf Gleis 3 nehmen“: it leaves in ten minutes."
+          "3": "„freitags von 8 bis 12 Uhr“: on Friday only in the morning."
+          "4": "„Könntest du mit mir tauschen?“: she wants to swap shifts. She has already asked the boss."
+      teil2-3:
+        title: "Radio"
+        instruction: "You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once."
+        items:
+          "5": "„Morgen früh können die Straßen glatt sein“: the roads can be slippery."
+          "6": "„weil dort der große Stadtlauf stattfindet“: there is a city run, so a sports event."
+          "7": "„viele Firmen führen dort schon erste Gespräche“: you can talk to companies about training. You bring your CV yourself."
+          "8": "„Sie können ihn in jedem Supermarkt zurückgeben“: take it back, even without the receipt."
+          "9": "„Wenn Kinder mit zwei Sprachen aufwachsen“: children who grow up with two languages."
+      teil3-3:
+        title: "Conversations"
+        instruction: "You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once."
+        items:
+          "10": "False: „Haben Sie den Kassenbon dabei?“ – „Ja, hier bitte.“ She has the receipt with her."
+          "11": "„Ich kann sie aber bestellen, dann ist sie am Montag da“: he orders a new jacket."
+          "12": "True: „Ja, wir suchen noch jemanden.“"
+          "13": "„Dann kann ich am Nachmittag zu meinem Deutschkurs gehen“: he has a course in the afternoon."
+          "14": "False: „ich muss am Sonntag schon um sechs Uhr arbeiten“. She has to work."
+          "15": "„dann machen wir die Musik ab 22 Uhr leise“: the music is turned down. The party goes on."
+          "16": "True: „Mein Handyvertrag ist mir zu teuer.“"
+          "17": "„Sie müssen ihn jetzt schriftlich kündigen“: he has to cancel the old contract in writing."
+      teil4-3:
+        title: "A radio survey"
+        instruction: "You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once."
+        items:
+          "18": "Petra learned in the supermarket „wie man mit Geld umgeht“: working teaches you something for life."
+          "19": "Omar: „Sie soll jetzt lernen. Arbeiten kann sie später“: school comes first."
+          "20": "Julia: „Im Sommer, wenn keine Schule ist“: a job is only good in the holidays."
+      teil1-4:
+        title: "Announcements"
+        instruction: "You hear four announcements. Each has one question. Choose a, b or c. You hear each text once."
+        items:
+          "1": "„Ihr Paket liegt jetzt im Kiosk in der Schillerstraße 8.“"
+          "2": "„Bitte gehen Sie aus dem Wasser“: the outdoor pool closes because of the storm. The indoor pool stays open."
+          "3": "„nicht am Montag, sondern erst am Mittwoch“: the course starts two days later. The time stays the same."
+          "4": "„Ich gehe jetzt rein … und warte an der Kasse auf dich“: she waits inside, at the ticket desk."
+      teil2-4:
+        title: "Radio"
+        instruction: "You hear five radio pieces. Each has one question. Choose a, b or c. You hear each text once."
+        items:
+          "5": "„Am Wochenende wird es dann viel wärmer“: up to 28 degrees. The wind is on Friday."
+          "6": "„Die S-Bahnen fahren wie immer“: they run as usual. There are no buses all day."
+          "7": "„sondern eine Woche später“: the flea market is one week later."
+          "8": "„essen Sie vorher gut“: eat well beforehand. You do not need an appointment."
+          "9": "„welche Rechte Arbeitnehmer haben“: it is about rights at work."
+      teil3-4:
+        title: "Conversations"
+        instruction: "You hear four conversations. Each has two questions. Is the sentence true or false, and which answer a, b or c fits? You hear each conversation once."
+        items:
+          "10": "False: not he but his wife has a sore throat („Meine Frau hat … Halsschmerzen“)."
+          "11": "„Ich empfehle Ihnen diesen Tee“: she recommends a tea. The doctor only if it is no better after two days."
+          "12": "True: „ich möchte meine Eltern im Senegal besuchen“."
+          "13": "„Juli ist kein Problem“: in August two colleagues are already away, and in September his son starts school."
+          "14": "True: „Nächste Woche kann sie zur Probe mitmachen, das kostet nichts.“"
+          "15": "„Am Anfang reichen normale Turnschuhe“: normal trainers are enough."
+          "16": "False: the workman only comes this afternoon („Heute Nachmittag kommt ein Handwerker“)."
+          "17": "„Machen Sie bitte Fotos, bevor er etwas repariert“: take photos first."
+      teil4-4:
+        title: "A radio survey"
+        instruction: "You hear a survey on the radio. Which sentence fits which person? For questions 18 to 20 choose a sentence a to e. You hear the text once."
+        items:
+          "18": "Klaus: the bus comes only three times a day and he always drives himself: in the country you need a car."
+          "19": "Amina: „Alles ist in der Nähe, und ich kann zu Fuß gehen“: in the city everything is close."
+          "20": "Robert: for the same rent he now has „ein ganzes Haus“: living there is cheaper."

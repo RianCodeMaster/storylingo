@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { publicEditions, publicLevelPhrases, publicStories, publicTopics, storyLanguages } from "@/lib/catalog";
-import { ITEM_SLUGS, PART_SLUGS } from "@/lib/dtz-seo";
+import { ITEM_SLUGS, MOCK_SLUG, PART_SLUGS } from "@/lib/dtz-seo";
 import { examsOf } from "@/lib/exam";
 import { siteUrl } from "@/lib/site";
 
@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The public DTZ pages (app/[edition]/dtz): the overview, each part and each photo, planning task and letter.
     if (examsOf(edition).some((e) => e.id === "dtz")) {
       pages.push({ url: at("/dtz"), changeFrequency: "weekly", priority: 0.9 });
+      pages.push({ url: at(`/dtz/${MOCK_SLUG}`), changeFrequency: "monthly", priority: 0.9 });
       for (const [part, { slug }] of Object.entries(PART_SLUGS)) {
         pages.push({ url: at(`/dtz/${slug}`), changeFrequency: "monthly", priority: 0.8 });
         for (const item of Object.values(ITEM_SLUGS[part] ?? {})) {

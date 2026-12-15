@@ -352,13 +352,47 @@ class StudyPlan(BaseModel):
         return self
 
 
+class Mock(BaseModel):
+    """Complete practice exams: every part once, in the exam's order, made of the parts' own items."""
+    version: str  # the year they are for, shown to the learner ("2027"): raise it only after checking that year's rules
+    since: str  # the pass rule holds since this day
+    score: dict[Literal["A2", "B1"], int]  # reading and listening together: right answers needed
+    exams: list[dict[str, list[str]]]  # per exam: part key -> its item (two letters: the learner chooses one)
+
+
+def items_of(part) -> list[str]:
+    """The items of a part, as in web/lib/exam.ts itemsOf."""
+    if isinstance(part, Photo):
+        return [t.key for t in part.topics]
+    if isinstance(part, (Plan, Letter)):
+        return [t.key for t in part.tasks]
+    if isinstance(part, Reading):
+        return [f"set-{i + 1}" for i in range(len(part.groups()))]
+    return []
+
+
 class Exam(BaseModel):
     id: str
     target: str
     level: str
     and_: str = Alias(alias="and")  # how a list ends: "Arabisch, Englisch und Kurdisch"
     plan: StudyPlan | None = None
+    mock: Mock | None = None
     parts: list[Part]
+
+    @model_validator(mode="after")
+    def _mocks(self):
+        parts = {p.key: p for p in self.parts}
+        for n, mock in enumerate(self.mock.exams if self.mock else [], 1):
+            if set(mock) != set(parts):
+                raise ValueError(f"mock {n}: needs every part once; differs in {sorted(set(mock) ^ set(parts))}")
+            for key, items in mock.items():
+                have = items_of(parts[key])
+                if have and not items:
+                    raise ValueError(f"mock {n}: {key} needs an item")
+                if unknown := set(items) - set(have):
+                    raise ValueError(f"mock {n}: {key} has no {sorted(unknown)}")
+        return self
 
 
 def exam_files() -> list[Path]:

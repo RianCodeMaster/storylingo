@@ -1904,3 +1904,19 @@ a.wizard-back { text-decoration: none; }
 .crumbs .brand-small { display: inline-flex; vertical-align: middle; }
 .crumbs .brand-small .brand-icon { width: 28px; height: 28px; }
 .login-who { font-weight: 700; overflow-wrap: anywhere; }
+
+/* The result of a practice exam (components/MockExam.tsx): one block per area. */
+.mock-rate { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.mock-rate p { margin: 4px 0 8px; }
+/* The practice exam as a public page (app/[edition]/dtz/modelltest-b1): questions, and solutions that open on a tap. */
+.mock-text { white-space: pre-line; }
+.mock-questions { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.mock-questions li { display: flex; flex-direction: column; gap: 4px; }
+.mock-solutions { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.mock-solutions summary { cursor: pointer; font-weight: 700; }
+.mock-solutions > * + * { margin-top: 10px; }
+@media print {
+  .mock-answers { break-before: page; }
+  .mock-answers h3 { margin-top: 14px; }
+  .mock-questions li { break-inside: avoid; }
+}

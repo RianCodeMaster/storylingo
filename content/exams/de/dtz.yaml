@@ -17,6 +17,19 @@ plan:
     - {key: base, weeks: 12, basics: 70, parts: 1}  # more than 12 weeks left: lay the foundation
     - {key: train, weeks: 4, basics: 40, parts: 2}  # 12 to 4 weeks: exam modes
     - {key: final, weeks: 0, basics: 20, parts: 6}  # the last weeks: every part, mock exams
+# Complete practice exams (web/components/MockExam.tsx): every part once, in the order of the exam, made of the items
+# below. `version` is the year they are for: raise it only after checking the rules of that year (docs/dtz.md).
+# `score`: Hören and Lesen count together (of 45). `since`: the pass rule in force (a certificate B1 needs B1 in
+# speaking, B1 in one written area and at least A2 in the other: § 10 IntTestV).
+mock:
+  version: "2027"
+  since: "2026-11-01"
+  score: {A2: 20, B1: 33}
+  exams:
+    - {hoeren: [set-1], lesen: [set-1], schreiben: [birthday, heating], sprechen-1: [], sprechen-2: [market], sprechen-3: [party]}
+    - {hoeren: [set-2], lesen: [set-2], schreiben: [school, help], sprechen-1: [], sprechen-2: [doctor], sprechen-3: [move]}
+    - {hoeren: [set-3], lesen: [set-3], schreiben: [sick, dinner], sprechen-1: [], sprechen-2: [work], sprechen-3: [trip]}
+    - {hoeren: [set-4], lesen: [set-4], schreiben: [noise, dentist], sprechen-1: [], sprechen-2: [office], sprechen-3: [visit]}
 parts:
   # Sprechen Teil 1: introduce yourself from keywords on a sheet (about one minute), then one or two questions.
   # The learner fills in their own facts once; the app builds a personal B1 text from the lines below, in this
@@ -777,10 +790,12 @@ parts:
     # share, as a guideline.
     score: {A2: 11, B1: 18}
     labels: {richtig: Richtig, falsch: Falsch, none: x}
-    # Two full exams: each set lists its sections in order (the learner picks Set 1 or Set 2).
+    # Four full exams: each set lists its sections in order (the learner picks a set).
     sets:
       - [teil1, teil2, teil3, teil4, teil5]
       - [teil1-2, teil2-2, teil3-2, teil4-2, teil5-2]
+      - [teil1-3, teil2-3, teil3-3, teil4-3, teil5-3]
+      - [teil1-4, teil2-4, teil3-4, teil4-4, teil5-4]
     sections:
       - key: teil1
         instruction: >-
@@ -1008,6 +1023,232 @@ parts:
           - {key: "24", type: choice, prompt: "(24)", options: [Weil, Obwohl, Außerdem], answer: c}
           - {key: "25", type: choice, prompt: "(25)", options: [würde, werde, wurde], answer: a}
 
+      - key: teil1-3
+        instruction: >-
+          Sie sind im Krankenhaus und lesen den Wegweiser. Lesen Sie die Aufgaben 1 bis 5 und den Text. In welches
+          Stockwerk gehen Sie? Kreuzen Sie a, b oder c an.
+        texts:
+          - key: t
+            title: Klinikum am Stadtpark – Wegweiser
+            body: |-
+              Erdgeschoss: Anmeldung · Notaufnahme · Apotheke · Cafeteria
+              1. Stock: Kinderstation · Spielzimmer
+              2. Stock: Frauenklinik · Geburtsstation
+              3. Stock: Chirurgie (Operationen) · Physiotherapie
+              4. Stock: Augenklinik · Hals-Nasen-Ohren-Klinik
+              5. Stock: Verwaltung (Rechnungen, Bescheinigungen) · Sozialdienst
+        items:
+          - {key: "1", type: choice, prompt: "Ihre Schwester hat gestern ein Baby bekommen. Sie möchten sie besuchen.", options: [1. Stock, 2. Stock, anderes Stockwerk], answer: b}
+          - {key: "2", type: choice, prompt: "Sie haben seit Tagen Ohrenschmerzen und haben heute einen Termin.", options: [4. Stock, 3. Stock, anderes Stockwerk], answer: a}
+          - {key: "3", type: choice, prompt: "Sie warten auf Ihren Mann und möchten einen Kaffee trinken.", options: [5. Stock, 1. Stock, anderes Stockwerk], answer: c}
+          - {key: "4", type: choice, prompt: "Ihr Arbeitgeber braucht eine Bescheinigung, dass Sie im Krankenhaus waren.", options: [Erdgeschoss, 5. Stock, anderes Stockwerk], answer: b}
+          - {key: "5", type: choice, prompt: "Nach einer Operation am Knie sollen Sie Übungen mit einem Therapeuten machen.", options: [4. Stock, 2. Stock, anderes Stockwerk], answer: c}
+      - key: teil2-3
+        instruction: >-
+          Lesen Sie zuerst die Aufgaben 6 bis 10 und suchen Sie dann in den Anzeigen a bis h. Welche Anzeige passt zu
+          welcher Situation? Für eine Aufgabe gibt es keine Lösung. Kreuzen Sie in diesem Fall x an.
+        texts:
+          - {key: a, body: "Mathe-Nachhilfe für Schüler der Klassen 5 bis 10: Montag bis Donnerstag ab 15 Uhr, auch in kleinen Gruppen. Lernstudio Plus, Tel. 0231 448812"}
+          - {key: b, body: "Schwimmkurs für Kinder ab 5 Jahren: samstags von 9 bis 10 Uhr im Nordbad. Bitte früh anmelden!"}
+          - {key: c, body: "Schwimmen lernen für Erwachsene: dienstags und donnerstags von 19.30 bis 20.30 Uhr im Nordbad. Auch für Anfänger."}
+          - {key: d, body: "Reinigungskraft gesucht! Wir putzen Büros, Montag bis Freitag von 5 bis 8 Uhr. Auch ohne Erfahrung. Firma Blank, Tel. 0231 905566"}
+          - {key: e, body: "Hotel am Park sucht Reinigungskraft für die Zimmer, täglich von 10 bis 15 Uhr, auch am Wochenende."}
+          - {key: f, body: "Computerkurs für Anfänger: Texte schreiben, E-Mail und Internet. Acht Termine, dienstags von 17 bis 19 Uhr. Volkshochschule Dortmund."}
+          - {key: g, body: "Fahrradmarkt am Sonntag von 10 bis 14 Uhr auf dem Schulhof: gebrauchte Räder für Groß und Klein, viele Kinderräder ab 25 Euro!"}
+          - {key: h, body: "Radhaus Weber: die neuen Fahrräder für die ganze Familie sind da – mit zwei Jahren Garantie."}
+        items:
+          - {key: "6", type: match, prompt: "Ihr Sohn geht in die 7. Klasse und hat Probleme in Mathematik. Er braucht am Nachmittag Hilfe.", answer: a}
+          - {key: "7", type: match, prompt: "Sie können nicht schwimmen und möchten es lernen. Sie haben nur abends Zeit.", answer: c}
+          - {key: "8", type: match, prompt: "Sie möchten am frühen Morgen arbeiten, bevor Ihr Deutschkurs um 9 Uhr beginnt.", answer: d}
+          - {key: "9", type: match, prompt: "Sie möchten am Samstag einen Computerkurs besuchen.", answer: x}
+          - {key: "10", type: match, prompt: "Sie suchen ein günstiges Fahrrad für Ihre kleine Tochter. Es muss nicht neu sein.", answer: g}
+      - key: teil3-3
+        instruction: Lesen Sie die Meldungen und Mitteilungen und lösen Sie die Aufgaben 11 bis 16.
+        texts:
+          - key: furniture
+            title: Alte Möbel nur noch mit Anmeldung
+            body: >-
+              Ab dem 1. Februar holt die Stadt alte Möbel und große Geräte nur noch nach Anmeldung ab. Einen Termin
+              kann man im Internet oder am Telefon vereinbaren. Zweimal im Jahr ist die Abholung für jeden Haushalt
+              kostenlos, danach kostet sie 30 Euro. Wer seine Möbel ohne Termin auf die Straße stellt, muss eine Strafe
+              bezahlen. Kleine Mengen kann man weiterhin selbst zum Recyclinghof bringen.
+          - key: parents
+            title: Elternabend der Klasse 3b
+            body: >-
+              Liebe Eltern, unser nächster Elternabend findet am Donnerstag um 19 Uhr im Klassenzimmer statt. Wir
+              sprechen über die Klassenfahrt im Mai und über die Hausaufgaben. Wenn Sie einen Dolmetscher brauchen,
+              sagen Sie uns bitte bis Montag Bescheid. Eine Kinderbetreuung können wir leider nicht anbieten. Wer nicht
+              kommen kann, bekommt die Informationen danach per E-Mail.
+          - key: museum
+            title: Günstiger ins Stadtmuseum
+            body: >-
+              Das Stadtmuseum senkt seine Preise: Ab Januar bezahlen Erwachsene nur noch 6 statt 9 Euro. Für Kinder und
+              Jugendliche bis 18 Jahre ist der Eintritt frei. Am ersten Sonntag im Monat können alle Besucher das Museum
+              kostenlos besuchen. An diesen Tagen gibt es um 14 Uhr eine Führung in einfacher Sprache, für die man sich
+              nicht anmelden muss.
+        items:
+          - {key: "11", type: truefalse, text: furniture, prompt: "Die Stadt holt alte Möbel so oft man möchte kostenlos ab.", answer: falsch}
+          - {key: "12", type: choice, text: furniture, prompt: "Wenn die Stadt alte Möbel abholen soll, …", options: [muss man zuerst einen Termin vereinbaren., stellt man sie einfach auf die Straße., muss man sie zum Recyclinghof bringen.], answer: a}
+          - {key: "13", type: truefalse, text: parents, prompt: "Während des Elternabends passt jemand in der Schule auf die Kinder auf.", answer: falsch}
+          - {key: "14", type: choice, text: parents, prompt: "Eltern, die einen Dolmetscher brauchen, …", options: [bekommen die Informationen nur per E-Mail., bringen selbst einen Dolmetscher mit., sollen es der Schule vorher sagen.], answer: c}
+          - {key: "15", type: truefalse, text: museum, prompt: "Für Erwachsene wird der Eintritt billiger.", answer: richtig}
+          - {key: "16", type: choice, text: museum, prompt: "Am ersten Sonntag im Monat …", options: [ist das Museum nur für Kinder geöffnet., bezahlt niemand Eintritt., muss man sich für die Führung anmelden.], answer: b}
+      - key: teil4-3
+        instruction: >-
+          Lesen Sie zuerst die Aufgaben 17 bis 19 und suchen Sie danach die Informationen im Text. Sind die Aussagen
+          richtig oder falsch?
+        texts:
+          - key: gym
+            title: Sportstudio Vital – Informationen für neue Mitglieder
+            body: >-
+              Willkommen im Studio Vital! Ihre Mitgliedschaft dauert mindestens zwölf Monate. Danach können Sie jeden
+              Monat kündigen, bitte immer schriftlich. Vor dem ersten Training zeigt Ihnen eine Trainerin die Geräte.
+              Vereinbaren Sie dafür bitte einen Termin an der Rezeption. Trainieren Sie bitte nur mit einem Handtuch und
+              mit sauberen Sportschuhen. Handtücher können Sie bei uns für einen Euro ausleihen. Die Schränke in den
+              Umkleiden dürfen Sie nur während Ihres Trainings benutzen, bringen Sie dafür ein eigenes Schloss mit. Wenn
+              Sie länger als vier Wochen krank sind, können Sie Ihre Mitgliedschaft unterbrechen. Dafür brauchen wir eine
+              Bescheinigung von Ihrem Arzt.
+        items:
+          - {key: "17", type: truefalse, prompt: "Im ersten Jahr kann man jeden Monat kündigen.", answer: falsch}
+          - {key: "18", type: truefalse, prompt: "Wer sein Handtuch vergessen hat, kann im Studio eins leihen.", answer: richtig}
+          - {key: "19", type: truefalse, prompt: "Wer lange krank ist, kann mit der Mitgliedschaft eine Pause machen.", answer: richtig}
+      - key: teil5-3
+        instruction: >-
+          Lesen Sie den Text. Welches Wort passt in die Lücken 20 bis 25? Kreuzen Sie a, b oder c an.
+        texts:
+          - key: letter
+            body: |-
+              Sehr geehrte Damen und Herren,
+
+              am 3. Mai habe ich bei Ihnen (20) ___ Internet einen Staubsauger bestellt. Gestern ist das Paket endlich angekommen. Leider (21) ___ das Gerät nicht: Man kann es nicht einschalten.
+
+              Ich habe es in mehreren Zimmern versucht, (22) ___ ohne Erfolg. Deshalb möchte ich den Staubsauger (23) ___. Bitte schreiben Sie mir, (24) ___ ich das Paket schicken soll und wer das Porto bezahlt.
+
+              Ich hoffe (25) ___ eine schnelle Antwort.
+
+              Mit freundlichen Grüßen
+              Nadia Saleh
+        items:
+          - {key: "20", type: choice, prompt: "(20)", options: [am, zum, im], answer: c}
+          - {key: "21", type: choice, prompt: "(21)", options: [funktionieren, funktioniert, funktioniere], answer: b}
+          - {key: "22", type: choice, prompt: "(22)", options: [aber, sondern, weil], answer: a}
+          - {key: "23", type: choice, prompt: "(23)", options: [aufgeben, ausgeben, zurückgeben], answer: c}
+          - {key: "24", type: choice, prompt: "(24)", options: [woher, wohin, wo], answer: b}
+          - {key: "25", type: choice, prompt: "(25)", options: [auf, für, über], answer: a}
+
+      - key: teil1-4
+        instruction: >-
+          Sie sind in der Volkshochschule und lesen den Wegweiser. Lesen Sie die Aufgaben 1 bis 5 und den Text. In
+          welches Stockwerk gehen Sie? Kreuzen Sie a, b oder c an.
+        texts:
+          - key: t
+            title: Volkshochschule – Wegweiser
+            body: |-
+              Erdgeschoss: Information · Anmeldung · Café
+              1. Stock: Deutschkurse · Integrationskurse · Prüfungsbüro
+              2. Stock: Computerkurse · Bewerbungstraining
+              3. Stock: Kochkurse · Nähkurse
+              4. Stock: Sport und Tanz · Gesundheit
+              5. Stock: Bibliothek · Lernräume
+        items:
+          - {key: "1", type: choice, prompt: "Sie möchten lernen, wie man einen guten Lebenslauf schreibt.", options: [2. Stock, 1. Stock, anderes Stockwerk], answer: a}
+          - {key: "2", type: choice, prompt: "Sie haben eine Frage zum Termin Ihrer B1-Prüfung.", options: [5. Stock, 3. Stock, anderes Stockwerk], answer: c}
+          - {key: "3", type: choice, prompt: "Sie möchten nach dem Kurs in Ruhe Ihre Hausaufgaben machen.", options: [4. Stock, 5. Stock, anderes Stockwerk], answer: b}
+          - {key: "4", type: choice, prompt: "Sie haben oft Rückenschmerzen und suchen einen Gymnastikkurs.", options: [2. Stock, 4. Stock, anderes Stockwerk], answer: b}
+          - {key: "5", type: choice, prompt: "Sie möchten lernen, Kleidung selbst zu nähen.", options: [Erdgeschoss, 1. Stock, anderes Stockwerk], answer: c}
+      - key: teil2-4
+        instruction: >-
+          Lesen Sie zuerst die Aufgaben 6 bis 10 und suchen Sie dann in den Anzeigen a bis h. Welche Anzeige passt zu
+          welcher Situation? Für eine Aufgabe gibt es keine Lösung. Kreuzen Sie in diesem Fall x an.
+        texts:
+          - {key: a, body: "Sozialkaufhaus Nord nimmt gut erhaltene Möbel als Spende an. Wir holen sie kostenlos bei Ihnen ab! Tel. 0221 667788"}
+          - {key: b, body: "Suchen Sie ein neues Sofa? Große Auswahl bei Möbel Krause. Lieferung in einer Woche."}
+          - {key: c, body: "Freundliche Haushaltshilfe hat noch Zeit: Putzen, Einkaufen und Kochen für Senioren. Drei Jahre Erfahrung. Tel. 0163 5512094"}
+          - {key: d, body: "Ferienwohnung an der Ostsee, zwei Schlafzimmer, Platz für fünf Personen, 200 m zum Strand. Im Juli und August noch frei, 65 € pro Nacht."}
+          - {key: e, body: "Hotel Alpenblick: Familienurlaub in den Bergen. Doppelzimmer mit Frühstück ab 110 €."}
+          - {key: f, body: "Ab September: Ausbildung zur Pflegefachfrau / zum Pflegefachmann im Seniorenheim Abendsonne. Wir freuen uns auf Ihre Bewerbung!"}
+          - {key: g, body: "Seniorenheim Abendsonne: schöne, helle Zimmer frei. Besuchen Sie uns am Tag der offenen Tür."}
+          - {key: h, body: "Platz im Fahrradkeller zu vermieten, nur 8 € im Monat pro Fahrrad. Hausverwaltung Klein."}
+        items:
+          - {key: "6", type: match, prompt: "Sie haben ein neues Sofa gekauft. Das alte ist noch gut und Sie möchten es verschenken.", answer: a}
+          - {key: "7", type: match, prompt: "Ihre Mutter ist 78 Jahre alt, wohnt allein und braucht Hilfe in ihrer Wohnung.", answer: c}
+          - {key: "8", type: match, prompt: "Sie möchten im August mit Ihrer Familie ans Meer fahren und suchen eine Unterkunft für vier Personen.", answer: d}
+          - {key: "9", type: match, prompt: "Sie möchten einen Beruf lernen, in dem Sie alten Menschen helfen.", answer: f}
+          - {key: "10", type: match, prompt: "Sie suchen eine Garage für Ihr Auto.", answer: x}
+      - key: teil3-4
+        instruction: Lesen Sie die Meldungen und Mitteilungen und lösen Sie die Aufgaben 11 bis 16.
+        texts:
+          - key: daycare
+            title: Kita-Anmeldung jetzt im Internet
+            body: >-
+              Eltern können ihre Kinder ab sofort im Internet für einen Kita-Platz anmelden. Früher mussten sie in jeder
+              Kita ein eigenes Formular ausfüllen. Jetzt reicht eine einzige Anmeldung, in der man bis zu fünf Kitas
+              auswählen kann. Die Anmeldung für das neue Kita-Jahr ist bis zum 31. Januar möglich. Wer keinen Computer
+              hat, bekommt Hilfe im Familienbüro im Rathaus.
+          - key: lift
+            title: Neuer Aufzug in Haus 7
+            body: >-
+              Sehr geehrte Mieterinnen und Mieter, vom 9. bis zum 20. März bekommt Haus 7 einen neuen Aufzug. In dieser
+              Zeit müssen Sie leider die Treppe benutzen. Für ältere Bewohner und Familien mit kleinen Kindern gibt es
+              einen Helfer: Er trägt Ihnen von 9 bis 17 Uhr Einkäufe und Kinderwagen nach oben. Rufen Sie ihn einfach an:
+              0157 4400123. Wir danken für Ihre Geduld. Ihre Hausverwaltung
+          - key: bikes
+            title: Polizei kontrolliert Fahrräder
+            body: >-
+              Im Herbst passieren viele Unfälle, weil man Radfahrer im Dunkeln schlecht sieht. Deshalb kontrolliert die
+              Polizei nächste Woche vor den Schulen das Licht an den Fahrrädern. Eine Strafe muss dabei niemand bezahlen.
+              Kleine Fehler reparieren Mechaniker sofort und kostenlos, nur neue Lampen müssen die Eltern selbst
+              bezahlen. Die Polizei empfiehlt außerdem, im Dunkeln helle Kleidung zu tragen.
+        items:
+          - {key: "11", type: truefalse, text: daycare, prompt: "Eltern müssen auch jetzt in jeder Kita ein Formular ausfüllen.", answer: falsch}
+          - {key: "12", type: choice, text: daycare, prompt: "Das Familienbüro …", options: [hilft Eltern ohne Computer bei der Anmeldung., hat jedes Jahr fünf Kita-Plätze., ist bis zum 31. Januar geschlossen.], answer: a}
+          - {key: "13", type: truefalse, text: lift, prompt: "Im März kann man den Aufzug mehrere Tage nicht benutzen.", answer: richtig}
+          - {key: "14", type: choice, text: lift, prompt: "Der Helfer …", options: [baut den neuen Aufzug ein., passt auf kleine Kinder auf., trägt schwere Sachen nach oben.], answer: c}
+          - {key: "15", type: truefalse, text: bikes, prompt: "Wer kein Licht am Fahrrad hat, muss nächste Woche eine Strafe bezahlen.", answer: falsch}
+          - {key: "16", type: choice, text: bikes, prompt: "Vor den Schulen …", options: [bekommt jedes Kind eine neue Lampe., werden kleine Fehler gratis repariert., verkauft die Polizei helle Kleidung.], answer: b}
+      - key: teil4-4
+        instruction: >-
+          Lesen Sie zuerst die Aufgaben 17 bis 19 und suchen Sie danach die Informationen im Text. Sind die Aussagen
+          richtig oder falsch?
+        texts:
+          - key: washer
+            title: Waschmaschine Aquafix – kurze Anleitung
+            body: >-
+              Lassen Sie die Maschine vor der ersten Benutzung einmal ohne Wäsche bei 60 Grad laufen. Sortieren Sie die
+              Wäsche nach Farben und kontrollieren Sie, ob alle Taschen leer sind. Machen Sie die Maschine nicht ganz
+              voll: Es soll noch eine Hand zwischen die Wäsche und die Trommel passen. Für normale Kleidung reichen 40
+              Grad. Das Programm „Kurz“ dauert 30 Minuten und ist nur für wenig Wäsche geeignet. Lassen Sie die Tür nach
+              dem Waschen offen, damit die Maschine trocknen kann. Reinigen Sie einmal im Monat den Filter und ziehen Sie
+              vorher den Stecker. Wenn Sie auf der Anzeige „E3“ lesen, kommt kein Wasser in die Maschine. Prüfen Sie
+              dann, ob der Wasserhahn offen ist.
+        items:
+          - {key: "17", type: truefalse, prompt: "Beim ersten Mal soll man keine Kleidung in die Maschine legen.", answer: richtig}
+          - {key: "18", type: truefalse, prompt: "Nach dem Waschen soll man die Tür schließen.", answer: falsch}
+          - {key: "19", type: truefalse, prompt: "„E3“ bedeutet, dass zu viel Wäsche in der Maschine ist.", answer: falsch}
+      - key: teil5-4
+        instruction: >-
+          Lesen Sie den Text. Welches Wort passt in die Lücken 20 bis 25? Kreuzen Sie a, b oder c an.
+        texts:
+          - key: letter
+            body: |-
+              Sehr geehrter Herr Vogel,
+
+              vielen Dank für Ihre E-Mail (20) ___ 5. März. Ich interessiere mich sehr (21) ___ die Wohnung in der Lindenstraße und möchte sie gern besichtigen.
+
+              Wir sind eine Familie mit zwei Kindern. Zurzeit leben wir in einer Zweizimmerwohnung, (22) ___ für uns zu klein ist. Ich (23) ___ als Busfahrer und habe einen festen Vertrag.
+
+              Könnten Sie mir bitte sagen, (24) ___ hoch die Nebenkosten sind? In der Woche habe ich ab 16 Uhr Zeit, am Samstag (25) ___ ganzen Tag.
+
+              Mit freundlichen Grüßen
+              Idris Hamid
+        items:
+          - {key: "20", type: choice, prompt: "(20)", options: [vom, beim, seit], answer: a}
+          - {key: "21", type: choice, prompt: "(21)", options: [auf, für, an], answer: b}
+          - {key: "22", type: choice, prompt: "(22)", options: [die, der, das], answer: a}
+          - {key: "23", type: choice, prompt: "(23)", options: [arbeiten, arbeite, gearbeitet], answer: b}
+          - {key: "24", type: choice, prompt: "(24)", options: [was, wo, wie], answer: c}
+          - {key: "25", type: choice, prompt: "(25)", options: [der, dem, den], answer: c}
+
   # Hören: four sections in the exam's format (announcements, radio, conversations, a radio survey), 20 items, each
   # text heard only once in the exam. Same structure as reading; a text's body is the script, spoken by the browser
   # voice ("Name: text" lines are different speakers) and shown only after checking. The learner can replay in
@@ -1021,6 +1262,8 @@ parts:
     sets:
       - [teil1, teil2, teil3, teil4]
       - [teil1-2, teil2-2, teil3-2, teil4-2]
+      - [teil1-3, teil2-3, teil3-3, teil4-3]
+      - [teil1-4, teil2-4, teil3-4, teil4-4]
     sections:
       - key: teil1
         instruction: Sie hören vier Ansagen. Zu jeder Ansage gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
@@ -1215,3 +1458,205 @@ parts:
           - {key: "18", type: choice, text: survey, prompt: "Karin", options: &shops ["Am Sonntag einkaufen wäre für Berufstätige praktisch.", "Die Geschäfte sollen am Sonntag zu bleiben, damit die Mitarbeiter frei haben.", "Am Sonntag sollen nur Bäckereien öffnen.", "Ab und zu ein offener Sonntag ist in Ordnung.", "Online einkaufen ist besser als im Geschäft."], answer: b}
           - {key: "19", type: choice, text: survey, prompt: "Mehmet", options: *shops, answer: a}
           - {key: "20", type: choice, text: survey, prompt: "Sabine", options: *shops, answer: d}
+      - key: teil1-3
+        instruction: Sie hören vier Ansagen. Zu jeder Ansage gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
+        texts:
+          - key: viewing
+            body: |-
+              Guten Tag, Frau Yousef, hier ist Herr Kramer von der Hausverwaltung. Sie interessieren sich für die Dreizimmerwohnung in der Gartenstraße. Die Besichtigung ist am Mittwoch um 17 Uhr. Bitte bringen Sie Ihre letzten drei Gehaltsabrechnungen und Ihren Ausweis mit. Wenn Sie nicht kommen können, rufen Sie mich bitte bis morgen zurück.
+          - key: train
+            body: |-
+              Liebe Fahrgäste, wegen einer technischen Störung hat der Intercity nach Hamburg über Hannover heute etwa vierzig Minuten Verspätung. Reisende nach Hannover können den Regionalexpress auf Gleis 3 nehmen. Er fährt in zehn Minuten ab. Wir bitten um Entschuldigung.
+          - key: dentist
+            body: |-
+              Zahnarztpraxis Dr. Sommer, guten Tag. Leider rufen Sie außerhalb unserer Sprechzeiten an. Wir sind montags bis donnerstags von 8 bis 17 Uhr und freitags von 8 bis 12 Uhr für Sie da. Wenn Sie am Wochenende starke Schmerzen haben, gehen Sie bitte zum Notdienst im Klinikum.
+          - key: shift
+            body: |-
+              Hallo Samir, hier ist Lena. Ich habe morgen Frühschicht, aber ich muss zu einem wichtigen Termin beim Amt. Könntest du mit mir tauschen? Dann arbeite ich am Freitag für dich in der Spätschicht. Den Chef habe ich schon gefragt, er ist einverstanden. Sag mir bitte heute noch Bescheid. Danke!
+        items:
+          - {key: "1", type: choice, text: viewing, prompt: "Was soll Frau Yousef mitbringen?", options: [Den Mietvertrag., Ihre Gehaltsabrechnungen und den Ausweis., Das Geld für die erste Miete.], answer: b}
+          - {key: "2", type: choice, text: train, prompt: "Sie möchten schnell nach Hannover. Was sollen Sie tun?", options: [Den Zug auf Gleis 3 nehmen., Vierzig Minuten warten., Mit dem Bus fahren.], answer: a}
+          - {key: "3", type: choice, text: dentist, prompt: "Wann ist die Praxis am Freitag geöffnet?", options: [Den ganzen Tag., Nur am Nachmittag., Nur am Vormittag.], answer: c}
+          - {key: "4", type: choice, text: shift, prompt: "Was möchte Lena?", options: [Mit dem Chef sprechen., Mit Samir zum Amt gehen., Mit Samir die Schicht tauschen.], answer: c}
+      - key: teil2-3
+        instruction: Sie hören fünf Informationen aus dem Radio. Zu jedem Text gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
+        texts:
+          - key: weather
+            body: |-
+              Und jetzt das Wetter: Heute Nacht wird es sehr kalt, bis minus sechs Grad. Morgen früh können die Straßen glatt sein, fahren Sie bitte vorsichtig. Am Nachmittag scheint dann die Sonne, aber es bleibt kalt.
+          - key: street
+            body: |-
+              Achtung, Autofahrer: Die Kaiserstraße ist am Sonntag von 8 bis 16 Uhr gesperrt, weil dort der große Stadtlauf stattfindet. Bitte lassen Sie Ihr Auto an diesem Tag stehen und benutzen Sie die U-Bahn. Sie fährt alle fünf Minuten.
+          - key: fair
+            body: |-
+              Sie suchen einen Ausbildungsplatz? Dann kommen Sie am Donnerstag zur Ausbildungsmesse in die Stadthalle. Mehr als sechzig Firmen stellen sich vor. Bringen Sie am besten gleich Ihren Lebenslauf mit, denn viele Firmen führen dort schon erste Gespräche.
+          - key: yoghurt
+            body: |-
+              Eine wichtige Meldung für Eltern: Im Kinderjoghurt „Beerino“ hat man kleine Teile aus Plastik gefunden. Bitte essen Sie den Joghurt nicht. Sie können ihn in jedem Supermarkt zurückgeben und bekommen Ihr Geld zurück, auch ohne Kassenbon.
+          - key: show
+            body: |-
+              Nach den Nachrichten hören Sie unsere Sendung „Familie heute“. Das Thema ist diesmal: Wenn Kinder mit zwei Sprachen aufwachsen. Eine Lehrerin und zwei Mütter erzählen von ihren Erfahrungen zu Hause und in der Schule.
+        items:
+          - {key: "5", type: choice, text: weather, prompt: "Was ist morgen früh ein Problem?", options: [Starker Regen., Glatte Straßen., Viel Wind.], answer: b}
+          - {key: "6", type: choice, text: street, prompt: "Warum ist die Kaiserstraße gesperrt?", options: [Wegen einer Sportveranstaltung., Wegen eines Unfalls., Wegen einer Baustelle.], answer: a}
+          - {key: "7", type: choice, text: fair, prompt: "Auf der Messe kann man …", options: [einen Deutschkurs buchen., einen Lebenslauf schreiben lernen., mit Firmen über eine Ausbildung sprechen.], answer: c}
+          - {key: "8", type: choice, text: yoghurt, prompt: "Was können die Kunden tun?", options: [Den Joghurt zurückgeben., Die Firma anrufen., Den Kassenbon schicken.], answer: a}
+          - {key: "9", type: choice, text: show, prompt: "Worum geht es in der Sendung?", options: [Um Probleme mit Hausaufgaben., Um Kinder mit zwei Sprachen., Um den Beruf der Lehrerin.], answer: b}
+      - key: teil3-3
+        instruction: Sie hören vier Gespräche. Zu jedem Gespräch gibt es zwei Aufgaben. Ist die Aussage richtig oder falsch, und welche Lösung a, b oder c passt? Sie hören jedes Gespräch einmal.
+        texts:
+          - key: jacket
+            body: |-
+              Verkäufer: Guten Tag, kann ich Ihnen helfen?
+              Frau Amiri: Ja, ich habe diese Jacke letzte Woche hier gekauft, aber der Reißverschluss ist schon kaputt.
+              Verkäufer: Oh, das tut mir leid. Haben Sie den Kassenbon dabei?
+              Frau Amiri: Ja, hier bitte. Ich möchte gern die gleiche Jacke noch einmal.
+              Verkäufer: In Ihrer Größe habe ich sie leider nicht mehr. Ich kann sie aber bestellen, dann ist sie am Montag da.
+              Frau Amiri: Gut, dann machen wir das so.
+          - key: driver
+            body: |-
+              Frau Peters: Bäckerei Peters, guten Tag.
+              Herr Tesfay: Guten Tag, mein Name ist Tesfay. Ich habe Ihre Anzeige gelesen. Ist die Stelle als Fahrer noch frei?
+              Frau Peters: Ja, wir suchen noch jemanden. Haben Sie einen Führerschein?
+              Herr Tesfay: Ja, seit zwei Jahren. Wann beginnt denn die Arbeit?
+              Frau Peters: Sehr früh, um vier Uhr morgens. Dafür sind Sie schon um zehn Uhr fertig. Ist das ein Problem?
+              Herr Tesfay: Nein, das passt mir gut. Dann kann ich am Nachmittag zu meinem Deutschkurs gehen.
+              Frau Peters: Schön. Kommen Sie doch morgen um elf Uhr vorbei und bringen Sie Ihren Lebenslauf mit.
+          - key: birthday
+            body: |-
+              Herr Bergmann: Guten Abend, Frau Kaya. Wir feiern am Samstag den Geburtstag meiner Frau. Am Abend kann es etwas lauter werden.
+              Frau Kaya: Danke, dass Sie Bescheid sagen. Wie lange wollen Sie denn feiern?
+              Herr Bergmann: Ungefähr bis Mitternacht. Stört Sie das?
+              Frau Kaya: Normalerweise nicht, aber ich muss am Sonntag schon um sechs Uhr arbeiten.
+              Herr Bergmann: Oh, dann machen wir die Musik ab 22 Uhr leise.
+              Frau Kaya: Das ist sehr nett von Ihnen. Und grüßen Sie Ihre Frau!
+          - key: phone
+            body: |-
+              Frau Jung: Guten Tag, was kann ich für Sie tun?
+              Herr Nasser: Mein Handyvertrag ist mir zu teuer. Ich bezahle jeden Monat 40 Euro, aber ich telefoniere fast nie.
+              Frau Jung: Brauchen Sie viel Internet?
+              Herr Nasser: Nur unterwegs, für Nachrichten und Karten. Zu Hause habe ich WLAN.
+              Frau Jung: Dann reicht unser kleiner Vertrag für 12 Euro. Ihr alter Vertrag geht aber noch bis Ende März.
+              Herr Nasser: Kann ich nicht sofort wechseln?
+              Frau Jung: Leider nein. Sie müssen ihn jetzt schriftlich kündigen, dann bekommen Sie im April den neuen.
+        items:
+          - {key: "10", type: truefalse, text: jacket, prompt: "Frau Amiri hat den Kassenbon vergessen.", answer: falsch}
+          - {key: "11", type: choice, text: jacket, prompt: "Was macht der Verkäufer?", options: [Er gibt Frau Amiri das Geld zurück., Er repariert die Jacke., Er bestellt eine neue Jacke.], answer: c}
+          - {key: "12", type: truefalse, text: driver, prompt: "Die Bäckerei sucht noch einen Fahrer.", answer: richtig}
+          - {key: "13", type: choice, text: driver, prompt: "Warum passt die Arbeitszeit Herrn Tesfay gut?", options: [Er hat am Nachmittag einen Kurs., Er steht gern früh auf., Er verdient dann mehr Geld.], answer: a}
+          - {key: "14", type: truefalse, text: birthday, prompt: "Frau Kaya hat am Sonntag frei.", answer: falsch}
+          - {key: "15", type: choice, text: birthday, prompt: "Was verspricht Herr Bergmann?", options: [An einem anderen Tag zu feiern., Die Musik ab 22 Uhr leise zu machen., Um 22 Uhr mit der Feier aufzuhören.], answer: b}
+          - {key: "16", type: truefalse, text: phone, prompt: "Herr Nasser möchte weniger für sein Handy bezahlen.", answer: richtig}
+          - {key: "17", type: choice, text: phone, prompt: "Was muss Herr Nasser jetzt tun?", options: [Ein neues Handy kaufen., Sein WLAN abmelden., Den alten Vertrag kündigen.], answer: c}
+      - key: teil4-3
+        instruction: Sie hören eine Umfrage im Radio. Welcher Satz passt zu welcher Person? Wählen Sie für die Aufgaben 18 bis 20 einen Satz a bis e. Sie hören den Text einmal.
+        texts:
+          - key: survey
+            body: |-
+              Moderatorin: Unsere Frage heute: Sollen Jugendliche neben der Schule arbeiten?
+              Petra: Ich habe mit sechzehn im Supermarkt gearbeitet und dabei gelernt, wie man mit Geld umgeht. Diese Erfahrung wünsche ich auch meinen Kindern.
+              Omar: Meine Tochter geht in die zehnte Klasse und hat dieses Jahr viele Prüfungen. Sie soll jetzt lernen. Arbeiten kann sie später noch ihr ganzes Leben.
+              Julia: Im Sommer, wenn keine Schule ist, finde ich einen Job gut. Aber sonst sind die Jugendlichen abends viel zu müde.
+        items:
+          - {key: "18", type: choice, text: survey, prompt: "Petra", options: &teenjob ["Jugendliche sollen nur in den Ferien arbeiten.", "Die Schule ist wichtiger als ein Job.", "Jugendliche finden heute schwer eine Arbeit.", "Bei der Arbeit lernen Jugendliche etwas fürs Leben.", "Eltern sollen ihren Kindern mehr Taschengeld geben."], answer: d}
+          - {key: "19", type: choice, text: survey, prompt: "Omar", options: *teenjob, answer: b}
+          - {key: "20", type: choice, text: survey, prompt: "Julia", options: *teenjob, answer: a}
+      - key: teil1-4
+        instruction: Sie hören vier Ansagen. Zu jeder Ansage gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
+        texts:
+          - key: parcel
+            body: |-
+              Guten Tag, hier ist der Paketdienst. Sie waren heute leider nicht zu Hause. Ihr Paket liegt jetzt im Kiosk in der Schillerstraße 8. Sie können es ab morgen um 10 Uhr dort abholen. Bitte bringen Sie Ihren Ausweis mit. Das Paket bleibt sieben Tage dort.
+          - key: pool
+            body: |-
+              Liebe Badegäste, es kommt ein Gewitter. Deshalb müssen wir das Schwimmbecken im Freien sofort schließen. Bitte gehen Sie aus dem Wasser. Das Hallenbad bleibt bis 21 Uhr geöffnet, und auch die Cafeteria ist weiter für Sie da. Vielen Dank.
+          - key: course
+            body: |-
+              Guten Tag, Herr Rahmani, hier ist Frau Engel von der Sprachschule. Ihr Kurs beginnt nicht am Montag, sondern erst am Mittwoch, weil wir den Raum noch renovieren. Die Uhrzeit bleibt gleich: 9 Uhr. Das Kursbuch können Sie schon jetzt bei uns im Büro abholen.
+          - key: cinema
+            body: |-
+              Hallo Mariam, hier ist Eva. Ich stehe vor dem Kino, aber ich sehe dich nicht. Der Film fängt in zehn Minuten an. Ich gehe jetzt rein, kaufe die Karten und warte an der Kasse auf dich. Ruf mich an, wenn du da bist.
+        items:
+          - {key: "1", type: choice, text: parcel, prompt: "Wo ist das Paket?", options: [Bei den Nachbarn., In einem Kiosk., Bei der Post.], answer: b}
+          - {key: "2", type: choice, text: pool, prompt: "Was sollen die Badegäste tun?", options: [Nach Hause gehen., In die Cafeteria gehen., Das Wasser draußen verlassen.], answer: c}
+          - {key: "3", type: choice, text: course, prompt: "Was ist neu?", options: [Der Kurs fängt zwei Tage später an., Der Kurs beginnt um 10 Uhr., Der Kurs findet im Büro statt.], answer: a}
+          - {key: "4", type: choice, text: cinema, prompt: "Wo wartet Eva?", options: [Vor dem Kino., Im Kino an der Kasse., An der Haltestelle.], answer: b}
+      - key: teil2-4
+        instruction: Sie hören fünf Informationen aus dem Radio. Zu jedem Text gibt es eine Aufgabe. Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text einmal.
+        texts:
+          - key: weather
+            body: |-
+              Zum Wetter: Am Freitag bleibt es im ganzen Land trocken, aber es gibt viel Wind. Am Wochenende wird es dann viel wärmer, mit Temperaturen bis 28 Grad. Vergessen Sie die Sonnencreme nicht!
+          - key: strike
+            body: |-
+              Morgen streiken die Busfahrer in unserer Stadt. Den ganzen Tag fahren keine Busse. Die S-Bahnen fahren wie immer. Auch die Schulen bleiben geöffnet. Planen Sie bitte mehr Zeit für Ihren Weg ein.
+          - key: fleamarket
+            body: |-
+              Wegen des schlechten Wetters findet der Flohmarkt auf dem Rathausplatz nicht an diesem Samstag statt, sondern eine Woche später. Wenn Sie schon einen Platz bezahlt haben, müssen Sie nichts tun. Ihre Anmeldung gilt auch für den neuen Termin.
+          - key: blood
+            body: |-
+              Die Krankenhäuser brauchen dringend Blutspenden. Am Dienstag können Sie von 14 bis 19 Uhr in der Turnhalle der Goetheschule Blut spenden. Einen Termin brauchen Sie nicht. Bitte bringen Sie einen Ausweis mit und essen Sie vorher gut.
+          - key: show
+            body: |-
+              Morgen Abend in unserer Sendung „Geld und Recht“: Was kann man tun, wenn der Chef den Lohn nicht bezahlt? Ein Anwalt erklärt, welche Rechte Arbeitnehmer haben und wo sie Hilfe bekommen.
+        items:
+          - {key: "5", type: choice, text: weather, prompt: "Wie wird das Wetter am Wochenende?", options: [Windig und kalt., Regnerisch., Warm.], answer: c}
+          - {key: "6", type: choice, text: strike, prompt: "Was fährt morgen?", options: [Die S-Bahnen., Die Busse., Nur die Schulbusse.], answer: a}
+          - {key: "7", type: choice, text: fleamarket, prompt: "Der Flohmarkt …", options: [fällt dieses Jahr aus., ist eine Woche später., ist jetzt in einer Halle.], answer: b}
+          - {key: "8", type: choice, text: blood, prompt: "Was soll man vor der Blutspende tun?", options: [Einen Termin machen., Zum Arzt gehen., Etwas essen.], answer: c}
+          - {key: "9", type: choice, text: show, prompt: "Worum geht es in der Sendung?", options: [Um Rechte bei der Arbeit., Um die Ausbildung zum Anwalt., Um Tipps zum Sparen.], answer: a}
+      - key: teil3-4
+        instruction: Sie hören vier Gespräche. Zu jedem Gespräch gibt es zwei Aufgaben. Ist die Aussage richtig oder falsch, und welche Lösung a, b oder c passt? Sie hören jedes Gespräch einmal.
+        texts:
+          - key: pharmacy
+            body: |-
+              Frau Adler: Guten Tag. Was kann ich für Sie tun?
+              Herr Sahin: Meine Frau hat seit gestern Husten und Halsschmerzen. Haben Sie etwas dagegen?
+              Frau Adler: Hat sie auch Fieber?
+              Herr Sahin: Nein, aber sie ist schwanger.
+              Frau Adler: Dann darf sie viele Medikamente nicht nehmen. Ich empfehle Ihnen diesen Tee. Wenn es in zwei Tagen nicht besser ist, soll sie zum Arzt gehen.
+          - key: holiday
+            body: |-
+              Frau Lorenz: Herr Diallo, Sie möchten im August drei Wochen Urlaub nehmen, richtig?
+              Herr Diallo: Ja, ich möchte meine Eltern im Senegal besuchen. Ich habe sie seit vier Jahren nicht gesehen.
+              Frau Lorenz: Das verstehe ich gut. Aber im August sind schon zwei Kollegen weg. Geht es auch im September?
+              Herr Diallo: Im September kommt mein Sohn in die Schule. Vielleicht im Juli?
+              Frau Lorenz: Juli ist kein Problem. Füllen Sie bitte den Antrag aus und geben Sie ihn mir bis Freitag.
+          - key: football
+            body: |-
+              Herr Winter: Hallo, Sie möchten Ihre Tochter zum Fußball anmelden?
+              Frau Haddad: Ja, sie ist neun und spielt jeden Tag im Hof. Gibt es bei Ihnen eine Gruppe für Mädchen?
+              Herr Winter: Ja, mittwochs um 16 Uhr. Nächste Woche kann sie zur Probe mitmachen, das kostet nichts. Danach sind es acht Euro im Monat.
+              Frau Haddad: Sehr gut. Braucht sie spezielle Schuhe?
+              Herr Winter: Am Anfang reichen normale Turnschuhe.
+          - key: water
+            body: |-
+              Frau Simon: Versicherung Simon, guten Tag.
+              Herr Popescu: Guten Tag. Aus meiner Waschmaschine ist Wasser gelaufen, und jetzt ist auch die Decke bei der Nachbarin unter mir nass.
+              Frau Simon: Oh je. Haben Sie das Wasser schon abgestellt?
+              Herr Popescu: Ja, sofort. Heute Nachmittag kommt ein Handwerker.
+              Frau Simon: Gut. Machen Sie bitte Fotos, bevor er etwas repariert, und schicken Sie sie uns per E-Mail.
+              Herr Popescu: Bezahlen Sie auch die Decke der Nachbarin?
+              Frau Simon: Ja, dafür haben Sie die Versicherung.
+        items:
+          - {key: "10", type: truefalse, text: pharmacy, prompt: "Herr Sahin hat Halsschmerzen.", answer: falsch}
+          - {key: "11", type: choice, text: pharmacy, prompt: "Was empfiehlt Frau Adler?", options: [Starke Tabletten., Einen Tee., Sofort zum Arzt zu gehen.], answer: b}
+          - {key: "12", type: truefalse, text: holiday, prompt: "Herr Diallo möchte im Urlaub seine Eltern besuchen.", answer: richtig}
+          - {key: "13", type: choice, text: holiday, prompt: "Wann kann Herr Diallo Urlaub nehmen?", options: [Im August., Im September., Im Juli.], answer: c}
+          - {key: "14", type: truefalse, text: football, prompt: "Das erste Training ist kostenlos.", answer: richtig}
+          - {key: "15", type: choice, text: football, prompt: "Was braucht die Tochter am Anfang?", options: [Fußballschuhe., Turnschuhe., Eine Sporttasche.], answer: b}
+          - {key: "16", type: truefalse, text: water, prompt: "Der Handwerker hat schon alles repariert.", answer: falsch}
+          - {key: "17", type: choice, text: water, prompt: "Was soll Herr Popescu vor der Reparatur tun?", options: [Fotos machen., Die Nachbarin bezahlen., Eine neue Waschmaschine kaufen.], answer: a}
+      - key: teil4-4
+        instruction: Sie hören eine Umfrage im Radio. Welcher Satz passt zu welcher Person? Wählen Sie für die Aufgaben 18 bis 20 einen Satz a bis e. Sie hören den Text einmal.
+        texts:
+          - key: survey
+            body: |-
+              Moderator: Heute möchten wir von Ihnen wissen: Leben Sie lieber in der Stadt oder auf dem Land?
+              Klaus: Ich bin vor einem Jahr in ein Dorf gezogen. Es ist schön ruhig. Aber der Bus kommt nur dreimal am Tag, also fahre ich immer selbst. Anders geht es hier nicht.
+              Amina: Ich brauche die Stadt. Meine Arbeit, der Arzt, die Geschäfte: Alles ist in der Nähe, und ich kann zu Fuß gehen.
+              Robert: Früher habe ich in der Stadt gewohnt, in zwei kleinen Zimmern. Für die gleiche Miete habe ich hier auf dem Land ein ganzes Haus.
+        items:
+          - {key: "18", type: choice, text: survey, prompt: "Klaus", options: &citylife ["Auf dem Land findet man leichter Freunde.", "In der Stadt hat man kurze Wege.", "Auf dem Land braucht man ein Auto.", "Auf dem Land wohnt man günstiger.", "In der Stadt ist es für Kinder gefährlich."], answer: c}
+          - {key: "19", type: choice, text: survey, prompt: "Amina", options: *citylife, answer: b}
+          - {key: "20", type: choice, text: survey, prompt: "Robert", options: *citylife, answer: d}

@@ -122,7 +122,7 @@ export function ReadingSetView({ exam, part, index }: { exam: Exam; part: Readin
 }
 
 /** Some sections answered and checked together: one section to practise, or all of them as a mock exam. */
-function ReadingSet({
+export function ReadingSet({
   exam, part, texts, sections, group, minutes, onBack, onResult, onNext,
 }: {
   exam: Exam;
@@ -132,7 +132,7 @@ function ReadingSet({
   group: ReadingSection[]; // the whole set these sections belong to (for numbering and the score guide)
   minutes: number | null; // a mock exam's time; null: no clock
   onBack: () => void;
-  onResult: () => void; // the answers were checked
+  onResult: (right: number, total: number) => void; // the answers were checked
   onNext: () => void;
 }) {
   const { dict, fill } = useI18n();
@@ -193,7 +193,9 @@ function ReadingSet({
       ? [{ shown: section.texts, asked: section.items }]
       : section.texts.flatMap((t) => {
           const own = section.items.filter((i) => about(i) === t.key);
-          return checked || t.body.length > LONG ? [{ shown: [t], asked: own }] : own.map((i) => ({ shown: [t], asked: [i] }));
+          // Heard only once in the mock exam: then its questions have to be in sight before it is played.
+          const together = checked || (listening && minutes !== null) || t.body.length > LONG;
+          return together ? [{ shown: [t], asked: own }] : own.map((i) => ({ shown: [t], asked: [i] }));
         });
     return groups.map(({ shown, asked }, g) => (
       <section key={`${section.key}/${g}`} className="exam-reading">
@@ -258,7 +260,7 @@ function ReadingSet({
         onDone={() => {
           stopAll();
           setChecked(true);
-          onResult();
+          onResult(right, items.length);
           window.scrollTo(0, 0);
         }}
       />

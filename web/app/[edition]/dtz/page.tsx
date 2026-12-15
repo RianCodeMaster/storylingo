@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbLd, Crumbs, JsonLd } from "@/components/Library";
 import { RecordArrival } from "@/components/RecordArrival";
-import { appHref, dtzAlternates, dtzHome, dtzPage, packPrice, partHref, PractiseButton, publicParts } from "@/components/DtzPages";
-import { PART_SLUGS } from "@/lib/dtz-seo";
+import { appHref, dtzAlternates, dtzHome, dtzPage, mockPageHref, packPrice, partHref, PractiseButton, publicParts } from "@/components/DtzPages";
+import { mockTitle, PART_SLUGS } from "@/lib/dtz-seo";
 import { partName } from "@/lib/exam";
 import { siteUrl, shareCard } from "@/lib/site";
 
@@ -49,6 +49,13 @@ export default async function DtzHub() {
       <p className="read-summary">{seo.hub.lead}</p>
       <PractiseButton href={appHref(edition)} label={seo.start} sub={seo.practiseSub} />
       {pack && <p className="muted small dtz-pack">{seo.packLine.replace("{price}", pack.price)}</p>}
+
+      {exam.mock && (
+        <Link href={mockPageHref(edition)} className="card dtz-part">
+          <strong dir="ltr" lang="de">🎓 {mockTitle(exam.mock.version)}</strong>
+          <span className="muted small">{seo.mock.card}</span>
+        </Link>
+      )}
 
       <section>
         <h2 className="section-title">{seo.hub.parts}</h2>

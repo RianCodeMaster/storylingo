@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { EXAMS, examHref, type Part, partName } from "@/lib/exam";
 import { useI18n } from "@/lib/i18n";
 import { examProducts, formatPrice, ownedProducts } from "@/lib/products";
+import { mockHref } from "@/lib/mock";
 import { itemName, nextStep, partsInOrder, progressOf, useDone } from "@/lib/progress";
 import { useExamAccess } from "./ExamAccess";
 import { ReminderNews } from "./ExamReminders";
@@ -27,7 +28,7 @@ const ICON: Record<Part["kind"], string> = {
  * behind ☰; what is sold for this exam is the last line of the list.
  */
 export default function ExamPage({ examId }: { examId: string }) {
-  const { dict, edition, home, lang } = useI18n();
+  const { dict, edition, home, lang, fill } = useI18n();
   const exam = EXAMS[examId];
   const texts = exam?.texts[edition.base];
   const [owned, setOwned] = useState<Set<string>>(new Set());
@@ -72,6 +73,14 @@ export default function ExamPage({ examId }: { examId: string }) {
             />
           );
         })}
+        {exam.mock && (
+          <ExamRow
+            href={mockHref(home, exam.id)}
+            icon="🎓"
+            title={fill(dict.mock.title, { version: exam.mock.version })}
+            sub={fill(dict.mock.count, { n: exam.mock.exams.length })}
+          />
+        )}
         {products.filter((p) => p.status !== "coming" && p.prices[0] && p.texts[edition.base]).map((p) => (
           <ExamRow
             key={p.slug}

@@ -230,6 +230,8 @@ export interface Exam {
     basics: Record<"words" | "phrases" | "stories", number>;
     phases: { key: string; weeks: number; basics: number; parts: number }[];
   } | null;
+  /** Complete practice exams (lib/mock.ts): per exam, part key -> its items, in the exam's order. */
+  mock: { version: string; since: string; score: { A2: number; B1: number }; exams: Record<string, string[]>[] } | null;
   parts: Part[];
   texts: Record<string, ExamTexts>;
 }

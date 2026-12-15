@@ -165,6 +165,23 @@ de opdrachten staan ook op de openbare DTZ-pagina's; verkocht wordt het oefenen 
 - **Nog te bouwen voor een compleet DTZ:**
   meer lees-sets, proefexamen van alles achter elkaar, meer foto's en opdrachten, Plus-slot, Arabisch laten nalezen.
 
+### Complete oefenexamens (15 december 2026)
+
+- Vier complete examens ("Oefenexamen 2027"), in de volgorde van het echte examen: `mock` in
+  `content/exams/de/dtz.yaml`. Examen 1 is gratis, 2 t/m 4 zitten in het pakket of Plus (`free_items`).
+- App: `/<editie>/exam/dtz/mock` en `/mock/<n>` (`web/components/MockExam.tsx`, `web/lib/mock.ts`). Stoppen kan na elk
+  onderdeel; de stand blijft op het toestel. Elk ander examen krijgt dit ook, zodra het een `mock`-blok heeft.
+- Uitslag: luisteren en lezen telt de app (A2 vanaf 20, B1 vanaf 33 van 45); schrijven en spreken beoordeelt de
+  leerling zelf. Daarna de regel sinds 1 november 2026: B1 bij spreken, B1 bij één schriftelijk deel, minstens A2 bij
+  het andere.
+- E-mail na de uitslag: tabel `waitlist`, product `dtz-training`, track `mock`. We beloven daar een mail bij een nieuw
+  oefenexamen: die moet dan ook verstuurd worden.
+- Openbaar: `/<editie>/dtz/modelltest-b1` (examen 1 met oplossingen) en de pdf's in `web/public/exams/`. Na een
+  wijziging van examen 1 de pdf's opnieuw maken met `pipeline/exampdf.py`.
+- Nieuw jaar: eerst de regels controleren op gast.de, dan pas `version` ophogen en de pdf's opnieuw maken.
+- Nog te doen: de nieuwe Duitse en Arabische teksten laten nalezen door een moedertaalspreker; betere stemmen bij
+  luisteren (nu de stem van de browser).
+
 ## 4. Voorgestelde bouwvolgorde
 
 1. **Controle van het formaat** met een recent g.a.s.t.-oefenexamen (formaat, niet de teksten overnemen).

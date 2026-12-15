@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEdition } from "@/app/[edition]/dictionaries";
 import { publicEditions } from "@/lib/catalog";
-import { DTZ_SEO, ITEM_SLUGS, PART_SLUGS } from "@/lib/dtz-seo";
+import { DTZ_SEO, ITEM_SLUGS, MOCK_SLUG, PART_SLUGS } from "@/lib/dtz-seo";
 import { EXAMS, examsOf, partName, type Exam, type Part } from "@/lib/exam";
 import type { Edition } from "@/lib/editions";
 import { direction } from "@/lib/locales";
@@ -30,6 +30,8 @@ export const dtzHome = (edition: Edition) => `/${edition.slug}/dtz`;
 export const partHref = (edition: Edition, part: string) => `${dtzHome(edition)}/${PART_SLUGS[part].slug}`;
 export const itemHref = (edition: Edition, part: string, item: string) =>
   `${partHref(edition, part)}/${ITEM_SLUGS[part][item].slug}`;
+/** The public practice exam with solutions. */
+export const mockPageHref = (edition: Edition) => `${dtzHome(edition)}/${MOCK_SLUG}`;
 /** Where the training of a part (or one of its items) starts in the app. */
 export const appHref = (edition: Edition, part?: string, item?: string) =>
   [`/${edition.slug}/exam/${EXAM_ID}`, part, item].filter(Boolean).join("/");

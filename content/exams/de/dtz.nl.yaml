@@ -638,6 +638,96 @@ parts:
           "23": "„damit“: zodat. Ze doet de cursus met een doel: het B1-examen kunnen doen."
           "24": "„Außerdem“: bovendien. Na weil en obwohl zou het werkwoord achteraan moeten staan."
           "25": "„würde … freuen“: de beleefde vorm „Ich würde mich freuen“ (ik zou het fijn vinden)."
+      teil1-3:
+        title: "Wegwijzer"
+        instruction: "Je bent in het ziekenhuis en leest de wegwijzer. Naar welke verdieping ga je? Kies a, b of c."
+        items:
+          "1": "Je zus is net bevallen: de „Geburtsstation“ (kraamafdeling) is op de 2e verdieping."
+          "2": "Bij oorpijn hoort de „Hals-Nasen-Ohren-Klinik“ (keel, neus en oren), op de 4e verdieping."
+          "3": "Koffie drink je in de „Cafeteria“, op de begane grond (Erdgeschoss). Die staat niet bij a of b, dus: een andere verdieping."
+          "4": "„Bescheinigungen“ (verklaringen) krijg je bij de „Verwaltung“, op de 5e verdieping."
+          "5": "Oefeningen met een therapeut: dat is „Physiotherapie“, op de 3e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+      teil2-3:
+        title: "Advertenties"
+        instruction: "Lees eerst de vragen en zoek dan in de advertenties a tot h. Welke advertentie past bij welke situatie? Bij één situatie past er geen; kies dan x."
+        items:
+          "6": "Advertentie a: „Mathe-Nachhilfe“ is bijles wiskunde, voor klas 5 tot 10 en „ab 15 Uhr“, dus 's middags."
+          "7": "Advertentie c: zwemles „für Erwachsene“, 's avonds vanaf 19.30 uur en „auch für Anfänger“. Advertentie b is voor kinderen."
+          "8": "Advertentie d: werk „von 5 bis 8 Uhr“, dus vóór de cursus van 9 uur. Het hotel in e zoekt iemand van 10 tot 15 uur."
+          "9": "Geen enkele advertentie past: de computercursus in f is op dinsdag, niet op zaterdag. Dus x."
+          "10": "Advertentie g: „gebrauchte Räder … viele Kinderräder ab 25 Euro“. Advertentie h verkoopt nieuwe fietsen."
+      teil3-3:
+        title: "Korte berichten"
+        instruction: "Lees de berichten en mededelingen en beantwoord de vragen 11 tot 16."
+        items:
+          "11": "Fout: gratis is het alleen „zweimal im Jahr“, twee keer per jaar. Daarna kost het 30 euro."
+          "12": "a: de stad haalt meubels „nur noch nach Anmeldung“ op. Je moet dus eerst een afspraak maken."
+          "13": "Fout: „Eine Kinderbetreuung können wir leider nicht anbieten.“ Er is dus geen oppas."
+          "14": "c: wie een tolk nodig heeft („einen Dolmetscher“), moet dat vóór maandag laten weten („bis Montag Bescheid sagen“)."
+          "15": "Goed: volwassenen betalen „nur noch 6 statt 9 Euro“."
+          "16": "b: op de eerste zondag kunnen „alle Besucher das Museum kostenlos besuchen“. Voor de rondleiding hoef je je niet aan te melden."
+      teil4-3:
+        title: "Een langere tekst"
+        instruction: "Lees eerst de vragen 17 tot 19 en zoek dan de informatie in de tekst. Zijn de zinnen goed of fout?"
+        items:
+          "17": "Fout: het lidmaatschap duurt „mindestens zwölf Monate“. Pas daarna kun je elke maand opzeggen."
+          "18": "Goed: „Handtücher können Sie bei uns für einen Euro ausleihen.“"
+          "19": "Goed: wie langer dan vier weken ziek is, kan het lidmaatschap „unterbrechen“ (onderbreken)."
+      teil5-3:
+        title: "Brief met gaten"
+        instruction: "Lees de tekst. Welk woord past in de gaten 20 tot 25? Kies a, b of c."
+        items:
+          "20": "„im Internet“: zo zeg je dat altijd in het Duits (in + dem = im)."
+          "21": "„funktioniert“: bij „das Gerät“ (het apparaat) hoort de vorm op -t."
+          "22": "„aber“ (maar): hij heeft het geprobeerd, maar zonder succes. „sondern“ komt alleen na een ontkenning."
+          "23": "„zurückgeben“ is teruggeven. „ausgeben“ is geld uitgeven en „aufgeben“ is opgeven."
+          "24": "„wohin“ (waarheen): je stuurt het pakket ergens naartoe."
+          "25": "„hoffen auf“: in het Duits hoop je „auf“ iets."
+      teil1-4:
+        title: "Wegwijzer"
+        instruction: "Je bent in de volksuniversiteit en leest de wegwijzer. Naar welke verdieping ga je? Kies a, b of c."
+        items:
+          "1": "Een cv (Lebenslauf) leer je schrijven bij „Bewerbungstraining“, op de 2e verdieping."
+          "2": "Vragen over het examen: het „Prüfungsbüro“ is op de 1e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+          "3": "Rustig leren kan in de „Lernräume“, op de 5e verdieping."
+          "4": "Gymnastiek voor je rug hoort bij „Sport“ en „Gesundheit“, op de 4e verdieping."
+          "5": "„Nähkurse“ zijn naaicursussen, op de 3e verdieping. Die staat niet bij a of b, dus: een andere verdieping."
+      teil2-4:
+        title: "Advertenties"
+        instruction: "Lees eerst de vragen en zoek dan in de advertenties a tot h. Welke advertentie past bij welke situatie? Bij één situatie past er geen; kies dan x."
+        items:
+          "6": "Advertentie a: zij nemen goede meubels aan „als Spende“ (als gift) en halen ze gratis op. Advertentie b verkoopt nieuwe banken."
+          "7": "Advertentie c: een „Haushaltshilfe“ die schoonmaakt, boodschappen doet en kookt voor ouderen."
+          "8": "Advertentie d: een vakantiewoning aan de Oostzee voor vijf personen, in augustus nog vrij. Advertentie e is in de bergen."
+          "9": "Advertentie f: een „Ausbildung“ (beroepsopleiding) in de zorg voor ouderen. Advertentie g biedt kamers voor bewoners."
+          "10": "Geen enkele advertentie past: advertentie h is een plek voor fietsen, niet voor een auto. Dus x."
+      teil3-4:
+        title: "Korte berichten"
+        instruction: "Lees de berichten en mededelingen en beantwoord de vragen 11 tot 16."
+        items:
+          "11": "Fout: dat was vroeger zo. „Jetzt reicht eine einzige Anmeldung“: nu is één aanmelding genoeg."
+          "12": "a: „Wer keinen Computer hat, bekommt Hilfe im Familienbüro.“"
+          "13": "Goed: van 9 tot 20 maart moet iedereen de trap nemen („die Treppe benutzen“)."
+          "14": "c: „Er trägt Ihnen … Einkäufe und Kinderwagen nach oben.“ Hij draagt boodschappen en kinderwagens naar boven."
+          "15": "Fout: „Eine Strafe muss dabei niemand bezahlen.“ Niemand krijgt een boete."
+          "16": "b: „Kleine Fehler reparieren Mechaniker sofort und kostenlos.“ Nieuwe lampen moeten de ouders zelf betalen."
+      teil4-4:
+        title: "Een langere tekst"
+        instruction: "Lees eerst de vragen 17 tot 19 en zoek dan de informatie in de tekst. Zijn de zinnen goed of fout?"
+        items:
+          "17": "Goed: laat de machine de eerste keer „ohne Wäsche“ draaien, dus zonder kleding."
+          "18": "Fout: laat de deur na het wassen juist open, zodat de machine kan drogen („damit die Maschine trocknen kann“)."
+          "19": "Fout: bij „E3“ komt er geen water in de machine („kommt kein Wasser in die Maschine“)."
+      teil5-4:
+        title: "Brief met gaten"
+        instruction: "Lees de tekst. Welk woord past in de gaten 20 tot 25? Kies a, b of c."
+        items:
+          "20": "„vom 5. März“: een e-mail van een bepaalde datum is „vom“ (von + dem)."
+          "21": "„sich interessieren für“: je interesseert je „für“ iets."
+          "22": "„die“: het gaat terug op „die Wohnung“ (vrouwelijk): de woning die te klein is."
+          "23": "„arbeite“: bij „ich“ hoort de vorm op -e."
+          "24": "„wie hoch“: zo vraag je hoe hoog de kosten zijn."
+          "25": "„den ganzen Tag“ (de hele dag): een tijdsduur staat in de vierde naamval (Akkusativ)."
   hoeren:
     title: "Luisteren: berichten, radio en gesprekken"
     short: "Luisteren"
@@ -719,3 +809,75 @@ parts:
           "18": "Karin werkt zelf in een supermarkt en wil haar vrije zondag met haar gezin: de winkels moeten dicht blijven."
           "19": "Mehmet werkt de hele week tot 's avonds: op zondag winkelen zou praktisch zijn voor mensen die werken."
           "20": "Sabine: „Vielleicht einmal im Monat … Aber nicht jeden Sonntag.“ Af en toe een open zondag is goed."
+      teil1-3:
+        title: "Berichten en omroepen"
+        instruction: "Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer."
+        items:
+          "1": "„Bitte bringen Sie Ihre letzten drei Gehaltsabrechnungen und Ihren Ausweis mit“: haar loonstroken en haar identiteitsbewijs."
+          "2": "„Reisende nach Hannover können den Regionalexpress auf Gleis 3 nehmen“: die vertrekt over tien minuten."
+          "3": "„freitags von 8 bis 12 Uhr“: op vrijdag alleen 's ochtends."
+          "4": "„Könntest du mit mir tauschen?“: ze wil van dienst ruilen. De chef heeft ze al gevraagd."
+      teil2-3:
+        title: "Radio"
+        instruction: "Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer."
+        items:
+          "5": "„Morgen früh können die Straßen glatt sein“: de wegen kunnen glad zijn."
+          "6": "„weil dort der große Stadtlauf stattfindet“: er is een hardloopwedstrijd, dus een sportevenement."
+          "7": "„viele Firmen führen dort schon erste Gespräche“: je kunt er met bedrijven over een opleiding praten. Je cv neem je zelf mee."
+          "8": "„Sie können ihn in jedem Supermarkt zurückgeben“: terugbrengen, ook zonder kassabon."
+          "9": "„Wenn Kinder mit zwei Sprachen aufwachsen“: kinderen die met twee talen opgroeien."
+      teil3-3:
+        title: "Gesprekken"
+        instruction: "Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer."
+        items:
+          "10": "Fout: „Haben Sie den Kassenbon dabei?“ – „Ja, hier bitte.“ Ze heeft de bon bij zich."
+          "11": "„Ich kann sie aber bestellen, dann ist sie am Montag da“: hij bestelt een nieuwe jas."
+          "12": "Goed: „Ja, wir suchen noch jemanden.“"
+          "13": "„Dann kann ich am Nachmittag zu meinem Deutschkurs gehen“: 's middags heeft hij les."
+          "14": "Fout: „ich muss am Sonntag schon um sechs Uhr arbeiten“. Ze moet juist werken."
+          "15": "„dann machen wir die Musik ab 22 Uhr leise“: de muziek gaat zachter. Het feest gaat wel door."
+          "16": "Goed: „Mein Handyvertrag ist mir zu teuer.“"
+          "17": "„Sie müssen ihn jetzt schriftlich kündigen“: hij moet het oude contract schriftelijk opzeggen."
+      teil4-3:
+        title: "Een radio-enquête"
+        instruction: "Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer."
+        items:
+          "18": "Petra heeft in de supermarkt geleerd „wie man mit Geld umgeht“: van werken leer je iets voor het leven."
+          "19": "Omar: „Sie soll jetzt lernen. Arbeiten kann sie später“: school gaat voor."
+          "20": "Julia: „Im Sommer, wenn keine Schule ist“: werken is alleen in de vakantie goed."
+      teil1-4:
+        title: "Berichten en omroepen"
+        instruction: "Je hoort vier berichten. Bij elk bericht hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer."
+        items:
+          "1": "„Ihr Paket liegt jetzt im Kiosk in der Schillerstraße 8.“"
+          "2": "„Bitte gehen Sie aus dem Wasser“: door het onweer sluit het buitenbad. Het binnenbad blijft open."
+          "3": "„nicht am Montag, sondern erst am Mittwoch“: de cursus begint twee dagen later. De tijd blijft gelijk."
+          "4": "„Ich gehe jetzt rein … und warte an der Kasse auf dich“: ze wacht binnen, bij de kassa."
+      teil2-4:
+        title: "Radio"
+        instruction: "Je hoort vijf radiofragmenten. Bij elk fragment hoort één vraag. Kies a, b of c. Je hoort elke tekst één keer."
+        items:
+          "5": "„Am Wochenende wird es dann viel wärmer“: tot 28 graden. De wind is er op vrijdag."
+          "6": "„Die S-Bahnen fahren wie immer“: die rijden gewoon. De bussen rijden de hele dag niet."
+          "7": "„sondern eine Woche später“: de rommelmarkt is een week later."
+          "8": "„essen Sie vorher gut“: vooraf goed eten. Een afspraak is niet nodig."
+          "9": "„welche Rechte Arbeitnehmer haben“: het gaat over rechten op het werk."
+      teil3-4:
+        title: "Gesprekken"
+        instruction: "Je hoort vier gesprekken. Bij elk gesprek horen twee vragen. Is de zin goed of fout, en welk antwoord a, b of c past? Je hoort elk gesprek één keer."
+        items:
+          "10": "Fout: niet hij, maar zijn vrouw heeft keelpijn („Meine Frau hat … Halsschmerzen“)."
+          "11": "„Ich empfehle Ihnen diesen Tee“: ze raadt thee aan. Naar de dokter alleen als het na twee dagen niet beter is."
+          "12": "Goed: „ich möchte meine Eltern im Senegal besuchen“."
+          "13": "„Juli ist kein Problem“: in augustus zijn er al twee collega's weg en in september gaat zijn zoon naar school."
+          "14": "Goed: „Nächste Woche kann sie zur Probe mitmachen, das kostet nichts.“"
+          "15": "„Am Anfang reichen normale Turnschuhe“: gewone sportschoenen zijn genoeg."
+          "16": "Fout: de vakman komt pas vanmiddag („Heute Nachmittag kommt ein Handwerker“)."
+          "17": "„Machen Sie bitte Fotos, bevor er etwas repariert“: eerst foto's maken."
+      teil4-4:
+        title: "Een radio-enquête"
+        instruction: "Je hoort een enquête op de radio. Welke zin past bij welke persoon? Kies voor vraag 18 tot 20 een zin a tot e. Je hoort de tekst één keer."
+        items:
+          "18": "Klaus: de bus komt maar drie keer per dag en hij rijdt altijd zelf: op het platteland heb je een auto nodig."
+          "19": "Amina: „Alles ist in der Nähe, und ich kann zu Fuß gehen“: in de stad is alles dichtbij."
+          "20": "Robert: voor dezelfde huur heeft hij nu „ein ganzes Haus“: wonen is er goedkoper."

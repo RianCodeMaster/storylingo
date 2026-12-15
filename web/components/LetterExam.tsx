@@ -17,12 +17,14 @@ import ActionBar from "./ActionBar";
  * letter, linkers), a self-check per point of the sheet, and the model letter next to the learner's own.
  */
 export default function LetterExam({
-  exam, part, texts, task, onResult, onNext,
+  exam, part, texts, task, plain = false, onResult, onNext,
 }: {
   exam: Exam;
   part: LetterPart;
   texts: LetterTexts;
   task: LetterTask;
+  /** A complete practice exam: the sheet in German only, as in the exam. */
+  plain?: boolean;
   /** The learner had the letter checked. */
   onResult: () => void;
   onNext: () => void;
@@ -120,7 +122,7 @@ export default function LetterExam({
           <ol className="exam-points" dir="ltr">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
           <span className="small muted">{dict.exam.wholeTask}</span>
         </summary>
-        <LetterSheet texts={texts} task={task} />
+        <LetterSheet texts={texts} task={task} plain={plain} />
       </details>
       <div className="exam-keys" dir="ltr">
         {part.keys.map((k) => (
@@ -160,7 +162,7 @@ function Check({ ok, good, bad }: { ok: boolean; good: string; bad: string }) {
 }
 
 /** The task sheet: the situation and the four points, each with its meaning, and whether it is formal or personal. */
-export function LetterSheet({ texts, task }: { texts: LetterTexts; task: LetterTask }) {
+export function LetterSheet({ texts, task, plain = false }: { texts: LetterTexts; task: LetterTask; plain?: boolean }) {
   const T = texts.tasks[task.key];
   return (
     <div className="card exam-sheet">
@@ -168,11 +170,11 @@ export function LetterSheet({ texts, task }: { texts: LetterTexts; task: LetterT
         {texts.sheet} · {texts.register[task.register]}
       </p>
       <p className="story-text" dir="ltr">{task.situation}</p>
-      <p className="small muted">{T?.situation}</p>
+      {!plain && <p className="small muted">{T?.situation}</p>}
       <ol className="exam-points">
         {task.points.map((point, i) => (
           <li key={point}>
-            <span dir="ltr">{point}</span> <span className="small muted">{T?.points[i]}</span>
+            <span dir="ltr">{point}</span> {!plain && <span className="small muted">{T?.points[i]}</span>}
           </li>
         ))}
       </ol>

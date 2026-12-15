@@ -20,8 +20,10 @@ type Phase = "ready" | "partner" | "you" | "result";
  * self-check per function (proposed, said yes, said no with a reason, asked, decided).
  */
 export default function PlanExam({
-  exam, part, texts, task, onResult, onNext,
+  exam, part, texts, task, plain = false, onResult, onNext,
 }: {
+  /** A complete practice exam: the sheet in German only, as in the exam. */
+  plain?: boolean;
   exam: Exam;
   part: PlanPart;
   texts: PlanTexts;
@@ -92,7 +94,7 @@ export default function PlanExam({
   const turn = task.turns[index];
   return (
     <>
-      <Sheet exam={exam} texts={texts} task={task} />
+      <Sheet exam={exam} texts={texts} task={task} plain={plain} />
       {phase === "ready" && (
         <p className="muted">{dict.exam.planHint}</p>
       )}
@@ -134,17 +136,17 @@ export default function PlanExam({
 }
 
 /** The sheet on the table in the exam: the situation and the points to agree on, with their meaning. */
-export function Sheet({ exam, texts, task }: { exam: Exam; texts: PlanTexts; task: PlanTask }) {
+export function Sheet({ exam, texts, task, plain = false }: { exam: Exam; texts: PlanTexts; task: PlanTask; plain?: boolean }) {
   const T = texts.tasks[task.key];
   return (
     <div className="card exam-sheet">
       <p className="small muted">{texts.sheet}</p>
       <p className="story-text" dir="ltr">{task.situation}</p>
-      <p className="small muted">{T?.situation}</p>
+      {!plain && <p className="small muted">{T?.situation}</p>}
       <ul className="exam-points">
         {task.points.map((point, i) => (
           <li key={point}>
-            <span dir="ltr">{point}</span> <span className="small muted">{T?.points[i]}</span>
+            <span dir="ltr">{point}</span> {!plain && <span className="small muted">{T?.points[i]}</span>}
           </li>
         ))}
       </ul>

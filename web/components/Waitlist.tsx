@@ -9,9 +9,11 @@ import { ensureLearner } from "@/lib/supabase";
 /**
  * Leave an e-mail address for a product that cannot be had yet: one that is coming, or one for sale before paying in
  * the app works. Who leaves one shows real demand and is the first to hear (docs/producten.md). `line` replaces the
- * product's own text (e.g. "paying is coming soon").
+ * product's own text (e.g. "paying is coming soon"), `title` and `button` the rest (news about practice exams).
  */
-export function Waitlist({ product, track = null, line }: { product: Product; track?: string | null; line?: string }) {
+export function Waitlist({ product, track = null, title, line, button }: {
+  product: Product; track?: string | null; title?: string; line?: string; button?: string;
+}) {
   const { lang, dict, edition } = useI18n();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "invalid" | "error">("idle");
@@ -36,7 +38,7 @@ export function Waitlist({ product, track = null, line }: { product: Product; tr
   return (
     <section className="card waitlist">
       <strong>
-        {text.icon} {text.title}
+        {title ?? `${text.icon} ${text.title}`}
       </strong>
       <p className="muted small">{line ?? text.text}</p>
       {state === "done" ? (
@@ -53,7 +55,7 @@ export function Waitlist({ product, track = null, line }: { product: Product; tr
             onChange={(e) => setEmail(e.target.value)}
           />
           <button className="primary" disabled={state === "sending"}>
-            {dict.waitlist.join}
+            {button ?? dict.waitlist.join}
           </button>
           {state === "invalid" && <p className="small">{dict.waitlist.invalid}</p>}
           {state === "error" && <p className="small">{dict.waitlist.error}</p>}

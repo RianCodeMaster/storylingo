@@ -47,6 +47,12 @@ export const ITEM_SLUGS: Record<string, Record<string, { slug: string; de: strin
   },
 };
 
+/** The complete practice exam: no year in the address, so it stays the same page when the exam is made for a new year. */
+export const MOCK_SLUG = "modelltest-b1";
+/** Its PDF, made from the page itself: pipeline/exampdf.py, again after every change of the first practice exam. */
+export const mockPdf = (base: string) => `/exams/dtz-modelltest-b1-${base}.pdf`;
+export const mockTitle = (version: string) => `DTZ Modelltest B1 ${version} mit Lösungen`;
+
 export const partBySlug = (slug: string) => Object.entries(PART_SLUGS).find(([, p]) => p.slug === slug)?.[0];
 export const itemBySlug = (part: string, slug: string) =>
   Object.entries(ITEM_SLUGS[part] ?? {}).find(([, i]) => i.slug === slug)?.[0];
@@ -55,6 +61,13 @@ export interface DtzSeoTexts {
   hub: { title: string; description: string; h1: string; lead: string; parts: string; faqTitle: string; faq: { q: string; a: string }[] };
   /** Per part: the search-result line after the German words, and the description. */
   parts: Record<string, { title: string; description: string }>;
+  /** The complete practice exam with solutions (/dtz/modelltest-b1); {version} is the year, {de} the German title. */
+  mock: {
+    title: string; description: string; sub: string; lead: string; start: string; startSub: string;
+    setup: string; minutes: string; tasks: string; twoLetters: string; speakingTime: string;
+    ruleTitle: string; rule: string; scale: string;
+    solutions: string; transcript: string; modelAnswer: string; card: string; pdf: string;
+  };
   item: { photo: string; plan: string; letter: string; description: string };
   practise: string;
   /** The button for reading, listening and the overview, where "out loud" does not fit. */
@@ -113,6 +126,7 @@ const ar: DtzSeoTexts = {
         q: "هل هذه أسئلة الامتحان الرسمية؟",
         a: "لا. هذه مهام كتبناها بنفس شكل الامتحان، وليست نصوص الامتحان الرسمية. لكنها تدرّبك على نفس المهارات.",
       },
+      { q: "متى تحصل على B1؟ القاعدة منذ 1 نوفمبر 2026", a: "تحتاج إلى B1 في المحادثة، وB1 في جزء واحد على الأقل من الجزأين الآخرين: الاستماع والقراءة معًا، أو الكتابة. الجديد منذ 1 نوفمبر 2026: الجزء الثاني يجب أن يكون A2 على الأقل." },
     ],
   },
   parts: {
@@ -122,6 +136,27 @@ const ar: DtzSeoTexts = {
     schreiben: { title: "كتابة رسالة: نماذج رسائل B1", description: "كتابة الرسالة في امتحان DTZ: الرسمية والشخصية، الجمل الجاهزة، وثماني رسائل نموذجية مع الترجمة إلى العربية." },
     lesen: { title: "القراءة في امتحان B1", description: "القراءة في امتحان DTZ: خمسة أنواع من النصوص و25 سؤالًا في 45 دقيقة. ما الذي ينتظرك وكيف تتدرّب." },
     hoeren: { title: "الاستماع في امتحان B1", description: "الاستماع في امتحان DTZ: إعلانات وراديو ومحادثات، 20 سؤالًا في 25 دقيقة تقريبًا. ما الذي ينتظرك وكيف تتدرّب." },
+  },
+  mock: {
+    title: "{de} – امتحان تجريبي مجاني بالعربية",
+    description: "امتحان DTZ B1 تجريبي كامل لعام {version} مع الحلول والشرح بالعربية: الاستماع والقراءة والكتابة والمحادثة. مجاني، ويمكنك حفظه كملف PDF.",
+    sub: "امتحان تجريبي كامل مع الحلول والشرح بالعربية",
+    lead: "هذا امتحان كامل بنفس شكل Deutsch-Test für Zuwanderer: نفس الأجزاء ونفس عدد الأسئلة ونفس الوقت. اقرأه هنا، أو احفظه كملف PDF، أو قدّمه في التطبيق مع الوقت والنتيجة.",
+    start: "قدّم الامتحان الآن",
+    startSub: "مجاني ومن دون حساب، مع الوقت والنتيجة",
+    setup: "كيف يبدو الامتحان؟",
+    minutes: "{n} دقيقة",
+    tasks: "{n} سؤالًا",
+    twoLetters: "تختار رسالة واحدة من اثنتين",
+    speakingTime: "حوالي 16 دقيقة، ثلاث مهام",
+    ruleTitle: "متى تحصل على B1؟ القاعدة منذ 1 نوفمبر 2026",
+    rule: "تحتاج إلى B1 في المحادثة، وB1 في جزء واحد على الأقل من الجزأين الآخرين: الاستماع والقراءة معًا، أو الكتابة. الجديد منذ 1 نوفمبر 2026: الجزء الثاني يجب أن يكون A2 على الأقل.",
+    scale: "الاستماع والقراءة معًا 45 سؤالًا: من {b1} إجابة صحيحة تحصل على B1، ومن {a2} على A2.",
+    pdf: "نزّل الامتحان مع الحلول (PDF)",
+    solutions: "اعرض الحلول",
+    transcript: "النص المسموع",
+    modelAnswer: "نموذج إجابة",
+    card: "امتحان كامل مع الحلول، مجاني، أيضًا كملف PDF",
   },
   item: {
     photo: "DTZ Bildbeschreibung: {de} – نموذج إجابة بالعربية",
@@ -170,6 +205,7 @@ const en: DtzSeoTexts = {
       { q: "How long is each part?", a: "Writing takes about 30 minutes, reading 45 minutes and listening about 25 minutes. In speaking you introduce yourself for about a minute, talk about a photo for one to two minutes and plan something with a partner for about six minutes." },
       { q: "Is the practice free?", a: "Yes. You practise every part of the exam for free, without making an account." },
       { q: "Are these the official exam questions?", a: "No. These are our own tasks in the format of the exam, not official exam texts. They train the same skills." },
+      { q: "When do you pass B1? The rule since 1 November 2026", a: "You need B1 in speaking, and B1 in at least one of the other two: listening and reading together, or writing. New since 1 November 2026: the remaining one must be at least A2." },
     ],
   },
   parts: {
@@ -179,6 +215,27 @@ const en: DtzSeoTexts = {
     schreiben: { title: "model letters for B1", description: "Writing the letter in the DTZ: formal and personal, ready-made sentences and eight model letters with translation." },
     lesen: { title: "the reading part at B1", description: "Reading in the DTZ: five kinds of text and 25 questions in 45 minutes. What to expect and how to practise." },
     hoeren: { title: "the listening part at B1", description: "Listening in the DTZ: announcements, radio and conversations, 20 questions in about 25 minutes. What to expect and how to practise." },
+  },
+  mock: {
+    title: "{de} – free practice exam",
+    description: "A complete DTZ B1 practice exam for {version} with solutions and explanations in English: listening, reading, writing and speaking. Free, and you can save it as a PDF.",
+    sub: "A complete practice exam with solutions, explained in English",
+    lead: "This is a complete exam in the format of the Deutsch-Test für Zuwanderer: the same parts, the same number of questions and the same time. Read it here, save it as a PDF, or take it in the app with the clock and a result.",
+    start: "Take the exam now",
+    startSub: "Free and without an account, with the clock and a result",
+    setup: "What the exam looks like",
+    minutes: "{n} minutes",
+    tasks: "{n} questions",
+    twoLetters: "you choose one of two letters",
+    speakingTime: "about 16 minutes, three tasks",
+    ruleTitle: "When do you pass B1? The rule since 1 November 2026",
+    rule: "You need B1 in speaking, and B1 in at least one of the other two: listening and reading together, or writing. New since 1 November 2026: the remaining one must be at least A2.",
+    scale: "Listening and reading have 45 questions together: from {b1} right answers you have B1, from {a2} A2.",
+    pdf: "Download the exam with solutions (PDF)",
+    solutions: "Show the solutions",
+    transcript: "What you hear",
+    modelAnswer: "Model answer",
+    card: "A complete exam with solutions, free, also as a PDF",
   },
   item: {
     photo: "DTZ Bildbeschreibung: {de} – model answer",
@@ -227,6 +284,7 @@ const nl: DtzSeoTexts = {
       { q: "Hoe lang duurt elk onderdeel?", a: "Schrijven duurt ongeveer 30 minuten, lezen 45 minuten en luisteren ongeveer 25 minuten. Bij spreken stel je jezelf ongeveer een minuut voor, praat je één tot twee minuten over een foto en plan je ongeveer zes minuten iets met een partner." },
       { q: "Is oefenen gratis?", a: "Ja. Je oefent elk onderdeel van het examen gratis, zonder account." },
       { q: "Zijn dit de officiële examenvragen?", a: "Nee. Dit zijn eigen opdrachten in de vorm van het examen, geen officiële examenteksten. Ze trainen dezelfde vaardigheden." },
+      { q: "Wanneer haal je B1? De regel sinds 1 november 2026", a: "Je hebt B1 nodig bij spreken, en B1 bij minstens één van de andere twee: luisteren en lezen samen, of schrijven. Nieuw sinds 1 november 2026: het overgebleven deel moet minstens A2 zijn." },
     ],
   },
   parts: {
@@ -236,6 +294,27 @@ const nl: DtzSeoTexts = {
     schreiben: { title: "voorbeeldbrieven voor B1", description: "De brief in de DTZ: formeel en persoonlijk, vaste zinnen en acht voorbeeldbrieven met vertaling." },
     lesen: { title: "het leesonderdeel op B1", description: "Lezen in de DTZ: vijf soorten tekst en 25 vragen in 45 minuten. Wat je kunt verwachten en hoe je oefent." },
     hoeren: { title: "het luisteronderdeel op B1", description: "Luisteren in de DTZ: omroepberichten, radio en gesprekken, 20 vragen in ongeveer 25 minuten. Wat je kunt verwachten en hoe je oefent." },
+  },
+  mock: {
+    title: "{de} – gratis oefenexamen",
+    description: "Een compleet DTZ B1-oefenexamen voor {version} met oplossingen en uitleg in het Nederlands: luisteren, lezen, schrijven en spreken. Gratis, en je kunt het als pdf bewaren.",
+    sub: "Een compleet oefenexamen met oplossingen en uitleg in het Nederlands",
+    lead: "Dit is een compleet examen in de vorm van de Deutsch-Test für Zuwanderer: dezelfde onderdelen, evenveel vragen en dezelfde tijd. Lees het hier, bewaar het als pdf, of doe het in de app met de klok en een uitslag.",
+    start: "Doe het examen nu",
+    startSub: "Gratis en zonder account, met de klok en een uitslag",
+    setup: "Zo ziet het examen eruit",
+    minutes: "{n} minuten",
+    tasks: "{n} vragen",
+    twoLetters: "je kiest één van twee brieven",
+    speakingTime: "ongeveer 16 minuten, drie opdrachten",
+    ruleTitle: "Wanneer haal je B1? De regel sinds 1 november 2026",
+    rule: "Je hebt B1 nodig bij spreken, en B1 bij minstens één van de andere twee: luisteren en lezen samen, of schrijven. Nieuw sinds 1 november 2026: het overgebleven deel moet minstens A2 zijn.",
+    scale: "Luisteren en lezen hebben samen 45 vragen: vanaf {b1} goede antwoorden heb je B1, vanaf {a2} A2.",
+    pdf: "Download het examen met oplossingen (pdf)",
+    solutions: "Toon de oplossingen",
+    transcript: "Wat je hoort",
+    modelAnswer: "Voorbeeldantwoord",
+    card: "Een compleet examen met oplossingen, gratis, ook als pdf",
   },
   item: {
     photo: "DTZ Bildbeschreibung: {de} – voorbeeldantwoord",
