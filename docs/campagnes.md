@@ -156,6 +156,7 @@ Bekijk de resultaten met:
 
     python storylingo.py funnel --cloud          alle edities
     python storylingo.py funnel almanya --cloud  één editie
+    python storylingo.py gedrag --cloud          wat mensen gisteren in de app deden, naast de week ervoor (`gedrag 7`: per week)
 
 Per track en campagne zie je dan:
 

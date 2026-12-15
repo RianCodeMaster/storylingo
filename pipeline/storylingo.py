@@ -27,6 +27,8 @@
     python storylingo.py funnel [edition]                      per track and campaign: came, started, finished a story,
                                                                back after a week, on a waitlist, opened Plus, went to
                                                                pay, paid, opened an exam part (docs/campagnes.md)
+    python storylingo.py gedrag [days]                         what learners did in the last day(s) next to the week before,
+                                                               without e-mail addresses (docs/campagnes.md)
     python storylingo.py partners [YYYY-MM]                    the partners, their students, and per partner what
                                                                they earned that month and what to pay (docs/partners.md)
     python storylingo.py partner-approve <code>                payouts for this partner from now on
@@ -335,7 +337,7 @@ def make_feedback(language: str) -> None:
 def main(argv: list[str]) -> None:
     command = argv[0] if argv else None
     arg = argv[1] if len(argv) > 1 else None
-    no_arg = ("list", "sync", "check", "media-export", "media-import", "funnel", "partners", "purchases", "learners", "stripe",
+    no_arg = ("list", "sync", "check", "media-export", "media-import", "funnel", "gedrag", "partners", "purchases", "learners", "stripe",
               "redo-core-words")
     if command not in no_arg and not arg:
         raise SystemExit(__doc__)
@@ -470,6 +472,9 @@ def main(argv: list[str]) -> None:
         print("\n".join(changes) if changes else "Stripe is up to date.")
     elif command == "funnel":
         funnel(arg)
+    elif command == "gedrag":
+        import gedrag
+        gedrag.show(int(arg or 1))
     elif command == "partners":
         partners(arg)
     elif command == "partner-approve":
