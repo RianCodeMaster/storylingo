@@ -57,6 +57,11 @@ ze, en ze kosten vertrouwen. Links in blogreacties zijn bijna altijd `nofollow`.
 | 15 dec 2026 | Welcome to Nijmegen (info@yallafoundation.nl) | nog niet |
 | 15 dec 2026 | SOB Amsterdam | nog niet |
 | 15 dec 2026 | Welcome Center Ulm (IHK Ulm) | nog niet |
+| 15 dec 2026 | Stadt Oldenburg | nog niet |
+| 15 dec 2026 | Forum Ehrenamt Königswinter | nog niet |
+| 15 dec 2026 | Flüchtlingsrat NRW | nog niet |
+| 15 dec 2026 | Welcome Center Südlicher Oberrhein (Freiburg) | nog niet |
+| 15 dec 2026 | Stadt Dresden | nog niet |
 
 Volgende adressen: de lijst van twintig in `docs/organisaties.md`.
 

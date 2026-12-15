@@ -1,6 +1,6 @@
-# Mails ronde 3: nummer 6 tot en met 10 (concept, nog niet verstuurd)
+# Mails ronde 3: nummer 6 tot en met 10 (verstuurd 15 december 2026)
 
-Versturen vanaf info@qissio.com, elk apart, pas na akkoord op de tekst. In Gmail de alinea's als doorlopende tekst.
+Verstuurd vanaf info@qissio.com, elk apart. In Gmail staan de alinea's als doorlopende tekst.
 
 ---
 
