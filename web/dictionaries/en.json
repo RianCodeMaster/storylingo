@@ -375,7 +375,8 @@
     "privacy": "privacy policy",
     "and": "and the",
     "waiverOnce": "I want {product} to open right away and understand that I give up my 14-day right of withdrawal.",
-    "secureOnce": "You pay securely through Stripe, with card, PayPal, iDEAL and more. Pay once: no subscription, nothing renews."
+    "secureOnce": "You pay securely through Stripe, with card, PayPal, iDEAL and more. Pay once: no subscription, nothing renews.",
+    "stripeOther": "ℹ️ The next page is Stripe's payment page, in English. There you choose how to pay: card, PayPal or another way, fill in what it asks and press Pay or Subscribe. After paying you come back to Qissio and everything opens at once."
   },
   "language": {
     "title": "Which language do you want the app in?",

@@ -17,8 +17,14 @@ async function post(path: string, body: unknown): Promise<{ url?: string; error?
 }
 
 /** Go to Stripe's payment page; returns an error code ("account", "owned" …) when that is not possible. */
-export async function startCheckout(product: string, interval: string | null, edition: string, waiver: boolean) {
-  const { url, error } = await post("/api/checkout", { product, interval, edition, waiver });
+export async function startCheckout(
+  product: string,
+  interval: string | null,
+  edition: string,
+  waiver: boolean,
+  lang: string,
+) {
+  const { url, error } = await post("/api/checkout", { product, interval, edition, waiver, lang });
   // A full page load: Stripe's page is another site.
   if (url) window.location.href = url;
   return error ?? null;

@@ -9,6 +9,7 @@ import { Waitlist } from "@/components/Waitlist";
 import { currentAccount } from "@/lib/account";
 import { recordProductSeen } from "@/lib/attribution";
 import { startCheckout } from "@/lib/checkout";
+import { stripeSpeaks } from "@/lib/stripe-locales";
 import { useI18n } from "@/lib/i18n";
 import { examHref } from "@/lib/exam";
 import { formatPrice, offeredHere, ownedProducts, perksOf, type Price, PRODUCTS } from "@/lib/products";
@@ -74,7 +75,7 @@ export function ProductPage({ slug }: { slug: string }) {
     if (!waiver) return setNote(dict.pay.waiverNeeded);
     setBusy(true);
     setNote(null);
-    const problem = await startCheckout(product.slug, choice.interval ?? null, edition.slug, waiver).catch(() => "server");
+    const problem = await startCheckout(product.slug, choice.interval ?? null, edition.slug, waiver, lang).catch(() => "server");
     if (problem) {
       setBusy(false);
       setNote(problem === "owned" ? dict.pay.owned : problem === "account" ? dict.pay.needAccount : dict.pay.failed);
@@ -177,6 +178,8 @@ export function ProductPage({ slug }: { slug: string }) {
                 {/* Paid once (an exam pack) is not "Plus starting": its own words, with its own name. */}
                 {choice?.interval ? dict.pay.waiver : fill(dict.pay.waiverOnce, { product: text.title })}
               </label>
+              {/* Stripe's page cannot speak this language: say beforehand what comes, so it is no surprise. */}
+              {!stripeSpeaks(lang) && <p className="card small">{dict.pay.stripeOther}</p>}
               <button className="cta" disabled={busy || !choice} onClick={() => void pay()}>
                 {busy ? dict.pay.busy : dict.pay.buy} {!busy && <span className="arrow">→</span>}
               </button>

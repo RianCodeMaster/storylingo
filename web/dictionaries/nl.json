@@ -375,7 +375,8 @@
     "privacy": "privacyverklaring",
     "and": "en de",
     "waiverOnce": "Ik wil dat {product} meteen opengaat en weet dat ik daarmee afzie van mijn bedenktijd van 14 dagen.",
-    "secureOnce": "Je betaalt veilig via Stripe, met iDEAL, kaart, PayPal en meer. Eén keer betalen: geen abonnement, er wordt niets verlengd."
+    "secureOnce": "Je betaalt veilig via Stripe, met iDEAL, kaart, PayPal en meer. Eén keer betalen: geen abonnement, er wordt niets verlengd.",
+    "stripeOther": "ℹ️ De volgende pagina is de betaalpagina van Stripe, in het Engels. Daar kies je hoe je betaalt: kaart, PayPal of een andere manier, vul je in wat gevraagd wordt en druk je op Pay of Subscribe. Na het betalen kom je terug bij Qissio en staat alles meteen open."
   },
   "language": {
     "title": "In welke taal wil je de app?",

@@ -70,3 +70,11 @@ Doe 1 t/m 5 eerst in de testomgeving, test, en daarna nog eens live.
 
 Een terugbetaling doe je in het Stripe-dashboard. Bij een abonnement: zeg het daar ook op, dan sluit de webhook Plus.
 Bij een eenmalige aankoop: daarna `storylingo.py revoke <e-mail> <product>`.
+
+## Taal van de betaalpagina
+
+Stripe stuurt de betaalpagina in de taal van de app als Stripe die taal heeft (`web/lib/stripe-locales.ts`). Arabisch
+heeft Stripe niet. Dan gaat de pagina bewust in het Engels open, en daarvoor staat in de app een korte uitleg in de
+eigen taal (`pay.stripeOther`): wat je daar ziet en op welke knop je drukt. Een nieuwe app-taal die Stripe niet kent,
+krijgt die uitleg vanzelf, zodra `pay.stripeOther` vertaald is. (Sinds 15 december 2026. Daarvoor stond de taal op
+`auto`, en twee Arabischtalige bezoekers die op betalen klikten, rondden het niet af.)

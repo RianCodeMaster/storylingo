@@ -1,9 +1,10 @@
 import { EDITIONS } from "@/lib/editions";
 import { admin, customerOf, json, learnerOf, originOf, stripe } from "@/lib/payments";
 import { PRODUCTS } from "@/lib/products";
+import { stripeLocale } from "@/lib/stripe-locales";
 
 /**
- * Start paying (docs/stripe.md): the Plus page posts { product, interval, edition, waiver } and gets back the address
+ * Start paying (docs/stripe.md): the Plus page posts { product, interval, edition, waiver, lang } and gets back the address
  * of Stripe's own payment page. Only for a learner with an account (e-mail): a purchase on an anonymous browser
  * account would be lost with the browser. The price comes from Stripe by its lookup key (storylingo.py stripe), so
  * what is charged is always what Stripe has, never a number sent by the browser.
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
     interval?: string | null;
     edition?: string;
     waiver?: boolean;
+    lang?: string;
   };
   const product = body.product ? PRODUCTS[body.product] : undefined;
   const edition = body.edition ? EDITIONS[body.edition] : undefined;
@@ -88,7 +90,8 @@ export async function POST(request: Request) {
       ? { automatic_tax: { enabled: true }, customer_update: { address: "auto" as const } }
       : {}),
     allow_promotion_codes: true,
-    locale: "auto",
+    // The app's language when Stripe has it, else English (lib/stripe-locales.ts), never a guess from the browser.
+    locale: stripeLocale(body.lang),
     success_url: `${back}?paid=1`,
     cancel_url: back,
   });
