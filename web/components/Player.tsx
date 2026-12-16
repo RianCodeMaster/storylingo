@@ -11,7 +11,6 @@ import { feedback, narrate, phrases, speak, stopSpeaking } from "@/lib/speech";
 import { finishSession, recordAnswer, recordLookup, startSession } from "@/lib/story";
 import type { GlossEntry, Question, Story, Target } from "@/lib/types";
 import ActionBar from "./ActionBar";
-import Fold from "./Fold";
 import InteractiveText, { WordSheet, type Tapped } from "./InteractiveText";
 import Steps from "./Steps";
 import Shadowing, { pickLines } from "./Shadowing";
@@ -337,7 +336,7 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
   }
   useDevActions([
     { label: "Kernwoorden", run: () => jump({ kind: "words" }) },
-    { label: "Gebaren", run: () => jump({ kind: "intro" }) },
+    { label: "Structuren", run: () => jump({ kind: "intro" }) },
     ...story.scenes.flatMap((scene, s) => [
       { label: `Scène ${s + 1}`, run: () => jump({ kind: "scene", s }) },
       { label: `Vragen scène ${s + 1}`, run: () => jump({ kind: "question", s, queue: scene.questions.map((_, q) => q) }) },
@@ -417,15 +416,14 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
 
       {phase.kind === "words" && <WordsIntro words={story.words} lang={lang} onDone={wordsDone} />}
 
-      {/* One gesture per screen: hear the word, do the gesture. */}
+      {/* One target structure per screen: see it, hear it, know what it means. */}
       {phase.kind === "intro" && (
         <Steps
           steps={story.targets.map((t) => (
             <div key={t.id} className="card word-card">
-              <span className="gesture-emoji">{t.emoji ?? "✋"}</span>
+              {t.emoji && <span className="target-emoji">{t.emoji}</span>}
               <p className="review-word" dir="ltr">{t.text}</p>
               <p className="sheet-gloss">{t.gloss}</p>
-              {t.gesture && <p>{t.gesture}</p>}
               <button aria-label={fill(dict.story.pronounce, { word: t.text })} onClick={() => speak(t.text, lang, "cheer")}>
                 {dict.common.again}
               </button>
@@ -497,15 +495,6 @@ export default function Player({ story, userId, onRestart }: { story: Story; use
       )}
       {phase.kind === "done" && (
         <>
-          <Fold title={dict.story.gesturesOnceMore}>
-            <div className="row" dir="ltr">
-              {story.targets.map((t) => (
-                <span key={t.id} className="badge">
-                  {t.emoji} {t.text}
-                </span>
-              ))}
-            </div>
-          </Fold>
           <ActionBar>
             <button className="wizard-back" onClick={onRestart}>🔁 {dict.exam.again}</button>
             <button className="primary action-main" onClick={() => router.push(home)}>{dict.wizard.next}</button>

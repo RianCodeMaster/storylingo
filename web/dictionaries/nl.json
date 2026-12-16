@@ -1,12 +1,11 @@
 {
   "meta": {
-    "description": "Leer een taal met gekke verhalen, gebaren en vragen."
+    "description": "Leer een taal met gekke verhalen, geluid en vragen."
   },
   "common": {
     "error": "Er ging iets mis: {error}",
     "loading": "Laden…",
-    "again": "🔊 Nog een keer",
-    "gesture": "Gebaar: {gesture}"
+    "again": "🔊 Nog een keer"
   },
   "home": {
     "finished": "✓ Uitgespeeld",
@@ -32,11 +31,6 @@
         "title": "Gek blijft hangen",
         "line": "Een hamster op de beurs vergeet je niet.",
         "term": "Bizarreness-effect"
-      },
-      "body": {
-        "title": "Je lichaam onthoudt mee",
-        "line": "Bij elke nieuwe structuur doe je een gebaar.",
-        "term": "Enactment-effect"
       },
       "picture": {
         "title": "Woord plus beeld",
@@ -109,7 +103,6 @@
     "nothingHeard": "Ik hoorde niets. Zeg het nog eens, of tik.",
     "micBlocked": "Geen toegang tot je microfoon. Sta het toe in je browser om hardop te antwoorden.",
     "micFailed": "Spraakherkenning werkt nu niet in deze browser. Tik je antwoord.",
-    "gesturesOnceMore": "Doe de gebaren nog één keer na voordat je stopt.",
     "lookups": {
       "one": "{n} opgezocht woord komt morgen terug in je herhaling.",
       "other": "{n} opgezochte woorden komen morgen terug in je herhaling."
@@ -344,7 +337,7 @@
     "story": "Het verhaal",
     "words": "De woorden van dit verhaal",
     "play": "Speel dit verhaal in de app",
-    "playSub": "Met audio, gebaren en vragen. Gratis, zonder account.",
+    "playSub": "Met audio en vragen. Gratis, zonder account.",
     "locked": "Dit verhaal zit in Plus. Hier zie je waar het over gaat; in de app lees en hoor je het helemaal.",
     "free": "Gratis",
     "plus": "⭐ Plus",

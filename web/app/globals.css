@@ -1805,7 +1805,7 @@ a.wizard-back { text-decoration: none; }
 .card .progress { background: var(--border); }
 .fold:not([open]) { gap: 0; }
 .hero img { aspect-ratio: 2 / 1; }
-.gesture-emoji { font-size: 4.5rem; line-height: 1.2; }
+.target-emoji { font-size: 4.5rem; line-height: 1.2; }
 .review-card .word-picture { max-height: 34vh; width: auto; max-width: 100%; align-self: center; }
 
 /* The owner's overview (components/OwnerPage.tsx). */

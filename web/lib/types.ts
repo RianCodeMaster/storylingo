@@ -44,7 +44,6 @@ export interface Target {
   gloss: string | null;
   note: string | null; // grammar tip that fits the base language
   emoji: string | null;
-  gesture: string | null;
 }
 
 /** One of the few words that carry the plot, taught with a picture before the story. */

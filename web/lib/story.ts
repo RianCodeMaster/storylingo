@@ -30,7 +30,7 @@ interface Row extends Omit<StoryCard, "slug" | "summary" | "cover" | "tags" | "f
       id: string;
       text: string;
       lexeme_glosses: { gloss: string; note: string | null }[];
-      concepts: One<{ gestures: One<{ emoji: string | null; gesture_localizations: { description: string }[] }> }>;
+      concepts: One<{ gestures: One<{ emoji: string | null }> }>;
     }>;
   }[];
   story_words: {
@@ -85,7 +85,7 @@ export async function loadStory(id: string, base: string): Promise<Story> {
       `id, title, cefr_level, language_code, product,
        story_localizations ( summary ),
        story_targets ( lexemes ( id, text, lexeme_glosses ( gloss, note ),
-                                 concepts ( gestures ( emoji, gesture_localizations ( description ) ) ) ) ),
+                                 concepts ( gestures ( emoji ) ) ) ),
        story_words ( position, lexemes ( id, text, lexeme_glosses ( gloss ),
                                          image:assets!image_asset_id ( id, storage_path ),
                                          audio:assets!audio_asset_id ( id, storage_path ) ) ),
@@ -97,7 +97,6 @@ export async function loadStory(id: string, base: string): Promise<Story> {
     .eq("id", id)
     .eq("story_localizations.base_language", base)
     .eq("story_targets.lexemes.lexeme_glosses.base_language", base)
-    .eq("story_targets.lexemes.concepts.gestures.gesture_localizations.base_language", base)
     .eq("story_words.lexemes.lexeme_glosses.base_language", base)
     .eq("scenes.scene_localizations.base_language", base)
     .eq("scenes.questions.retired", false) // removed from story.yaml after learners answered them
@@ -121,7 +120,6 @@ export async function loadStory(id: string, base: string): Promise<Story> {
         gloss: meaning?.gloss ?? null,
         note: meaning?.note ?? null,
         emoji: gesture?.emoji ?? null,
-        gesture: gesture?.gesture_localizations[0]?.description ?? null,
       };
     });
 

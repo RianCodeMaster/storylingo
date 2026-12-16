@@ -174,7 +174,6 @@ export default function Review() {
               // eslint-disable-next-line @next/next/no-img-element -- generated files come from Supabase Storage
               <img className="word-picture" src={card.imageUrl} alt="" />
             )}
-            {card.gesture && <p className="muted">{fill(dict.common.gesture, { gesture: card.gesture })}</p>}
           </>
         )}
       </div>

@@ -27,7 +27,7 @@ import { ensureLearner, supabase } from "@/lib/supabase";
 import type { MyTeacher } from "@/lib/teacher";
 import type { StoryCard } from "@/lib/types";
 
-const PRINCIPLES = ["input", "bizarre", "body", "picture", "speak", "timing"] as const;
+const PRINCIPLES = ["input", "bizarre", "picture", "speak", "timing"] as const;
 
 /** The first visit's wizard: the level, what to start with. (The app's language is the button on top.) */
 type WizardStep = "level" | "start";

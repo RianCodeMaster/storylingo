@@ -1,9 +1,9 @@
 # Qissio — Project Context & Rules
 
 Qissio is a language-learning web app (PWA) built on TPRS: short, absurd, exaggerated stories told scene
-by scene with images, an expressive voice, gestures to act out, and circling questions that repeat the same
+by scene with images, an expressive voice, and circling questions that repeat the same
 structures many times. Positioning: *built on principles from language and memory research* (comprehensible
-input, enactment effect, dual coding, spaced repetition). Never claim "scientifically proven".
+input, dual coding, spaced repetition). Never claim "scientifically proven".
 
 **Phase 1:** one user (the owner), German A2. Build it so that more users and more languages need no schema
 redesign. **Pace:** build one step at a time and explain each file; the owner reviews before the next step.

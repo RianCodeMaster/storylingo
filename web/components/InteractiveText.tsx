@@ -10,14 +10,13 @@ export interface Tapped {
   gloss: string | null;
   note?: string | null;
   emoji?: string | null;
-  gesture?: string | null;
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const WORD = /(\p{L}[\p{L}'-]*)/u;
 
 /**
- * Story text where target structures are highlighted with their gesture emoji,
+ * Story text where target structures are highlighted with their emoji,
  * and every other known word can be tapped for its meaning.
  */
 export default function InteractiveText({
@@ -54,7 +53,6 @@ export default function InteractiveText({
                   gloss: target.gloss,
                   note: target.note,
                   emoji: target.emoji,
-                  gesture: target.gesture,
                 })
               }
             >
@@ -102,7 +100,6 @@ export function WordSheet({ tapped, onSpeak, onClose }: { tapped: Tapped; onSpea
       </div>
       {tapped.gloss && <p className="sheet-gloss">{tapped.gloss}</p>}
       {tapped.note && <p className="muted">{tapped.note}</p>}
-      {tapped.gesture && <p className="muted">{fill(dict.common.gesture, { gesture: tapped.gesture })}</p>}
     </div>
   );
 }

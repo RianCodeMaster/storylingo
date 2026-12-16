@@ -12,7 +12,6 @@ export interface ReviewCard {
   text: string;
   gloss: string | null;
   emoji: string | null;
-  gesture: string | null;
   audioUrl: string | null;
   imageUrl: string | null; // core words have a picture
   /** A sentence from a story where the learner met this word, and the form it had there. */
@@ -28,7 +27,7 @@ interface StateRow extends SrsRow {
     lexeme_glosses: { gloss: string }[];
     audio: AssetRef;
     image: AssetRef;
-    concepts: One<{ gestures: One<{ emoji: string | null; gesture_localizations: { description: string }[] }> }>;
+    concepts: One<{ gestures: One<{ emoji: string | null }> }>;
     words: One<{ example: string }>; // a word of the word trainer: its example sentence
   }>;
 }
@@ -83,7 +82,7 @@ async function contexts(): Promise<Map<string, { sentence: string; form: string 
   return found;
 }
 
-/** Today's cards in the target language, with meanings and gestures in the learner's base language. */
+/** Today's cards in the target language, with meanings in the learner's base language. */
 export async function loadDue(base: string, target: string): Promise<ReviewCard[]> {
   const [{ data, error }, context] = await Promise.all([
     supabase()
@@ -92,11 +91,10 @@ export async function loadDue(base: string, target: string): Promise<ReviewCard[
         `lexeme_id, ${SRS_COLUMNS},
          lexemes!inner ( text, language_code, lexeme_glosses ( gloss ), audio:assets!audio_asset_id ( id, storage_path ),
                    image:assets!image_asset_id ( id, storage_path ),
-                   concepts ( gestures ( emoji, gesture_localizations ( description ) ) ), words ( example ) )`,
+                   concepts ( gestures ( emoji ) ), words ( example ) )`,
       )
       .eq("lexemes.language_code", target)
       .eq("lexemes.lexeme_glosses.base_language", base)
-      .eq("lexemes.concepts.gestures.gesture_localizations.base_language", base)
       .or(dueFilter())
       .order("due_at")
       .returns<StateRow[]>(),
@@ -116,7 +114,6 @@ export async function loadDue(base: string, target: string): Promise<ReviewCard[
       text: lexeme.text,
       gloss: lexeme.lexeme_glosses[0]?.gloss ?? null,
       emoji: gesture?.emoji ?? null,
-      gesture: gesture?.gesture_localizations[0]?.description ?? null,
       audioUrl: assetUrl(lexeme.audio),
       imageUrl: assetUrl(lexeme.image),
       // The sentence from a story where it was met; else, for a word of the word trainer, its example sentence.

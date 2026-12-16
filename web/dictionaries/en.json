@@ -1,12 +1,11 @@
 {
   "meta": {
-    "description": "Learn a language with crazy stories, gestures and questions."
+    "description": "Learn a language with crazy stories, sound and questions."
   },
   "common": {
     "error": "Something went wrong: {error}",
     "loading": "Loading…",
-    "again": "🔊 Once more",
-    "gesture": "Gesture: {gesture}"
+    "again": "🔊 Once more"
   },
   "home": {
     "finished": "✓ Finished",
@@ -32,11 +31,6 @@
         "title": "Weird sticks",
         "line": "You won't forget a hamster on the stock market.",
         "term": "Bizarreness effect"
-      },
-      "body": {
-        "title": "Your body remembers",
-        "line": "Every new structure comes with a gesture you act out.",
-        "term": "Enactment effect"
       },
       "picture": {
         "title": "Word plus picture",
@@ -109,7 +103,6 @@
     "nothingHeard": "I didn't hear anything. Say it again, or tap.",
     "micBlocked": "No access to your microphone. Allow it in your browser to answer out loud.",
     "micFailed": "Speech recognition isn't working in this browser right now. Tap your answer.",
-    "gesturesOnceMore": "Do the gestures one more time before you stop.",
     "lookups": {
       "one": "{n} word you looked up comes back in your review tomorrow.",
       "other": "{n} words you looked up come back in your review tomorrow."
@@ -344,7 +337,7 @@
     "story": "The story",
     "words": "The words of this story",
     "play": "Play this story in the app",
-    "playSub": "With audio, gestures and questions. Free, no account needed.",
+    "playSub": "With audio and questions. Free, no account needed.",
     "locked": "This story is part of Plus. Here you see what it is about; in the app you read and hear all of it.",
     "free": "Free",
     "plus": "⭐ Plus",

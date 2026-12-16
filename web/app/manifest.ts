@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Qissio",
     short_name: "Qissio",
     // One manifest for every base language, so in English; each page has its own description in its language.
-    description: "Learn a language with crazy stories, gestures and questions.",
+    description: "Learn a language with crazy stories, sound and questions.",
     start_url: "/",
     display: "standalone",
     background_color: "#0F172A",

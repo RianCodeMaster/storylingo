@@ -23,7 +23,7 @@ const DICTS: Record<string, typeof en> = { ar, en, nl };
 
 // Rendered per visitor (the language comes from their browser), never prerendered.
 export const instant = false;
-const PRINCIPLES = ["input", "bizarre", "body", "picture", "speak", "timing"] as const;
+const PRINCIPLES = ["input", "bizarre", "picture", "speak", "timing"] as const;
 
 async function visitorBase(): Promise<string> {
   const base = pageBase(await headers());

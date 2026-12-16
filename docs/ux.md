@@ -78,7 +78,7 @@ Dezelfde regels, nu voor de rest van de app:
 | "Woordenschat" naast "Woorden" | Overal "Woorden" |
 | Zinnen/woorden: drie rijen keuzeknoppen boven de enige knop die telt | Eén hoofdknop (eerst herhalen, dan nieuwe); niveau, richting en onderwerp achter één regel die zegt wat gekozen is |
 | Antwoordknoppen halverwege het scherm | In de balk onderaan (`GradeBar`) |
-| Gebaren: drie kaarten met lange tekst | Eén gebaar per scherm (`Steps`) |
+| Gebaren: drie kaarten met lange tekst | Eén doelstructuur per scherm (`Steps`): woord, betekenis, geluid. Geen gebaren meer (16 december 2026): de eigenaar wilde ze bij het testen niet doen; de uitleg staat nog in de content, de app toont hem niet |
 | Scène: drie knoppen naast elkaar | Eén hoofdknop, "Betekenis" rustig ernaast |
 | Einde van een verhaal sprong na 5 seconden weg, ook tijdens het lezen | Blijft staan zodra je het scherm aanraakt |
 | Herhalen: zin met "drei**hund**ertmal" bij "der Hund"; betekenis onder het plaatje | Alleen hele woorden (`wordAt`); betekenis eerst |
