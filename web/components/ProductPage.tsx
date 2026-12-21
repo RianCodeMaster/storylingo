@@ -12,7 +12,7 @@ import { startCheckout } from "@/lib/checkout";
 import { stripeSpeaks } from "@/lib/stripe-locales";
 import { useI18n } from "@/lib/i18n";
 import { examHref } from "@/lib/exam";
-import { formatPrice, offeredHere, ownedProducts, perksOf, type Price, PRODUCTS } from "@/lib/products";
+import { formatPrice, offerDay, offeredHere, offerRuns, ownedProducts, perksOf, type Price, PRODUCTS, wasPrice } from "@/lib/products";
 import { finishedStories, listStories } from "@/lib/story";
 import { ensureLearner } from "@/lib/supabase";
 import type { StoryCard } from "@/lib/types";
@@ -148,6 +148,8 @@ export function ProductPage({ slug }: { slug: string }) {
         <Waitlist product={product} line={dict.product.payingSoon} />
       ) : forSale ? (
         <>
+          {/* A launch price: say so plainly, with its last day and that it is kept (docs/plus.md). */}
+          {offerRuns(product) && <p className="card offer">{fill(dict.plus.offer, { date: offerDay(product, lang) })}</p>}
           {/* Every price as an option; the yearly one shows what it comes to per month. */}
           <div className="prices" role="radiogroup">
             {product.prices.map((price) => (
@@ -159,7 +161,9 @@ export function ProductPage({ slug }: { slug: string }) {
                 onClick={() => setChoice(price)}
               >
                 {price.interval === "year" && product.prices.length > 1 && <span className="pill">{dict.plus.best}</span>}
-                <strong>{priceLine(price)}</strong>
+                <strong>
+                  {wasPrice(product, price, lang) && <s className="price-was">{wasPrice(product, price, lang)}</s>} {priceLine(price)}
+                </strong>
               </button>
             ))}
           </div>

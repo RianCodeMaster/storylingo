@@ -23,7 +23,18 @@ export interface LandingEdition {
   name: string;
   tagline: string;
   color: string;
-  plus: { href: string; month: string; year: string; save: number; text: string; perks: string[] } | null;
+  plus: {
+    href: string;
+    month: string;
+    year: string;
+    save: number;
+    /** During a launch price: the normal prices (struck through) and the offer in one sentence. */
+    monthWas: string | null;
+    yearWas: string | null;
+    offer: string | null;
+    text: string;
+    perks: string[];
+  } | null;
   free: { stories: number; phrases: number; words: number } | null;
   /** A piece of a real story, as the app shows it. */
   sample: { title: string; level: string; cover: string; text: string; translation: string; words: { text: string; gloss: string }[] } | null;
@@ -239,12 +250,15 @@ export function Landing(props: {
               <p className="plan-badge">✨ {L.t.plusBadge}</p>
               <h3>⭐ Plus</h3>
               <p className="plan-price">
-                {edition.plus.month} <span className="small muted">{L.t.perMonth}</span>
+                {edition.plus.monthWas && <s className="price-was">{edition.plus.monthWas}</s>} {edition.plus.month}{" "}
+                <span className="small muted">{L.t.perMonth}</span>
               </p>
               <p className="small muted">
+                {edition.plus.yearWas && <s className="price-was">{edition.plus.yearWas}</s>}{" "}
                 {fill(L.t.perYear, { price: edition.plus.year })}
                 {edition.plus.save > 0 && <span className="plan-save"> {fill(L.t.save, { pct: edition.plus.save })}</span>}
               </p>
+              {edition.plus.offer && <p className="plan-offer">{edition.plus.offer}</p>}
               <p className="plan-line">{edition.plus.text || L.t.plusLine}</p>
               <ul className="plan-perks">
                 {edition.plus.perks.map((p) => (

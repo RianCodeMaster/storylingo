@@ -32,6 +32,10 @@ class Price(BaseModel):
     amount: int                                   # in cents: 1900 = 19,00
     currency: Literal["eur"] = "eur"
     interval: Literal["month", "year"] | None = None   # None: paid once
+    # The normal price during an offer (in cents): the app shows it struck through next to `amount` until the
+    # product's `offer_until` has passed. Whoever subscribes at the offer keeps it: Stripe never moves a running
+    # subscription to a new price (docs/plus.md, "Introductieprijs").
+    was: int | None = None
 
 
 class Text(BaseModel):
@@ -72,6 +76,7 @@ class Product(BaseModel):
     free_items: int = 1                           # kind exam: per part the first items (photos, tasks, sets) that
                                                   # are free; a part without items (introducing yourself) always is
     texts: dict[str, Text]                        # per base language of its editions
+    offer_until: str | None = None                # last day of an offer (2027-01-16): the prices with `was` show it
 
     @field_validator("slug")
     @classmethod
@@ -109,6 +114,13 @@ class Product(BaseModel):
                 raise ValueError(f"a membership covers whole target languages: add editions {missing}")
         if self.kind == "exam" and not self.exams:
             raise ValueError("kind exam needs `exams`: the training it opens")
+        offers = [p for p in self.prices if p.was is not None]
+        if offers and not self.offer_until:
+            raise ValueError("a price with `was` needs `offer_until`: the last day of the offer")
+        if self.offer_until and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", self.offer_until):
+            raise ValueError("offer_until is a date: 2027-01-16")
+        if any(p.was <= p.amount for p in offers):
+            raise ValueError("`was` is the normal price: higher than `amount`")
         if self.status == "live" and self.kind not in BUILT:
             raise ValueError(f"kind '{self.kind}' is not built yet: it can be draft or coming, not live")
         if self.kind == "stories" and not self.tags:

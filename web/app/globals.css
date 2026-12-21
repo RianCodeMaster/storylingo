@@ -1187,6 +1187,7 @@ label.check input { margin-top: 3px; }
 .price-option { cursor: pointer; }
 .price-chosen { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
 .pay-welcome { border-color: var(--primary); font-weight: 700; }
+.offer { border-color: var(--accent); font-weight: 700; }
 button.secondary { padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
 button.secondary:hover { border-color: var(--primary); }
 .legal { line-height: 1.65; }
@@ -1243,6 +1244,9 @@ button.secondary:hover { border-color: var(--primary); }
   border-radius: 999px;
 }
 .plan-save { color: var(--accent); font-weight: 700; }
+/* A launch price (docs/plus.md): the normal price struck through, the offer said in one line. */
+.price-was { opacity: 0.55; font-weight: 400; margin-inline-end: 0.3em; }
+.plan-offer { color: var(--accent); font-weight: 700; font-size: 0.95em; }
 .plan-line { font-weight: 700; line-height: 1.4; }
 .plan .plan-perks { list-style: none; padding: 0; gap: 8px; }
 .plan-perks li { position: relative; padding-inline-start: 26px; }

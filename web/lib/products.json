@@ -17,7 +17,8 @@
       {
         "amount": 1900,
         "currency": "eur",
-        "interval": null
+        "interval": null,
+        "was": null
       }
     ],
     "tags": [],
@@ -64,6 +65,7 @@
         ]
       }
     },
+    "offer_until": null,
     "counts": null
   },
   "plus-de": {
@@ -80,14 +82,16 @@
     "visibility": "everyone",
     "prices": [
       {
-        "amount": 849,
+        "amount": 299,
         "currency": "eur",
-        "interval": "month"
+        "interval": "month",
+        "was": 849
       },
       {
-        "amount": 7900,
+        "amount": 2400,
         "currency": "eur",
-        "interval": "year"
+        "interval": "year",
+        "was": 7900
       }
     ],
     "tags": [],
@@ -146,6 +150,7 @@
         ]
       }
     },
+    "offer_until": "2027-01-16",
     "counts": {
       "stories": 16,
       "phrases": 600,
@@ -167,14 +172,16 @@
     "visibility": "everyone",
     "prices": [
       {
-        "amount": 849,
+        "amount": 299,
         "currency": "eur",
-        "interval": "month"
+        "interval": "month",
+        "was": 849
       },
       {
-        "amount": 7900,
+        "amount": 2400,
         "currency": "eur",
-        "interval": "year"
+        "interval": "year",
+        "was": 7900
       }
     ],
     "tags": [],
@@ -230,6 +237,7 @@
         ]
       }
     },
+    "offer_until": "2027-01-16",
     "counts": {
       "stories": 16,
       "phrases": 600,
@@ -249,14 +257,16 @@
     "visibility": "everyone",
     "prices": [
       {
-        "amount": 849,
+        "amount": 299,
         "currency": "eur",
-        "interval": "month"
+        "interval": "month",
+        "was": 849
       },
       {
-        "amount": 7900,
+        "amount": 2400,
         "currency": "eur",
-        "interval": "year"
+        "interval": "year",
+        "was": 7900
       }
     ],
     "tags": [],
@@ -288,6 +298,7 @@
         ]
       }
     },
+    "offer_until": "2027-01-16",
     "counts": {
       "stories": 16,
       "phrases": 600,

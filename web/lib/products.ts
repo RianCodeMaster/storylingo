@@ -12,6 +12,8 @@ export interface Price {
   amount: number;
   currency: string;
   interval: "month" | "year" | null;
+  /** During an offer: the normal price, shown struck through until the product's offer_until has passed. */
+  was: number | null;
 }
 
 /** What is free without the membership (Plus) of a language: per level. Never a limit per day: how long someone studies is up to them. */
@@ -37,6 +39,8 @@ export interface Product {
   free: Limits | null;
   free_items: number; // kind exam: per part the first items that are free without it
   texts: Record<string, { title: string; text: string; icon: string; perks: string[] }>;
+  /** The last day of an offer ("2027-01-16"), or null. Whoever subscribes until then keeps the offer price. */
+  offer_until: string | null;
   /** A membership: how much its target language has now, counted by sync from the content (null otherwise). */
   counts: { stories: number; phrases: number; words: number; levels: string } | null;
 }
@@ -106,6 +110,26 @@ export function perksOf(product: Product, lang: string): string[] {
 export function formatPrice(price: Price, lang: string): string {
   return new Intl.NumberFormat(lang, { style: "currency", currency: price.currency.toUpperCase() }).format(price.amount / 100);
 }
+
+/**
+ * Whether a product's offer still runs today (through the whole last day, in the learner's own time). While it runs,
+ * its prices with `was` show the normal price struck through; afterwards they show as plain prices.
+ */
+export function offerRuns(product: Product, now = new Date()): boolean {
+  if (!product.offer_until || !product.prices.some((p) => p.was)) return false;
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return today <= product.offer_until;
+}
+
+/** The normal price of a price during a running offer ("8,49 €"), or null: what is shown struck through. */
+export const wasPrice = (product: Product, price: Price, lang: string): string | null =>
+  price.was && offerRuns(product) ? formatPrice({ ...price, amount: price.was }, lang) : null;
+
+/** The last day of the offer in the learner's language ("16 januari", "16 يناير"). */
+export const offerDay = (product: Product, lang: string): string =>
+  product.offer_until
+    ? new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${product.offer_until}T12:00:00Z`))
+    : "";
 
 /**
  * An exam's paid training (kind exam, docs/dtz.md): the product for sale in this edition that opens the whole of

@@ -27,8 +27,20 @@ Een getal aanpassen en daarna `storylingo.py sync` (en `sync <een verhaal> --clo
 zijn, rekent sync uit: per taal en niveau de eerste, in de volgorde waarin de app ze toont. Een nieuw verhaal komt
 dus achteraan, en valt in Plus zodra er al genoeg gratis zijn, tenzij het in `stories_also` staat.
 
-Plus kost nu €8,49 per maand of €79 per jaar, inclusief btw (`prices` in hetzelfde bestand). Eén Plus geldt voor alle edities van
+Plus kost normaal €8,49 per maand of €79 per jaar (tot en met 16 januari 2027 de introductieprijs, zie hieronder), inclusief btw (`prices` in hetzelfde bestand). Eén Plus geldt voor alle edities van
 die taal (Plus Duits voor almanya, duits en german). Pakketten zoals de DTZ-training staan daar los van.
+
+## Introductieprijs
+
+Tot en met 16 januari 2027 kost Plus €2,99 per maand of €24 per jaar, in alle talen (besluit van de eigenaar, 21 dec
+2026). Wie in die tijd abonneert, houdt die prijs zolang het abonnement loopt: Stripe zet een lopend abonnement nooit
+over op een nieuwe prijs. Het DTZ-pakket doet niet mee.
+
+In het productbestand staat de actie als `amount` (wat je nu betaalt), `was` (de normale prijs, doorgestreept getoond)
+en `offer_until` (de laatste dag). De Plus-pagina, de Plus-tegel en de voorpagina tonen dan de oude prijs doorgestreept
+en de zin "introductieprijs tot en met …, je houdt deze prijs" (`plus.offer` en `plus.offerShort` in de woordenboeken).
+Na `offer_until` verdwijnen het doorstrepen en de zin vanzelf, maar de prijs zelf blijft €2,99 tot je hem terugzet:
+zet de bedragen van `was` terug in `amount`, haal `was` en `offer_until` weg, en draai `sync --cloud` en `stripe live`.
 
 Een taal zonder Plus-product (of met een Plus op `draft`) heeft geen limieten.
 

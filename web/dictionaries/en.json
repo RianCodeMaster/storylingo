@@ -274,7 +274,9 @@
     "afterStory": "Well done! With Plus you get every story, at every level.",
     "perMonthOf": "{price} per month",
     "yearly": "{price} per year · {monthly} per month",
-    "best": "Best value"
+    "best": "Best value",
+    "offer": "🎉 Launch price for our first subscribers, until {date}. Subscribe now and you keep this price for as long as you stay subscribed.",
+    "offerShort": "launch price until {date}"
   },
   "topicPages": {
     "levelTitle": "{adj} phrases {level} ({levelName}), with translation and audio",

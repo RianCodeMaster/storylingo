@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
-import { formatPrice, type Product } from "@/lib/products";
+import { formatPrice, offerDay, offerRuns, type Product } from "@/lib/products";
 import ExamRow from "./ExamRow";
 
 /**
@@ -21,7 +21,9 @@ export function ProductTile({ product, owned }: { product: Product; owned: boole
       : price.interval === "month"
         ? fill(dict.plus.perMonthOf, { price: formatPrice(price, lang) })
         : formatPrice(price, lang);
+  // During a launch price the line says so ("2,99 € per maand · introductieprijs t/m 16 januari").
+  const full = !owned && price?.was && offerRuns(product) ? `${sub} · ${fill(dict.plus.offerShort, { date: offerDay(product, lang) })}` : sub;
   return (
-    <ExamRow icon={text.icon} title={text.title} sub={sub} locked={!owned} href={`${home}/p/${product.slug}`} />
+    <ExamRow icon={text.icon} title={text.title} sub={full} locked={!owned} href={`${home}/p/${product.slug}`} />
   );
 }

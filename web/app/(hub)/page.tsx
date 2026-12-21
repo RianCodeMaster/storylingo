@@ -7,7 +7,7 @@ import nl from "@/dictionaries/nl.json";
 import { publicEditions, publicStories, publicStory } from "@/lib/catalog";
 import { legalTitle } from "@/components/Legal";
 import { direction, LANGUAGES, script } from "@/lib/locales";
-import { formatPrice, perksOf, plusOf } from "@/lib/products";
+import { formatPrice, offerDay, offerRuns, perksOf, plusOf, wasPrice } from "@/lib/products";
 import { shareCard, siteUrl } from "@/lib/site";
 import { EDITION_FOR, isBase, LANG_HEADER, pageBase } from "@/lib/visitor";
 
@@ -74,6 +74,10 @@ async function landingEditions(): Promise<LandingEdition[]> {
                 year: formatPrice(year, e.base),
                 // What a year saves against twelve months, as a whole percentage.
                 save: Math.round(100 * (1 - year.amount / (12 * month.amount))),
+                // A launch price: the normal prices struck through, and the offer said plainly in this language.
+                monthWas: wasPrice(plus, month, e.base),
+                yearWas: wasPrice(plus, year, e.base),
+                offer: offerRuns(plus) ? DICTS[e.base].plus.offer.replace("{date}", offerDay(plus, e.base)) : null,
                 text: plus.texts[e.base]?.text ?? "",
                 perks: perksOf(plus, e.base),
               }

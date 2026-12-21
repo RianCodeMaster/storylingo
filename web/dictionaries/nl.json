@@ -274,7 +274,9 @@
     "afterStory": "Goed bezig! Met Plus heb je alle verhalen, op elk niveau.",
     "perMonthOf": "{price} per maand",
     "yearly": "{price} per jaar · {monthly} per maand",
-    "best": "Voordeligst"
+    "best": "Voordeligst",
+    "offer": "🎉 Introductieprijs voor de eerste abonnees, tot en met {date}. Wie nu begint, houdt deze prijs zolang het abonnement loopt.",
+    "offerShort": "introductieprijs t/m {date}"
   },
   "topicPages": {
     "levelTitle": "{adj} zinnen {level}-niveau ({levelName}), met vertaling en uitspraak",

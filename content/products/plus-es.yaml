@@ -7,8 +7,11 @@ kind: membership
 editions: [espana, spaans, spanish]
 visibility: everyone
 prices:
-  - {amount: 849, currency: eur, interval: month}
-  - {amount: 7900, currency: eur, interval: year}
+  - {amount: 299, was: 849, currency: eur, interval: month}
+  - {amount: 2400, was: 7900, currency: eur, interval: year}
+# Introductieprijs (docs/plus.md): wie tot en met offer_until abonneert, houdt deze prijs zolang het abonnement loopt.
+# Daarna: de bedragen van `was` terug naar `amount`, `was` en offer_until weg, sync --cloud en stripe live.
+offer_until: "2027-01-16"
 free:
   stories_per_level: 2     # per level the first 2 stories (in the order the app shows them)
   # and these too, whatever their place: A1 stories about what people search for (docs/seo-plan.md)
