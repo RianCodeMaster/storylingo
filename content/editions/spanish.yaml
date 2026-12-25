@@ -15,9 +15,3 @@ domain: null
 game:
   url: https://spel.qissio.com
   title: Learn Spanish by walking around
-  description: A free game in your browser. Walk through a Spanish harbour town, talk to the people and see the Spanish word for everything you look at, with how to say it. No download.
-  lead: Walk through a Spanish harbour town. Chat with your neighbour, shop at the market and find your way to the lighthouse.
-  points:
-    - Look at something and you see and hear the Spanish word.
-    - Talk to the people, out loud or by typing.
-    - Explanations in English, whenever you need them.

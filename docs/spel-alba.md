@@ -41,9 +41,9 @@ Klaar in Qissio, nog niet gecommit en nog niet live:
 - `game:` in het editiebestand (`pipeline/editions.py`, model `Game`): `url` plus de teksten van de pagina in de
   basistaal (`title`, `description`, `lead`, `points`). Ingevuld in `spaans.yaml` en `spanish.yaml`, met
   `https://spel.qissio.com`.
-- De pagina `app/[edition]/game/page.tsx` (404 voor edities zonder spel), opgenomen in de sitemap. De knop opent
-  `<url>/?lang=<basistaal>&back=<adres van de editie>`. De algemene knopteksten staan in `web/dictionaries/*.json`
-  onder `game`.
+- `app/[edition]/game/page.tsx` stuurt meteen door naar het spel (geen tekstpagina: wie op een spellink tikt, wil
+  spelen), met `?lang=<basistaal>&back=<adres van de editie>`. 404 voor edities zonder spel. Het spel staat ook als
+  derde keuze bij "Waarmee wil je beginnen?" en als regel "Het spel" in het overzicht.
 
 Hosting (25 december 2026): het Cloudflare Pages-project `qissio-spel` staat op het account van de oprichter, met
 versie 24 van het spel (terugadres, drie kaarten "verder in Qissio", melding "deel 1"). Het spel werkt op
@@ -90,6 +90,27 @@ Tussen de twee kanten zitten maar twee afspraken:
 >    getest is en wat niet.
 > 5. Zet de nieuwe teksten in het bestaande taalsysteem (de nl- en en-bestanden), niet vast in de code, zodat later
 >    Arabisch en Duits erbij kunnen.
+
+## Opdracht voor Codex: eindscherm en feedback (25 december, om te plakken)
+
+> Versie 26 van Vida en Alba. Lees eerst REQUIREMENTS.md. Kort en simpel houden: de speler wil spelen, niet lezen.
+>
+> 1. Het spel opent na de taal- en niveaukeuze meteen in de straat. Geen extra uitlegschermen ervoor.
+> 2. Aan het eind van de dag komt één eindscherm, met in grote, dikke letters:
+>    nl: "Deel 1 uitgespeeld! 🎉" en daaronder "We bouwen nu deel 2. Er komen meer levels."
+>    en: "Part 1 done! 🎉" en "We are building part 2. More levels are coming."
+> 3. Daaronder één vraag: "Wat vond je ervan?" / "What did you think?", met drie grote knoppen 😍 🙂 😕. Na een tik
+>    verschijnt één optioneel tekstveld "Wat kan beter?" / "What could be better?" met de knop "Stuur" / "Send".
+>    Geen andere velden, geen e-mail, geen account. Daarna: "Dank je!" / "Thank you!".
+> 4. Versturen: POST naar `https://qissio.com/api/game-feedback` met JSON
+>    `{ "game": "alba", "part": 1, "lang": "nl", "level": "A1", "rating": 3, "text": "..." }`
+>    (rating 3 = 😍, 2 = 🙂, 1 = 😕; text mag leeg). Lukt het versturen niet, dan toch "Dank je!" tonen en het spel
+>    gewoon laten doorgaan. Niets vastzetten op het resultaat.
+> 5. De kaart "Naar Qissio" uit v24 blijft onder het eindscherm, klein.
+> 6. Teksten in de nl- en en-bestanden, niet vast in de code. Tests, `node bundle.cjs`, test op 390 × 844, QA-v26.md.
+
+Aan de Qissio-kant hoort hier het adres `/api/game-feedback` bij: dat neemt de feedback aan en bewaart hem, zodat de
+oprichter hem kan lezen. Dat moet er staan voordat versie 26 live gaat.
 
 **In het spel (map `sol`)**: doet Codex, zie de opdracht hierboven.
 

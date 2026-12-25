@@ -223,14 +223,7 @@
     "videos": [],
     "game": {
       "url": "https://spel.qissio.com",
-      "title": "Leer Spaans door rond te lopen",
-      "description": "Een gratis spel in je browser. Loop door een Spaans havenstadje, praat met de mensen en zie bij alles wat je bekijkt het Spaanse woord, met de uitspraak. Zonder download.",
-      "lead": "Loop door een Spaans havenstadje. Praat met je buurvrouw, doe boodschappen op de markt en zoek de weg naar de vuurtoren.",
-      "points": [
-        "Kijk ergens naar en je ziet en hoort het Spaanse woord.",
-        "Praat met de mensen, hardop of door te typen.",
-        "Uitleg in het Nederlands, wanneer je die nodig hebt."
-      ]
+      "title": "Leer Spaans door rond te lopen"
     },
     "moved": {}
   },
@@ -258,14 +251,7 @@
     "videos": [],
     "game": {
       "url": "https://spel.qissio.com",
-      "title": "Learn Spanish by walking around",
-      "description": "A free game in your browser. Walk through a Spanish harbour town, talk to the people and see the Spanish word for everything you look at, with how to say it. No download.",
-      "lead": "Walk through a Spanish harbour town. Chat with your neighbour, shop at the market and find your way to the lighthouse.",
-      "points": [
-        "Look at something and you see and hear the Spanish word.",
-        "Talk to the people, out loud or by typing.",
-        "Explanations in English, whenever you need them."
-      ]
+      "title": "Learn Spanish by walking around"
     },
     "moved": {}
   }

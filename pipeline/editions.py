@@ -64,16 +64,11 @@ class Video(BaseModel):
 
 class Game(BaseModel):
     """
-    A browser game for this edition, hosted apart (docs/spel-alba.md): /<edition>/game introduces it and opens it.
+    A browser game for this edition, hosted apart (docs/spel-alba.md): /<edition>/game opens it at once.
     The game gets ?lang=<base> so it explains in the learner's language, and links back to /<edition> itself.
     """
     url: str = Field(pattern=r"^https://[^\s?#]+$")  # where the game lives, e.g. https://spel.qissio.com
-    # The page /<edition>/game, in the base language: browser tab and search title, search line, the few sentences
-    # under the title, and what the game gives (three or four short lines).
-    title: str
-    description: str
-    lead: str
-    points: list[str] = Field(min_length=1, max_length=5)
+    title: str  # in the base language: the game's line in the start choice and in the overview
 
 
 class Edition(BaseModel):
