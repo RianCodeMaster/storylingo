@@ -9,7 +9,7 @@ import { supabase } from "@/lib/supabase";
 import Fold from "./Fold";
 import { LoginForm, type LoginTexts } from "./LoginForm";
 
-type Tab = "learners" | "partners" | "purchases" | "visitors";
+type Tab = "learners" | "partners" | "purchases" | "visitors" | "feedback";
 type State = { kind: "loading" | "login" | "denied" | "failed" } | { kind: "ready"; data: OwnerOverview };
 
 const PERIODS = [
@@ -97,12 +97,13 @@ export default function OwnerPage({ login }: { login: LoginTexts }) {
       </>
     );
 
-  const { learners, partners, purchases, visitors } = state.data;
+  const { learners, partners, purchases, visitors, feedback } = state.data;
   const tabs: { id: Tab; label: string }[] = [
     { id: "learners", label: `Leerlingen (${learners.length})` },
     { id: "partners", label: `Partners (${partners.length})` },
     { id: "purchases", label: `Aankopen (${purchases.length})` },
     { id: "visitors", label: `Bezoekers (${visitors.reduce((n, v) => n + v.came, 0)})` },
+    { id: "feedback", label: `Spel-feedback (${feedback.length})` },
   ];
   return (
     <>
@@ -224,9 +225,31 @@ export default function OwnerPage({ login }: { login: LoginTexts }) {
           </div>
         </>
       )}
+
+      {tab === "feedback" && (
+        <>
+          {feedback.length > 0 && (
+            <p className="small muted">
+              {FACES.map((face, i) => `${face} ${feedback.filter((f) => f.rating === 3 - i).length}`).join(" · ")}
+            </p>
+          )}
+          <List empty="Nog geen feedback uit het spel.">
+            {feedback.map((f) => (
+              <Row key={f.id} title={`${FACES[3 - f.rating] ?? "?"} ${f.text ?? ""}`.trim()}>
+                <p className="small muted">
+                  {moment(f.at)} · {f.game} deel {f.part} · {language.of(f.lang)}{f.level && ` · ${f.level}`}
+                </p>
+              </Row>
+            ))}
+          </List>
+        </>
+      )}
     </>
   );
 }
+
+/** The game's three faces, best first: rating 3, 2, 1. */
+const FACES = ["😍", "🙂", "😕"];
 
 const PLUS = Object.values(PRODUCTS).filter((p) => p.kind === "membership");
 const LENGTHS: Record<GiftLength, string> = { month: "1 maand", year: "1 jaar", forever: "Voor altijd" };

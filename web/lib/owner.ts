@@ -90,11 +90,24 @@ export interface OwnerCampaign {
   paid: number;
 }
 
+/** One answer from a game's end screen (docs/spel-alba.md): 3 😍, 2 🙂, 1 😕, and what could be better. */
+export interface OwnerFeedback {
+  id: number;
+  game: string;
+  part: number;
+  lang: string;
+  level: string | null;
+  rating: number;
+  text: string | null;
+  at: string;
+}
+
 export interface OwnerOverview {
   learners: OwnerLearner[];
   partners: OwnerPartner[];
   purchases: OwnerPurchase[];
   visitors: OwnerCampaign[];
+  feedback: OwnerFeedback[];
 }
 
 const PAGE = 1000; // the most the database hands out at once
@@ -117,7 +130,7 @@ type Own = { user_id: string; edition: string };
 
 /** Everything the page shows; `since`: visitors from that moment on (null: all). */
 export async function ownerOverview(db: SupabaseClient, since: string | null): Promise<OwnerOverview> {
-  const [profiles, enrollments, sessions, exams, reminders, purchases, partners, students, videos, earnings, payouts, visits, users] =
+  const [profiles, enrollments, sessions, exams, reminders, purchases, partners, students, videos, earnings, payouts, visits, users, feedback] =
     await Promise.all([
       all<Profile>((a, b) => db.from("profiles").select("id, created_at, account_since, last_seen_at, marketing_consent").order("id").range(a, b)),
       all<Own & { level: string; campaign: string | null }>((a, b) =>
@@ -144,6 +157,12 @@ export async function ownerOverview(db: SupabaseClient, since: string | null): P
         return since ? q.gte("visited_at", since) : q;
       }),
       allUsers(db),
+      // The newest 300 answers from the games' end screens.
+      db.from("game_feedback").select("id, game, part, lang, level, rating, text, created_at").order("created_at", { ascending: false }).limit(300)
+        .then(({ data, error }) => {
+          if (error) throw new Error(error.message);
+          return (data ?? []) as { id: number; game: string; part: number; lang: string; level: string | null; rating: number; text: string | null; created_at: string }[];
+        }),
     ]);
 
   const profileOf = new Map(profiles.map((p) => [p.id, p]));
@@ -226,6 +245,7 @@ export async function ownerOverview(db: SupabaseClient, since: string | null): P
       until: p.valid_until,
     })),
     visitors: campaigns(visits, enrollments, exams, purchases),
+    feedback: feedback.map(({ created_at, ...f }) => ({ ...f, at: created_at })),
   };
 }
 

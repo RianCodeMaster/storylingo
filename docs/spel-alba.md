@@ -109,8 +109,12 @@ Tussen de twee kanten zitten maar twee afspraken:
 > 5. De kaart "Naar Qissio" uit v24 blijft onder het eindscherm, klein.
 > 6. Teksten in de nl- en en-bestanden, niet vast in de code. Tests, `node bundle.cjs`, test op 390 × 844, QA-v26.md.
 
-Aan de Qissio-kant hoort hier het adres `/api/game-feedback` bij: dat neemt de feedback aan en bewaart hem, zodat de
-oprichter hem kan lezen. Dat moet er staan voordat versie 26 live gaat.
+Aan de Qissio-kant staat hiervoor `/api/game-feedback` (`web/app/api/game-feedback/route.ts`). Het neemt alleen
+berichten aan van spel.qissio.com, qissio-spel.pages.dev en localhost, controleert elk veld en bewaart hooguit 500
+antwoorden per dag in de tabel `game_feedback` (migratie `20261225120000_game_feedback.sql`, zonder gebruikers-id of
+e-mail). De oprichter leest ze op `/beheer`, tabblad "Spel-feedback", met de telling per gezichtje bovenaan. Volgorde
+bij live zetten: eerst de migratie in de cloud (`npx supabase@3.0.0 db push`), dan pas de code pushen, anders laadt
+de beheerpagina niet.
 
 **In het spel (map `sol`)**: doet Codex, zie de opdracht hierboven.
 
