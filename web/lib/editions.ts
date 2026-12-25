@@ -35,6 +35,18 @@ export interface Edition {
   moved: Record<string, string>; // old address inside the edition -> where it lives now (proxy.ts)
 }
 
+/**
+ * Where the edition's game opens (docs/spel-alba.md): its address with the learner's language and the way back to this
+ * edition on `origin` (the game's "more in Qissio" cards link there). Null when the edition has no game.
+ */
+export function gameHref(edition: Edition, origin: string): string | null {
+  if (!edition.game) return null;
+  const url = new URL(edition.game.url);
+  url.searchParams.set("lang", edition.base);
+  url.searchParams.set("back", `${origin}/${edition.slug}`);
+  return url.toString();
+}
+
 export const trackOf = (edition: Edition, slug: string | null | undefined) =>
   edition.tracks.find((t) => t.slug === slug) ?? null;
 

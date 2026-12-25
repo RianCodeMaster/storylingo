@@ -12,7 +12,7 @@ import { Waitlist } from "@/components/Waitlist";
 import { currentAccount, loginHref } from "@/lib/account";
 import { arrival, recordVisit } from "@/lib/attribution";
 import { useDevActions } from "@/lib/devtools";
-import { trackOf } from "@/lib/editions";
+import { gameHref, trackOf } from "@/lib/editions";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { type Enrollment, getEnrollment, LEVELS, type Level, setLevel } from "@/lib/enrollment";
 import { examHref, examsOf } from "@/lib/exam";
@@ -131,7 +131,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
   });
   // The wizard's step (null: its first).
   const [step, setStep] = useState<WizardStep | null>(null);
-  // The wizard's answer until Next: what to start with (story, phrases, exam:x, track:x).
+  // The wizard's answer until Next: what to start with (story, phrases, exam:x, track:x, game).
   const [pick, setPick] = useState<string | null>(null);
   const router = useRouter();
 
@@ -271,6 +271,10 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
         void begin(level, examHref(home, picked.slice(5)));
       } else if (picked.startsWith("track:")) {
         router.push(`${home}/${picked.slice(6)}?step=start`);
+      } else if (picked === "game") {
+        // The game lives on its own host; the level is kept first, so coming back from it lands on the overview.
+        const href = gameHref(edition, window.location.origin);
+        if (href) void begin(level, null).then(() => window.location.assign(href));
       } else {
         void begin(level, storyHref);
       }
@@ -346,6 +350,13 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
                 <strong>🎓 {t.tagline}</strong>
               </Card>
             ))}
+            {/* The edition's browser game (docs/spel-alba.md), for whoever would rather play first. */}
+            {edition.game && (
+              <Card on={picked === "game"} onPick={() => setPick("game")}>
+                <strong>🎮 {edition.game.title}</strong>
+                <span className="choice-line">{dict.game.choice}</span>
+              </Card>
+            )}
           </section>
         )}
         {/* What the track's ad promised: a course that is coming (leave an e-mail) or one for sale. */}
@@ -463,6 +474,7 @@ export function Home({ trackSlug = null }: { trackSlug?: string | null }) {
         {edition.videos.length > 0 && (
           <ExamRow icon="🎬" title={dict.videos.title} sub={dict.videos.sub} href={`${home}/videos`} />
         )}
+        {edition.game && <ExamRow icon="🎮" title={dict.game.row} sub={edition.game.title} href={`${home}/game`} />}
         {/* Exam training (docs/dtz.md): every exam this edition's language offers, at every level, so whoever
             prepares for it finds it here without knowing an address. */}
         {examsOf(edition).map((exam) => (

@@ -821,6 +821,8 @@
     "play": "Speel gratis",
     "note": "Gratis, zonder account en zonder download. Werkt het best in Chrome of Edge, op een laptop of een recente telefoon.",
     "after": "Meer dan rondlopen? Lees korte verhalen op jouw niveau.",
-    "stories": "Naar de verhalen"
+    "stories": "Naar de verhalen",
+    "choice": "Een gratis spel in je browser: loop rond en leer de woorden.",
+    "row": "Het spel"
   }
 }

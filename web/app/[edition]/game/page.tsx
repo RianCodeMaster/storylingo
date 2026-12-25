@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { gameHref } from "@/lib/editions";
 import { shareCard, siteUrl } from "@/lib/site";
 import { getEdition } from "../dictionaries";
 
@@ -24,10 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GamePage() {
   const { edition, dict } = await getEdition();
   const game = edition.game;
-  if (!game) notFound();
-  const play = new URL(game.url);
-  play.searchParams.set("lang", edition.base);
-  play.searchParams.set("back", `${siteUrl()}/${edition.slug}`);
+  const play = gameHref(edition, siteUrl());
+  if (!game || !play) notFound();
   return (
     <main className="read">
       <h1>{game.title}</h1>
@@ -37,7 +36,7 @@ export default async function GamePage() {
           <li key={point}>{point}</li>
         ))}
       </ul>
-      <a className="cta cta-big" href={play.toString()}>
+      <a className="cta cta-big" href={play}>
         {dict.game.play} <span className="arrow">→</span>
       </a>
       <p className="muted small">{dict.game.note}</p>
