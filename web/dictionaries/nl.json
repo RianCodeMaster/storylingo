@@ -816,5 +816,11 @@
     "play": "Afspelen",
     "practise": "Oefen gratis",
     "youtube": "De video's staan op YouTube. YouTube laadt pas als je op afspelen drukt; dan gelden hun voorwaarden."
+  },
+  "game": {
+    "play": "Speel gratis",
+    "note": "Gratis, zonder account en zonder download. Werkt het best in Chrome of Edge, op een laptop of een recente telefoon.",
+    "after": "Meer dan rondlopen? Lees korte verhalen op jouw niveau.",
+    "stories": "Naar de verhalen"
   }
 }

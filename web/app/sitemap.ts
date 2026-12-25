@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       pages.push({ url: at(`/level/${level.toLowerCase()}/phrases`), changeFrequency: "monthly", priority: 0.8 });
     }
     if (edition.videos.length) pages.push({ url: at("/videos"), changeFrequency: "weekly", priority: 0.7 });
+    if (edition.game) pages.push({ url: at("/game"), changeFrequency: "monthly", priority: 0.8 });
     for (const level of edition.stories.levels.filter((l) => stories.some((s) => s.level === l))) {
       pages.push({ url: at(`/level/${level.toLowerCase()}`), changeFrequency: "weekly", priority: 0.7 });
     }

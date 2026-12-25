@@ -7,6 +7,8 @@
 # color:    the edition's main color (buttons, progress, highlights).
 # stories:  which published stories of the target language belong here: any of these tags, at one of these levels.
 # domain:   later its own domain name, e.g. duits-met-verhalen.nl (same app).
+# game:     optional, a browser game hosted apart: url, and the texts of its page /<slug>/game in the base language
+#           (title, description, lead, points). See spaans.yaml and docs/spel-alba.md.
 # After editing: storylingo.py sync, then storylingo.py check.
 
 slug: duits

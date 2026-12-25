@@ -31,6 +31,7 @@ export interface Edition {
   stories: { tags: string[]; levels: string[] };
   tracks: Track[];
   videos: { id: string; title: string }[]; // Qissio's own lessons on YouTube (app/[edition]/videos)
+  game: { url: string; title: string; description: string; lead: string; points: string[] } | null; // a browser game hosted apart, introduced at app/[edition]/game (docs/spel-alba.md)
   moved: Record<string, string>; // old address inside the edition -> where it lives now (proxy.ts)
 }
 

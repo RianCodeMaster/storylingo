@@ -25,7 +25,7 @@ Status = Literal["draft", "beta", "live"]
 RESERVED = {"story", "review", "sb", "api", "_next", "v", "partners", "beheer", "editions",
             "login", "inloggen", "signin", "sign-in", "log-in", "account"}
 # Pages inside an edition; a track cannot be called like this.
-EDITION_PAGES = {"story", "stories", "review", "phrases", "p", "account", "videos", "teacher"}
+EDITION_PAGES = {"story", "stories", "review", "phrases", "p", "account", "videos", "teacher", "game"}
 SLUG = r"[a-z][a-z0-9-]*"
 
 
@@ -62,6 +62,20 @@ class Video(BaseModel):
     title: str
 
 
+class Game(BaseModel):
+    """
+    A browser game for this edition, hosted apart (docs/spel-alba.md): /<edition>/game introduces it and opens it.
+    The game gets ?lang=<base> so it explains in the learner's language, and links back to /<edition> itself.
+    """
+    url: str = Field(pattern=r"^https://[^\s?#]+$")  # where the game lives, e.g. https://spel.qissio.com
+    # The page /<edition>/game, in the base language: browser tab and search title, search line, the few sentences
+    # under the title, and what the game gives (three or four short lines).
+    title: str
+    description: str
+    lead: str
+    points: list[str] = Field(min_length=1, max_length=5)
+
+
 class Edition(BaseModel):
     slug: str
     status: Status
@@ -76,6 +90,8 @@ class Edition(BaseModel):
     tracks: list[Track] = []
     # Qissio's own lessons, at /<edition>/videos, in this order. A teacher's lessons are in the database (docs/partners.md).
     videos: list[Video] = []
+    # A browser game that brings people in, at /<edition>/game; none for most editions.
+    game: Game | None = None
     # Old addresses inside the edition that now live elsewhere, e.g. a removed track: {b1-examen: exam/dtz}. Links in
     # published videos and search results keep working (proxy.ts sends them on, permanently).
     moved: dict[str, str] = {}

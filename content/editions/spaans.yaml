@@ -11,3 +11,13 @@ stories:
   tags: [algemeen]
   levels: [A1, A2, B1, B2]
 domain: null
+# Vida en Alba, the walk through a Spanish harbour town (docs/spel-alba.md).
+game:
+  url: https://spel.qissio.com
+  title: Leer Spaans door rond te lopen
+  description: Een gratis spel in je browser. Loop door een Spaans havenstadje, praat met de mensen en zie bij alles wat je bekijkt het Spaanse woord, met de uitspraak. Zonder download.
+  lead: Loop door een Spaans havenstadje. Praat met je buurvrouw, doe boodschappen op de markt en zoek de weg naar de vuurtoren.
+  points:
+    - Kijk ergens naar en je ziet en hoort het Spaanse woord.
+    - Praat met de mensen, hardop of door te typen.
+    - Uitleg in het Nederlands, wanneer je die nodig hebt.

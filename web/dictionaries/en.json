@@ -816,5 +816,11 @@
     "play": "Play",
     "practise": "Practise for free",
     "youtube": "The videos are on YouTube. YouTube only loads when you press play, and then its terms apply."
+  },
+  "game": {
+    "play": "Play for free",
+    "note": "Free, no account and no download. Works best in Chrome or Edge, on a laptop or a recent phone.",
+    "after": "More than walking around? Read short stories at your level.",
+    "stories": "Go to the stories"
   }
 }
