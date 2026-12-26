@@ -99,7 +99,8 @@ Tussen de twee kanten zitten maar twee afspraken:
 > 2. Aan het eind van de dag komt één eindscherm, met in grote, dikke letters:
 >    nl: "Deel 1 uitgespeeld! 🎉" en daaronder "We bouwen nu deel 2. Er komen meer levels."
 >    en: "Part 1 done! 🎉" en "We are building part 2. More levels are coming."
-> 3. Daaronder één vraag: "Wat vond je ervan?" / "What did you think?", met drie grote knoppen 😍 🙂 😕. Na een tik
+> 3. Daaronder de vraag, groot: "Vind je dit leuk? Moeten we er meer van maken? Laat het ons weten!" /
+>    "Do you like this? Should we make more? Let us know!", met drie grote knoppen 😍 🙂 😕. Na een tik
 >    verschijnt één optioneel tekstveld "Wat kan beter?" / "What could be better?" met de knop "Stuur" / "Send".
 >    Geen andere velden, geen e-mail, geen account. Daarna: "Dank je!" / "Thank you!".
 > 4. Versturen: POST naar `https://qissio.com/api/game-feedback` met JSON
