@@ -127,6 +127,41 @@ de beheerpagina niet.
 
 **Waar de spelbestanden staan**: dit is de enige echte keuze, zie hieronder.
 
+## Opdracht voor Codex: meten hoe ver spelers komen (30 december, om te plakken)
+
+Waarom: de feedback staat pas aan het eind en is vrijwillig; wie afhaakt zegt niets. De Instagram-advertentie brengt
+bezoekers naar het spel, maar we zien niet waar ze stoppen. Zes anonieme seintjes laten de trechter zien.
+
+> Versie 28 van Vida en Alba. Lees eerst REQUIREMENTS.md. Het spel zelf verandert niet; de speler merkt hier niets van.
+>
+> 1. Maak in `qissio.mjs`, naast `sendFeedback`, een functie `sendEvent(step)` die een POST doet naar
+>    `https://qissio.com/api/game-event` met JSON
+>    `{ "game": "alba", "part": 1, "lang": "nl", "level": "A1", "play": "<code>", "step": "<stap>", "source": "<bron>" }`.
+>    Zelfde manier als `sendFeedback`: `credentials: 'omit'`, `referrerPolicy: 'no-referrer'`, `keepalive: true`, elke
+>    fout stil opvangen. Nooit wachten op het antwoord en nooit het spel ophouden.
+> 2. `play`: een willekeurige code van 16 tekens (kleine letters a-z en cijfers), één keer gemaakt als de pagina opent
+>    en alleen in het geheugen bewaard. Geen cookie, geen localStorage, geen sessionStorage. Herladen = nieuwe code.
+> 3. `source`: de waarde van `utm_source` in het adres van de pagina, in kleine letters; ontbreekt die, stuur `null`.
+>    `level`: "A1" of "A2" zodra bekend; vóór de niveaukeuze `null`. `lang`: "nl" of "en".
+> 4. Stuur elke stap hooguit één keer per pagina (onthoud in het geheugen welke al verstuurd zijn). De zes stappen:
+>    - `open`: de pagina is geladen (meteen, vóór de taal- of niveaukeuze);
+>    - `play`: de speler drukt op Spelen / Verder spelen en staat in de wereld;
+>    - `talk`: het eerste gesprek met een personage gaat open;
+>    - `answer`: de speler geeft voor het eerst een antwoord in een gesprek (spreken, typen of kiezen);
+>    - `done`: het eindscherm "Deel 1 uitgespeeld" verschijnt;
+>    - `plus`: de speler tikt op de Plus- of "Naar Qissio"-knop.
+>    Andere stapnamen weigert de server.
+> 5. In de lokale build (`node bundle.cjs --local`) niets versturen, zodat testspelen de cijfers niet vervuilt.
+> 6. Tests in `test.mjs` met een nagebootste fetch: juiste adres en JSON per stap, elke stap maar één keer, code van
+>    16 tekens die binnen één pagina gelijk blijft, `source` uit het adres (en `null` zonder), netwerkfout stil
+>    opgevangen, niets versturen in de lokale build. Daarna `node bundle.cjs`, controle op 390 × 844, QA-v28.md.
+>    Geen echte verzoeken naar de productie-API sturen tijdens het testen.
+
+Aan de Qissio-kant staat hiervoor `/api/game-event` (`web/app/api/game-event/route.ts`, zelfde CORS-regels als de
+feedback via `web/lib/game-api.ts`). Het slaat elke stap één keer per `play` op in de tabel `game_events` (migratie
+`20261230120000_game_events.sql`), hooguit 5000 per dag, zonder gebruikers-id of e-mail. Lezen:
+`python storylingo.py gedrag --cloud`, blok "Spel", met per bron (utm_source) de trechter over 7 dagen.
+
 ## De keuze: waar staan de 89 MB aan spelbestanden?
 
 De webversie is 89 MB in ongeveer 1.475 bestanden: 14 MB aan modellen en texturen, 30 MB aan geluidsfragmenten en

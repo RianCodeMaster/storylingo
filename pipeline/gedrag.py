@@ -36,6 +36,51 @@ STEPS = {
 }
 
 
+# A browser game's steps (table game_events, /api/game-event), in the order a player meets them. Each counts plays.
+GAME_STEPS = {
+    "open": "opende het spel",
+    "play": "begon te spelen",
+    "talk": "eerste gesprek",
+    "answer": "eerste antwoord gegeven",
+    "done": "deel uitgespeeld",
+    "plus": "klikte op Plus",
+}
+
+
+def game_funnel(cur, days: int) -> None:
+    """How far plays got in the game(s), the last day(s) next to the week before, then per source over 7 days."""
+    print("\nSpel (spelbeurten; een herlaadde pagina is een nieuwe beurt):")
+    cur.execute(
+        """select game, step,
+                  count(*) filter (where created_at > now() - make_interval(days => %(d)s)),
+                  count(*) filter (where created_at <= now() - make_interval(days => %(d)s)) * %(d)s / 7.0
+           from game_events where created_at > now() - make_interval(days => %(d)s + 7)
+           group by 1, 2""",
+        {"d": days},
+    )
+    counts: dict[str, dict[str, tuple[int, float]]] = {}
+    for game, step, now, before in cur.fetchall():
+        counts.setdefault(game, {})[step] = (now, float(before))
+    if not counts:
+        print("  nog geen spelbeurten")
+        return
+    for game, steps in sorted(counts.items()):
+        print(f"  {game}")
+        for step, label in GAME_STEPS.items():
+            now, before = steps.get(step, (0, 0.0))
+            print(f"    {label:32} {now:>5}   eerder {before:>6.1f}")
+    cur.execute(
+        """select game, coalesce(source, '-'), count(*) filter (where step = 'open'),
+                  count(*) filter (where step = 'play'), count(*) filter (where step = 'talk'),
+                  count(*) filter (where step = 'answer'), count(*) filter (where step = 'done'),
+                  count(*) filter (where step = 'plus')
+           from game_events where created_at > now() - interval '7 days' group by 1, 2 order by 1, 3 desc"""
+    )
+    print("  per bron, laatste 7 dagen (open, speelt, gesprek, antwoord, uit, Plus):")
+    for game, source, *n in cur.fetchall():
+        print(f"    {game:8} {source:14} " + " ".join(f"{x:>4}" for x in n))
+
+
 def show(days: int) -> None:
     with db.connect() as conn, conn.cursor() as cur:
         cur.execute("set transaction read only")
@@ -69,6 +114,8 @@ def show(days: int) -> None:
             {"d": days, "own": own},
         )
         print(f"  {'kwam terug na een eerdere dag':34} {cur.fetchone()[0]:>5}")
+
+        game_funnel(cur, days)
 
         print("\nVerhalen, laatste 7 dagen (leerlingen: begonnen, afgemaakt):")
         cur.execute(
