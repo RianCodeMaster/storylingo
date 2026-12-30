@@ -39,11 +39,14 @@ STEPS = {
 # A browser game's steps (table game_events, /api/game-event), in the order a player meets them. Each counts plays.
 GAME_STEPS = {
     "open": "opende het spel",
+    "ready": "spel klaar met laden",
+    "intent": "tikte op Start of niveau",
     "play": "begon te spelen",
     "talk": "eerste gesprek",
     "answer": "eerste antwoord gegeven",
     "done": "deel uitgespeeld",
     "plus": "klikte op Plus",
+    "load_error": "laden mislukt",
 }
 
 
@@ -69,16 +72,29 @@ def game_funnel(cur, days: int) -> None:
         for step, label in GAME_STEPS.items():
             now, before = steps.get(step, (0, 0.0))
             print(f"    {label:32} {now:>5}   eerder {before:>6.1f}")
+    # Per page load (play): its source and device come from the steps that carry them; the steps in GAME_STEPS order.
     cur.execute(
-        """select game, coalesce(source, '-'), count(*) filter (where step = 'open'),
-                  count(*) filter (where step = 'play'), count(*) filter (where step = 'talk'),
-                  count(*) filter (where step = 'answer'), count(*) filter (where step = 'done'),
-                  count(*) filter (where step = 'plus')
-           from game_events where created_at > now() - interval '7 days' group by 1, 2 order by 1, 3 desc"""
+        """with plays as (
+             select game, play, max(source) as source, bool_or(touch) as touch,
+                    array_agg(step) as steps, min(elapsed_ms) filter (where step = 'ready') as ready_ms
+             from game_events where created_at > now() - interval '7 days' group by 1, 2)
+           select game, coalesce(source, '-'),
+                  case when touch then 'mobiel' when not touch then 'muis' else '?' end,
+                  """ + ", ".join(f"count(*) filter (where '{s}' = any(steps))" for s in GAME_STEPS) + """
+           from plays group by 1, 2, 3 order by 1, 4 desc"""
     )
-    print("  per bron, laatste 7 dagen (open, speelt, gesprek, antwoord, uit, Plus):")
-    for game, source, *n in cur.fetchall():
-        print(f"    {game:8} {source:14} " + " ".join(f"{x:>4}" for x in n))
+    print("  per bron en apparaat, laatste 7 dagen (open, klaar, tik, speelt, gesprek, antwoord, uit, Plus, fout):")
+    for game, source, device, *n in cur.fetchall():
+        print(f"    {game:8} {source:12} {device:6} " + " ".join(f"{x:>4}" for x in n))
+    cur.execute(
+        """select game, count(*), percentile_cont(0.5) within group (order by elapsed_ms),
+                  percentile_cont(0.9) within group (order by elapsed_ms)
+           from game_events where step = 'ready' and elapsed_ms is not null and created_at > now() - interval '7 days'
+           group by 1"""
+    )
+    for game, n, median, p90 in cur.fetchall():
+        print(f"  laadtijd {game} (tot eerste beeld, {n} metingen): mediaan {median / 1000:.1f} s, "
+              f"traagste 10% boven {p90 / 1000:.1f} s")
 
 
 def show(days: int) -> None:

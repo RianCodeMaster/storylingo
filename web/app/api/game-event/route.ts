@@ -8,7 +8,9 @@ import { admin } from "@/lib/payments";
  * most 5000 signals a day are kept.
  */
 
-const STEPS = new Set(["open", "play", "talk", "answer", "done", "plus"]);
+/** Loading steps: they also carry elapsed_ms (since the page started loading) and touch (coarse pointer). */
+const STARTUP = new Set(["ready", "intent", "load_error"]);
+const STEPS = new Set(["open", "play", "talk", "answer", "done", "plus", ...STARTUP]);
 const PER_DAY = 5000;
 
 export const OPTIONS = preflight;
@@ -24,6 +26,10 @@ export async function POST(request: Request) {
   const source = /^[a-z0-9_-]{1,40}$/.test(raw) ? raw : null;
   if (!/^[a-z0-9]{8,32}$/.test(play)) return answer(request, { error: "play" }, 400);
   if (!STEPS.has(step)) return answer(request, { error: "step" }, 400);
+  const startup = STARTUP.has(step);
+  const ms = body.elapsed_ms;
+  const elapsed_ms = startup && typeof ms === "number" && Number.isInteger(ms) && ms >= 0 && ms <= 2_147_483_647 ? ms : null;
+  const touch = startup && typeof body.touch === "boolean" ? body.touch : null;
 
   const db = admin();
   const since = new Date(Date.now() - 86_400_000).toISOString();
@@ -36,7 +42,7 @@ export async function POST(request: Request) {
 
   const { error } = await db
     .from("game_events")
-    .upsert({ ...fields, play, step, source }, { onConflict: "play,step", ignoreDuplicates: true });
+    .upsert({ ...fields, play, step, source, elapsed_ms, touch },{ onConflict: "play,step", ignoreDuplicates: true });
   if (error) {
     console.warn("game event not saved", error.message);
     return answer(request, { error: "server" }, 500);
